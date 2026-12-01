@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Post-composition re-verification of the bundle candidate (ven / emulator only).
 #
-#   QUAL=[user-home]/rocjitsu-[ci-host] \
+#   QUAL=[user-home]/rocjitsu-CI_HOST \
 #     bash tools/c2/ablation/bundle/reverify.sh [bundle.loom]
 #
 # Default bundle: tmp/reproduce/bundle/llm.bundle.loom (regenerate with
@@ -40,7 +40,7 @@ set -euo pipefail
 INK="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"
 ABL=$INK/tools/c2/ablation
 BRIDGE=[project-home]/projects/lean-kernel/scripts/rocjitsu-qual/loom-bridge
-QUAL=${QUAL:-[user-home]/rocjitsu-[ci-host]}
+QUAL=${QUAL:-[user-home]/rocjitsu-CI_HOST}
 LOOMC=${LOOMC:-[user-home]/loom-0.3.0/.venv/bin/loom-compile}   # 0.3.0 = production
 TIMEOUT=${TIMEOUT:-600}
 GUARDED=$INK/tmp/reproduce/guarded.loom
@@ -412,7 +412,7 @@ rec_doc = {
     "created": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
     "bundle": dict(path=bundle, sha256=b_sha),
     "base": dict(path="tmp/reproduce/guarded.loom", sha256=g_sha),
-    "emulator": "rocjitsu-[ci-host] (no card access)",
+    "emulator": "rocjitsu-CI_HOST (no card access)",
     "gates": {
         "sconv_arena_byte_identical": "PASS" if sconv_rc == 0 else "FAIL",
         "combine_inputs_identical": "PASS" if cmb_inputs == 0 else "FAIL",

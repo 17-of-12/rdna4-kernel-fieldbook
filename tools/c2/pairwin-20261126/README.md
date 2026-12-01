@@ -104,6 +104,6 @@ drop-in sha, one real completion. Card GPU 1 only.
 ```
 ./tools/c2/reproduce_program.sh tmp/reproduce bundle      # arm B, sha 8d6a44e7…
 python3 tools/c2/pairwin-20261126/analyze_pairs.py --selftest
-# on [gpu-host]: preflight_pair_window.sh, then nohup run_pair_window.sh
+# on GPU_HOST: preflight_pair_window.sh, then nohup run_pair_window.sh
 python3 tools/c2/pairwin-20261126/analyze_pairs.py <runs_dir>   # the decision
 ```

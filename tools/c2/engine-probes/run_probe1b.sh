@@ -1,6 +1,6 @@
 #!/bin/bash
 # run_probe1b.sh — bounded, trap-verified run of probe 1b against the LIVE
-# service on [gpu-host]. The probe never stops or restarts the service; the EXIT
+# service on GPU_HOST. The probe never stops or restarts the service; the EXIT
 # trap re-verifies the service is still active and the deployed program sha
 # is unchanged, and reports any deviation loudly. No restore is performed
 # because nothing is ever stopped (trap-restore per trap 29 is a no-op here

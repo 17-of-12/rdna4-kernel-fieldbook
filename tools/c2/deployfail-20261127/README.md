@@ -1,6 +1,6 @@
 # deployfail-20261127 — reproduce and localise the 2026-11-26 bundle deploy degradation
 
-Reproduction window on the Inkling card ([gpu-host] GPU 1 only). Written **before**
+Reproduction window on the Inkling card (GPU_HOST GPU 1 only). Written **before**
 the first run. Goal: reproduce the production degradation seen after the
 SHIP-verified bundle `8d6a44e7…` was deployed on 2026-11-26 (docs/15
 "Deployment attempt 2026-11-26"), localise it, and leave production on the
@@ -28,7 +28,7 @@ run. The failure appeared on the *second consecutive* deep four-session load.
 
 ## Arms (hash-pinned)
 
-| arm | what | program sha256 | bytes | package ([gpu-host]) |
+| arm | what | program sha256 | bytes | package (GPU_HOST) |
 |---|---|---|---|---|
 | **A** | deployed | `3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2` | 6,054,850 | `$W/pkgs/A` — `cp -al` of the production package, program hardlinked from `[deploy-root]` (byte-identical, read-only for us) |
 | **B** | bundle (5 changes: span/t1 z-extent, combine merge, sconv fusion, quant grid, dead code) | `8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478` | 5,812,011 | `$W/pkgs/B` — `cp -al` of the production package, program = pairwin3's hash-verified arm file |
@@ -47,7 +47,7 @@ re-verifies the sha before installing.
 
 ## Workload
 
-`c4_ladder.py` ([gpu-host] copy sha `af3cfadb762fbf73189a0620728777aa1f8779020b3f7fb872f3b21a2a8b05b5`),
+`c4_ladder.py` (GPU_HOST copy sha `af3cfadb762fbf73189a0620728777aa1f8779020b3f7fb872f3b21a2a8b05b5`),
 4 concurrent sessions, **64 decode tokens**, temperature 1.0, unique salt per
 run, non-zero `cached_tokens` refused (PREFIX_CACHE_REFUSED, exit 1; the
 driver retries once with a fresh salt — a refusal is an instrument defect,

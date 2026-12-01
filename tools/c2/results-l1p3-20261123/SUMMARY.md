@@ -1,4 +1,4 @@
-# GATE B+C — L1 qualification matrix ([gpu-host], 2026-11-23)
+# GATE B+C — L1 qualification matrix (GPU_HOST, 2026-11-23)
 
 Generic vs `g_ink_attn_split_span_l1` under IDENTICAL fixtures, every result
 oracle-gated through `measure_span.py` (per-case entry gates, 5 device replays,
@@ -108,7 +108,7 @@ them changes neither correctness nor timing.**
   id, timestamps).
 - Fixtures: [user-home]/c2/fixtures-p3-fp8 (52.4 GB, SEEDed, fp8
   e4m3fn arenas).
-- Artifacts on [gpu-host]: [user-home]/c2/results/l1p3-20261123-141100 (dry),
+- Artifacts on GPU_HOST: [user-home]/c2/results/l1p3-20261123-141100 (dry),
   -142408 (main), -151352 (variant).
 
 ## Verdict

@@ -1,6 +1,6 @@
 # cap8-deploy-20261128 — RESULTS: **VERDICT KEEP — deployed and standing**
 
-Window: 2026-11-28 23:18–23:33 UTC. Card: [gpu-host] GPU 1 (`0000:64:00.0`, R9700).
+Window: 2026-11-28 23:18–23:33 UTC. Card: GPU_HOST GPU 1 (`0000:64:00.0`, R9700).
 Rule: `README.md` (pre-registered, committed `914d058` before the first production write).
 Program: `llm.loom` `113c95b7adade76d…` — **unchanged** (deploy-doc-only change).
 Candidate doc: `deploy-cap8.json` sha `2521af2f…` (= live doc `dbf2947d…` + exactly
@@ -13,7 +13,7 @@ driver's diff check at every phase).
 - `loom-serve-gfx12` active; `/v1/models` lists `inkling-fp8-4x192k`; real completion OK
 - pool telemetry: `prefix_cache.capacity = 8`, `capacity_tokens = 1,835,008`, endpoints 2,
   resident 123,120
-- rollback file (hash-verified): [gpu-host] `[user-home]/deploy/deploy-fp8-4x192k-big.json.pre-cap8.20261128T231921Z`
+- rollback file (hash-verified): GPU_HOST `[user-home]/deploy/deploy-fp8-4x192k-big.json.pre-cap8.20261128T231921Z`
   sha `dbf2947d…` + sha256 sidecar
 
 ## Gate results (all from the pinned records in `[user-home]/cap8dep/`)

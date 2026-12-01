@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""convert_fixtures.py — [ci-host]-only: .bin -> .npy for the card MoE cases.
+"""convert_fixtures.py — CI_HOST-only: .bin -> .npy for the card MoE cases.
 
-Converts the existing [ci-host] moepad fixture bytes (inputs) and the BASE-run
+Converts the existing CI_HOST moepad fixture bytes (inputs) and the BASE-run
 intermediate outputs (case inputs for both arms) from raw little-endian .bin
 to .npy. No regeneration, no RNG: the bytes are exactly the ones that
-produced the recorded [ci-host] evidence (run/base/t{256,512}).
+produced the recorded CI_HOST evidence (run/base/t{256,512}).
 
 Inputs (from [user-home]/moepad/fixtures/):
   t{256,512}/info.bin   i32 [t,4]
@@ -27,7 +27,7 @@ Base intermediates (from [user-home]/moepad/run/base/t{256,512}/):
 
 max_tiles/max_rows follow the program's production sizing
 (ta=t*8; max_tiles=ta//64+128; max_rows=max_tiles*64): t=256 -> (160,10240),
-t=512 -> (192,12288) — the exact shapes in the [ci-host] spec-*.json files.
+t=512 -> (192,12288) — the exact shapes in the CI_HOST spec-*.json files.
 """
 import os
 import sys

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""run_moepad.py — ONE (arm, t) measurement run on [gpu-host] (the card).
+"""run_moepad.py — ONE (arm, t) measurement run on GPU_HOST (the card).
 
 Usage: run_moepad.py <A|B> <256|512> <rundir>
 
 Protocol per run (reuses the span256 harness, [user-home]/c2/scratch/
 measure_span.py, verbatim):
-  1. verify the arm program sha/size on [gpu-host] matches the window's pins
+  1. verify the arm program sha/size on GPU_HOST matches the window's pins
   2. acquire the shared GPU lock
   3. report resident sessions (window protocol: the driver is the only card
      user, so eviction is authorised and logged), then stop_service:
@@ -85,7 +85,7 @@ def main():
     psha = __import__("hashlib").sha256(open(prog, "rb").read()).hexdigest()
     size = os.path.getsize(prog)
     if psha != PROG_SHA[arm] or size != PROG_SIZE[arm]:
-        log(f"REFUSING: arm {arm} program on [gpu-host] is {psha} ({size} B), "
+        log(f"REFUSING: arm {arm} program on GPU_HOST is {psha} ({size} B), "
             f"expected {PROG_SHA[arm]} ({PROG_SIZE[arm]} B)", logf)
         sys.exit(1)
     log(f"arm {arm} program sha {psha} ({size} B) verified", logf)

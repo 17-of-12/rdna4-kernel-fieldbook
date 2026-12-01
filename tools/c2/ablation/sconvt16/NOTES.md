@@ -174,7 +174,7 @@ stage and a GPU page fault; RESULTS.md §31).
   (`make_sconvt_cardmods → run_sconvt_pair → gen_sc16_fixtures refs … OUT <program>`)
   so the stamp is real; `gen_sc16_fixtures.py` takes the program as its 5th arg
   (or `C2_PROGRAM`).
-- The existing [gpu-host] fixture dirs (`[user-home]/c2/fixtures`,
+- The existing GPU_HOST fixture dirs (`[user-home]/c2/fixtures`,
   `…/scratch/fixtures25`, `[user-home]/c25/fixtures25`, the `swa_*` dirs) have
   no stamp and are therefore REFUSED by `run_c2.sh` / `measure_span.py` until
   backfilled — that refusal is the gate working, not a regression. Backfill is

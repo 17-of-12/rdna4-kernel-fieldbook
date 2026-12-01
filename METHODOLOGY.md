@@ -74,7 +74,7 @@ Encoded in `tools/c2/measure_span.py`, so they run whether or not anyone remembe
   production is fp8" in a commit and then ran the sweep on f16 anyway. If you notice a defect, the same
   change must add the gate, the config, or the fixture that makes it impossible - or it will recur.
 - **Credentials belong in a key, not in a task description.** Dispatched work is text: it is logged,
-  quoted back in reviews and archived. For [gpu-host], `ssh [user]@192.0.2.15` already works by key
+  quoted back in reviews and archived. For GPU_HOST, `ssh [user]@192.0.2.15` already works by key
   (`~/.ssh/[ssh-key]`, set as the default `IdentityFile`), so an agent needs no secret at all;
   tell it the access line and nothing else. `sshpass` with an inline password is a last resort that has
   never been necessary here.
@@ -144,11 +144,11 @@ optional, and that review costs minutes against the hours it saves.
 
 2026-11-24. The two byte-pinned base programs the whole campaign derives from
 (`llm.fp8.loom` sha `d30ae3eb…`, `llm.orig.loom` sha `10d92c99…`) existed **only** in
-`/tmp/fp8step24` on [gpu-host], and five harness scripts pointed at that path. A reboot would have destroyed
+`/tmp/fp8step24` on GPU_HOST, and five harness scripts pointed at that path. A reboot would have destroyed
 the provenance base of every measurement in RESULTS §17-27 with no way to reconstruct it, because the
 files are the pinned inputs, not generated outputs.
 
-They now live at `~/c2/programs/` on [gpu-host] with the same shas, the scripts point there, and the repo
+They now live at `~/c2/programs/` on GPU_HOST with the same shas, the scripts point there, and the repo
 copies of `tools/run_gate.py`, `tools/gate_step24.sh`, `tools/c2/run_fp8_final.sh`,
 `tools/c2/run_l1_final.sh` and the `measure_span.py` usage line were repointed too — a repo that tells a
 future agent to `cd /tmp/...` is the same defect one level up.

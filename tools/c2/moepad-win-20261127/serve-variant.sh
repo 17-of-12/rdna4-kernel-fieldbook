@@ -9,7 +9,7 @@
 # deploy: writes a systemd drop-in whose ExecStart is DERIVED from the
 # currently-effective command (the current drop-in, else the unit file): the
 # whole command is preserved byte-for-byte and ONLY the --model= argument is
-# swapped for the arm's deploy doc. A multi-GPU host ([gpu-host]) needs the
+# swapped for the arm's deploy doc. A multi-GPU host (GPU_HOST) needs the
 # --device= flag to keep running on its own card; a hardcoded template would
 # silently drop it. --doc is REQUIRED: an arm must always state the deploy doc
 # it runs under. --port (optional) re-targets the exactly-one --listen= in the

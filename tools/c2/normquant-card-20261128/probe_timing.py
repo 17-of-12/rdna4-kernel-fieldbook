@@ -7,7 +7,7 @@ service. Used to confirm the scenario dialect emits the same evidence rows
 the case dialect did (benchmark launches, profile_replay, dispatch_timing)
 before the full A/B/A run.
 
-usage (on [gpu-host]):  probe_timing.py <staging_root>
+usage (on GPU_HOST):  probe_timing.py <staging_root>
 """
 import json
 import os

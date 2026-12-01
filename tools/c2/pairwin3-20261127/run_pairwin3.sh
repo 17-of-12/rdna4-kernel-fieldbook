@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # run_pairwin3.sh — end-to-end A/B pair window 3 driver. Runs AS [user] ON
-# [gpu-host]. Redesign of pairwin-20261126 (window 2, UNRESOLVED on the null gate):
+# GPU_HOST. Redesign of pairwin-20261126 (window 2, UNRESOLVED on the null gate):
 # 8 real pairs (A_i B_i) + 8 structural null pairs (N_ja N_jb = two
 # consecutive runs of the SAME arm, A, same workload), interleaved in a fixed
 # order. The nulls now have the same structure as the real pairs (first of two

@@ -101,7 +101,7 @@
     "diff_regions": "guarded -> bundle touches exactly: the two SWA kernel %cS config lines (22388, 24583), the combine body (23637-23657), the two new sconv kernels inserted before line 22385 + the 40 llm_advance launch blocks, g_quant_q8 (711-736), and the 96 dead blocks + 19 dead defs."
   },
   "post_composition_reverify": {
-    "command": "QUAL=[user-home]/rocjitsu-[ci-host] bash tools/c2/ablation/bundle/reverify.sh [<outdir>/bundle/llm.bundle.loom]",
+    "command": "QUAL=[user-home]/rocjitsu-CI_HOST bash tools/c2/ablation/bundle/reverify.sh [<outdir>/bundle/llm.bundle.loom]",
     "gates": "1) sconv pair: base 5-launch chain vs fused 2-launch chain, compiled FROM THE BUNDLE, arenas byte-identical (pop/fresh/t1). 2) combine: 8-bit output bit-exact at s_eff=256 vs the base kernel, same inputs (s_eff=128 recorded). 3) quant: xq byte-identical to base across 4 shapes. 4) each changed kernel/command text in the bundle byte-identical to the matching single-change variant (evidence carries over; llm_advance compared at the step-3 intermediate since the dead step also rewrites it); launched set == base minus {g_mv_f32_k2304_t4} plus the two fused sconv kernels; 19 dead names unreferenced.",
     "record": "tools/c2/ablation/bundle/reverify.json"
   },

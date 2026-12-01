@@ -1,4 +1,4 @@
-# TOOLCHAIN.md — what is actually on [gpu-host] (inventory, 2026-11-21)
+# TOOLCHAIN.md — what is actually on GPU_HOST (inventory, 2026-11-21)
 
 Everything below was executed on the host, not assumed. Raw dumps: `baselines/<stamp>/`.
 

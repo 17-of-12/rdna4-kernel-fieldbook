@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SpanGuard card window — HOST driver (runs on [ci-host]; orchestrates [gpu-host]).
+"""SpanGuard card window — HOST driver (runs on CI_HOST; orchestrates GPU_HOST).
 
 Executes the pre-registered sequence (card/README.md, "Sequence") step by
 step over ssh. Every card action is bounded (host-side timeout on top of

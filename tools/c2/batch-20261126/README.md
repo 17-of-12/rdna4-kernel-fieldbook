@@ -52,8 +52,8 @@ re-verified at the end.
 | **D** | t1-only SWA z-extent (change 1's unmeasured half) | `5d61eb3af2bc07dedd1d26902c5cd5c89be4e0a91d9c3e47c260f3697244645b` |
 
 B/C/D regenerated with `./tools/c2/reproduce_program.sh tmp/reproduce bundle` (byte-identical to
-the pinned manifest), hash-verified at generation, at transfer to [gpu-host], and at scratch-package
-build. A is the deployed file itself (no copy). Scratch packages on [gpu-host] are
+the pinned manifest), hash-verified at generation, at transfer to GPU_HOST, and at scratch-package
+build. A is the deployed file itself (no copy). Scratch packages on GPU_HOST are
 `cp -al` hardlinks of `[deploy-root]/Inkling-2-Mini-fp8kv` with only `program/llm.loom` swapped;
 deploy docs differ from production (`dbf2947d770fd5cf…`) only in `model.path`
 (B `87d29834…`, C `2b5193c0…`, D `b08de30a…`).
@@ -66,7 +66,7 @@ deploy docs differ from production (`dbf2947d770fd5cf…`) only in `model.path`
   saved drop-in refuses (selftest-verified before the window); every in-window restore verified
   the backup sha before installing.
 - **Two fail-open defects found and fixed in `serve-variant.sh` before the window** (commit
-  `0119c2e`; selftest extended 6 → 11 cases, PASS locally and on [gpu-host]):
+  `0119c2e`; selftest extended 6 → 11 cases, PASS locally and on GPU_HOST):
   1. *Wrong drop-in dir.* The default was the short form `loom-serve-gfx12.d`, but systemd loads
      drop-ins for `loom-serve-gfx12.service` from `loom-serve-gfx12.service.d`. A deploy would
      have written an inert drop-in, the restart would have kept running the previous arm, and the
@@ -86,14 +86,14 @@ deploy docs differ from production (`dbf2947d770fd5cf…`) only in `model.path`
 - **Temperature 1.0** (ladder default; 0 refused). Every number in this window is t = 1.
   **None is comparable to any pre-2026-11-27 number, including the published 121.12 tok/s** —
   those are greedy. Within-window A-vs-B only.
-- **Fixture stamps (trap 19).** `backfill_fixture_stamps.sh` ran on [gpu-host] first: **11 dirs
+- **Fixture stamps (trap 19).** `backfill_fixture_stamps.sh` ran on GPU_HOST first: **11 dirs
   stamped `UNKNOWN`** (with reasons): `fixtures-p3-fp8{,-s32,-s96,-s128,-s256,-s512}`,
   `fixtures-smoke`, `sconvt16/fixtures`, `breakdown256/fixtures`, `swaz128`, `c25/fixtures`.
   **0 dirs got a real hash** — the two dirs with evidence-backed pairings
   (`[user-home]/c2/fixtures` → f16 `10d92c99…`, `[user-home]/c2/scratch/fixtures25` →
-  fp8 `d30ae3eb…`) do not exist on [gpu-host]; the pairing-evidence programs themselves exist and
+  fp8 `d30ae3eb…`) do not exist on GPU_HOST; the pairing-evidence programs themselves exist and
   hash-verify. Re-run is idempotent (mtimes unchanged).
-- **Tool hashes** (local == [gpu-host]): `serve-variant.sh fbd86084…`, `c4_ladder.py af3cfadb…`,
+- **Tool hashes** (local == GPU_HOST): `serve-variant.sh fbd86084…`, `c4_ladder.py af3cfadb…`,
   `throughput_ladder.py 049064e2…`, `fixture_program.py 5cab213c…`,
   `backfill_fixture_stamps.sh fc6f27a6…`.
 - **Driver.** `run_batch_window.sh` (this dir): every transition through `serve-variant.sh`
@@ -183,8 +183,8 @@ under scratch-package deploys (`arm_equals_deployed=false` for D, with the arm s
 Final restore 03:32:45Z. Re-verified at 03:35:41Z: unit active (pid 3148921); drop-in sha ==
 backup sha (`1b75de71…`); deployed program `3037bff8…`; completion healthy
 (`content: "ok"`, `finish_reason: stop`, `cached_tokens: 0`); context capacity 196608; no stray
-processes (the second `loom-serve` on [gpu-host] is the pre-existing qwen35 model on a different
-GPU, untouched). Scratch packages, arm programs, deploy docs and all results remain on [gpu-host] at
+processes (the second `loom-serve` on GPU_HOST is the pre-existing qwen35 model on a different
+GPU, untouched). Scratch packages, arm programs, deploy docs and all results remain on GPU_HOST at
 `[user-home]/c2/batch-20261126/` for audit; no production state changed.
 
 ## Verdict

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """STEP 2-4 gate driver (local side). Builds the fork with gen_fp8.py, ships it to
-[gpu-host], runs gate_step24.sh under ~/c2/programs (persistent; /tmp is wiped on reboot),
+GPU_HOST, runs gate_step24.sh under ~/c2/programs (persistent; /tmp is wiped on reboot),
 retrieves all logs/reports into work/fp8/gate-logs/step24-*, and prints the
 per-gate PASS/FAIL table. Offline compile gates only: no GPU, no loom-serve.
 """
@@ -80,14 +80,14 @@ def main():
     fp8 = HERE / "llm.fp8.loom"
     orig = WORK / "llm.spliced.loom"
 
-    # 2. ship to [gpu-host] scratch
+    # 2. ship to GPU_HOST scratch
     ssh("mkdir -p %s" % REMOTE_DIR)
     for src, dst in ((fp8, "llm.fp8.loom"), (orig, "llm.orig.loom"), (HERE / "gate_step24.sh", "gate_step24.sh")):
         p = sh("sshpass -e scp -o StrictHostKeyChecking=no %s %s:%s" % (src, HOST, REMOTE_DIR + "/" + dst))
         if p.returncode != 0:
             sys.exit("scp failed: " + p.stderr)
 
-    # 3. run the gate on [gpu-host]
+    # 3. run the gate on GPU_HOST
     out = ssh("cd %s && bash gate_step24.sh 2>&1; tail -3 out/rc.txt" % REMOTE_DIR, timeout=5400)
     sys.stdout.write(out)
 

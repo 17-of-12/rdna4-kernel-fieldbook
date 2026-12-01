@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """build_variants.py - build ablation variant programs from the production fp8 program.
 
-Each variant is the production program (~/c2/programs/llm.fp8.loom on [gpu-host]) with the
+Each variant is the production program (~/c2/programs/llm.fp8.loom on GPU_HOST) with the
 g_ink_attn_split_span kernel body transformed. Launch config (workgroups(spans,8,64),
 workgroup_size(96,1,1)), the 14-arg ABI, the mask logic and the store shape are kept
 identical by construction: B/C/D are exact, count-asserted text transformations of the

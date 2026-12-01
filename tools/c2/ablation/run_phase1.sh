@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 1 ablation driver (runs on [gpu-host]): A, B, C, D, E, A-repeat.
+# Phase 1 ablation driver (runs on GPU_HOST): A, B, C, D, E, A-repeat.
 # All runs: 184000 depth, length 1, 5 replays, quiet card, same fixture set,
 # through the gated measure_span.py (lock, drain, stop/restore, completion probe).
 # B/C/D run with --diagnostic (correctness gate relaxed; outputs labelled

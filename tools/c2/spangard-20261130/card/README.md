@@ -263,7 +263,7 @@ round; state both the rollback file and its sha256 in the report.
   end (after the post-deploy soak if adopted, else immediately),
   production drop-in byte-identical to its backup (sha-verified),
   service running the ledger-named program.
-- GPU 0 (`loom-serve-qwen35`) and `[gpu-host]-gpu-api` untouched (the
+- GPU 0 (`loom-serve-qwen35`) and `GPU_HOST-gpu-api` untouched (the
   driver greps `--device=` for the Inkling card only).
 
 ## Sequence

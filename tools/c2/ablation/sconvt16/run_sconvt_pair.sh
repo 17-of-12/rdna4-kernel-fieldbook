@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # sconv t-in-[2,63] fused-vs-base equivalence runs under the rocjitsu bridge.
 #
-#   QUAL=[user-home]/rocjitsu-[ci-host] bash run_sconvt_pair.sh [cases...]
+#   QUAL=[user-home]/rocjitsu-CI_HOST bash run_sconvt_pair.sh [cases...]
 #
 # Compiles ring_store and the t==1 kernel from tmp/reproduce/guarded.loom,
 # stat/commit from the reduced program (the deployed originals don't compile
@@ -17,7 +17,7 @@ set -u
 INK=[project-home]/projects/inkling
 LEAN=[project-home]/projects/lean-kernel
 BR="$INK/tools/c2/ablation/sconvt16"
-QUAL=${QUAL:-[user-home]/rocjitsu-[ci-host]}
+QUAL=${QUAL:-[user-home]/rocjitsu-CI_HOST}
 LOOMC=${LOOMC:-[user-home]/loom-0.3.0/.venv/bin/loom-compile}
 BASE_PROG=$INK/tmp/reproduce/guarded.loom
 FUSE_PROG=$INK/tmp/reproduce/sconvt16/llm.sconvtfuse.loom

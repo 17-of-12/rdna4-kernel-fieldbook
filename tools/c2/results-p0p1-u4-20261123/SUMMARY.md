@@ -1,8 +1,8 @@
 # P0/P1: U4 four-key within-page unroll of the L1 far path — results
 
-Date: 2026-11-23 · Host: [gpu-host] (192.0.2.15) · GPU: Radeon AI PRO R9700 (gfx1201)
+Date: 2026-11-23 · Host: GPU_HOST (192.0.2.15) · GPU: Radeon AI PRO R9700 (gfx1201)
 Model: inkling-fp8-4x192k (Loom, fp8 e4m3 KV) · Raw results:
-`[user-home]/c2/results/p0p1-20261123-195725/` on [gpu-host]
+`[user-home]/c2/results/p0p1-20261123-195725/` on GPU_HOST
 
 ## Task and hard rules
 

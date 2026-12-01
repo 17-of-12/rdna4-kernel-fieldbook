@@ -76,7 +76,7 @@ is **kl_mean** (top-1 stays 100% by construction — recorded, not a surprise).
 
 **Why 1.25, not the dispatch's suggested 1.02 (pre-computed, measured, not
 estimated).** The transform above was applied to the *real* headp40-window
-A' capture ([gpu-host] `[user-home]/headp40-deploy/build/kl-a1.npz`, 258,757,
+A' capture (GPU_HOST `[user-home]/headp40-deploy/build/kl-a1.npz`, 258,757,
 277 B; captured from `13762314`, three deploys from live — headp40 p40 head
 measured kl_mean 0.0011715 vs q8, then bit-exact swas32 + normquant) and
 scored with the identical `bin/kl-arm.py` metric code:
@@ -150,11 +150,11 @@ head kernels of the bad program to compile.
 
 - `rules.json` — the pre-registration (pinned)
 - `make_headscale.py` — the bad-arm patcher (8 counted substitutions, fail-closed)
-- `setup_klcontrol.sh` — [ci-host]→[gpu-host] staging + production pre-check + bad-arm build on the card + compile gate (no service changes)
-- `run-control-window.sh` — the window driver (runs on [gpu-host])
+- `setup_klcontrol.sh` — CI_HOST→GPU_HOST staging + production pre-check + bad-arm build on the card + compile gate (no service changes)
+- `run-control-window.sh` — the window driver (runs on GPU_HOST)
 - `score_and_verdict.py` — control verdict (rules sha-pinned)
-- `runs/` (on [gpu-host]) — per-arm records: `preflight.json`, `arm-<a1|b1|a2>-{deploy,probe-pre,capture}.json`, `restore-<arm>.json`, `health-prod-<label>.json`, capture logs
-- `results/` (on [gpu-host]) — `score-A1vsB1.json`, `score-A1vsA2.json`, `kl_verdict.json`, `void.json` (only on abort), `compile-gate.json`, `stage-manifest.json`
+- `runs/` (on GPU_HOST) — per-arm records: `preflight.json`, `arm-<a1|b1|a2>-{deploy,probe-pre,capture}.json`, `restore-<arm>.json`, `health-prod-<label>.json`, capture logs
+- `results/` (on GPU_HOST) — `score-A1vsB1.json`, `score-A1vsA2.json`, `kl_verdict.json`, `void.json` (only on abort), `compile-gate.json`, `stage-manifest.json`
 
 ## Trap notes (2026-11-29, runs 1–3)
 

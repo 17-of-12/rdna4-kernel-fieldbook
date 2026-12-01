@@ -1,9 +1,9 @@
-# MoE M=16 row-tile window — [ci-host] side (2026-11-27)
+# MoE M=16 row-tile window — CI_HOST side (2026-11-27)
 
-Emulator (rocjitsu gfx1201, [ci-host]) evidence for the M=16 MoE row-tile
+Emulator (rocjitsu gfx1201, CI_HOST) evidence for the M=16 MoE row-tile
 variant: bit-exact equivalence against the live serving program and the
 wave-instruction census that sets the tile-size finding. The card window
-(value on [gpu-host]) is pre-registered below, not yet run.
+(value on GPU_HOST) is pre-registered below, not yet run.
 
 ## Arms
 
@@ -76,14 +76,14 @@ production-shape (t ~ 512-class, live 32/expert) deployment therefore
 cannot use M16 as-is; the card plan below gates on the shapes where
 the emulator says it wins, and the t=512 class is excluded.
 
-## Card window ([gpu-host], this directory) — protocol and tooling
+## Card window (GPU_HOST, this directory) — protocol and tooling
 
 Executes the pre-registered plan above with the two 2026-11-26 addenda:
 **trap 29 (timeouts and restore)** — every card invocation is bounded
 and the production service is restored+verified on every exit path
 including abort, proven by killing the DRY run's hold; and **gate
 order** — entry/compile/profile, per-slot A-vs-B dump agreement, then
-the A-arm y_final bit-exact against the [ci-host] reference, then perf.
+the A-arm y_final bit-exact against the CI_HOST reference, then perf.
 Soak only after WIN.
 
 ### Files (all byte-pinned in orchestrate_moe16.sh)
@@ -92,16 +92,16 @@ Soak only after WIN.
 |---|---|
 | `orchestrate_moe16.sh` | the window: preflight (production read-only check FIRST, so the trap always knows the production doc) -> backup -> DRY (deploy+dry A, deploy+dry B, bounded hold, operator kill, trap restore) -> A/B measurement -> dump gates -> analyze -> optional do512 + soak. flock-serialized; signal-safe (`sleep & wait`); exit trap restores+verifies on every path |
 | `serve-variant.sh` | drop-in deploy/restore, selftest (unchanged from moe_pad, pinned) |
-| `run_moe16.py` | [gpu-host] measurement driver (per-kernel module + per-t fixtures + dumps + 5 replays + bounded harness + oracle) |
+| `run_moe16.py` | GPU_HOST measurement driver (per-kernel module + per-t fixtures + dumps + 5 replays + bounded harness + oracle) |
 | `dry_measure.py` | DRY gate: A and B compile+profile+dry-run on the card, bounded per phase |
 | `compare_moe16_dumps.py` | gate step 2: card dump-vs-dump + write-set agreement per slot |
 | `analyze_moe16.py` | FROZEN decision analyzer (selftest PASS; sha-pinned; do not edit) |
 | `clock_state.py` | clock evidence (DPM state, active sclk/mclk, GPU temp) |
-| `convert_fixtures.py` / `gen_moe16_checks.py` / `build_moe16_module.py` | [ci-host]-side builders (fixtures -> npy; checks module; per-kernel measurement modules) |
-| `patch_measure_span_moe16.py` | the trap-29 patch applied to the shared scratch harness (per-replay `timeout`, `C25_CASE_TIMEOUT` env, default 600 s; a timeout FAILS the case, never hangs) — backup at `measure_span.py.bak-pre-moe16` on [gpu-host] |
+| `convert_fixtures.py` / `gen_moe16_checks.py` / `build_moe16_module.py` | CI_HOST-side builders (fixtures -> npy; checks module; per-kernel measurement modules) |
+| `patch_measure_span_moe16.py` | the trap-29 patch applied to the shared scratch harness (per-replay `timeout`, `C25_CASE_TIMEOUT` env, default 600 s; a timeout FAILS the case, never hangs) — backup at `measure_span.py.bak-pre-moe16` on GPU_HOST |
 | `programs/` | A (comb_l1 base) + B (moe16) loom files, sha-pinned |
 | `fixtures/` | 60 npy files (6 t64 + 6 t256 + 48 t512) + MANIFEST.json (window-relative keys, sha256+bytes per file) |
-| `refs/` | 6 y_final [ci-host] references (t64/t256/t512 x A/B) |
+| `refs/` | 6 y_final CI_HOST references (t64/t256/t512 x A/B) |
 | `pkgs/`, `docs/` | scratch deploy packages + docs (setup_window.sh; production package never touched) |
 
 ### Gate order (frozen)
@@ -110,9 +110,9 @@ Soak only after WIN.
    compiles, case profile complete (expectations met, entry found).
 2. **Per-slot A-vs-B dump agreement**: live rows bit-exact per id; y_final
    bit-exact; dead rows exactly per the emulator write-set map.
-3. **A-arm y_final bit-exact vs the [ci-host] reference** — transfers the
+3. **A-arm y_final bit-exact vs the CI_HOST reference** — transfers the
    byte-level equivalence proof to the card. If the A-arm disagrees
-   with the [ci-host] reference, the card's base is not the reference
+   with the CI_HOST reference, the card's base is not the reference
    base: fail closed (no perf verdict).
 4. **Perf gate** (frozen analyzer): WIN iff mean relative delta over
    the 4-kernel sum (bucket+gu+rs+dn; cmb control-only) <= -5% AND
@@ -152,7 +152,7 @@ Two behaviors differ from the emulator and shaped the card comparator
    rows swapped for all 128 tiles vs pair 1, every downstream buffer
    bit-exact). Consumers index exclusively through pos, so the per-tile
    ID *set* is the invariant. The downstream modules run with the
-   [ci-host]-computed bucket outputs as fixture *inputs* (fixtures/t{t}_
+   CI_HOST-computed bucket outputs as fixture *inputs* (fixtures/t{t}_
    {arm}_pos/rowmap/…), so the per-id cross-arm data comparison indexes
    the dumps with the *fixture* pos. Indexing with the live bucket
    dump's pos compares the wrong rows whenever the live layout differs
@@ -193,6 +193,6 @@ same weights — see RESULTS.md) but does not perform it.
 - `evidence/compare-t{64,256,512}.out` — full compare output (PASS).
 - `counters/t{64,256,512}.json` — per-kernel extracted counters, both
   arms (wave insts, global loads/stores split, workgroups).
-- Harness ([ci-host] scratch, not committed here):
+- Harness (CI_HOST scratch, not committed here):
   `[user-home]/moe16/{run_moe16.py,compare.py}`,
   `[user-home]/moepad/fixtures` (deterministic weights).

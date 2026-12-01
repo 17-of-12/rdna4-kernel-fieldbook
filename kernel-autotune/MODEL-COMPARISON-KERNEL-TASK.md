@@ -1,6 +1,6 @@
 # Inkling-2-Mini vs Qwen3.6-27B on a real kernel-analysis task
 
-2026-11-23. The task is one the project actually needed and that `Qwen3.6-27B-[compute-host]` (via the
+2026-11-23. The task is one the project actually needed and that `Qwen3.6-27B-COMPUTE_HOST` (via the
 `implement` agent) worked on: audit the length-1 attention kernel for provably dead code and for what
 breaks if it is misused. Ground truth is the three dead constructs the V7 review identified and the
 project independently implemented in `tools/c2/make_l1_nondead.py`, plus the length>1 failure mode.
@@ -12,7 +12,7 @@ Raw transcripts, including full reasoning, are in `model-comparison/`.
 Identical prompt, identical source (`tools/c2/bodies/L1_specialized.loom`, 11.7 KB), identical sampling:
 `temperature 1.0, top_p 1.0, top_k 20, seed 7`, `max_tokens` 30,000.
 
-| | Inkling-2-Mini (fp8 KV, R9700) | Qwen3.6-27B ([compute-host]) |
+| | Inkling-2-Mini (fp8 KV, R9700) | Qwen3.6-27B (COMPUTE_HOST) |
 |---|---:|---:|
 | wall clock | **567.8 s** | **292.3 s** |
 | completion tokens | 26,175 | 22,079 |
@@ -60,5 +60,5 @@ which construct, and notes item 3 needs the loop-bound fact `kp < hi_pos` even t
 ```
 python3 /tmp/kernel-task2.py     # regenerated prompt; both endpoints OpenAI-compatible
   inkling  http://192.0.2.15:8402/v1  model inkling-fp8-4x192k
-  qwen27b  http://192.0.2.122:8000/v1 model Qwen3.6-27B-[compute-host]
+  qwen27b  http://192.0.2.122:8000/v1 model Qwen3.6-27B-COMPUTE_HOST
 ```

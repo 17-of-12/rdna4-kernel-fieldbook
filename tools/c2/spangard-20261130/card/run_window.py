@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SpanGuard card window runner (pre-registered: card/README.md, sequence step 4-5).
 
-Runs ON [gpu-host] (the card host; uses sudo, systemctl, rocm-smi).
+Runs ON GPU_HOST (the card host; uses sudo, systemctl, rocm-smi).
 
   <venv python> run_window.py <window_dir> [--only P1_S1,P0_S6]
                        [--replays 3] [--chain-replays 2]
@@ -21,7 +21,7 @@ Design (from the pre-registration, binding):
     ran) checked against the module sidecar's routing table.
   - Restore is trap-guarded: ms.restore() in a `finally` - start, undrain,
     and a REAL validated chat completion (a 200 is not enough). The program
-    hash on [gpu-host] is re-checked before and after (113c95b7) and recorded in
+    hash on GPU_HOST is re-checked before and after (113c95b7) and recorded in
     the provenance. A window that does not restore the service is an outage.
 
 Exit status: 0 = every selected case passed AND restore validated.

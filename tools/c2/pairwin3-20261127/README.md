@@ -19,11 +19,11 @@ means (AGENTS.md traps 20/21).
 | arm | what | program sha256 |
 |---|---|---|
 | **A** | deployed | `3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2`, 6,054,850 B (production service, `[deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom`) |
-| **B** | bundle (5 changes) | `8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478`, 5,812,011 B (regenerated with `./tools/c2/reproduce_program.sh tmp/reproduce bundle`, hash-verified; scratch package `pkgs/B` under this window's [gpu-host] dir, deploy doc `docs/B-deploy.json` — production doc with only `model.path` retargeted, sha pinned in the preflight) |
+| **B** | bundle (5 changes) | `8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478`, 5,812,011 B (regenerated with `./tools/c2/reproduce_program.sh tmp/reproduce bundle`, hash-verified; scratch package `pkgs/B` under this window's GPU_HOST dir, deploy doc `docs/B-deploy.json` — production doc with only `model.path` retargeted, sha pinned in the preflight) |
 
 ## Workload
 
-Identical to window 2: `c4_ladder.py` ([gpu-host] copy sha `af3cfadb…`), 4
+Identical to window 2: `c4_ladder.py` (GPU_HOST copy sha `af3cfadb…`), 4
 concurrent sessions, depth target 184000 (the tokenizer compresses the
 repetitive filler to ~124,43x prompt tokens; actual depth recorded per run),
 **64 decode tokens**, `--temperature 1.0` (the script's default; 0 refused),
@@ -142,6 +142,6 @@ page-fault delta.
 ```
 ./tools/c2/reproduce_program.sh tmp/reproduce bundle        # arm B, sha 8d6a44e7…
 python3 tools/c2/pairwin3-20261127/analyze_pairs3.py --selftest
-# on [gpu-host]: setup_arm_b.sh, serve-variant.sh backup, preflight, then nohup run_pairwin3.sh
+# on GPU_HOST: setup_arm_b.sh, serve-variant.sh backup, preflight, then nohup run_pairwin3.sh
 python3 tools/c2/pairwin3-20261127/analyze_pairs3.py <runs_dir>   # the decision
 ```

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """soak_analyze.py - normquant3 pre-deploy soak gate (COMPUTED, not by hand - trap 20).
 
-Reads ONLY the pre-registered rules.json and the phase-soak data on [gpu-host];
+Reads ONLY the pre-registered rules.json and the phase-soak data on GPU_HOST;
 never adjusted after seeing data. Writes <root>/results/predeploy_verdict.json.
 
 Gate (rules.json soak):

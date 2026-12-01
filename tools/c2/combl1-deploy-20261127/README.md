@@ -1,6 +1,6 @@
 # combl1-deploy-20261127 — combinel1 composite: gate + deploy window
 
-Card ([gpu-host], gfx1201) window that gates and — only if every gate passes —
+Card (GPU_HOST, gfx1201) window that gates and — only if every gate passes —
 deploys the **combinel1 composite**: the live deployed program plus the T1
 level-1 tiled combine (2-launch chain). **This README is the pre-registration:
 the oracle expectations and the keep rule are fixed here BEFORE any card
@@ -10,7 +10,7 @@ invocation of this window runs.**
 
 | arm | program | sha256 | bytes |
 |---|---|---|---|
-| LIVE (A) | `[deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom` (live on [gpu-host]) | `9bcdfe186111f89a68fa7e1a3755c7cdf0b08e0f4d1bbab1292a0c729d7672fb` | 5,844,674 |
+| LIVE (A) | `[deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom` (live on GPU_HOST) | `9bcdfe186111f89a68fa7e1a3755c7cdf0b08e0f4d1bbab1292a0c729d7672fb` | 5,844,674 |
 | COMPOSITE (B) | `tools/c2/ablation/combinel1/` `make_comb_l1.py` on A (PIN_SHA=A) | `13762314b8c0693dc5ee09068a180e6a808c9515a5972096dc2211fccfeaa3e6` | 5,872,118 |
 
 Provenance: `reproduce_program.sh comb-l1` mode, manifest

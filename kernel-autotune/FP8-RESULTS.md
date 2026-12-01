@@ -137,7 +137,7 @@ So fp8 costs ~1.5% prefill at 174K and nothing measurable on retrieval.
 - `work/fp8/llm.fp8.loom` — forked program, sha256 `d30ae3eb...` (6,029,450 B).
 - `work/fp8/storage.fp8.loom` — forked storage (1024 / 16384).
 - `work/fp8/gate-logs/` — spike and Step 2-4 gate evidence, incl. negative controls.
-- On [gpu-host]: `[deploy-root]/Inkling-2-Mini-fp8kv/` (package), `[deploy-root]/deploy-fp8-4x192k.json`,
+- On GPU_HOST: `[deploy-root]/Inkling-2-Mini-fp8kv/` (package), `[deploy-root]/deploy-fp8-4x192k.json`,
   `[deploy-root]/deploy-fp8k-test.json`, probe deployments `deploy-probe-4x96k-pf{2048,4096,8192}.json`.
 
 ## Addendum — the KL gap, and where the engine could carry it (2026-11-22 ~02:00)
@@ -312,11 +312,11 @@ An agent working through this deployment appeared to loop: the same bash call re
 while its narration said "I'm clearly stuck in a loop. Let me use the write tool directly." The
 model was blamed; it was not at fault.
 
-Timeline from [gpu-host]'s journal and the agent's session log ([gpu-host] is UTC-5):
+Timeline from GPU_HOST's journal and the agent's session log (GPU_HOST is UTC-5):
 
 ```
 12:33:59 EST   systemd: Stopping loom-serve-gfx12      == 17:33:59 UTC
-17:33          session log: [gpu-host]-loom-r9700 / inkling-fp8-4x192k
+17:33          session log: GPU_HOST-loom-r9700 / inkling-fp8-4x192k
                "Stream ended without finish_reason"
 17:36          session log: deepseek/deepseek-flash x7, loop begins
 ```
@@ -461,7 +461,7 @@ throttling instead of Python imports:
 `distinct-5` moves around between prompts and is a noisy single-sample statistic; **worst-repeat count
 is the robust signal**, and it collapses from 59-256 at temperature 0 to 1-6 at 0.3 and above on both
 prompts. Operational default set to `temperature: 0.3`, `top_p: 0.8`, `top_k: 20` in the pi provider
-`[gpu-host]-loom-r9700` (was 0.7). A fixed seed makes runs reproducible; the seed must be supplied by the
+`GPU_HOST-loom-r9700` (was 0.7). A fixed seed makes runs reproducible; the seed must be supplied by the
 caller, since the provider carries only sampling parameters.
 
 ---

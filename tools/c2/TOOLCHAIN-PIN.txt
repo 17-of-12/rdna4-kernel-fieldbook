@@ -1,7 +1,7 @@
 # Toolchain pin for the fp8 attention kernel handoff (P0 deliverable)
 #
 # Every result in this archive (ablation p1/p2, L1 qualification) was produced
-# with EXACTLY this toolchain on [gpu-host] (192.0.2.15, "strix-halo" class host,
+# with EXACTLY this toolchain on GPU_HOST (192.0.2.15, "strix-halo" class host,
 # 2x AMD Radeon AI PRO R9700). Re-running any result with a different SDK
 # build, driver, or program invalidates the comparison — the L1 -27.4% /
 # -28.5% numbers are pinned to the toolchain below, not to "some 0.3.0".
@@ -75,7 +75,7 @@
 #        THIS is the program every PL* run and the P3 qualification run built
 #        its module from)
 #   llm.orig.f16.loom               10d92c99e9241270a526885bca4a3f993cb144f1d2cd03aac16b8a7085cfaa88
-#     (the original f16 program before the fp8 KV splice; [gpu-host]
+#     (the original f16 program before the fp8 KV splice; GPU_HOST
 #      ~/c2/programs/llm.orig.loom (moved off /tmp 2026-11-24; a reboot would
 #      have destroyed the pinned input). The companion f16 deliverable run
 #      evidence/results-l1final-20261123-084547 — the "L1 span timing run",

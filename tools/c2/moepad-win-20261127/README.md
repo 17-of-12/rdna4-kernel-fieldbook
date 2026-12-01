@@ -1,7 +1,7 @@
 # moe_pad A/B card window — 2026-11-27
 
-Times the MoE padding-store fix ([ci-host] evidence: `tools/c2/ablation/moe_pad/NOTES.md`)
-on the card, prefill path only. [ci-host] established WHAT it does; this window
+Times the MoE padding-store fix (CI_HOST evidence: `tools/c2/ablation/moe_pad/NOTES.md`)
+on the card, prefill path only. CI_HOST established WHAT it does; this window
 establishes what it is worth.
 
 ## Arms
@@ -21,13 +21,13 @@ stores per visit at t=256 (emulator wave_inst: dn −442,368 stores, gu
 Sizes follow the program's own production sizing (bundle blk.10 MoE,
 `ta = t*8; max_tiles = ta//64 + 128; max_rows = max_tiles*64`):
 t=256 -> max_tiles=160, max_rows=10240; t=512 -> max_tiles=192,
-max_rows=12288. These are exactly the shapes the [ci-host] harness ran
-(`spec-*.json`), so the [ci-host] BASE-run intermediate outputs are the case
+max_rows=12288. These are exactly the shapes the CI_HOST harness ran
+(`spec-*.json`), so the CI_HOST BASE-run intermediate outputs are the case
 inputs. Both arms read identical input bytes.
 
 ## Method
 
-The §27.3 harness (`[user-home]/c2/scratch/measure_span.py` on [gpu-host]) as
+The §27.3 harness (`[user-home]/c2/scratch/measure_span.py` on GPU_HOST) as
 shipped cannot be pointed at a prefill MoE case: its case grid
 (`gen_checks25.py`) is span/quant special and its entry gates hardcode the
 span kernels. Per the pre-registered fallback, the window uses the harness's
@@ -36,7 +36,7 @@ own primitives verbatim:
 - **Cases**: single-kernel, one launch each (the §27.3 measurement shape),
   built by `gen_moe_checks.py` -> `moe_checks.loom`. Per t: `moe{t}_bucket`,
   `moe{t}_gu`, `moe{t}_rs`, `moe{t}_dn`, `moe{t}_cmb`. Inputs from
-  `fixtures/` ([ci-host] bytes as .npy); outputs from `check.generate.fill` with
+  `fixtures/` (CI_HOST bytes as .npy); outputs from `check.generate.fill` with
   the arena's zero-input values (s_rows=1.0, act16=0.0, act_sorted=0.0,
   ys_sorted=0.0) so a skipped dead-row store leaves well-defined bytes.
 - **Modules**: `build_moe_module.py` extracts the five bucketed-path kernels
@@ -91,29 +91,29 @@ own primitives verbatim:
 Each case dumps its outputs (`check.file.write.npy mode(always)`); the
 driver copies the final replay's dump per case (deterministic function of
 the inputs; mtime-gated so a stale dump can never be read as the run's).
-Expected A-vs-B byte semantics (from the [ci-host] evidence): bucket outputs
+Expected A-vs-B byte semantics (from the CI_HOST evidence): bucket outputs
 (tile_info/rowmap/pos), rs outputs (s_rows/act16, fill == the base's
 zero-store values) and cmb output (y_final) bit-exact; gu/dn outputs
 bit-exact on LIVE rows only (`rowmap >= 0`), base-only dead rows may
 differ by design. `compare_dumps.py` checks this per t and cross-checks
-arm A's y_final against the [ci-host] base reference (informational).
+arm A's y_final against the CI_HOST base reference (informational).
 
 ## Files
 
 | file | role |
 |---|---|
 | `gen_moe_checks.py` | emits `moe_checks.loom` (10 cases + benchmark records `@c25bm_*` — the name `measure_span.run_case` hardcodes) |
-| `convert_fixtures.py` | [ci-host]-only: [ci-host] .bin fixtures + BASE-run intermediates -> `fixtures/*.npy` (byte-identical conversion, no RNG) |
+| `convert_fixtures.py` | CI_HOST-only: CI_HOST .bin fixtures + BASE-run intermediates -> `fixtures/*.npy` (byte-identical conversion, no RNG) |
 | `build_moe_module.py` | arm program (sha-pinned) + checks -> `module_{A,B}.loom` (closure: g_ue4m3_to_f16; blocks end at the body's closing `}` — a 2026-11-26 off-by-one dropped it and produced ERR_PARSE_003 at EOF) |
-| `run_moepad.py` | [gpu-host] driver: one (arm, t) run (lock, eviction log, stop, 5 cases x 5 replays, final dump copy, summary.json, all-or-nothing restore on failure) |
-| `orchestrate.sh` | [gpu-host]: preflight (pinned shas, production state), backup, interleaved pairs, t=512 auto-decision, final production restore + verify |
+| `run_moepad.py` | GPU_HOST driver: one (arm, t) run (lock, eviction log, stop, 5 cases x 5 replays, final dump copy, summary.json, all-or-nothing restore on failure) |
+| `orchestrate.sh` | GPU_HOST: preflight (pinned shas, production state), backup, interleaved pairs, t=512 auto-decision, final production restore + verify |
 | `analyze_moepad.py` | FROZEN analyzer + `--selftest` |
-| `setup_window.sh` | [gpu-host]: scratch packages (cp -al of production + swapped program, sha-pinned) + deploy docs |
+| `setup_window.sh` | GPU_HOST: scratch packages (cp -al of production + swapped program, sha-pinned) + deploy docs |
 | `smoke.py` | 1-replay pipeline smoke on arm A (parse/compile/fixtures/entry/dump/restore) — ran clean before the window |
-| `compare_dumps.py` | [gpu-host]: A-vs-B dump byte-equivalence per t + arm-A-vs-[ci-host] reference |
+| `compare_dumps.py` | GPU_HOST: A-vs-B dump byte-equivalence per t + arm-A-vs-CI_HOST reference |
 | `evidence/` | copied back: results.json, dumpdiff_t{256,512}.json, orchestrate log, 8x summary.json + run.log |
 
-[gpu-host] window dir: `[user-home]/c2/moepad-win-20261127/` (runs/, dumps,
+GPU_HOST window dir: `[user-home]/c2/moepad-win-20261127/` (runs/, dumps,
 stage dirs stay there; ~400 MB of dump .npy under `runs/*/`).
 
 ## Outcome (2026-11-26, 06:14–06:19 EST)
@@ -145,7 +145,7 @@ emulator had predicted dn > gu > rs.
 t): bucket/rs/cmb outputs bit-exact; gu act_sorted bit-exact on all live
 rows, zero dead-row diffs (base's dead-row stores were the fill value);
 dn ys_sorted fully bit-exact (the intra-wave staleness caveat is the zero
-case at t=256/512). Arm A's card y_final is bit-exact against the [ci-host]
+case at t=256/512). Arm A's card y_final is bit-exact against the CI_HOST
 emulator base reference at both t.
 
 **Follow-ups** (filed in RESULTS §37): per-kernel control noise floor for

@@ -13,7 +13,7 @@ id	published	title
 2610.03198	2026-10-02	KV$^2$: A Self-Refining KV Cache
 2610.03216	2026-10-02	Kernel Singular Value Decomposition with Extension to Multiple Data Sources
 2610.03228	2026-10-02	Recovering Parallelism under Fixed Numerical References in Quantized LLM Decoders
-2610.03286	2026-10-02	VenusRL: A Fully Disaggregated Agentic RL System with Priority Scheduling and Scalable Interaction
+2610.03286	2026-10-02	CI_HOSTRL: A Fully Disaggregated Agentic RL System with Priority Scheduling and Scalable Interaction
 2610.03394	2026-10-02	EdgeAgent: Orchestrating On-Device LLM inference for End-User Multi-Agent Systems on CPU-GPU Unified Memory Architectures
 2610.03858	2026-10-02	Retrieval-Centric Deep Learning in Growing Nonparametric Neural Networks
 2610.04313	2026-10-03	MOIRA: Mass-Oriented Indexing with Ragged Attention for Long-Context Decoding

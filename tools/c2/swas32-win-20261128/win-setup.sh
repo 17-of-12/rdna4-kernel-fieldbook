@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# win-setup.sh - WIN-path staging on [gpu-host] (runs only after verdict WIN).
+# win-setup.sh - WIN-path staging on GPU_HOST (runs only after verdict WIN).
 # Builds the scratch package (hardlink copy of the production package with
 # program/llm.loom swapped for the swas32 variant; prepare.loom left as the
 # live one - deploy_scope is llm.loom only) and the deploy doc

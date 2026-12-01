@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SWA sconv t-in-[2,63] fusion timing - card window 3 driver ([gpu-host]).
+# SWA sconv t-in-[2,63] fusion timing - card window 3 driver (GPU_HOST).
 #
 # Measures the whole production SWA-visit chain at t=16, A (deployed,
 # 5-launch base chain) vs B (fused, 2-launch chain), plus the swa184000

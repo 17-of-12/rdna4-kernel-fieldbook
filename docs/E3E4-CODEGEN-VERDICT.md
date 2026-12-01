@@ -1,6 +1,6 @@
 # E3/E4 codegen verdict — closed as compiler questions, not kernel questions
 
-Method: copied the **live** deployed program off [gpu-host] (read-only `scp`, `9bcdfe1861…`, 5,844,674 B, sha verified on
+Method: copied the **live** deployed program off GPU_HOST (read-only `scp`, `9bcdfe1861…`, 5,844,674 B, sha verified on
 the host), compiled kernels with the pinned 0.3.0 toolchain into `[user-home]/e34/`, and read
 `reference/hrx-system` (which is at `54b42d1d`, one commit past the 0.3.0 wheel). Every emission claim was
 cross-checked against the shipped `libloomc.so` strings, so the version skew does not change the verdicts.
@@ -63,7 +63,7 @@ still believes the attention path is blocked on `payload_layout` is working from
 
 | claim | source | line |
 |---|---|---|
-| live program hash/size | [gpu-host] `[deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom` | — |
+| live program hash/size | GPU_HOST `[deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom` | — |
 | 146 `v_dual_*`, all paired; 4,808 instrs | `[user-home]/e34/ts2_rdna4.dis` | passim |
 | 0 `s_clause` in ts2 and gemm | `ts2_rdna4.dis`, `gemm.dis` | — |
 | VOPD packetisation exists, called | `planning/vopd_plan.h` / `packet_plan.c` | 5-10 / 74 |

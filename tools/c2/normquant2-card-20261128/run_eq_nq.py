@@ -26,7 +26,7 @@ diff and is checked explicitly against the recovered h/xq files.
 
 First failure stops the window (no timing, no deploy).
 
-usage (on [gpu-host]):  run_eq_nq.py <staging_root> <outdir>
+usage (on GPU_HOST):  run_eq_nq.py <staging_root> <outdir>
 """
 import hashlib
 import json

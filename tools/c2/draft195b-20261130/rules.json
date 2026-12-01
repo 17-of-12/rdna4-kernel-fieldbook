@@ -6,7 +6,7 @@
  "production_doc": "[deploy-root]/deploy-fp8-4x192k-big.json",
  "config_only": true,
  "card": {
-  "host": "[gpu-host] (192.0.2.15)",
+  "host": "GPU_HOST (192.0.2.15)",
   "gpu_unique_id": "[gpu-uuid-1]",
   "gpu_bdf": "0000:64:00.0",
   "unit": "loom-serve-gfx12",
@@ -290,7 +290,7 @@
   "prior_results_note": "tools/c2[user-home]/draft195-20261129/RESULTS.json (run 10) \u2014 the prior record, carried forward as EXPECTATION ONLY (medians, ratio spreads, acceptance); never the data the decision is made on"
  },
  "boundaries": {
-  "card": "the Inkling card only (unique id [gpu-uuid-1]); GPU 0 (loom-serve-qwen35) and [gpu-host]-gpu-api never touched",
+  "card": "the Inkling card only (unique id [gpu-uuid-1]); GPU 0 (loom-serve-qwen35) and GPU_HOST-gpu-api never touched",
   "writable": "[deploy-root] read-only for the whole window (the package-state watcher enforces this: any of the five program files changing Voids the window); the only writes are the systemd drop-in via the staged serve-variant.sh and the window scratch dir [user-home][user-home]/draft195/ (MUST match kl_window.sh's hardcoded ROOT; the run-1-era contents were archived to [user-home][user-home]/draft195-20261129-evidence before this window \u2014 deviation G2_SCRATCH_ROOT_CONSTRUCTION, no measurement taken in the voided firing 1)",
   "timeouts": "every ssh/card action bounded by timeout (trap 29); the driver's card path wraps the window in restore-on-exit (Python finally, trap 29 form) and verifies it",
   "restore": "serve-variant.sh restore installs the saved production drop-in byte-identical \u2014 it never deletes the variant drop-in (deleting would run the unit's own f16 ExecStart, trap 17)",

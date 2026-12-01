@@ -22,7 +22,7 @@ Method (proven in CODEID.md, extended):
     kernel attribution by in-object name-string search (marked heuristic);
   * output: per-kernel list of {object sha, .text sha, .text bytes}.
 
-usage (on [gpu-host], service running): service_codeid.py <module.loom> <out.json>
+usage (on GPU_HOST, service running): service_codeid.py <module.loom> <out.json>
 """
 import hashlib
 import json

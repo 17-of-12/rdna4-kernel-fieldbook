@@ -2,8 +2,8 @@
 # window-local.sh - swas32 card window orchestrator (runs on the REPO HOST).
 #
 #   1. repo pre-checks (variant + live base + rules + drivers, all pinned)
-#   2. rsync the pinned staging to [gpu-host] [user-home]/swas32-win/
-#   3. on [gpu-host]: window-[gpu-host].sh [--dry-kill first, then the real window]
+#   2. rsync the pinned staging to GPU_HOST [user-home]/swas32-win/
+#   3. on GPU_HOST: window-GPU_HOST.sh [--dry-kill first, then the real window]
 #   4. rsync the captures back, run the pre-registered gate (card_equiv_gate.py)
 #      + verdict (analyze_timing.py) LOCALLY (emulator reference + numpy)
 #   5. WIN  -> predeploy soak + deploy (authorized swap of program/llm.loom)
@@ -15,8 +15,8 @@ set -Eeuo pipefail
 
 WIN=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$WIN/../../.." && pwd)
-[gpu-host]=[user]@192.0.2.15
-CASPER_ROOT=[user-home]/swas32-win
+GPU_HOST=[user]@192.0.2.15
+GPU_HOST_ROOT=[user-home]/swas32-win
 RES=$WIN/results
 LOG=$WIN/logs/orchestrator.log
 mkdir -p "$WIN/logs" "$RES"
@@ -44,43 +44,43 @@ mark "=== window-local start ==="
 [ -f "$WIN/staging-manifest.json" ] || { mark "ABORT: run build_staging.py first"; exit 2; }
 mark "pre-checks ok (live base + variant + measure_span pinned)"
 
-# --- 2. stage to [gpu-host] -----------------------------------------------------------
-ssh -o BatchMode=yes "$[gpu-host]" "mkdir -p $CASPER_ROOT/{tim/fixtures,results,logs,tools}"
+# --- 2. stage to GPU_HOST -----------------------------------------------------------
+ssh -o BatchMode=yes "$GPU_HOST" "mkdir -p $GPU_HOST_ROOT/{tim/fixtures,results,logs,tools}"
 # eq staging exactly as pinned in the manifest (modules + fixtures)
-rsync -a "$WIN/staging/" "$[gpu-host]:$CASPER_ROOT/staging/"
+rsync -a "$WIN/staging/" "$GPU_HOST:$GPU_HOST_ROOT/staging/"
 # timing staging: the two walk modules + pins (pinned by timing_pins.json on the card);
-# the arena fixtures are the spanfault-repaired shared copies, taken on [gpu-host]
+# the arena fixtures are the spanfault-repaired shared copies, taken on GPU_HOST
 rsync -a [user-home]/swas32-win/module_base.loom [user-home]/swas32-win/module_cand.loom \
-         [user-home]/swas32-win/timing_pins.json "$[gpu-host]:$CASPER_ROOT/tim/"
-ssh -o BatchMode=yes "$[gpu-host]" "rm -f $CASPER_ROOT/tim/fixtures/fa_meta.npy $CASPER_ROOT/tim/fixtures/fa_orig.npy; cp [user-home]/c2/fulladv/fixtures/fa_meta.npy [user-home]/c2/fulladv/fixtures/fa_orig.npy $CASPER_ROOT/tim/fixtures/"
+         [user-home]/swas32-win/timing_pins.json "$GPU_HOST:$GPU_HOST_ROOT/tim/"
+ssh -o BatchMode=yes "$GPU_HOST" "rm -f $GPU_HOST_ROOT/tim/fixtures/fa_meta.npy $GPU_HOST_ROOT/tim/fixtures/fa_orig.npy; cp [user-home]/c2/fulladv/fixtures/fa_meta.npy [user-home]/c2/fulladv/fixtures/fa_orig.npy $GPU_HOST_ROOT/tim/fixtures/"
 # drivers, rules, window script, shared tools, measure_span, manifest
 rsync -a "$WIN/run_equiv.py" "$WIN/run_timing.py" "$WIN/card_equiv_gate.py" "$WIN/analyze_timing.py" \
-         "$WIN/rules.json" "$WIN/window-[gpu-host].sh" "$WIN/predeploy_swas32.sh" "$WIN/deploy_swas32.sh" \
+         "$WIN/rules.json" "$WIN/window-GPU_HOST.sh" "$WIN/predeploy_swas32.sh" "$WIN/deploy_swas32.sh" \
          "$WIN/win-setup.sh" "$WIN/staging-manifest.json" \
          "$REPO/tools/c2/measure_span.py" "$REPO/tools/c2/fixture_program.py" \
-         "$[gpu-host]:$CASPER_ROOT/"
+         "$GPU_HOST:$GPU_HOST_ROOT/"
 rsync -a "$REPO/tools/c2/c4_ladder.py" \
          "$REPO/tools/c2/deployfail-20261127/health_probe.py" \
-         "$[gpu-host]:$CASPER_ROOT/tools/"
-mark "staged to [gpu-host]"
+         "$GPU_HOST:$GPU_HOST_ROOT/tools/"
+mark "staged to GPU_HOST"
 
 # --- 3. card phases ----------------------------------------------------------------
 if [ "${1:-}" = "--dry-kill" ]; then
   mark "--- dry-kill (trap 29 proof) ---"
-  timeout 5400 ssh -o BatchMode=yes "$[gpu-host]" "bash $CASPER_ROOT/window-[gpu-host].sh --dry-kill" 2>&1 | tee -a "$LOG" \
+  timeout 5400 ssh -o BatchMode=yes "$GPU_HOST" "bash $GPU_HOST_ROOT/window-GPU_HOST.sh --dry-kill" 2>&1 | tee -a "$LOG" \
     || { mark "ABORT: dry-kill failed (backstop did not restore production)"; exit 3; }
-  ssh -o BatchMode=yes "$[gpu-host]" "cat $CASPER_ROOT/dry-kill-verdict.json" | tee "$RES/dry-kill-verdict.json"
+  ssh -o BatchMode=yes "$GPU_HOST" "cat $GPU_HOST_ROOT/dry-kill-verdict.json" | tee "$RES/dry-kill-verdict.json"
   mark "=== dry-kill complete: backstop proven ==="
   exit 0
 fi
 
 mark "--- real window (eq + timing) ---"
-timeout 10800 ssh -o BatchMode=yes "$[gpu-host]" "bash $CASPER_ROOT/window-[gpu-host].sh" 2>&1 | tee -a "$LOG" \
+timeout 10800 ssh -o BatchMode=yes "$GPU_HOST" "bash $GPU_HOST_ROOT/window-GPU_HOST.sh" 2>&1 | tee -a "$LOG" \
   || { mark "ABORT: card window failed"; exit 3; }
 
 # --- 4. gate + verdict (local) --------------------------------------------------------
-rsync -a "$[gpu-host]:$CASPER_ROOT/eq-results/" "$RES/equiv/"
-rsync -a "$[gpu-host]:$CASPER_ROOT/timing-results/" "$RES/timing/"
+rsync -a "$GPU_HOST:$GPU_HOST_ROOT/eq-results/" "$RES/equiv/"
+rsync -a "$GPU_HOST:$GPU_HOST_ROOT/timing-results/" "$RES/timing/"
 mark "captures back: $(du -sh "$RES/equiv" "$RES/timing" | cut -f1 | tr '\n' ' ')"
 
 mark "--- equivalence gate (pre-registered rules) ---"
@@ -97,16 +97,16 @@ mark "verdict: $VERDICT (equivalence gate: $GATE_OK)"
 # --- 5. deploy iff WIN ------------------------------------------------------------------
 if [ "$VERDICT" = "WIN" ]; then
   mark "WIN: staging the WIN path (variant program + verdict + scratch package + deploy doc)"
-  ssh -o BatchMode=yes "$[gpu-host]" "mkdir -p $CASPER_ROOT/{progs,pkgs,docs}"
-  rsync -a "$REPO/tmp/reproduce/swa_s32/llm.swas32.loom" "$[gpu-host]:$CASPER_ROOT/progs/"
-  rsync -a "$RES/verdict.json" "$RES/gate.json" "$[gpu-host]:$CASPER_ROOT/results/"
-  rsync -a "$WIN/win-setup.sh" "$[gpu-host]:$CASPER_ROOT/"
-  timeout 900 ssh -o BatchMode=yes "$[gpu-host]" "bash $CASPER_ROOT/win-setup.sh" 2>&1 | tee -a "$LOG" \
+  ssh -o BatchMode=yes "$GPU_HOST" "mkdir -p $GPU_HOST_ROOT/{progs,pkgs,docs}"
+  rsync -a "$REPO/tmp/reproduce/swa_s32/llm.swas32.loom" "$GPU_HOST:$GPU_HOST_ROOT/progs/"
+  rsync -a "$RES/verdict.json" "$RES/gate.json" "$GPU_HOST:$GPU_HOST_ROOT/results/"
+  rsync -a "$WIN/win-setup.sh" "$GPU_HOST:$GPU_HOST_ROOT/"
+  timeout 900 ssh -o BatchMode=yes "$GPU_HOST" "bash $GPU_HOST_ROOT/win-setup.sh" 2>&1 | tee -a "$LOG" \
     || { mark "ABORT: WIN-path staging failed - NO DEPLOY"; exit 3; }
   mark "--- predeploy soak (same-session live floor) ---"
-  timeout 10800 ssh -o BatchMode=yes "$[gpu-host]" "bash $CASPER_ROOT/predeploy_swas32.sh" 2>&1 | tee -a "$LOG" \
+  timeout 10800 ssh -o BatchMode=yes "$GPU_HOST" "bash $GPU_HOST_ROOT/predeploy_swas32.sh" 2>&1 | tee -a "$LOG" \
     || { mark "ABORT: predeploy soak failed - NO DEPLOY"; exit 3; }
-  timeout 10800 ssh -o BatchMode=yes "$[gpu-host]" "bash $CASPER_ROOT/deploy_swas32.sh" 2>&1 | tee -a "$LOG" \
+  timeout 10800 ssh -o BatchMode=yes "$GPU_HOST" "bash $GPU_HOST_ROOT/deploy_swas32.sh" 2>&1 | tee -a "$LOG" \
     || { mark "ABORT: deploy failed (rollback ran per deploy script)"; exit 3; }
   mark "=== window-local complete: WIN, deployed ==="
 else

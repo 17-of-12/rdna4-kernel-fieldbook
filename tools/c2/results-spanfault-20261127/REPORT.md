@@ -40,7 +40,7 @@ listing exactly the 12 map0 collisions (`map[0]=174227456, map[6]=999999999,
 it exits 0 for both span and swa geometries; the fixer is idempotent
 (refuses already-valid input). The fixture was repaired (`fix_fa_orig.py`:
 records byte-identical, map_ptr → byte 160+r*49152, four identity maps —
-the file's own verified block), deployed to [gpu-host], gate passing in situ.
+the file's own verified block), deployed to GPU_HOST, gate passing in situ.
 
 ## The two new timings
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# P0 + P1 (U4) driver for the reviewer's ranked kernel experiments (runs on [gpu-host]).
+# P0 + P1 (U4) driver for the reviewer's ranked kernel experiments (runs on GPU_HOST).
 #
 # PHASE 0 - paired baseline in one session: generic + L1 on s4deepx at
 #   184,000 and 196,608, 5 replays each, same fixtures. Everything later is

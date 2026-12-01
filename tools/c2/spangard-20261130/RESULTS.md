@@ -119,7 +119,7 @@ Reading:
 ## Reproduce
 
     cd tools/c2/spangard-20261130
-    bash run_matrix.sh            # ~26 s, needs QUAL=[user-home]/rocjitsu-[ci-host]
+    bash run_matrix.sh            # ~26 s, needs QUAL=[user-home]/rocjitsu-CI_HOST
     python3 oracle.py --selftest  # reference cross-check
 
 ## What this does NOT claim
@@ -129,13 +129,13 @@ Reading:
   the cost is measurable at dispatch granularity is a GPU-lane question
   and was not measured here.
 - No deployment. The patched program is verified here by the patcher's
-  text-exact rewrite + this device matrix; serving it is a [gpu-host]/GPU
+  text-exact rewrite + this device matrix; serving it is a GPU_HOST/GPU
   lane decision with the normal deployment ledger steps.
 - The emulator is the rocjitsu gfx1201 preset, not silicon; bit-exact
   e4m3/f32 semantics were assumed from the kernel IR and confirmed by the
   ≤5.3e-07 agreement with the f64 reference.
 
-## Card window (2026-11-30 19:24 → 2026-12-01, [gpu-host] gfx12, host-driven)
+## Card window (2026-11-30 19:24 → 2026-12-01, GPU_HOST gfx12, host-driven)
 
 The on-card validation the emulator cannot give: real silicon dispatch
 signatures (HAL timestamps), the stale-write signature, the mixed-case

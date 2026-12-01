@@ -3,7 +3,7 @@
 Date: 2026-07-12. Target: R9700 (gfx1201, RDNA4 Navi 48 XTW). Program:
 `[deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom` (6,029,450 B, hardlinked, read-only).
 Local sha-verified copy analyzed: `work/fp8/llm.fp8.loom`.
-Artifacts ([gpu-host], `[user-home]/attn-audit/out/`): `*.loom` roots, `*.hsaco`,
+Artifacts (GPU_HOST, `[user-home]/attn-audit/out/`): `*.loom` roots, `*.hsaco`,
 `*.report.json` (loom-compile --compile-report=details, gfx1201, all rc=0),
 `split_span.asm` (llvm-objdump).
 
@@ -205,7 +205,7 @@ window 1024 / S).
 
 - Extraction: kernel roots + minimal stub program linked with `loom-link`
   (rc=0, 31 KB bundle), compiled per-kernel with
-  `loom-compile --target gfx1201 --compile-report=details` (all rc=0) on [gpu-host].
+  `loom-compile --target gfx1201 --compile-report=details` (all rc=0) on GPU_HOST.
 - Occupancy: compiler `residency_constraints` rows (pool/granularity/tier
   arithmetic above), cross-checked against R9700 silicon specs.
 - Inner-loop costs: llvm-objdump branch graph of `split_span.hsaco`
@@ -215,4 +215,4 @@ window 1024 / S).
   (`g_ink_attn_split_span` 17.0 ms of 17.86 ms decode-attention total, 16
   tokens @ 184,000 depth, 3% bandwidth-bound characterization).
 - No package files touched (hardlinks untouched); all artifacts under
-  `~/attn-audit/out/` on [gpu-host].
+  `~/attn-audit/out/` on GPU_HOST.

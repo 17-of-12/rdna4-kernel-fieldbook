@@ -21,7 +21,7 @@ all-nonzero row id for the tokens fixture (deterministic rule: row 0 of a
 UD embedding is the padding row and must not be used - a zero row makes every
 h-row zero and the gate vacuous).
 
-usage (on [gpu-host]):  extract_weights.py <gguf> <out_dir>
+usage (on GPU_HOST):  extract_weights.py <gguf> <out_dir>
 writes:
   out_dir/weights/packed.npy        17,384,949,152 B data (npy, uint8)
   out_dir/weights/head_q8.npy       489,741,984 B (npy, uint8)

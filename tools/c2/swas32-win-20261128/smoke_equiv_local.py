@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local ([ci-host] iGPU) dry run of the swa-s32 card equivalence chain.
+"""Local (CI_HOST iGPU) dry run of the swa-s32 card equivalence chain.
 
 Runs both arms' full chain (split -> combine -> merge on each arm's own
 partials) on the LOCAL gpu, captures all outputs, and compares them against

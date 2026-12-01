@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# C2 driver — per-kernel Flash2 measurement on [gpu-host]'s idle R9700.
+# C2 driver — per-kernel Flash2 measurement on GPU_HOST's idle R9700.
 #
 # Sequence: preflight -> drain+stop loom-serve-gfx12 -> build self-contained module (verbatim
 # kernel extraction, kbench pattern) -> loom-test (correctness) -> loom-benchmark --measure=dispatch_complete (15 shapes) ->
 # results table -> restore service + HTTP 200 verification.
 #
-# Inputs (scped from [ci-host] before running): $ROOT/scratch/llm.loom (copy of
+# Inputs (scped from CI_HOST before running): $ROOT/scratch/llm.loom (copy of
 # work/llm.new.loom — the f16 program, never the hardlinked package), $ROOT/scratch/checks.loom,
 # $ROOT/fixtures/*.npy. All state lives under [user-home]/c2; nothing in [deploy-root] is touched.
 set -Eeuo pipefail

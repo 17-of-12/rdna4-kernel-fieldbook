@@ -8,7 +8,7 @@ both programs, and the difference is the state of the two-entry cache at the
 moment of capture. Everything below is source-traced against
 `[user-home]/prefix-src/hrx` at tag `v0.3.0` (the deployed wheel, installed
 2026-11-21 23:59 UTC — one hour after the tag commit at 23:00 UTC, so the
-wheel is the v0.3.0 build; its serve code is what runs on [gpu-host]).
+wheel is the v0.3.0 build; its serve code is what runs on GPU_HOST).
 
 ## Pre-registration
 
@@ -82,7 +82,7 @@ A clean cold-cache re-test on `113c95b7` was attempted: `systemctl restart
 loom-serve-gfx12` was **denied by polkit** (no interactive authentication for
 `[user]`), so the service was never stopped; the exit trap verified
 `active` + sha unchanged on every path. It could not be forced via sudo:
-inkling AGENTS.md forbids starting services on [gpu-host]. The 11-26 record plus
+inkling AGENTS.md forbids starting services on GPU_HOST. The 11-26 record plus
 the full source trace is the evidence instead; the mechanism prediction for a
 cold cache is B1.cached = 61,440 (99.8 %), i.e. probe-1 behaviour reproduces.
 

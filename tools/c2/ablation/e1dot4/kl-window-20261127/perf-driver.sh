@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# E1 dot4 perf window driver ([gpu-host], 2026-11-27).
+# E1 dot4 perf window driver (GPU_HOST, 2026-11-27).
 #
 # Protocol: kernel-autotune/E1-DOT4.md "What to time" + "Control" +
 # pre-registered rule #2; task spec: 5 replays x 3 interleaved pairs,

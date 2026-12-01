@@ -2,7 +2,7 @@
 """run_spanfault.py - span_l1 instrument fault: probe, falsify, gate, time.
 
 Window core for "close the g_ink_attn_split_span_l1 instrument fault and
-stop a class of them" (2026-11-27). Runs on [gpu-host] under
+stop a class of them" (2026-11-27). Runs on GPU_HOST under
 spanfault_window.sh (bash-level EXIT/INT/TERM trap restores production
 even if this core is killed - trap 29). All card calls are timeout
 bounded; the service is drained and stopped first, restored with a

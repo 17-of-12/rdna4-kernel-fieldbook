@@ -120,7 +120,7 @@ live program; payoff = (n−1)×occ×0.67 µs):
 4. **End-to-end guard.** 200-step median step time, 1 stream at 124,434
    depth: report; flag if |Δ| > 0.5%; TRIPWIRE if Δ > 101.8 µs/step.
 5. **Deploy (WIN only).** swas32 deploy ladder: canary + soak, rollback file
-   on [gpu-host] (`[user-home]/deploy/llm.loom.pre-normquant.<ts>`), then
+   on GPU_HOST (`[user-home]/deploy/llm.loom.pre-normquant.<ts>`), then
    update `reproduce_program.sh` provenance + `docs/20` kernel index (the
    `g_ink_rms_norm_q8` entry, the 152+152 rewired sites) +
    `kernel-autotune/RESULTS.md` section.

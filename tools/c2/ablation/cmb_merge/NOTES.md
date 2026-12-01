@@ -154,7 +154,7 @@ against 75.8 µs measured) prices.
 BRIDGE=[project-home]/projects/lean-kernel/scripts/rocjitsu-qual/loom-bridge
 ABL=[project-home]/projects/inkling/tools/c2/ablation
 LOOM=[user-home]/loom-0.3.0/.venv/bin/loom-compile   # 0.3.0 = production
-QUAL=[user-home]/rocjitsu-[ci-host]
+QUAL=[user-home]/rocjitsu-CI_HOST
 
 python3 $ABL/make_cmb_merge.py --selftest
 python3 $ABL/make_cmb_merge.py $WORK [project-home]/projects/inkling/tmp/reproduce/guarded.loom
@@ -176,7 +176,7 @@ The i32 launch arg (`%sliding_arg`) is passed as an `index` spec slot
 ## Measurement plan — the card window (pre-registered)
 
 Hold fixed: A = deployed `3037bff8…`, B = variant `d4b98b13…` (20-line
-diff, one kernel). Card: [gpu-host] R9700 `0000:64:00.0` (the Inkling card),
+diff, one kernel). Card: GPU_HOST R9700 `0000:64:00.0` (the Inkling card),
 quiet; same serving binary, same driver; drain → stop → measure →
 restore per run, evictions recorded (campaign convention, §27.6/§27.7).
 
@@ -253,7 +253,7 @@ latency-bound launch (~165 GB/s effective, not the 640 GB/s roof). B lands at
 partials + 4-way merge2) remains the audit's real lever; this read-once structure is
 its substrate, and the variant retires the two-traversal claim at a measured cost.
 
-Provenance: results `[user-home]/c2/cmbmerge/results/` on [gpu-host] (A0_oracle,
+Provenance: results `[user-home]/c2/cmbmerge/results/` on GPU_HOST (A0_oracle,
 B0_oracle, A1–A3, B1–B3, pair_master.log), compile gate `compile-gate/`, variant
 `llm.cmbmerge.loom` (`d4b98b13…`). Service restored to `3037bff8…` (new PID,
 sha256 re-verified, model ready, completion OK). Card time 2 m 32 s.

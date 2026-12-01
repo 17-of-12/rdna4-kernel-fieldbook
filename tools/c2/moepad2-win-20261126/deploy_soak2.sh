@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # deploy_soak2.sh — deploy bundle+moe_pad to the Inkling card and soak it.
-# RUN ON [gpu-host], ONLY after analyze_moepad2.py returns a WIN verdict for
+# RUN ON GPU_HOST, ONLY after analyze_moepad2.py returns a WIN verdict for
 # window moepad2-win-20261126 (pre-registered in README.md; AGENTS.md §1
 # deployment clause). GPU 1 only; [deploy-root] written only at the program
 # file. Any verification failure -> automatic rollback to the backup.
@@ -33,7 +33,7 @@ mark "=== deploy_soak2 start (WIN-authorized: bundle+moe_pad $WANT) ==="
 # --- pins -------------------------------------------------------------------
 [ "$(sha "$C4")" = "$C4_SHA" ] || { mark "ABORT: c4_ladder.py sha $(sha "$C4") != $C4_SHA"; exit 2; }
 [ "$(sha "$HEALTH")" = "$HEALTH_SHA" ] || { mark "ABORT: health_probe.py sha mismatch"; exit 2; }
-[ -f "$SRC" ] || { mark "ABORT: deploy source missing: $SRC (regenerate on [ci-host]: ./tools/c2/reproduce_program.sh tmp/reproduce moe_pad, transfer here)"; exit 2; }
+[ -f "$SRC" ] || { mark "ABORT: deploy source missing: $SRC (regenerate on CI_HOST: ./tools/c2/reproduce_program.sh tmp/reproduce moe_pad, transfer here)"; exit 2; }
 [ "$(sha "$SRC")" = "$WANT" ] || { mark "ABORT: deploy source sha $(sha "$SRC") != $WANT"; exit 2; }
 [ "$(stat -c %s "$SRC")" = "$WANT_SIZE" ] || { mark "ABORT: deploy source size mismatch"; exit 2; }
 mark "pins ok (source $WANT, $WANT_SIZE B)"

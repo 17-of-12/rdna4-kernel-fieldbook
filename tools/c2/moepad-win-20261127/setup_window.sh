@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# setup_window.sh — build the arm scratch packages + deploy docs ON [gpu-host].
-# Run as [user] on [gpu-host] after transfer, BEFORE orchestrate.sh. No service
+# setup_window.sh — build the arm scratch packages + deploy docs ON GPU_HOST.
+# Run as [user] on GPU_HOST after transfer, BEFORE orchestrate.sh. No service
 # changes. Window-2 convention: scratch package = cp -al hardlink copy of the
 # production package with ONLY program/llm.loom swapped; deploy doc = the
 # production doc with only model.path retargeted (deterministic recipe:

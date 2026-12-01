@@ -1,6 +1,6 @@
 # E5 — are the gfx1200/gfx1201 `_rdna4` twins necessary? (verdict: no)
 
-Experiment for `PAITON-VS-LOOM-ACTIONABLE.md` E5, run 2026-11-26 on [ci-host].
+Experiment for `PAITON-VS-LOOM-ACTIONABLE.md` E5, run 2026-11-26 on CI_HOST.
 Question: does the same kernel need a separate emission per gfx12 chip (gfx1200 vs gfx1201)?
 
 ## What our per-target emission actually is
@@ -81,4 +81,4 @@ Two further checks:
   this answer; the orchestrator decides).
 
 Scratch: `[user-home]/e5/` (HSACOs, disassemblies, notes; re-creatable from the
-commands above). [ci-host] only, no card, no [gpu-host] writes, no program files modified.
+commands above). CI_HOST only, no card, no GPU_HOST writes, no program files modified.

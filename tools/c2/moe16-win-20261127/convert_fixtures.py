@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""convert_fixtures.py — [ci-host]: .bin chain intermediates -> card .npy fixtures.
+"""convert_fixtures.py — CI_HOST: .bin chain intermediates -> card .npy fixtures.
 
 Window: MoE M=16 row tile A/B on the card (tools/c2/moe16-win-20261127/).
 
 Byte-identical conversion (no RNG, no reinterpretation beyond the pinned
-dtype/shape): the [ci-host] moe16 harness's per-arm chain intermediates
+dtype/shape): the CI_HOST moe16 harness's per-arm chain intermediates
 ([user-home]/moe16/run/{base,variant}/t{t}/*.bin — the outputs of that
 arm's own bucket/gu/row_scale/dn kernels, sentinel-filled) become the
 card cases' inputs; arm A reads the base-arm bytes, arm B the variant-arm
@@ -29,7 +29,7 @@ Writes, under <outdir>/fixtures/:
   t{t}_{A,B}_act16.npy       {max_rows}x1152xf16
   t{t}_{A,B}_ys_sorted.npy   {max_rows}x2304xf32
 and under <outdir>/refs/:
-  y_final_t{t}_{A,B}.npy   {t}x2304xf32  (the [ci-host] arm's chain output —
+  y_final_t{t}_{A,B}.npy   {t}x2304xf32  (the CI_HOST arm's chain output —
   the A file is the GATE reference: the card's arm-A y_final must be
   bit-exact against it; the B file is informational.)
 plus fixtures/MANIFEST.json (every file's on-disk bytes + sha256 — the
@@ -50,7 +50,7 @@ import sys
 
 import numpy as np
 
-VENUS_RUN = "[user-home]/moe16/run"
+CI_HOST_RUN = "[user-home]/moe16/run"
 MOEPAD_FIX = "[user-home]/moepad/fixtures"
 TS = (64, 256, 512)
 TILE = {"A": 64, "B": 16}  # arm -> row tile size
@@ -112,7 +112,7 @@ def main():
 
         for arm, vdir in (("A", "base"), ("B", "variant")):
             ta_a, mt, mr = shape_arm(arm, t)
-            d = f"{VENUS_RUN}/{vdir}/t{t}"
+            d = f"{CI_HOST_RUN}/{vdir}/t{t}"
             put(f"t{t}_{arm}_tile_info.npy", rd(f"{d}/tile_info.bin", mt * 8),
                 (mt * 8,), np.int8, f"{d}/tile_info.bin")
             put(f"t{t}_{arm}_rowmap.npy", rd(f"{d}/rowmap.bin", mr * 4),
@@ -129,7 +129,7 @@ def main():
             put(f"t{t}_{arm}_ys_sorted.npy",
                 rd(f"{d}/ys_sorted.bin", mr * 2304 * 4),
                 (mr, 2304), np.float32, f"{d}/ys_sorted.bin")
-            # references: the [ci-host] arm's final chain output
+            # references: the CI_HOST arm's final chain output
             yblob = rd(f"{d}/y_final.bin", t * 2304 * 4)
             p = f"{rf}/y_final_t{t}_{arm}.npy"
             np.save(p, np.frombuffer(yblob, dtype=np.float32).reshape(t, 2304))

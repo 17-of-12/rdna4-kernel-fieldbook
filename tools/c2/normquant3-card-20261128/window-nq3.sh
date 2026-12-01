@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# window-nq3.sh - normquant3 card window ([gpu-host]): the fixed soak gate +
+# window-nq3.sh - normquant3 card window (GPU_HOST): the fixed soak gate +
 # the AGENTS.md s1 deployment for normquant 113c95b7 over live 9a074ca9.
 #
-# Phases (usage on [gpu-host]):
+# Phases (usage on GPU_HOST):
 #   --phase-reverify : host-side G1 capture re-verification (read-only; no
 #                      service stop, no swap) - the G1 letter of this
 #                      window's equivalence gate (rules.json)

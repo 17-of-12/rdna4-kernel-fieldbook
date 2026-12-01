@@ -2,7 +2,7 @@
 // (magic 0x29) ioctl calls with full struct bytes (strace decodes names
 // only). Output: SPANFAULT_IOCTL_LOG, one line per call:
 //   ts=... pid=... fd=... req=0x... magic=... nr=... sz=... hex=...
-// Compiled on [gpu-host]: gcc -shared -fPIC -O2 -o ioctl_dump.so ioctl_dump.c -ldl
+// Compiled on GPU_HOST: gcc -shared -fPIC -O2 -o ioctl_dump.so ioctl_dump.c -ldl
 #define _GNU_SOURCE
 #include <dlfcn.h>
 #include <stdarg.h>

@@ -5,7 +5,7 @@ write of this window. The gate is computed by the scripts in this directory
 (`cap8_benefit_probe.py --analyze`, the `--verdict` phase of
 `run_cap8dep.sh`), never by hand (trap 20).
 
-Window date: 2026-11-28 (UTC). Card: [gpu-host] GPU 1 (`0000:64:00.0`, R9700) only.
+Window date: 2026-11-28 (UTC). Card: GPU_HOST GPU 1 (`0000:64:00.0`, R9700) only.
 Everything runs under `[user-home]/cap8dep/` scratch (trap 22).
 Program `113c95b7…` is **never touched** — the only production file changed is
 the deploy doc `[deploy-root]/deploy-fp8-4x192k-big.json`.
@@ -222,13 +222,13 @@ window stops with a named error before the real deploy.
 
 ## Boundaries
 
-- GPU 1 only; nothing on GPU 0 (`loom-serve-qwen35`) or `[gpu-host]-gpu-api`.
+- GPU 1 only; nothing on GPU 0 (`loom-serve-qwen35`) or `GPU_HOST-gpu-api`.
 - The deploy doc is the only production file changed; the program and
   prepare are hash-verified untouched at every phase; the drop-in is
   hash-verified untouched.
 - **Nothing at 84k** (trap 26): the deepest prompts in this window are
   ~124,433 tokens (the c4 shape) and 122,944 (the benefit probe).
-- Every invocation bounded: `timeout` on every ssh call, every on-[gpu-host]
+- Every invocation bounded: `timeout` on every ssh call, every on-GPU_HOST
   command, every probe request (300 s), every c4 run (900 s), every restart
   (600 s), the readiness loop (600 s), the journal scan (60 s).
 - The pre-registered rule is computed by script (trap 20); this README and
@@ -241,5 +241,5 @@ window stops with a named error before the real deploy.
 | `README.md` | this pre-registration (rule + arithmetic + keep rule) |
 | `deploy-cap8.json` | the candidate deploy doc (the only production content) |
 | `pins.json` | pinned shas: candidate doc, c4_ladder.py, health_probe.py, cap8_benefit_probe.py, run_cap8dep.sh, README.md |
-| `cap8_benefit_probe.py` | K2 probe + analyzer + selftest (runs on [gpu-host]) |
+| `cap8_benefit_probe.py` | K2 probe + analyzer + selftest (runs on GPU_HOST) |
 | `run_cap8dep.sh` | window driver: pregate/drykill/deploy/benefit/soak/verdict, trap-restore on every exit path |

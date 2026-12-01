@@ -5,7 +5,7 @@ Question: is a 4-bit grouped-scale KV cache viable for Inkling against the
 calibrated L2 KL gate (fp8-vs-f16 = 0.00280 at 184K; A-vs-A floor = 0.0)?
 
 Data caveat (verified 2026-11-28, see NOTES): NO real captured KV arena
-exists on [ci-host] or [gpu-host] under this task's boundaries. Every campaign
+exists on CI_HOST or GPU_HOST under this task's boundaries. Every campaign
 fixture arena is synthetic (c25: rng.uniform(-1,1); sconvt16: splitmix64
 [1,2); spanfault: zero-filled). This pre-screen therefore runs on a
 synthetic corpus family chosen to span plausible KV statistics (flat,

@@ -20,7 +20,7 @@ control_bracket = abs(p50(A2)/p50(A1) - 1)
 tripwire: recorded per pair against the bound in rules.json (never a local
 constant); the verdict is computed by analyze_nq2.py from rules.json.
 
-usage (on [gpu-host]):  run_timing_nq2.py <staging_root> <outdir> [rules.json]
+usage (on GPU_HOST):  run_timing_nq2.py <staging_root> <outdir> [rules.json]
 (the rules.json default is the rules.json next to this script)
 staging_root must contain: timing_base.loom timing_cand.loom timing_pins.json
   weights/packed.npy weights/f32/*.npy cap_base/x_{k}.npy fixtures/

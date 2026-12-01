@@ -302,7 +302,7 @@ Anything deeper with two epochs is a landmine that hangs requests rather than er
 
 The `check.case` + `check.benchmark` instrument is built, correct, and reproducible. Method, exact
 commands, fixture contract and module build: **`BENCHMARK-METHOD.md`** (this directory). Raw JSON and
-the generated `checks.loom` live on [gpu-host] at `[user-home]/c2/` (`results/<timestamp>/` per run).
+the generated `checks.loom` live on GPU_HOST at `[user-home]/c2/` (`results/<timestamp>/` per run).
 
 **Correctness.** Six oracle cases (ts2 decode 8192/8208/184000, ts2 prefill 2048/8192, partial 2048)
 pass against an f64 online-softmax oracle that mirrors the kernel's exact numeric contract (f16 Q/r,
@@ -719,7 +719,7 @@ pass the full oracle.
     loads position `lo_pos`; each iteration consumes the carried value and issues the next load
     earlier). Same loads, same count, same arithmetic — only issue order moves. Passes the full
     oracle (numerically identical). (sha `ba8dab9f…`)
-- Raw results ([gpu-host]): `[user-home]/c2/results/ablation-p1-20261123-110826` (A1 B C D E A2),
+- Raw results (GPU_HOST): `[user-home]/c2/results/ablation-p1-20261123-110826` (A1 B C D E A2),
   `[user-home]/c2/results/ablation-p2-20261123-111959` (PA1 PL1 PA2 PL2). Drivers:
   `tools/c2/ablation/run_phase1.sh`, `run_phase2.sh`.
 
@@ -1132,7 +1132,7 @@ Replay spread is ≤2% everywhere, so the gaps are real. **Attribution
 Reviewer request #2, in two parts: (a) split the sweep over C = 32 / 64 / 96 / 128
 (ships at 64), (b) the near/far traversal split (UF): replace U4's per-page
 near/far *classification* with two explicit ranges. Same session, same box
-([gpu-host], R9700, gfx1201, `loom-serve-gfx12` :8402, fp8 e4m3 KV), paired U4
+(GPU_HOST, R9700, gfx1201, `loom-serve-gfx12` :8402, fp8 e4m3 KV), paired U4
 brackets around each variant, device p50 per dispatch, 5 replays, min and
 median reported; in-session U4 control spread was ≤2% on every cell, so the
 ratios below are well inside the ~10% session-drift band.
@@ -1252,7 +1252,7 @@ near-range cost, and that is what the load-path rewrite (P2-10) is for.
 
 ### 24c. Provenance
 
-- Results: [gpu-host] `[user-home]/c2/results/phase3-splits-20261123-214725`
+- Results: GPU_HOST `[user-home]/c2/results/phase3-splits-20261123-214725`
   (sweep: U4a, s32, U4b, s96, U4c, s128, U4d + per-variant
   `*_oracle_8192`) and `phase3-farnear-20261123-221823` (U4e,
   UF_oracle_8192, UF, U4f). Driver logs bind program/fixture shas.
@@ -1386,7 +1386,7 @@ accepts.
 
 ### 25d. Provenance
 
-- Results: [gpu-host] `[user-home]/c2/results/phase4-lds-s256-20261123-230552`
+- Results: GPU_HOST `[user-home]/c2/results/phase4-lds-s256-20261123-230552`
   (E: U4a, S128a, s256, S128b + `s256_oracle_8192`) and
   `phase4f-20261123-235824` (F: U4c2, LDS16, U4d2, LDS4, U4e2 +
   `LDS{16,4}_oracle_8192`). Driver logs bind program/fixture shas and the
@@ -1609,7 +1609,7 @@ counts, and does the C=512 rejection survive realistic fixtures?
 
 ### 27.1 What was measured
 
-- **Programs** ([gpu-host], sha256): production C=64 `llm.loom` d30ae3eb… (live,
+- **Programs** (GPU_HOST, sha256): production C=64 `llm.loom` d30ae3eb… (live,
   byte-identical to the file deployed); the geometry-only C=256 candidate
   8adfbef1… (built from the pinned base with `make_splits.py` only — no body
   changes, no `_l1` kernel; the 194-line diff touches exactly the five
@@ -1758,7 +1758,7 @@ it.
 
 ### 27.6 Deployment of the geometry-only C=256 program, and the end-to-end check
 
-**Deployed 2026-11-24 08:42.** `deploy_c256.sh` ([gpu-host], `~/c2/breakdown256/`):
+**Deployed 2026-11-24 08:42.** `deploy_c256.sh` (GPU_HOST, `~/c2/breakdown256/`):
 preconditions (candidate sha 8adfbef1…, live sha == the known C=64 prod file
 d30ae3eb…, service active) → `POST /v1/models/drain` verified to
 `admission=drained` → fail-closed idle gate (all four `/v1/status` request
@@ -1801,11 +1801,11 @@ outruns the re-partitioning gain, which the kernel-level numbers predict
 (the split gain only becomes dominant once the KV read is large). shallow
 is inside the drift band. Ledger rows (with program sha per row):
 `results/ladder-c256-20261124-084346.jsonl`,
-`results/ladder-c64-20261124-084805.jsonl` on [gpu-host].
+`results/ladder-c64-20261124-084805.jsonl` on GPU_HOST.
 
 ### 27.7 Provenance
 
-OUTROOTs ([gpu-host], `[user-home]/c2/breakdown256/results/`):
+OUTROOTs (GPU_HOST, `[user-home]/c2/breakdown256/results/`):
 `deploy-c256-20261124-084230.log` (deploy), `ladder-c256-*.jsonl` /
 `ladder-c64-*.jsonl` (paired end-to-end),
 `breakdown256-20261124-080156` (swa_cmb64, swa_cmb256, s4deep64, s4deep256)
@@ -1900,7 +1900,7 @@ early-exits and stores nothing, its HSACO is byte-identical, and its emulator de
 expect less than the span kernel. Other depths, other span counts, and prefill are unmeasured.
 
 **Provenance.** Results `[user-home]/c2/swaz128/results/{A0_oracle,B0_localize,A1..A3,B1..B3}/` (summary,
-provenance, raw JSONL, driver logs) and `pair_master.log` on [gpu-host]; compile gate in `compile-gate/` (HSACOs
+provenance, raw JSONL, driver logs) and `pair_master.log` on GPU_HOST; compile gate in `compile-gate/` (HSACOs
 byte-identical, 140 VGPR / 55 SGPR / 0 spills, VGPR-limited); variant at `scratch/llm.swaz128-both.loom`
 (`d837b610…`), regenerable with `./tools/c2/reproduce_program.sh <outdir> swa-z128-both`. SDK
 `hrx_loom 0.3.0` (`[deploy-root]/venv03`), device `amdgpu://GPU-df296ae94fa9916a`, seed 930256. The service was stopped
@@ -2041,7 +2041,7 @@ carry the bridge's chan_off assume (a precondition, not code), and the base-vs-f
 byte-identity rests on the bridge-verified reduced kernels.
 
 **Provenance.** Results `[user-home]/c2/sconvt16/results/{a0,b0,a1..a3,b1..b3}/`
-(summaries, raw JSONL, driver logs) and `timing.log` on [gpu-host]; card mods
+(summaries, raw JSONL, driver logs) and `timing.log` on GPU_HOST; card mods
 `llm.sconvta_cardmod.loom` / `llm.sconvtb_cardmod.loom` (regenerable by
 `tools/c2/ablation/sconvt16/make_sconvt_cardmods.py` from the pinned inputs); driver
 `run_sconvt16.sh`; harness `tools/c2/measure_span.py` + `tools/c2/gen_checks25.py`
@@ -2076,7 +2076,7 @@ accepted only the deployed SHA now accept an explicit 64-hex pin as their input 
 on anything else) — that is what makes a multi-step composition possible without weakening
 any probe.
 
-**Emulator re-verification (rocjitsu-[ci-host], no card access): 7/7 gates PASS.**
+**Emulator re-verification (rocjitsu-CI_HOST, no card access): 7/7 gates PASS.**
 `tools/c2/ablation/bundle/reverify.sh` rebuilds nothing; it takes the bundle and proves the
 composed program still behaves the way each change's standalone evidence claims:
 
@@ -2112,7 +2112,7 @@ control); C=16 twins remain unpatched (listed-only, §27).
 <outdir> bundle` (~10 s, 10 hash pins); re-verification by
 `tools/c2/ablation/bundle/reverify.sh` (work in gitignored
 `tmp/reproduce/bundle/reverify/`); record `tools/c2/ablation/bundle/reverify.json`; chain
-hashes in `tools/c2/ablation/bundle/manifest.json`. Emulator `rocjitsu-[ci-host]` (gfx1201
+hashes in `tools/c2/ablation/bundle/manifest.json`. Emulator `rocjitsu-CI_HOST` (gfx1201
 R9700 model), SDK `hrx_loom 0.3.0` (`[user-home]/loom-0.3.0`).
 
 ## 33. Batch window (bundle vs deployed): VOID, and what that taught us (2026-11-26)
@@ -2151,7 +2151,7 @@ here.
 
 The §33 redesign (traps 20/21). Protocol and frozen analyzer: `tools/c2/pairwin-20261126/` (commit
 `b59324c`); the decision is `analyze_pairs.py` output (written + self-tested pre-window, hash-pinned on
-[gpu-host]), pasted verbatim.
+GPU_HOST), pasted verbatim.
 
 **Design as executed.** A = deployed `3037bff8…`; B = bundle `8d6a44e7…` (regenerated, sha-verified both
 ends). Order `A1 B1 … A16 B16`, nulls after pairs 4/8/12/16. Completed **16/16 pairs + 4/4
@@ -2255,7 +2255,7 @@ first.
 **Window.** 32/32 runs in 115 min (no cap stop); zero new GPU page faults
 (50 → 50); all runs `cached_tokens` 0 and exactly 64 tokens. Analyzer output
 (verbatim, frozen analyzer re-run on the pulled results, byte-identical on
-[gpu-host] and locally):
+GPU_HOST and locally):
 
 ```
 ========================================================================
@@ -2324,7 +2324,7 @@ per-change windows if attribution is wanted; production traffic shape (filler
 prompts, tokens spent in `reasoning_content`). This window issues the SHIP
 verdict; it does not itself deploy — the production swap remains a separate
 explicit decision under the `serve-variant.sh` protocol (the B scratch package
-and deploy doc are staged on [gpu-host] at
+and deploy doc are staged on GPU_HOST at
 `[user-home]/c2/pairwin3-20261127/`).
 
 **Post-window state (verified).** Production restored to deployed
@@ -2437,10 +2437,10 @@ Recorded as AGENTS.md trap 25.
 
 ## 37. moe_pad card window: the 99 MB of dead MoE stores cost ~119 µs/visit at t=256 on the card — pre-registered gate says CONTROL_DRIFT+UNDERPOWERED, the data say otherwise (2026-11-26)
 
-The [ci-host]-side moe_pad variant (`472c4e015ad0…`, 15 pure insertions, 0
+The CI_HOST-side moe_pad variant (`472c4e015ad0…`, 15 pure insertions, 0
 deletions; dead-store bytes 99,139,584 at t=256 per the closed form in
 `tools/c2/ablation/moe_pad/NOTES.md`) is now measured **on the card**
-([gpu-host], gfx1201, SDK 0.3.0), single-kernel prefill cases, interleaved
+(GPU_HOST, gfx1201, SDK 0.3.0), single-kernel prefill cases, interleaved
 A/B. Window record: `tools/c2/moepad-win-20261127/` (README + frozen
 analyzer + evidence/).
 
@@ -2462,7 +2462,7 @@ cases carry no oracle expectations, entry identity + compile + profile
 completeness stay strict): five single-kernel cases per shape — bucket,
 gu (g_moe_ggu_nvfp4_fused_sc_k2304_rdna4), rs (g_row_scale_f16_tiles),
 dn (g_moe_gdn_nvfp4_k1152_rdna4), cmb (g_moe_combine_sorted_lv) — with
-[ci-host]'s deterministic t=256/t=512 fixtures (converted .bin→.npy, same
+CI_HOST's deterministic t=256/t=512 fixtures (converted .bin→.npy, same
 assignment, same weights), launched at the program's own
 `max_tiles`/`max_rows` (160/10240 at t=256, 192/12288 at t=512). 5
 replays per run, median reported.
@@ -2513,7 +2513,7 @@ bucket's tile_info/rowmap/pos, rs's s_rows/act16, cmb's y_final all
 value, so the skipped stores change nothing); dn's ys_sorted bit-exact
 including dead rows (live rows fill whole 16-row waves at t=256/512, so
 no intra-wave staleness — exactly the NOTES caveat's zero case). And arm
-A's card-computed y_final is **bit-exact against [ci-host]'s emulator base
+A's card-computed y_final is **bit-exact against CI_HOST's emulator base
 reference** at both t — the card runs this chain identically to the
 emulator, so the emulator's byte-level equivalence proof transfers.
 
@@ -2986,7 +2986,7 @@ The e1dot4-kl window driver passes `--expect-force-level high` (the card's
 pinned state). Compounding finding: this 11-27 window itself ran from a STALE
 staged harness — the c25 stage was copied at 06:06, before the 09:24
 friction-pass commit that added GATE 1a, so none of today's runs carried the
-clock gate or its provenance. The [gpu-host] stages
+clock gate or its provenance. The GPU_HOST stages
 (`[user-home]/e1dot4-kl/perf/c25/`, `[user-home]/c2/scratch/`) are
 re-synced from the repo (old copies kept as `.bak-*`). The 11-24 references
 are flagged (26.2), not re-measured; re-measure them in a pinned session
@@ -3021,7 +3021,7 @@ rule 3 E1 is **not a serving-deploy candidate**. The window is valid
 (negctl + harness + entry gates all clean); the verdict is a
 borderline rejection, not an invalidation.
 
-Artifacts ([gpu-host] `[user-home]/e1dot4-kl/`): `build/kl-{a1,b1,a2}.npz`
+Artifacts (GPU_HOST `[user-home]/e1dot4-kl/`): `build/kl-{a1,b1,a2}.npz`
 + `build/kl-window-20261127T105058Z/driver.log` (KL); `perf/
 driver-state-20261127T115206Z/` (main window, 6 runs), `perf/drift-probe/`
 (drift probe), `perf/perf-verdict.json`. Driver/scorer/fixture tooling in
@@ -3032,7 +3032,7 @@ driver-state-20261127T115206Z/` (main window, 6 runs), `perf/drift-probe/`
 
 The M16 variant (`tools/c2/ablation/make_moe16.py`, reproduce mode
 `moe16`, on live comb_l1 `13762314b8c0…`) is measured on the rocjitsu
-emulator ([ci-host], gfx1201): five-kernel MoE prefill chain, deterministic
+emulator (CI_HOST, gfx1201): five-kernel MoE prefill chain, deterministic
 balanced fixtures, t = 64/256/512 (ta = 8t, live = t/16 per expert).
 Window record: `tools/c2/moe16-win-20261127/` (README + pins +
 evidence + counters).
@@ -3082,7 +3082,7 @@ production shape therefore cannot use M16 as-is; each expert row past
 16 costs a full extra tile at that penalty.
 
 **Card plan (next window, pre-registered in the window README, not yet
-run).** moe_pad-window protocol on [gpu-host]: single-kernel A/B, arms =
+run).** moe_pad-window protocol on GPU_HOST: single-kernel A/B, arms =
 production drop-in (sha-verified, backed up, restored) vs this variant
 via serve-variant.sh; cases at t=64 and t=256 only (t=512 excluded by
 the finding, measured as diagnostic); 3 pairs x 2 shapes, 5 replays,
@@ -3090,7 +3090,7 @@ median p50; frozen analyzer: WIN iff 4-kernel sum (bucket+gu+rs+dn)
 mean delta <= -5%, >= 4/6 slots negative, bucket/cmb per-slot within
 max(2%, 3*sigma_replay); gate order = entry/compile/profile -> per-slot
 A-vs-B dump agreement (bit-exact live rows, y_final, dead-row write
-map) -> A-arm y_final bit-exact vs the [ci-host] emulator reference (the
+map) -> A-arm y_final bit-exact vs the CI_HOST emulator reference (the
 byte-level equivalence proof transfers to the card) -> perf gate; soak
 only after WIN.
 
@@ -3122,7 +3122,7 @@ spec (DECODE-ATTN-BOTTLENECK) puts the R9700 at 256-bit @ 20 Gbps =
 bytes**.
 
 Device p50, median of 5 replays per pair (re-derived from the §43 main
-window, [gpu-host] `[user-home]/e1dot4-kl/perf/main-{b,v}{1,2,3}/raw/`;
+window, GPU_HOST `[user-home]/e1dot4-kl/perf/main-{b,v}{1,2,3}/raw/`;
 no new device run, no production drain):
 
 | cell | base (p1/p2/p3, ms) | median | variant (p1/p2/p3, ms) | median | delta |
@@ -3202,7 +3202,7 @@ two-pole arithmetic above is the evidence. The -21% cross-day
 environmental shift (investigation filed from §43) does not affect
 these same-day ratios.
 
-## 46. MoE M=16 card window (moe16-win-20261127, [gpu-host]): NEUTRAL — ~2% chain at the certifiable shapes, below the pre-registered -5% bar, and the census's 26% wave reduction does not translate into device time because the card's gu/dn are not wave-issue-bound (2026-11-27)
+## 46. MoE M=16 card window (moe16-win-20261127, GPU_HOST): NEUTRAL — ~2% chain at the certifiable shapes, below the pre-registered -5% bar, and the census's 26% wave reduction does not translate into device time because the card's gu/dn are not wave-issue-bound (2026-11-27)
 
 The §44 card plan ran as pre-registered (window record:
 tools/c2/moe16-win-20261127/, evidence/results.json +
@@ -3219,12 +3219,12 @@ after a deployment restored production in 16–17 s and verified
 (rc=0) with a final verification.
 
 **Gate 1–2: PASS on all 6 pairs.** Per pair: tile_info bit-exact vs
-the [ci-host] fixture, rowmap bijection + per-id multiplicity, per-tile id
+the CI_HOST fixture, rowmap bijection + per-id multiplicity, per-tile id
 sets == fixture, live rows of all four intermediates bit-exact per id
 A-vs-B (indexed with the fixture pos — see card-semantic findings
 below), y_final A-vs-B bit-exact, and A-arm y_final **bit-exact vs the
-[ci-host] reference** (the byte-level equivalence proof transfers to the
-card). B-vs-[ci-host] bit-exact on all pairs too. The t=512 diagnostic's
+CI_HOST reference** (the byte-level equivalence proof transfers to the
+card). B-vs-CI_HOST bit-exact on all pairs too. The t=512 diagnostic's
 data checks are also all bit-exact; its comparison line reports FAIL
 only on the cross-arm live-tile *sequence* check, which differs by
 construction at live 32/expert (A: 128 tiles, B: 256 — the two-tiles
@@ -3294,7 +3294,7 @@ contractual: the id→in-tile-row order differs emulator-vs-card (384/512
 ids) and varies run-to-run on the card (one pair: the k=2/k=3 rows
 swapped in all 128 tiles while every downstream buffer stayed
 bit-exact). The per-tile ID *set* is the invariant; the downstream
-modules run with the [ci-host]-computed bucket outputs as fixture inputs,
+modules run with the CI_HOST-computed bucket outputs as fixture inputs,
 so the gate indexes the per-id data with the fixture pos (indexing
 with the live dump's pos produced one false pair-2 failure — 128 ids
 "differed" in three buffers while y_final was bit-exact).
@@ -3327,7 +3327,7 @@ operating shape (4 sessions × 124,434 depth) — but at `--batch-size=1`
 with zero fixtures and with two questions open: (a) is the head
 amortised across the 4 concurrent sessions or paid four times, and (b)
 where do its bytes go. Window
-`tools/c2/measure-head-p40-20261128/` ([gpu-host], service stopped +
+`tools/c2/measure-head-p40-20261128/` (GPU_HOST, service stopped +
 restored with completion probe, 34 s total; peak sclk 3273 MHz during
 warmup, ≥ 2095 gate; pre-registered rules in `results/rules.json`,
 written before the first card invocation).
@@ -3403,7 +3403,7 @@ re-run from scratch — all numbers above are from run 2 (no verdict
 was taken from run 1). Artifacts:
 `tools/c2/measure-head-p40-20261128/` (NOTES.md, build_headp40.py,
 run_headp40.py, headp40.module.loom, fixtures, results/ with hash
-manifest); raw replays kept at `/tmp/headp40/results/raw/` on [gpu-host].
+manifest); raw replays kept at `/tmp/headp40/results/raw/` on GPU_HOST.
 
 ## 48. KV4 offline pre-screen: 4-bit grouped-scale KV fails the calibrated KL gate by 3–300× over the whole plausible-corpus family — the 8→4 margin does not exist (2026-11-28)
 
@@ -3415,7 +3415,7 @@ fp8 bytes; 1,019 → 573 MB per full-attention visit; ~14.2 → ~8.0 ms of the
 
 **Data caveat (verified 2026-11-28).** The task premise "take a captured KV
 arena from an existing fixture" is false: no real captured KV arena exists on
-[ci-host] or [gpu-host] under the read-only boundary. Every campaign fixture arena is
+CI_HOST or GPU_HOST under the read-only boundary. Every campaign fixture arena is
 synthetic (c25: `rng.uniform(-1,1)`; sconvt16: splitmix64 [1,2); spanfault:
 zero-filled) or is a logit capture (e1dot4-kl / kl-arm npz — outputs, not KV).
 The pre-screen therefore runs a synthetic corpus family spanning plausible KV
@@ -3512,7 +3512,7 @@ attention-bytes investigation; not started here. (Estimates: the 2.7×
 factor and the interleave hypothesis need a card A/B before being quoted.)
 
 Artifacts: `tools/c2/ablation/kv4_prescreen/prescreen_kv4.py` +
-`prescreen_kv4.json` (all tables; reproducible in ~10 min on [ci-host]).
+`prescreen_kv4.json` (all tables; reproducible in ~10 min on CI_HOST).
 Self-tests in-script: FWH orthonormality/self-inverse, P0 packer bit-exact
 vs hand calculation, e4m3fn special values (448, 1.0, min subnormal).
 Scratch copy under `[user-home]/kv4/`.
@@ -3622,7 +3622,7 @@ Provenance (2026-11-28): `fa_orig.npy` record/map dump and `fa_meta.npy`
 dump (repaired fixture); `g_kv_offset8` guarded.loom:37–59, kernel body
 guarded.loom:24278–24579, extracted and diffed against the deployed
 `648c2f3c` (`tmp/reproduce/headp40v2/llm.headp40v2.loom`) and three other
-generations — 0 lines differ; deployed hash re-verified live on [gpu-host]
+generations — 0 lines differ; deployed hash re-verified live on GPU_HOST
 (`[deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom`, sha256
 `648c2f3c0a88c69361c0161af40c417e634f1b532f71212f326a73e43b3c986e`,
 5,872,150 B). No card access was required: the fixture geometry is settled
@@ -3750,7 +3750,7 @@ touches it without changing the tiling is **k-loop prefetch depth** (2–3 stage
 - **Pre-registered tripwire** (for a card window, if ever scheduled): proceed only if gu Δ ≤ −10% with the
   4-kernel sum ≤ −8% and controls within 2%; if |gu Δ| < 2% (M16-class), declare the per-tile steady state
   access-pattern-bound and close the MoE-prefill lane permanently.
-- **Why not built now**: it is not a smallest variant of anything falsifiable on [ci-host] (the emulator gives
+- **Why not built now**: it is not a smallest variant of anything falsifiable on CI_HOST (the emulator gives
   no cycles or L2 counters), its expected value is below bar against the M16 prior, and fail-closed
   discipline does not ship a plausible-looking rewrite to a card that already answered NEUTRAL to the
   closest change.
@@ -3786,7 +3786,7 @@ investigation). Peak 643 GB/s and the 88–93% streaming band: docs/30 (ATTN-153
 **Item.** §49 left exactly one untested mechanism in the prefill-MoE tile family: a 2–3 stage k-loop
 prefetch in the gu/dn rdna4 tile kernels (filed tripwire: proceed only if gu Δ ≤ −10% and 4-kernel sum
 ≤ −8% with controls within 2%; if |gu Δ| < 2%, declare the steady state access-pattern-bound and close
-permanently). This section does the part that can be done honestly on [ci-host] — reads the steady state on
+permanently). This section does the part that can be done honestly on CI_HOST — reads the steady state on
 the live program, says what limits it with arithmetic, and shows the pipeline is **not** the limiter,
 so no variant is built and the lever is closed rather than merely "filed, not built".
 
@@ -3796,7 +3796,7 @@ The §49 named kernels (`g_ink_moe_gu_nvfp4_w1_k2304_r4` :22561 / `g_ink_moe_dn_
 :23030) are the **decode** (t<64) per-token path: a single `scf.for` over R rows (:22759/:23173) with
 direct global→ALU dequant→MMA — no k-loop, no barrier, no stage. The 1-stage prefetch + per-step
 barrier structure §49 describes is exclusively the **prefill** rdna4 tile family, which is what the
-877.6/423.6 µs card numbers belong to. On [ci-host] (rdna4, nvfp4 model — weight views 382,205,952 B /
+877.6/423.6 µs card numbers belong to. On CI_HOST (rdna4, nvfp4 model — weight views 382,205,952 B /
 191,102,976 B at :51291/:51293) the chain dispatches:
 
 - `g_moe_ggu_nvfp4_fused_sc_k2304_rdna4` (def :44610, 88 launches)
@@ -3824,7 +3824,7 @@ slots/SIMD (32/CU), 64 KB LDS/CU, 2,350 MHz fcompute. gu is LDS-limited at 2 WGs
 (2 × 27,648 = 55,296 ≤ 65,536 < 3 × 82,944) = **8 waves/SIMD = exactly one workgroup pipeline per
 SIMD**; dn 3 WGs/CU (24 waves = 12/SIMD). M16 (§46) ran 4 WGs/CU × 2 waves = **2 independent
 workgroup pipelines per SIMD**. The emulator is `exec_mode: functional` — no cycles, no L2 counters;
-cycle-level questions are by construction unanswerable on [ci-host].
+cycle-level questions are by construction unanswerable on CI_HOST.
 
 ### Step 2 — what limits the steady state, with arithmetic
 
@@ -3891,7 +3891,7 @@ card window, §46. The 1-stage prefetch + per-step barrier costs nothing measura
 gap (700-1,100 ns) covers the DRAM latency (500-900 ns) in base, and the card's own M16 window — the
 smallest change that adds stall-hiding parallelism — returned NEUTRAL. A 2-3 stage prefetch is
 expected to land at |gu Δ| < 2% (the tripwire's own access-pattern-bound branch) with a nonzero
-VGPR-occupancy regression risk, and it is untestable for its mechanism on [ci-host] (functional-only
+VGPR-occupancy regression risk, and it is untestable for its mechanism on CI_HOST (functional-only
 emulator). **Per the task's step 5: the pipeline is not the limiter, so no variant is built and the
 MoE-prefill prefetch lane is closed.** The tripwire stands as written should anyone ever schedule the
 window; its −10% branch would require a mechanism M16 has already falsified.
@@ -3900,13 +3900,13 @@ The only unclaimed headroom above this (§49's residual to the 88-93% band) is t
 itself — the 36 B chunk granularity and 1,296 B row stride (e.g. a wider row tile or a repacked
 weight layout) — a different and larger rewrite class, out of scope here.
 
-### Provenance (2026-11-28; [ci-host] only, no card, no variant built, no patcher touched)
+### Provenance (2026-11-28; CI_HOST only, no card, no variant built, no patcher touched)
 
 Live program `113c95b7adade…` (5,849,037 B) hash-verified. Kernel IR: gu def :44610 (k-loop :44856,
 barriers :44963/:45064, prefetch issue :44970/:44996-45001, MMA :45003-45063, yield :45065); dn def
 :43437 (k-loop :43557, barriers :43612/:43673, MMA :43636-43672); decode w1 twins :22561/:23030
 (single row loop, no pipeline); dispatch :51291/:51293 (nvfp4 views). Occupancy/preset:
-`rocjitsu-[ci-host]/src/rocm-systems/emulation/rocjitsu/configs/gfx1201_r9700.json` (64 CU × 2 SIMD, 16
+`rocjitsu-CI_HOST/src/rocm-systems/emulation/rocjitsu/configs/gfx1201_r9700.json` (64 CU × 2 SIMD, 16
 wf/SIMD, 64 KB LDS/CU, 2,350 MHz, `exec_mode: functional`). Census: `tools/c2/ablation/moe_pad/NOTES.md`
 (t=256: gu wave-inst 161,215,488 / loads 4,248,576; dn wave-inst 103,108,608 / loads 3,032,064).
 Card anchors: §37/§38 (moe_pad), §46 (M16 NEUTRAL −2.01%), §49 (byte split, 88-93% band, tripwire);

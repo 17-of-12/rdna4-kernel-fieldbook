@@ -1,6 +1,6 @@
 #!/bin/bash
 # reconcile.sh — idempotent production reconciliation for the cap8 window,
-# [gpu-host]. Run it after ANY abnormal end of run_cap_window.sh (SIGKILL, ssh
+# GPU_HOST. Run it after ANY abnormal end of run_cap_window.sh (SIGKILL, ssh
 # drop, OOM): if the current drop-in is the ARM doc, restore the production
 # drop-in from the window backup and verify; if it already is production
 # (byte-identical to the backup), do nothing.

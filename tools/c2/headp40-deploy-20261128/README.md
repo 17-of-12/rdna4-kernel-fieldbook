@@ -1,6 +1,6 @@
 # headp40: 4-bit target head on the decode + verify paths — variant to production
 
-Window 2026-11-28. Card: [gpu-host] (192.0.2.15), R9700 (GPU-df296ae94fa9916a,
+Window 2026-11-28. Card: GPU_HOST (192.0.2.15), R9700 (GPU-df296ae94fa9916a,
 0000:64:00.0, card3 — the only card this window touches).
 
 ## What is being deployed
@@ -257,16 +257,16 @@ recorded — otherwise this note stands as the record.
 
 - `README.md` — this pre-registration.
 - `rules.json` — machine-readable rules (single source of truth; sha-pinned by every consumer).
-- `setup_headp40.sh` — run from [ci-host]: pin-check → stage to [gpu-host] → on-card
+- `setup_headp40.sh` — run from CI_HOST: pin-check → stage to GPU_HOST → on-card
   re-verify → compile gate (p40 HSACO live vs variant) → scratch package
   (cp -al, both program files swapped) → deploy doc → serve-variant selftest.
-- `run-kl-window.sh` — run on [gpu-host]: the KL gate (8/8 pins verified per arm;
+- `run-kl-window.sh` — run on GPU_HOST: the KL gate (8/8 pins verified per arm;
   exits 2 without a PASS verdict).
 - `verify_seq_identity.py` — text-identity gate (live vs variant; B prepare =
   A capture-patched prepare + exactly the single @policy retarget edit).
-- `predeploy_headp40.sh` — run on [gpu-host]: same-session A control + variant
+- `predeploy_headp40.sh` — run on GPU_HOST: same-session A control + variant
   pre-soak (drop-in), floor rule, production restore + hash verify.
-- `deploy_headp40.sh` — run on [gpu-host]: the §1 clause on both program files,
+- `deploy_headp40.sh` — run on GPU_HOST: the §1 clause on both program files,
   post-soak, automatic two-file rollback on any miss.
 - `score_and_verdict.py` — metric extraction + pre-registered gates →
   `results/kl_verdict.json` (fixed 2026-11-28: `nonfinite_vocab` dict
@@ -274,13 +274,13 @@ recorded — otherwise this note stands as the record.
 
 ## Run order
 
-1. `setup_headp40.sh` ([ci-host]→[gpu-host] staging, scratch package, pins) — pure
+1. `setup_headp40.sh` (CI_HOST→GPU_HOST staging, scratch package, pins) — pure
    file ops + HSACO compile gate, no service restart.
-2. `run-kl-window.sh` ([gpu-host]) — **the arbiter**. If REJECTED: stop, report,
+2. `run-kl-window.sh` (GPU_HOST) — **the arbiter**. If REJECTED: stop, report,
    deploy nothing.
-3. `predeploy_headp40.sh` ([gpu-host]) — A control + variant pre-soak, relative
+3. `predeploy_headp40.sh` (GPU_HOST) — A control + variant pre-soak, relative
    floor verdict, production restored.
-4. `deploy_headp40.sh` ([gpu-host]) — the §1 clause deploy of both files,
+4. `deploy_headp40.sh` (GPU_HOST) — the §1 clause deploy of both files,
    post-soak, automatic two-file rollback on any failure.
 
 ## Outcome (2026-11-28) — DEPLOYED
@@ -307,7 +307,7 @@ recorded — otherwise this note stands as the record.
 - **Live since 2026-11-27T20:29Z (card clock):** llm
   `648c2f3c0a88c69361c0161af40c417e634f1b532f71212f326a73e43b3c986e`
   (5,872,150 B) + prepare `3a111c8a5efd8251e3546dd8dddf53d927873cef95058952f89bd7c6502e4d54`
-  (16,165 B) on `loom-serve-gfx12` ([gpu-host], card3/GPU1); independent
+  (16,165 B) on `loom-serve-gfx12` (GPU_HOST, card3/GPU1); independent
   re-verification (hashes, `/v1/chat/completions` 200 with a real
   completion) recorded 2026-11-28.
 - Rollback path (if ever needed): restore the two sidecar-verified backup

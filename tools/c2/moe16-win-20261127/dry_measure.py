@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""dry_measure.py — [gpu-host]: the M16 window's entry/compile/profile gate.
+"""dry_measure.py — GPU_HOST: the M16 window's entry/compile/profile gate.
 
 Runs 1 replay of 2 cases (moe64_gu, moe64_cmb) on the currently-deployed
 arm's module: this proves, before any measurement run exists, that the

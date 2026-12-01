@@ -2,7 +2,7 @@
 # Fusion-B (c2304 3->2) fused-vs-base equivalence runs under the rocjitsu
 # bridge.
 #
-#   QUAL=[user-home]/rocjitsu-[ci-host] bash run_bridge2.sh [cases...]
+#   QUAL=[user-home]/rocjitsu-CI_HOST bash run_bridge2.sh [cases...]
 #
 # For each case runs:
 #   base chain : stat_c2304 -> commit_c2304 -> g_ink_add      (3 launches,
@@ -19,7 +19,7 @@ set -u
 INK=[project-home]/projects/inkling
 LEAN=[project-home]/projects/lean-kernel
 BR="$INK/tools/c2/ablation/c2304fuse"
-QUAL=${QUAL:-[user-home]/rocjitsu-[ci-host]}
+QUAL=${QUAL:-[user-home]/rocjitsu-CI_HOST}
 LOOMC=${LOOMC:-[user-home]/loom-0.3.0/.venv/bin/loom-compile}
 BUNDLE=$INK/tmp/reproduce/bundle/llm.bundle.loom
 FUSE_PROG=$BR/llm.c2304fuse.loom

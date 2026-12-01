@@ -21,7 +21,7 @@ For each variant (fresh, pop):
         (ring_store wrote);
       * every other arena byte equals the input arena (no stray writes).
 
-Pure python (npy_write from gen_sconvt_inputs) - [gpu-host] has no numpy.
+Pure python (npy_write from gen_sconvt_inputs) - GPU_HOST has no numpy.
 """
 import hashlib
 import os

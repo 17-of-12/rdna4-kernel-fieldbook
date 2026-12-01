@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# window-nq2.sh - normquant2 card window ([gpu-host]): equivalence + service
+# window-nq2.sh - normquant2 card window (GPU_HOST): equivalence + service
 # level + timing, with the re-derived tripwire bound (rules.json).
 #
 # This window REOPENS the 2026-11-28 normquant STOP (trap 20: the old window
@@ -36,7 +36,7 @@
 # completion before aborting. G2a's program swap has its own emergency
 # restore (driver finally + the live-program re-check below).
 #
-# usage (on [gpu-host]):  window-nq2.sh [--drykill | --dryfail | --phase-eq |
+# usage (on GPU_HOST):  window-nq2.sh [--drykill | --dryfail | --phase-eq |
 #                                    --phase-g2a | --phase-t | --all]
 set -Eeuo pipefail
 

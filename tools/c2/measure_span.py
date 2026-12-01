@@ -7,7 +7,7 @@ Why this exists: three errors were caught by an external review after the fact -
   3. KV bytes were computed by hand and double-counted the 8 heads.
 So this script gates on (1), reports (2) as a delta by construction, and computes (3) from the dtype.
 
-Usage (on [gpu-host], from a dir that has fixtures/):
+Usage (on GPU_HOST, from a dir that has fixtures/):
   measure_span.py --program [user-home]/c2/programs/llm.fp8.loom --fixtures <dir> --out <dir> \
                   [--depths 8192,184000] [--lengths 1,16] [--replays 3] [--allow-f16]
 
@@ -1022,7 +1022,7 @@ def clock_selftest():
     """Offline clock-gate self-test: a synthesized 1400 MHz state must be
     rejected with the named error, the floor and above accepted, an unreadable
     state rejected, the parser must read a synthesized rocm-smi transcript in
-    the exact shape measured on [gpu-host], the same-session-base gate must refuse
+    the exact shape measured on GPU_HOST, the same-session-base gate must refuse
     a stored reference from another session, and a pins mismatch must produce
     the loud warning. No card, no network, temp dirs only."""
     MIN = 2095

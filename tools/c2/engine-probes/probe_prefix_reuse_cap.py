@@ -83,7 +83,7 @@ Usage
         [--dropin <dropin.conf>] [--arm-doc <deploy-doc.json>]
     probe_prefix_reuse_cap.py --analyze <run.json>
     probe_prefix_reuse_cap.py --selftest
-Run on [gpu-host]. Takes the GPU lock for the duration unless --no-lock (the
+Run on GPU_HOST. Takes the GPU lock for the duration unless --no-lock (the
 window driver holds the lock and passes --no-lock).
 """
 import argparse

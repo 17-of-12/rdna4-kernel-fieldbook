@@ -47,7 +47,7 @@ tmp/lark/lean/Lark/SwaSpanPartition.lean, commit 5161dc6):
   1. The 1024-key sliding window is baked into the kernel bodies as named
      constants (wlo = pos > 1023 ? pos - 1023 : 0; ring 1040, rel-bias
      extent 1024). No launch argument carries a window. The model source
-     input ([gpu-host], read-only: [deploy-root]/Inkling-2-Mini-fp8kv/
+     input (GPU_HOST, read-only: [deploy-root]/Inkling-2-Mini-fp8kv/
      llm_config.json, listed under programs.source.inputs in model.json)
      says "sliding_window": 1024. This program cannot express a larger
      window; a recompiled larger-window program would be a different sha

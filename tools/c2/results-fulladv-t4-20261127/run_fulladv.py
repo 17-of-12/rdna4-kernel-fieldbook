@@ -8,7 +8,7 @@ build_fulladv.py / fix_fulladv.py; this driver owns the card protocol and
 reuses measure_span.py's battle-tested gates (lock, drain/stop/restore,
 clock-state, strict JSONL validation) verbatim.
 
-usage (on [gpu-host]):  run_fulladv.py <module.loom> <outdir> [replays]
+usage (on GPU_HOST):  run_fulladv.py <module.loom> <outdir> [replays]
 Env: FULLADV_ONLY=k1,k2  (subset), FULLADV_TIMEOUT=s (per-case, default 900).
 
 The production service runs on this same card (GPU-df296ae94fa9916a), so the
@@ -154,7 +154,7 @@ def main(module, outdir, replays):
             # kernel order = first-seen order in the walk plan (production order)
             plan = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 os.pardir, "..", "tmp", "adv_plan.json")
-            # plan may not be on [gpu-host]; fall back to the module's case order
+            # plan may not be on GPU_HOST; fall back to the module's case order
             cases = None
         if cases is None:
             t = open(module).read()

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # predeploy_headp40.sh — same-session A control + headp40 pre-deploy soak
-# ([gpu-host]). RUN ON [gpu-host], after setup_headp40.sh AND a PASS kl_verdict.json.
+# (GPU_HOST). RUN ON GPU_HOST, after setup_headp40.sh AND a PASS kl_verdict.json.
 #
 # Ladder (pre-registered in README.md + rules.json):
 #   Phase 1: A control on the LIVE production program (untouched):

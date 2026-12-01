@@ -1,10 +1,10 @@
-# Radiance pivot — recon and feasibility on [gpu-host] (2026-11-22)
+# Radiance pivot — recon and feasibility on GPU_HOST (2026-11-22)
 
 Status: **assessment only**. Nothing has been built, downloaded, or served. The live Loom deployment
 is untouched and remains the only supported path until a replacement beats it on the same probes.
 
 Question asked: someone has opened stacked PRs adding Inkling 2 to the Radiance engine. Could we roll
-our own on [gpu-host] with Radiance, and try an fp8 KV cache?
+our own on GPU_HOST with Radiance, and try an fp8 KV cache?
 
 Short answer: **the port is real and prebuilt containers exist, but Radiance Inkling supports int8 KV,
 not fp8** — and int8 is the better one-byte format anyway. The blocker is that the work is unmerged.
@@ -22,7 +22,7 @@ all three heads:
 | #586 | `inkling2/3-perf` | 33 | `1cf294f` | decode/prefill throughput, tool calls, reasoning count |
 
 `main` is `5a80ee2` (2026-11-22 14:53 +0100) and contains **no** inkling code: `git ls-files | grep -c
-inkling2` is 0 there and 15 on `pr586`. Cloned at `~/radiance-src` on [gpu-host] with the three heads
+inkling2` is 0 there and 15 on `pr586`. Cloned at `~/radiance-src` on GPU_HOST with the three heads
 fetched as local branches `pr584`, `pr585`, `pr586`.
 
 On `pr586`:
@@ -84,7 +84,7 @@ So i8 matches our Loom fp8 fork almost exactly (16,384 B/token), plus 256 B/toke
 1M stays out of reach on this card for the same reason as with Loom. The pool accounting would have to
 be measured, not assumed.
 
-## 4. Could we actually run it on [gpu-host]
+## 4. Could we actually run it on GPU_HOST
 
 Feasible, and cheaper than expected, because both halves are prebuilt:
 
@@ -92,7 +92,7 @@ Feasible, and cheaper than expected, because both halves are prebuilt:
    holds a single file `inkling2-mini-i8-vl-dspark.rad` at 19.14 GB (tags: inkling2, int8, dspark,
    vision, amd-rdna4). No conversion needed — no `rad-convert`, no HF bf16 download.
 2. **Engine binary**: `docker/build.sh` builds from any commit with BuildKit in a self-contained
-   `rocm/dev-ubuntu-24.04:10.1.0-full` image ([gpu-host] needs no host ROCm). For us:
+   `rocm/dev-ubuntu-24.04:10.1.0-full` image (GPU_HOST needs no host ROCm). For us:
    `docker/build.sh -r 1cf294f -t 'gfx1201' -j 8` — RDNA4 only, which drops the RDNA3 and gfx1151
    targets. Our existing `stilldeadcode/radiance:latest` image predates the PRs and cannot serve
    Inkling.

@@ -153,7 +153,7 @@ hold the deploy until they are. Filed as an investigation.
 **Window complete. Card verdict: WIN on the re-derived bound. Deployment
 gate: not met — not deployed.** Production remains 9a074ca9 (no rollback
 was ever needed). The candidate (113c95b7) is staged at
-[user-home]/nqwin2/pkgs/NORMQ8 on [gpu-host] and re-derivable from the
+[user-home]/nqwin2/pkgs/NORMQ8 on GPU_HOST and re-derivable from the
 live 9a074ca9 by the pinned patcher for a future window whose pre-
 registration carries a floor robust to the pre-vs-ctrl delta once that
 delta is decomposed.
@@ -165,5 +165,5 @@ clock, tripwire record), `results/eq-results.json`,
 `results/g2a-results.json` + `g2a-verdict.json`, `results/timing-results.json`
 + `timing-checkpoint.jsonl` (per-replay spans + per-kernel device work),
 `results/caps_manifest.json` (capture shas), `results/window-nq2.log`
-(window log incl. the trap-29 proofs). Raw phase dirs on [gpu-host] under
+(window log incl. the trap-29 proofs). Raw phase dirs on GPU_HOST under
 `[user-home]/nqwin2/{eq-results,g2a-results,timing-results}`.

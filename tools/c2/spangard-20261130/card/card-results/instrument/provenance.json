@@ -1,6 +1,6 @@
 {
   "window": "2026-12-01T01:13:36Z",
-  "host": "[gpu-host]",
+  "host": "GPU_HOST",
   "program_pre": "113c95b7adade76d30b68366caa995cc6cb3f1c80c0caeb0553ffc9cc4238224",
   "pinned_live": "113c95b7adade76d30b68366caa995cc6cb3f1c80c0caeb0553ffc9cc4238224",
   "pinned_patched": "c3dbc93abd5164b325e1768d3be710099ccbd3cff20d8c7fcf6bde698fa499ad",

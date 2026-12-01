@@ -146,8 +146,8 @@ Usage:
       # on advance/verify)
 
 Exit codes: 0 PASS (advisory allowed), 1 REFUSED, 2 usage error.
-CPU only. No card. No [gpu-host] writes; --selftest may read package files from
-[gpu-host] read-only (bounded) when no local copy exists.
+CPU only. No card. No GPU_HOST writes; --selftest may read package files from
+GPU_HOST read-only (bounded) when no local copy exists.
 """
 import argparse
 import hashlib
@@ -1003,7 +1003,7 @@ SEVERITY = ["DRAFTER_BINDING_UNDETERMINED", "DRAFTER_POOL_STRIDE_MISMATCH",
 #   storages      — lean-kernel tmp/storage-geometry cache (FETCHED.sha256 provenance);
 #                   the F16 copy is also in-tree at tmp/program/storage.loom
 #   controls      — the packages' control.loom (stage bindings); fetched from
-#                   [gpu-host] read-only when no local copy exists. The F16
+#                   GPU_HOST read-only when no local copy exists. The F16
 #                   control is from [deploy-root]/Inkling-2-Mini, whose storage.loom
 #                   sha matches the pinned f16 storage.
 PINS = {
@@ -1025,7 +1025,7 @@ PINS = {
                     "Inkling-2-Mini"),
 }
 
-[gpu-host] = "ssh -o BatchMode=yes -o ConnectTimeout=8 [user]@192.0.2.15"
+GPU_HOST = "ssh -o BatchMode=yes -o ConnectTimeout=8 [user]@192.0.2.15"
 LEAN_KERNEL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                            "..", "lean-kernel")
 
@@ -1049,13 +1049,13 @@ def _artifact(key):
     for c in cands:
         if os.path.isfile(c) and _sha256_of(c) == want_sha:
             return c
-    # bounded read-only [gpu-host] fetch (same pattern as storage-geometry.py --selftest)
+    # bounded read-only GPU_HOST fetch (same pattern as storage-geometry.py --selftest)
     if pkg:
         dest = os.path.join(_inkling_root(), "tmp", "drafter-preflight-cache",
                             pkg, "program", fname)
         try:
             os.makedirs(os.path.dirname(dest), exist_ok=True)
-            p = subprocess.run([gpu-host] + f" 'timeout 15 cat [deploy-root]/{pkg}/program/{fname}'",
+            p = subprocess.run(GPU_HOST + f" 'timeout 15 cat [deploy-root]/{pkg}/program/{fname}'",
                                shell=True, capture_output=True, text=True, timeout=60)
             if p.returncode == 0 and p.stdout.strip():
                 with open(dest, "w", encoding="utf-8") as fh:
@@ -1116,7 +1116,7 @@ def _write_tmp(text, suffix=".loom"):
 
 
 def selftest_synthetic(checks, run, note=lambda s: None):
-    """Hermetic controls — run anywhere (no real artefacts, no [gpu-host])."""
+    """Hermetic controls — run anywhere (no real artefacts, no GPU_HOST)."""
     storage2048 = _write_tmp(synthetic_storage_loom(2048), ".storage2048.loom")
     storage1024 = _write_tmp(synthetic_storage_loom(1024), ".storage1024.loom")
     try:
@@ -1258,7 +1258,7 @@ def selftest():
                                   ("F16 storage", f16s), ("F16 control", f16c),
                                   ("fp8 storage", fp8s), ("fp8 control", fp8c)] if not v]
         print(f"\nreal-artefact cases: SKIPPED — pinned artefacts not found or sha mismatch: {missing}")
-        print("  (pins in PINS; the fp8/f16 storage and control are fetched read-only from [gpu-host] when absent)")
+        print("  (pins in PINS; the fp8/f16 storage and control are fetched read-only from GPU_HOST when absent)")
     else:
         print("\nreal-artefact cases (sha-pinned):")
         run("pins: live program is the ledger anchor 113c95b7…",

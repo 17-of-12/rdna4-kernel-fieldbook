@@ -1,4 +1,4 @@
-# qwen27b (Qwen3.6-27B-[compute-host])
+# qwen27b (Qwen3.6-27B-COMPUTE_HOST)
 wall=158.7s tokens=12000 tok/s=75.6 finish=length
 
 ## reasoning

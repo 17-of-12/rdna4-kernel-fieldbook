@@ -1,5 +1,5 @@
 #!/bin/bash
-# STEP 2-4 gate driver. Runs on [gpu-host] inside ~/c2/programs (persistent).
+# STEP 2-4 gate driver. Runs on GPU_HOST inside ~/c2/programs (persistent).
 # Inputs (scp'ed by the local driver): llm.fp8.loom (fork), llm.orig.loom (pre-transform),
 # outputs go to out/*. Offline compile gates only: no GPU, no loom-serve, no services.
 set -u

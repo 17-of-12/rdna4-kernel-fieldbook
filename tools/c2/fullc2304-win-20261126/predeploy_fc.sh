@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# predeploy_fc.sh — PRE-DEPLOY soak of the fullc2304 composite ([gpu-host]).
+# predeploy_fc.sh — PRE-DEPLOY soak of the fullc2304 composite (GPU_HOST).
 #
 # Serves the composite from a SCRATCH package via the serve-variant drop-in
 # (AGENTS.md §1 paired-measurement form: stop/restore the service, measure,

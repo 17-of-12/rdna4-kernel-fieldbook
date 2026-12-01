@@ -8,9 +8,9 @@ lines 50034-50045: ta=t*8, ta_tiles=ta//64, max_tiles=ta_tiles+128,
 max_rows=max_tiles*64):
     t=256 -> max_tiles=160, max_rows=10240
     t=512 -> max_tiles=192, max_rows=12288
-These are exactly the shapes the [ci-host] moepad harness ran
+These are exactly the shapes the CI_HOST moepad harness ran
 ([user-home]/moepad/run/{base,variant}/t{256,512}/spec-*.json), so the
-[ci-host] BASE-run intermediate outputs (tile_info, rowmap, pos, act_sorted,
+CI_HOST BASE-run intermediate outputs (tile_info, rowmap, pos, act_sorted,
 s_rows, act16, ys_sorted) serve as case inputs. Both arms read the identical
 input bytes; the variant's skipped dead-row stores leave the fill value, so
 the timing comparison is workload-controlled and the dump-diff semantics are

@@ -2,7 +2,7 @@
 # run_oracle.sh — combl1-deploy-20261127: the card oracle (A0/B0),
 # expectation-gated, BEFORE any timing. Protocol pre-registered in README.md
 # (same dir). A = live deployed 9bcdfe18...; B = composite 13762314...
-# (regenerated from A, pinned). Runs on [gpu-host] via:
+# (regenerated from A, pinned). Runs on GPU_HOST via:
 #   timeout 5400 bash run_oracle.sh     (outer bound; per-case timeouts inside)
 #
 # Harness guarantees (post-mortem of the 2026-11-26 6h22m hang, trap 30):

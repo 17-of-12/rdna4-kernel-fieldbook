@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 2026-11-29 budget window — Inkling four-session pool budget ([gpu-host] GPU1).
+# 2026-11-29 budget window — Inkling four-session pool budget (GPU_HOST GPU1).
 #
 # Makes the 4x124k configuration hold with real headroom:
 #   * drop-in: --workspace_idle_ms=15000 (self-heal) + --memory_bytes 28gib -> 29gib

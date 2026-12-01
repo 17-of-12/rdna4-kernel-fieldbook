@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # preflight_pair_window.sh — verify every pinned value BEFORE the pair window.
-# Runs AS [user] ON [gpu-host]. No service changes. Any mismatch REFUSES with a
+# Runs AS [user] ON GPU_HOST. No service changes. Any mismatch REFUSES with a
 # named error (fail closed): the window must not start on the wrong program,
 # the wrong drop-in, or an unpinned harness.
 set -Eeuo pipefail
@@ -58,8 +58,8 @@ check "B deploy doc sha" "$B_DOC_SHA" "$(sha "$BATCH/docs/B-deploy.json")"
 check "B deploy doc model.path" "$BATCH/pkgs/B/model.json" "$(python3 -c 'import json; print(json.load(open("'"$BATCH"'/docs/B-deploy.json"))["model"]["path"])')"
 
 # --- pinned harnesses --------------------------------------------------------
-check "c4_ladder.py sha ([gpu-host])" "$C4_SHA" "$(sha "$C2/c4_ladder.py")"
-check "serve-variant.sh sha ([gpu-host])" "$SV_SHA" "$(sha "$C2/serve-variant.sh")"
+check "c4_ladder.py sha (GPU_HOST)" "$C4_SHA" "$(sha "$C2/c4_ladder.py")"
+check "serve-variant.sh sha (GPU_HOST)" "$SV_SHA" "$(sha "$C2/serve-variant.sh")"
 
 # --- card state --------------------------------------------------------------
 check "mclk pinned at level 5 (1258MHz)" "mclk clock level: 5: (1258Mhz)" "$(rocm-smi -d 1 --showclocks 2>/dev/null | grep -m1 -oE 'mclk clock level: [0-9]+: \([0-9]+Mhz\)')"

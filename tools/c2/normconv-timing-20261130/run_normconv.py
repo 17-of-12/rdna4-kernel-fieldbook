@@ -33,9 +33,9 @@ Replay validation differs from fulladv's (single dispatch per case):
     generalized to the full sequence; the sample is the serialized step
     SPAN (ns), with per-kernel device-work totals recorded.
 
-usage (on [gpu-host]):  run_normconv.py <module.loom> <plan.json> <outdir> [replays]
+usage (on GPU_HOST):  run_normconv.py <module.loom> <plan.json> <outdir> [replays]
 usage (anywhere, offline):  run_normconv.py --selftest
-usage ([ci-host], offline):     run_normconv.py --dry-run [--no-bridge] [--kernels k1,k2]
+usage (CI_HOST, offline):     run_normconv.py --dry-run [--no-bridge] [--kernels k1,k2]
 
 --selftest: hermetic - committed-file pins, fixture regeneration determinism,
     spanfault preflight, plan/module consistency, validator unit tests.
@@ -77,11 +77,11 @@ import fixture_program as fpx
 PREFLIGHT = os.path.join(HERE, os.pardir, "results-spanfault-20261127",
                          "fixture_preflight.py")
 
-# dry-run staging ([ci-host]; the emulator is not on [gpu-host])
+# dry-run staging (CI_HOST; the emulator is not on GPU_HOST)
 REPO_ROOT = os.path.abspath(os.path.join(HERE, os.pardir, os.pardir, os.pardir))
 LOOM_COMPILE = os.environ.get(
     "NCONV_LOOM_COMPILE", "[user-home]/loom-0.3.0/.venv/bin/loom-compile")
-QUAL = os.environ.get("NCONV_QUAL", "[user-home]/rocjitsu-[ci-host]")
+QUAL = os.environ.get("NCONV_QUAL", "[user-home]/rocjitsu-CI_HOST")
 BRIDGE = os.environ.get(
     "NCONV_BRIDGE", "[project-home]/projects/lean-kernel/scripts/rocjitsu-qual/"
                     "loom-bridge/run_bridge.sh")
@@ -1260,7 +1260,7 @@ def _bridge_run_one(k, entry, ktext, rd, drydir):
         json.dump(spec, fh, indent=1)
 
     env = {**os.environ, "QUAL": QUAL}
-    # the rocjitsu runtime spills LLVM objects via TMPDIR; [ci-host]'s /tmp is a
+    # the rocjitsu runtime spills LLVM objects via TMPDIR; CI_HOST's /tmp is a
     # 31G tmpfs that fills up mid-run ("Disk quota exceeded"), so keep the
     # scratch inside the dry dir (local disk, cleaned with it)
     tmpdir = os.path.join(drydir, "tmp")
@@ -1420,7 +1420,7 @@ def dry_run(with_bridge=True, only_kernels=None):
             and os.path.exists(os.path.join(QUAL, "guest", "harness"))):
         rep["gates"]["bridge"] = {"state": "skipped",
                                   "reason": "bridge harness/emulator not on "
-                                            "this host ([ci-host]-only gate)"}
+                                            "this host (CI_HOST-only gate)"}
         rep["state"] = "ok-bridge-skipped"
         rep["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         rep["wall_s"] = round(time.time() - t0, 1)

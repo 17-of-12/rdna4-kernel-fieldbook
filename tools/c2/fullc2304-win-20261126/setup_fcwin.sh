@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# setup_fcwin.sh — fullc2304-win-20261126 window setup, ON [gpu-host].
+# setup_fcwin.sh — fullc2304-win-20261126 window setup, ON GPU_HOST.
 # Verifies every pinned runtime input, then builds the FC scratch package +
 # deploy doc for the pre-deploy soak (serve-variant drop-in). No service
 # changes. Convention (moepad2 window): scratch package = cp -al hardlink

@@ -7,7 +7,7 @@ next occupancy tier, VGPR/SGPR, LDS and private bytes, spills, instruction count
 instruction mix (which is where "did gfx12 matrix hardware get used" is answered), and the worst
 per-op expansions.
 
-Usage (on [gpu-host], where the Loom toolchain lives):
+Usage (on GPU_HOST, where the Loom toolchain lives):
 
     # audit roots that already have a linked single-root source
     ./audit-static.py audit --linked-dir DIR --roots-file FILE --out DIR

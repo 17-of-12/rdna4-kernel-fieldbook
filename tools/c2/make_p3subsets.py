@@ -38,7 +38,7 @@ other file stays byte-identical; at C=64 the output is byte-identical to
 the pre-sweep directory (verified by diff against fixtures-p3-fp8).
 
 usage: python3 make_p3subsets.py OUTDIR [8192,184000,196608] [PROGRAM]
-       (run on [gpu-host], next to fixtures25.py; C25_KV must be fp8)
+       (run on GPU_HOST, next to fixtures25.py; C25_KV must be fp8)
        C25_Q8=1: the EXPECTED partials (pm/pl/po) are computed with
        e4m3fn-quantized Q - the input semantics of the e1dot4 variant
        kernels, whose fptrunc quantizes the q_in buffer before the

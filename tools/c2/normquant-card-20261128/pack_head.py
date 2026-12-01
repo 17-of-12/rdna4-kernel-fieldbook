@@ -8,7 +8,7 @@ head_p40.npy (259,275,168 B, exactly the region extent) into packed.npy at
 the layout offset of output.weight, then re-records the region sha in the
 extract manifest. The pin step hashes the FULL packed file afterwards.
 
-usage (on [gpu-host]):  pack_head.py <staging_root>
+usage (on GPU_HOST):  pack_head.py <staging_root>
 """
 import hashlib
 import json

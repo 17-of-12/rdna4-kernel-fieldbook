@@ -25,7 +25,7 @@ mechanics; prepare.loom and the drop-in are asserted untouched):
   6. compare candidate vs control streams; write g2a-results.json
   finally: if the program hash is not the control's, emergency restore.
 
-usage (on [gpu-host]):  run_service_level.py <staging_root> <outdir>
+usage (on GPU_HOST):  run_service_level.py <staging_root> <outdir>
 staging_root must contain cand_program/llm.loom (pinned in staging_pins.json)
 """
 import hashlib

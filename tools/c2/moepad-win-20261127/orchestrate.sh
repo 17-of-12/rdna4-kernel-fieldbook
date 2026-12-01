@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# orchestrate.sh — the moe_pad A/B card window, on [gpu-host].
+# orchestrate.sh — the moe_pad A/B card window, on GPU_HOST.
 #
 # Interleaved pairs (trap 13: ratios only within the same window; cross-session
 # drift up to ~5%):  A B A B A B at t=256 (3 pairs, 5 replays per run per

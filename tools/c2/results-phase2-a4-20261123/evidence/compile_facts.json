@@ -1,5 +1,5 @@
 {
-  "source": "g_ink_attn_split_span_l1 compile reports, phase2-a4-20261123-204410 on [gpu-host] (R9700/gfx1201)",
+  "source": "g_ink_attn_split_span_l1 compile reports, phase2-a4-20261123-204410 on GPU_HOST (R9700/gfx1201)",
   "L1": {
     "vgpr": 64, "sgpr": 34, "vgpr_peak_live": 76, "spill_count": 0,
     "occupancy_percent_modelled": 100, "limiting_resource": "max_waves",

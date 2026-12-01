@@ -1,6 +1,6 @@
 # C2 — per-kernel measurement instrument for the Flash2 family
 
-TODO.md chunk C2. The instrument scripts live in the untracked scratch dir `work/c2/` (copied to `[user-home]/c2/` on [gpu-host]); `kernel-autotune/`
+TODO.md chunk C2. The instrument scripts live in the untracked scratch dir `work/c2/` (copied to `[user-home]/c2/` on GPU_HOST); `kernel-autotune/`
 results are produced by running it, not hand-typed.
 
 
@@ -65,7 +65,7 @@ deployment). So:
   `FIXTURE_PROGRAM_MISMATCH` (recorded hash ≠ program under test).
 - `python3 tools/c2/fixture_program.py --selftest` exercises every refusal path offline.
 
-Consequence for the next card window: the existing [gpu-host] fixture dirs
+Consequence for the next card window: the existing GPU_HOST fixture dirs
 (`[user-home]/c2/fixtures`, `…/scratch/fixtures25`, `[user-home]/c25/fixtures25`, the
 `swa_*` dirs) have NO stamp yet, so `run_c2.sh` / `measure_span.py` will refuse them until they are
 backfilled — from the exact program they were generated for where that is known, `UNKNOWN` where it
@@ -138,7 +138,7 @@ Depths: 8192, 32768, 65536, 98304, 131072, 184000 (decode + prefill);
 depth). `dec8208` is an extra correctness-only decode depth (pos_a ≡ 0 mod 32 — the
 first_slot owner path — with +300 sinks to exercise the sink-dominates limit).
 
-## Fixtures (`fixtures.py`, run on [gpu-host] with system python3/numpy)
+## Fixtures (`fixtures.py`, run on GPU_HOST with system python3/numpy)
 
 - One shared f16 KV arena per depth: `2·ctx·1024` f16 = K plane then V plane,
   2048 B per position, identity page map.
@@ -190,10 +190,10 @@ The extracted kernel bodies must sha256-match `tools/kernels/` (the audit copies
 
 The driver re-verifies both hashes on every run. The program text comes from
 `work/llm.new.loom` (f16, sha256 10d92c99…) **copied** to `[user-home]/c2/scratch/`
-on [gpu-host] — the package under `[deploy-root]/Inkling-2-Mini-fp8kv` is hardlinked and is
+on GPU_HOST — the package under `[deploy-root]/Inkling-2-Mini-fp8kv` is hardlinked and is
 never opened for writing.
 
-## Driver (`run_c2.sh`, runs on [gpu-host] as [user])
+## Driver (`run_c2.sh`, runs on GPU_HOST as [user])
 
 ```
 preflight (service 200, inputs present)
@@ -214,16 +214,16 @@ Device: `amdgpu://GPU-df296ae94fa9916a` (the idle R9700). Results land in
 ## Files
 
 Canonical doc: this file (`kernel-autotune/BENCHMARK-METHOD.md`). Instrument scripts in the
-untracked scratch dir `work/c2/` (and mirrored at `[user-home]/c2/` on [gpu-host]):
+untracked scratch dir `work/c2/` (and mirrored at `[user-home]/c2/` on GPU_HOST):
 
-- `fixtures.py` — fixture + oracle generator ([gpu-host])
+- `fixtures.py` — fixture + oracle generator (GPU_HOST)
 - `gen_checks.py` — emits `checks.loom` (17 check.case + 17 check.benchmark, one pair per shape)
 - `build_module.py` — self-contained module builder (verbatim extraction + sha)
 - `run_c2.sh` — driver (drain/stop → measure → restore/verify)
 - `run_repro.sh` — 5× reproducibility sweep (TODO 2.4)
 - `make_table.py` — results table + KV byte accounting
 
-Raw results: `[user-home]/c2/results/<timestamp>/` on [gpu-host] (per-shape `bm_*.json`,
+Raw results: `[user-home]/c2/results/<timestamp>/` on GPU_HOST (per-shape `bm_*.json`,
 per-case `test_*.log`, `build.log`, `table.md`).
 
 ## Profiling: device-level dispatch timing (added 2026-11-23)

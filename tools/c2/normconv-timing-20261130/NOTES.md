@@ -1,7 +1,7 @@
 # normconv-timing-20261130 — per-launch timing card, one command
 
 Window: the norm/conv kernel family at the operating shape (t=4), timed
-per-launch on the card ([gpu-host] 192.0.2.15, R9700) with the 0.3.0
+per-launch on the card (GPU_HOST 192.0.2.15, R9700) with the 0.3.0
 `loom-benchmark` standalone-case pipeline, profile-replay
 (`--measure=dispatch_complete --batch-size=1 --input-ring-count=1
 --profile-final-batch=true`), median of N replays, one process per case.

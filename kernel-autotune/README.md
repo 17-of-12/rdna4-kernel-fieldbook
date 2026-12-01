@@ -8,7 +8,7 @@ level up (`../work`, `../RESULTS.md`) and is **frozen**: nothing here edits it.
 
 ## Read in this order
 
-1. `TOOLCHAIN.md` — what is actually installed on [gpu-host], and which parts of the external
+1. `TOOLCHAIN.md` — what is actually installed on GPU_HOST, and which parts of the external
    autotuning handoff are therefore not executable.
 2. `PARAMETER-SPACE.md` — the real, legal knobs. Short version: the kernels expose **no** tiling or
    pipeline configuration, so the only legal search at the kernel level is hand-authored source

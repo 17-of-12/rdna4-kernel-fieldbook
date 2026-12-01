@@ -57,7 +57,7 @@ Usage
     probe_prefix_reuse_60k.py --base http://127.0.0.1:8402 --out <path>
     probe_prefix_reuse_60k.py --analyze <run.json>
     probe_prefix_reuse_60k.py --selftest
-Run on [gpu-host] against the live service. Takes the GPU lock for the duration
+Run on GPU_HOST against the live service. Takes the GPU lock for the duration
 (single attempt; exits LOCK_HELD if another window holds it, so a scratch
 package can never be the thing measured).
 """

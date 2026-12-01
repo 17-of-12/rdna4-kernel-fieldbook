@@ -14,7 +14,7 @@ completion from the finally block - all or nothing. A kill of this process
 mid-window therefore leaves production exactly as it found it (proven by
 the dry-run kill before the real run).
 
-usage (on [gpu-host]):  run_equiv.py <staging_dir> <outdir>
+usage (on GPU_HOST):  run_equiv.py <staging_dir> <outdir>
 
 staging_dir must contain:
   eqmodule_base.loom  eqmodule_cand.loom  modules.json

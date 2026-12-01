@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# setup_combl1.sh — combl1-deploy-20261127 window setup, ON [gpu-host].
+# setup_combl1.sh — combl1-deploy-20261127 window setup, ON GPU_HOST.
 # Verifies every pinned runtime input, then builds the COMB scratch package
 # + deploy docs for the pre-deploy soak (serve-variant drop-in) and copies
 # the combwin fixtures (A read-only, B hardlinked into the window so the

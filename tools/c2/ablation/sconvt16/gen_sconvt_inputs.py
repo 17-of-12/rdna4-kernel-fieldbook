@@ -176,7 +176,7 @@ def buf(role, fname, size=None, init=None, file_out=None):
 
 
 def npy_write(path, fmt, shape, data):
-    """Pure-python .npy v1.0 writer (no numpy needed; [gpu-host] has none)."""
+    """Pure-python .npy v1.0 writer (no numpy needed; GPU_HOST has none)."""
     pre = b"\x93NUMPY\x01\x00"
     hdr = ("{'descr': '%s', 'fortran_order': False, 'shape': %r, }"
            % (fmt, shape))

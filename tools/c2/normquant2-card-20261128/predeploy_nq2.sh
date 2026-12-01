@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # predeploy_nq2.sh - same-session A control + normquant2 (nq8) pre-deploy
-# soak ([gpu-host]). RUN ON [gpu-host], ONLY after analyze_nq2.py computed verdict
+# soak (GPU_HOST). RUN ON GPU_HOST, ONLY after analyze_nq2.py computed verdict
 # WIN (equivalence PASS + accept rule met, no tripwire) and the window
 # results + verdict are under $ROOT.
 #

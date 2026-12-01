@@ -2,7 +2,7 @@ SAMPLING = {"temperature": 1.0, "top_p": 1.0, "top_k": 20, "min_p": 0.0, "seed":
 #!/usr/bin/env python3
 """sweep.py — config sweep runner for loom-serve-gfx12, with the invariants a measurement needs.
 
-Runs ON [gpu-host] (it restarts the systemd unit). For each arm it:
+Runs ON GPU_HOST (it restarts the systemd unit). For each arm it:
 
   1. writes a deployment document for that arm and installs it via a systemd drop-in,
   2. restarts, waits for ready, warms up (requests whose results are discarded),

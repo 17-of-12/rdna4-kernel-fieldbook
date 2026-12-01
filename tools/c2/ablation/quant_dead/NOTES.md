@@ -77,7 +77,7 @@ group of one row (`xq` = per-group 32 q8 codes + `(d, sum)` f32 meta,
 
 Bridge: lean-kernel `scripts/rocjitsu-qual/loom-bridge/run_quant_dead.sh`
 (driver) + `gen_q8_inputs.py` (inputs) on `loom-compile → HSACO →`
-Rocjitsu-[ci-host]. Four programs, per shape: base 64-lane, dead 64-lane (same
+Rocjitsu-CI_HOST. Four programs, per shape: base 64-lane, dead 64-lane (same
 grid as base), new 32-lane, and (shape s1 only) quantdead 32-lane. Inputs
 are deterministic splitmix64 f32 in `[-2, 2)`, byte-identical across all
 workdirs (gate-checked), with four crafted groups in row 0: all-zero

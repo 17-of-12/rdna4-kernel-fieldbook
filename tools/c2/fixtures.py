@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """C2 fixtures: inputs and f16 references for the Flash2 per-kernel instrument.
 
-Run on [gpu-host] (numpy, CPU-only):  python3 fixtures.py [user-home]/c2/fixtures
+Run on GPU_HOST (numpy, CPU-only):  python3 fixtures.py [user-home]/c2/fixtures
 
 Shapes (all row 0, layer 0, global attention, identity page map, pool == depth):
   decode  : 16 tokens at the tail of depth D          (the production 16-token decode tile)

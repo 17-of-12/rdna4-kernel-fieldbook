@@ -17,7 +17,7 @@ set -euo pipefail
 ABL=[project-home]/projects/inkling/tools/c2/ablation
 BRIDGE=[project-home]/projects/lean-kernel/scripts/rocjitsu-qual/loom-bridge
 LOOM=[user-home]/loom-0.3.0/.venv/bin/loom-compile
-QUAL=${QUAL:-[user-home]/rocjitsu-[ci-host]}
+QUAL=${QUAL:-[user-home]/rocjitsu-CI_HOST}
 GUEST=$QUAL/guest
 DEPLOYED=${DEPLOYED:-[user-home]/t1/deployed/fullc2304/llm.fullc2304.loom}
 WORK=${WORK:-[user-home]/t1/combl1/bridge}

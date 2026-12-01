@@ -28,7 +28,7 @@ card decision: chain SPAN in device ticks (10 ns/tick), 5 profiled replays
 - **FB** `FB_cardmod.loom` — deployed + the c2304 fix + Fusion B fused kernel.
 
 Built by `make_cardmods.py` (text-exact, fail-closed, pinned to the deployed
-sha). Every kernel was compiled standalone on the host ([ci-host], loom-compile)
+sha). Every kernel was compiled standalone on the host (CI_HOST, loom-compile)
 before any card work — that is the proof the chan_off fix is correct.
 
 ## Fixtures (gen_fuse_fixtures.py, bridge-verified)
@@ -58,7 +58,7 @@ bridge init (0x5A) never reaches the outputs (dead tokens write zeros
 without reading them — proven by the base==fused bridge byte-identity, since
 the fused chains never touch those buffers).
 
-## Runs (run_fuse.sh on [gpu-host])
+## Runs (run_fuse.sh on GPU_HOST)
 
 | run | program | cases | replays | mode |
 |---|---|---|---|---|
@@ -116,7 +116,7 @@ run_fuse.sh restore     # final service check + completion
 run_fuse.sh all         # the whole sequence
 ```
 
-## Results (2026-11-26, [gpu-host], quiet card, service drained per run)
+## Results (2026-11-26, GPU_HOST, quiet card, service drained per run)
 
 Oracles (byte-exact, strict expectations, replays=1): **a0 PASS, b0 PASS,
 c0 PASS** — all 10 case oracles matched the emulator-bridge references on the

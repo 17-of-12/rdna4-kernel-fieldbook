@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# backfill_fixture_stamps.sh — stamp the EXISTING [gpu-host] fixture dirs that predate
+# backfill_fixture_stamps.sh — stamp the EXISTING GPU_HOST fixture dirs that predate
 # the PROGRAM.sha256 gate (added 2026-11-27, see BENCHMARK-METHOD.md §1).
 #
-# Run ON [gpu-host] (austen...@192.0.2.15), next card window, after scp'ing
+# Run ON GPU_HOST (austen...@192.0.2.15), next card window, after scp'ing
 # fixture_program.py next to this script. It is a one-shot manifest: every
 # dir gets its stamp from the program it was generated for where that pairing
 # is evidenced by the project docs, or UNKNOWN where it is not — never an
@@ -66,6 +66,6 @@ stamp_unknown [user-home]/c2/fixtures-smoke           "smoke fixtures; program p
 stamp_unknown [user-home]/c2/sconvt16/fixtures        "sc16/cmb bridge workdir; the HSACO source program was not recorded"
 stamp_unknown [user-home]/c2/breakdown256/fixtures    "breakdown256 variant fixtures; program pairing unrecorded"
 stamp_unknown [user-home]/c2/swaz128                  "swaz128 variant fixtures; program pairing unrecorded"
-stamp_unknown [user-home]/c25/fixtures                "sconvt16 c25 fixtures; cardmod program not on [gpu-host], pairing unrecorded"
+stamp_unknown [user-home]/c25/fixtures                "sconvt16 c25 fixtures; cardmod program not on GPU_HOST, pairing unrecorded"
 
 echo "backfill done: run 'python3 $PY --read <dir>' per dir to verify"

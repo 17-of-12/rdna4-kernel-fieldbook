@@ -65,7 +65,7 @@ backup file above (hash-verified procedure in `deploy_swas32.sh`).
 ## Trap 29 (kill backstop)
 
 Proven by SIGKILL of the equivalence driver mid-window (service stopped,
-STOPPED.flag set): window-[gpu-host].sh ERR/backstop started the service,
+STOPPED.flag set): window-GPU_HOST.sh ERR/backstop started the service,
 undrained, and verified a real completion — PASS (re-proven after the
 driver fix). `results/dry-kill-verdict.json`.
 

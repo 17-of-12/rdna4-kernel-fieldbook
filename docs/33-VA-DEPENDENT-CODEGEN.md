@@ -70,7 +70,7 @@ regardless: diff the case's declared arena base against the mapped base and the 
 ## Provenance
 
 Analysed by a read-only investigator from artifacts: `tools/c2/results-fulladv-t4-20261127/CODEID.md`, the raw
-disassembly diff, the kernel IR in `fulladv.module.loom`, [gpu-host] dmesg fault records, and the deployment's allocation
+disassembly diff, the kernel IR in `fulladv.module.loom`, GPU_HOST dmesg fault records, and the deployment's allocation
 sizes. No card run, no service interaction, no rebuild.
 
 Residual unknowns: the 4-byte `v_lshl_or_b32` encodings were not decodable by LLVM 21 and their operand semantics are

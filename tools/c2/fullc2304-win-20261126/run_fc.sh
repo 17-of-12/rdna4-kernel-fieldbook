@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run_fc.sh — fullc2304-win-20261126 card window driver ([gpu-host]).
+# run_fc.sh — fullc2304-win-20261126 card window driver (GPU_HOST).
 #
 # Oracle-gated byte-exact run of the fullc2304 COMPOSITE (deployed
 # 472c4e01... + FULL c1024 tail 5->2 + c2304 tail 3->2; RESULTS §39/§40,

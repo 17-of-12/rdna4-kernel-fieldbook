@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Phase 0 KL harness: Inkling-2-Mini f16 vs fp8 KV, teacher-forced logits.
 
-Reference arms (production chat services, [gpu-host]):
+Reference arms (production chat services, GPU_HOST):
   f16: http://192.0.2.15:8400/v1/chat/completions
   fp8: http://192.0.2.15:8402/v1/chat/completions
-Capture arms (sequence services with llm.capture_logits, [ci-host]):
+Capture arms (sequence services with llm.capture_logits, CI_HOST):
   f16: http://192.0.2.148:8501/v1/sequences
   fp8: http://192.0.2.148:8502/v1/sequences
 

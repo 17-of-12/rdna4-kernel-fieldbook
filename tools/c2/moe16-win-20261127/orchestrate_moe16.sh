@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# orchestrate_moe16.sh — the MoE M=16 row-tile A/B card window, on [gpu-host].
+# orchestrate_moe16.sh — the MoE M=16 row-tile A/B card window, on GPU_HOST.
 #
 # Interleaved pairs (trap 13: ratios only within the same window):
 #   pairs 1-3  t=64   (live 4/expert)   GATE
@@ -18,7 +18,7 @@
 #      first card compile is arm B's), then HOLDS for the operator to
 #      KILL the process — proving the trap-29 abort/restore path before
 #      any real measurement exists (DRY_HOLD seconds)
-#   2. per-slot A-vs-B dump agreement + A-arm y_final vs [ci-host] reference
+#   2. per-slot A-vs-B dump agreement + A-arm y_final vs CI_HOST reference
 #      (compare_moe16_dumps.py, per pair, gate)
 #   3. perf: the frozen analyzer's verdict
 #   4. soak ONLY if WIN: the winning arm serves real completions for
@@ -232,7 +232,7 @@ MSHA_NOW=$(sha [user-home]/c2/scratch/measure_span.py)
 [ "$MSHA_NOW" = "$MSHA_MEAS" ] || die "measure_span.py sha mismatch (patched harness drifted)"
 [ "$(sha "$WIN/fixtures/MANIFEST.json")" = "$MSHA_MANIFEST" ] || die "fixtures/MANIFEST.json sha mismatch"
 # fixtures are the equivalence gate's ground truth (1.3 GB transferred):
-# every file must match the [ci-host]-side MANIFEST.json byte-for-byte
+# every file must match the CI_HOST-side MANIFEST.json byte-for-byte
 # (manifest keys are relative to the window dir: fixtures/<f>, refs/<f>)
 python3 - "$WIN" <<'EOF' || die "fixture/refs manifest mismatch (corrupt transfer)"
 import hashlib, json, os, sys

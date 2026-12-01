@@ -1,7 +1,7 @@
 # KL capture: engine behaviour we had to discover the hard way (2026-11-23)
 
 Written after porting the `cap-*` capture patch off Inkling onto a second model (Qwen3.6-35B-A3B,
-same Loom 0.3.0 `e2c41a72` binary, [gpu-host]). The port itself worked, but three things about the
+same Loom 0.3.0 `e2c41a72` binary, GPU_HOST). The port itself worked, but three things about the
 capture path are not obvious from the plan and cost the afternoon. Recording them so the next
 person (or the next agent) does not rediscover them.
 

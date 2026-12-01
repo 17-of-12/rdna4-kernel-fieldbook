@@ -9,7 +9,7 @@
     "path": "tmp/reproduce/guarded.loom",
     "sha256": "3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2"
   },
-  "emulator": "rocjitsu-[ci-host] (no card access)",
+  "emulator": "rocjitsu-CI_HOST (no card access)",
   "gates": {
     "sconv_arena_byte_identical": "PASS",
     "combine_inputs_identical": "PASS",

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # kl-control-20261129 — in-window negative control of the L2 KL instrument.
-# RUN ON [gpu-host], after setup_klcontrol.sh has staged this window to $ROOT and
+# RUN ON GPU_HOST, after setup_klcontrol.sh has staged this window to $ROOT and
 # verified every pin (including the pre-registered rules.json sha).
 #
 # Arms (capture-patched; instrument identity asserted at build time by

@@ -39,7 +39,7 @@ Source facts this predicts (verified at /tmp/hrx):
 Usage
     probe_prefill_fairness.py --base http://127.0.0.1:8402 [--run|--analyze F]
                               [--selftest]
-Run on [gpu-host]. Takes /var/lock/loom-bench.lock unless --no-lock.
+Run on GPU_HOST. Takes /var/lock/loom-bench.lock unless --no-lock.
 """
 import argparse
 import fcntl

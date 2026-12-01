@@ -579,7 +579,7 @@ manifest = {
     "base": dict(file="<outdir>/fullc2304/llm.fullc2304.loom",
                  sha256=chain[4]["sha256"], bytes=chain[4]["bytes"],
                  note="fullc2304 regenerated 2026-11-30 (the predecessor "
-                      "9bcdfe18\u2026 was the [gpu-host]-verified deployed program, "
+                      "9bcdfe18\u2026 was the GPU_HOST-verified deployed program, "
                       "[deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom"),
     "steps": [
         dict(n=1,
@@ -1073,7 +1073,7 @@ manifest = {
                          "(711-736), and the 96 dead blocks + 19 dead defs."),
     },
     "post_composition_reverify": {
-        "command": ("QUAL=[user-home]/rocjitsu-[ci-host] "
+        "command": ("QUAL=[user-home]/rocjitsu-CI_HOST "
                     "bash tools/c2/ablation/bundle/reverify.sh "
                     "[<outdir>/bundle/llm.bundle.loom]"),
         "gates": ("1) sconv pair: base 5-launch chain vs fused 2-launch chain, "

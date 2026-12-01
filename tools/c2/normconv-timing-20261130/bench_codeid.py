@@ -14,7 +14,7 @@ Verdicts per kernel:
                            (buffer bases folded to immediates; the timing is
                            instrument-unit, NOT service-time - label it)
   service-side-gap       - service scan attributed no object to this kernel
-usage (on [gpu-host], after run_normconv):
+usage (on GPU_HOST, after run_normconv):
   bench_codeid.py <outdir/results> <outdir>
 Writes: <outdir>/codeid_instrument.json, <outdir>/CODEID.md
 """

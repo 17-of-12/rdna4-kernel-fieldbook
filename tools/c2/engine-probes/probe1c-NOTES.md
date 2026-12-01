@@ -1,6 +1,6 @@
 # Probe 1c — prefix capacity 2 vs 8 (the config-only experiment)
 
-Window: 2026-11-28 22:17:55 – 22:44:04 UTC ([gpu-host]; clock recorded at each
+Window: 2026-11-28 22:17:55 – 22:44:04 UTC (GPU_HOST; clock recorded at each
 driver start: host `Sat Nov 28 10:17:55 PM UTC 2026`, service start
 timestamps 07:47:11 EST pre-window → 17:33:33 EST after the final restore).
 GPU 1 only. Program `113c95b7…` throughout (verified at window start,
@@ -172,7 +172,7 @@ one-field deploy-doc change delivers 99.98% recovery today.
   byte-identical to pre-window (verified above); the window's only lasting
   side effect is that the service was restarted (prefix cache cold) and
   now holds the two entries from the cap2 run.
-- No 84k-depth run (trap 26), no [gpu-host] builds, no `[deploy-root]` writes
+- No 84k-depth run (trap 26), no GPU_HOST builds, no `[deploy-root]` writes
   (the scratch "package" was a read-copy of the deployed program for
   `serve-variant`'s sha check; the arm ran the production program file).
 - The exact per-entry decomposition of the idle counter (entries vs

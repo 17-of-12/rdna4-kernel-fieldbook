@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # preflight_pairwin3.sh — verify every pinned value BEFORE pair window 3.
-# Runs AS [user] ON [gpu-host]. No service changes. Any mismatch REFUSES with a
+# Runs AS [user] ON GPU_HOST. No service changes. Any mismatch REFUSES with a
 # named error (fail closed): the window must not start on the wrong program,
 # the wrong drop-in, or an unpinned harness.
 #
@@ -68,8 +68,8 @@ check "B deploy doc model.path" "$B/pkgs/B/model.json" "$(python3 -c 'import jso
 check "arm B program (transferred)" "$B_SHA" "$(sha "$B/arms/llm.B.loom")"
 
 # --- pinned harnesses --------------------------------------------------------
-check "c4_ladder.py sha ([gpu-host])" "$C4_SHA" "$(sha "$C2/c4_ladder.py")"
-check "serve-variant.sh sha ([gpu-host])" "$SV_SHA" "$(sha "$C2/serve-variant.sh")"
+check "c4_ladder.py sha (GPU_HOST)" "$C4_SHA" "$(sha "$C2/c4_ladder.py")"
+check "serve-variant.sh sha (GPU_HOST)" "$SV_SHA" "$(sha "$C2/serve-variant.sh")"
 check "analyzer sha (frozen pre-window)" "$ANA_SHA" "$(sha "$B/analyze_pairs3.py")"
 check "driver sha" "$DRV_SHA" "$(sha "$B/run_pairwin3.sh")"
 check "setup script sha" "$SETUP_SHA" "$(sha "$B/setup_arm_b.sh")"

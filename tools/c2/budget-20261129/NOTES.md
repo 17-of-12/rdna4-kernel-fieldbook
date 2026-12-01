@@ -1,4 +1,4 @@
-# Four-session budget window — 2026-11-29 ([gpu-host] GPU1, program `113c95b7…`)
+# Four-session budget window — 2026-11-29 (GPU_HOST GPU1, program `113c95b7…`)
 
 ## Question
 
@@ -117,7 +117,7 @@ and on `SIGTERM` restores the pre-change drop-in, `daemon-reload`s, restarts and
 `dry: RESTORE PROVEN drop-in sha=0413431122a48970c9809a69d34dd3631a3720b66f80edc9796ff9783baecc7a`,
 `smoke(dry) http=200`, service active (`run-20261129T123236Z/verdict = DRY_RESTORE_PROVEN`).
 
-## Records ([gpu-host])
+## Records (GPU_HOST)
 
 - `[user-home]/budget/run-20261129T123532Z/` — first window (29gib + 15 s trim): 3/4 then terminal failure
 - `[user-home]/budget/ab4-20261129T125113Z/` — 28gib no flag 4/4 (124.05) vs 29gib+15 s 4/4 (113.13)

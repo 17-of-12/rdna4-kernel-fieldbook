@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build parse-test modules from the A4 module on [gpu-host].
+"""Build parse-test modules from the A4 module on GPU_HOST.
 
 Test A: 12-result scf.if, no nesting (isolates the result-count question).
 Test B: 12-iter-arg scf.for with the 3-deep if chain (isolates the for).

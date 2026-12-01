@@ -113,7 +113,7 @@ today:** 0 wave instructions on the targets; 96 × one 1×1×1 materializer wave
 dozen scalar instructions, so the cost is dispatch latency, not shader work),
 plus 96 zero-grid packet consumptions on the command processor and the queue
 traffic around them. The CP-packet and queue portions are **not measurable on
-[ci-host]** (the emulator rejects zero grids at the HIP level before any simulated
+CI_HOST** (the emulator rejects zero grids at the HIP level before any simulated
 queue is involved, and the materializer program is runtime-internal).
 
 ## 3. The guard is not expressible in program text — `refuted` (scope: Loom IR @ hrx_loom 0.2.0)
@@ -163,8 +163,8 @@ infrastructure: out of scope for this tree. Filed as a finding, not a fix.
   instruction counts only, not cycles (`wall_seconds` is host simulation time).
 - The command-processor cost of a zero-grid dispatch packet, and the
   materializer-wave cost in a live 96-launch schedule, are unmeasurable on
-  [ci-host] (HIP-level rejection; runtime-internal program).
-- Whether production telemetry ([gpu-host]) counts these zero-grid dispatches as
+  CI_HOST (HIP-level rejection; runtime-internal program).
+- Whether production telemetry (GPU_HOST) counts these zero-grid dispatches as
   "dispatches" in the recon figure was not checked (read-only host; counting
   would require touching the service — out of bounds).
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""compare_moe16_dumps.py — per-pair card dump equivalence (runs on [gpu-host]).
+"""compare_moe16_dumps.py — per-pair card dump equivalence (runs on GPU_HOST).
 
 Window: MoE M=16 row tile A/B on the card (tools/c2/moe16-win-20261127/).
-Card-side twin of the [ci-host] emulator's compare.py (same semantics, same
+Card-side twin of the CI_HOST emulator's compare.py (same semantics, same
 guarantees), adapted to:
   - npy dumps instead of .bin (driver copies the final replay's staged
     output buffers into {case}/dumps/);
@@ -11,7 +11,7 @@ guarantees), adapted to:
     act16 0.0 f16, ys_sorted 0.0 f32, rowmap 0 i32 — a row is
     "written" iff any element differs from its fill);
 
-Card-side deviations from the [ci-host] semantics (measured, pair 1):
+Card-side deviations from the CI_HOST semantics (measured, pair 1):
   - rowmap: the kernel's -1 fill of dead rows covers the live tiles' dead
     rows fully, but only PARTIALLY the reserve tiles (A: 39 of 512 rows,
     B: 0 of 512).  The emulator's 0x7E sentinel masked the partial fill
@@ -29,13 +29,13 @@ Card-side deviations from the [ci-host] semantics (measured, pair 1):
   - s_rows: for this fixture the computed live scale is exactly (1.0, 1.0)
     == the fill, so the whole buffer reads as unwritten; the write-set
     check is vacuous and reduced to a subset check.  Live content is gated
-    by check 3 (cross-arm) + check 2 (y_final vs the [ci-host] reference, which
+    by check 3 (cross-arm) + check 2 (y_final vs the CI_HOST reference, which
     used the same (1.0, 1.0) scales).
   - cross-arm dead-row values: INFORMATIONAL on the card.  Dead rows read
     uninitialized (LDS/staging) memory, which is nondeterministic per
     launch on the card but sentinel-deterministic in the emulator.  The
     guarantee they protected (no dead-row leak into live rows) is instead
-    proven directly: y_final A vs B and A vs the [ci-host] reference are
+    proven directly: y_final A vs B and A vs the CI_HOST reference are
     bit-exact.
   - WITHIN-TILE ROW ASSIGNMENT is not part of the contract (measured,
     pair 1/2): the bucket kernel's id->in-tile-row order differs between
@@ -44,7 +44,7 @@ Card-side deviations from the [ci-host] semantics (measured, pair 1):
     for all 128 tiles vs pair 1, while every downstream buffer stayed
     bit-exact).  Consumers index exclusively through pos, so only the
     per-tile ID SET is the invariant.  Consequence for the gate: the
-    downstream modules (gu/rs/dn/cmb) run with the [ci-host]-computed bucket
+    downstream modules (gu/rs/dn/cmb) run with the CI_HOST-computed bucket
     outputs as fixture INPUTS (fixtures/t{t}_{arm}_pos/rowmap/...), so
     the per-id cross-arm data comparison must index the dumps with the
     FIXTURE pos — indexing with the live bucket dump's pos compares
@@ -58,9 +58,9 @@ Card-side deviations from the [ci-host] semantics (measured, pair 1):
     emulator sentinel — reads as id 0 there).
   - the expected tile/write structure is derived from the ids fixture
     (per-expert live counts, no balanced-fixture assumption);
-  - the arm-A y_final vs [ci-host] reference is a GATE (task gate order:
+  - the arm-A y_final vs CI_HOST reference is a GATE (task gate order:
     per-slot A-vs-B agreement, then A-arm y_final bit-exact vs the
-    [ci-host] emulator reference); arm B's y_final vs the [ci-host] variant
+    CI_HOST emulator reference); arm B's y_final vs the CI_HOST variant
     reference is informational.
 
 Guarantees checked per pair (A run + B run, same t):
@@ -68,8 +68,8 @@ Guarantees checked per pair (A run + B run, same t):
      per-tile counts, reserve (-1,0)); rowmap/pos bijection
      (rowmap[pos[a]] == a); cross-arm: the live-tile (expert,count)
      sequence is identical.
-  2. y_final: A vs B bit-exact; A vs [ci-host] reference bit-exact (GATE);
-     B vs [ci-host] variant reference (informational).
+  2. y_final: A vs B bit-exact; A vs CI_HOST reference bit-exact (GATE);
+     B vs CI_HOST variant reference (informational).
   3. live rows cross-arm bit-exact, per id: act_sorted, s_rows, act16,
      ys_sorted.
   4. dead rows per arm per tile: act_sorted/ys_sorted write the first
@@ -224,13 +224,13 @@ def main():
             fail("y_final A vs B differ")
         ra = np.load(f"{win}/refs/y_final_t{t}_A.npy")
         ref_ok = bool((ya == ra).all()) and ya.shape == ra.shape
-        print(f"[2] y_final A vs [ci-host] reference (GATE): "
+        print(f"[2] y_final A vs CI_HOST reference (GATE): "
               f"{'bit-exact' if ref_ok else 'DIFFER'}")
         if not ref_ok:
-            fail("y_final A vs [ci-host] reference differ")
+            fail("y_final A vs CI_HOST reference differ")
         rb = np.load(f"{win}/refs/y_final_t{t}_B.npy")
         ref_b = bool((yb == rb).all()) and yb.shape == rb.shape
-        print(f"[2] y_final B vs [ci-host] reference (informational): "
+        print(f"[2] y_final B vs CI_HOST reference (informational): "
               f"{'bit-exact' if ref_b else 'DIFFER'}")
     out["checks"]["y_final"] = {"fails": list(fails)}
 

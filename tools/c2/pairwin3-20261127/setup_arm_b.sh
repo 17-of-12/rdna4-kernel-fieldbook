@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# setup_arm_b.sh — build arm B's scratch package + deploy doc ON [gpu-host].
-# Run as [user] on [gpu-host], after the bundle program has been transferred to
+# setup_arm_b.sh — build arm B's scratch package + deploy doc ON GPU_HOST.
+# Run as [user] on GPU_HOST, after the bundle program has been transferred to
 # $B/arms/llm.B.loom and BEFORE preflight_pairwin3.sh. No service changes.
 #
 # The scratch package is a cp -al hardlink copy of the production package
@@ -28,7 +28,7 @@ say() { echo "[setup-arm-b] $*"; }
 die() { echo "[setup-arm-b] REFUSING: $*" >&2; exit 1; }
 
 [ "$(sha "$B/arms/llm.B.loom")" = "$B_SHA" ] \
-  || die "arm B program on [gpu-host] is $(sha "$B/arms/llm.B.loom"), expected $B_SHA"
+  || die "arm B program on GPU_HOST is $(sha "$B/arms/llm.B.loom"), expected $B_SHA"
 [ "$(stat -c %s "$B/arms/llm.B.loom")" = "$B_SIZE" ] \
   || die "arm B program size mismatch"
 say "ok: arm B program $B_SHA ($B_SIZE B)"

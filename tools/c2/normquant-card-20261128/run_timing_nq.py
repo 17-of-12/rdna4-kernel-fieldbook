@@ -19,7 +19,7 @@ ratio         = p50(B) / ctl
 control_bracket = abs(p50(A2)/p50(A1) - 1)
 tripwire (recorded, analyzer decides): B span saving > 170.9 us
 
-usage (on [gpu-host]):  run_timing_nq.py <staging_root> <outdir>
+usage (on GPU_HOST):  run_timing_nq.py <staging_root> <outdir>
 staging_root must contain: timing_base.loom timing_cand.loom timing_pins.json
   weights/packed.npy weights/f32/*.npy cap_base/x_{k}.npy fixtures/
 """

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C2.5 fixture generator (runs on [gpu-host] at [user-home]/c25).
+"""C2.5 fixture generator (runs on GPU_HOST at [user-home]/c25).
 
 Fixtures + f64 references for the t=16 decode-path kernels of llm.new.loom:
   A. g_ink_attn_split_span      full-attention span  (grid 1x8x64, 96 lanes)

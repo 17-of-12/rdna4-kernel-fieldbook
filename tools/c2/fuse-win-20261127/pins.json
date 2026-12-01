@@ -3,7 +3,7 @@
   "base": {
     "file": "tmp/reproduce/moe_pad/llm.moe_pad.loom",
     "sha256": "472c4e015ad0d6ef6677bd453c2e41d5b64373f5d0f235dfa116811088f960ae",
-    "live_on_casper": "472c4e015ad0d6ef6677bd453c2e41d5b64373f5d0f235dfa116811088f960ae"
+    "live_on_GPU_HOST": "472c4e015ad0d6ef6677bd453c2e41d5b64373f5d0f235dfa116811088f960ae"
   },
   "programs": {
     "A_cardmod.loom": "2e1bd960223e2650c64d4279fc6f0e4d3c26888819def3ab2488785df8e8baf3",

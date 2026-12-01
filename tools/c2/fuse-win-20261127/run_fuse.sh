@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run_fuse.sh — fuse-win-20261127 card window driver ([gpu-host]).
+# run_fuse.sh — fuse-win-20261127 card window driver (GPU_HOST).
 #
 # Measures the two remaining conv-chain fusions of the deployed 472c4e01...
 # program (bundle + moe_pad), per-launch-chain span, §31 methodology:

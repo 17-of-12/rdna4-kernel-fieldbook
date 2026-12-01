@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PHASE 2 driver for the reviewer's accumulator experiments (runs on [gpu-host]).
+# PHASE 2 driver for the reviewer's accumulator experiments (runs on GPU_HOST).
 #
 # A4: independent four-accumulator far path (step-1 loop, 4 parallel
 #   online-softmax triples routed by j mod 4, pairwise merge at end).

@@ -5,7 +5,7 @@ Production-side gate for `prefix_cache_capacity: 8` in the LIVE deploy doc
 [deploy-root]/deploy-fp8-4x192k-big.json. The pre-registered rule is in
 README.md, K2; this file computes it, no hand-judging (trap 20).
 
-Runs on [gpu-host] against the production service (127.0.0.1:8402,
+Runs on GPU_HOST against the production service (127.0.0.1:8402,
 X-Loom-Model: inkling-fp8-4x192k). Request conventions are ported verbatim
 from engine-probes/probe_prefix_reuse_cap.py (probe 1c — the same mechanism
 proven on the scratch window), scaled to the operating depth the production

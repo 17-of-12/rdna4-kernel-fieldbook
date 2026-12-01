@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# window-[gpu-host].sh - swas32 card window: equivalence + timing phases ([gpu-host]).
+# window-GPU_HOST.sh - swas32 card window: equivalence + timing phases (GPU_HOST).
 #
 # Phase E: run_equiv.py   - both arms run their OWN split->combine_l1->
 #                           combine_l1_merge chain on the production card,
@@ -19,7 +19,7 @@
 # equivalence phase is killed mid-window and the backstop must restore
 # production (verified by hash + completion) before anything else runs.
 #
-# usage (on [gpu-host]):  window-[gpu-host].sh [--dry-kill | --phase-eq | --phase-t]
+# usage (on GPU_HOST):  window-GPU_HOST.sh [--dry-kill | --phase-eq | --phase-t]
 set -Eeuo pipefail
 
 ROOT=[user-home]/swas32-win
@@ -30,7 +30,7 @@ RETIM=$ROOT/timing-results
 SVC=loom-serve-gfx12
 PORT=8402
 MODEL=inkling-fp8-4x192k
-LOG=$ROOT/logs/window-[gpu-host].log
+LOG=$ROOT/logs/window-GPU_HOST.log
 DRYKILL=0
 PHASE=all
 [ "${1:-}" = "--dry-kill" ] && DRYKILL=1
@@ -88,12 +88,12 @@ backstop() { # $1 = context - service may be down if a driver was killed
   verify_production "$ctx backstop" || exit 4
   rm -f "$RESEQ/STOPPED.flag" "$RETIM/STOPPED.flag"
 }
-trap 'rc=$?; mark "!! trap: window-[gpu-host] failed (rc=$rc) - backstop"; backstop "trap(rc=$rc)"; exit 3' ERR
+trap 'rc=$?; mark "!! trap: window-GPU_HOST failed (rc=$rc) - backstop"; backstop "trap(rc=$rc)"; exit 3' ERR
 
 # ---------------------------------------------------------------------------
 # pre-gates (read-only)
 # ---------------------------------------------------------------------------
-mark "=== window-[gpu-host] start (dry-kill=$DRYKILL phase=$PHASE) ==="
+mark "=== window-GPU_HOST start (dry-kill=$DRYKILL phase=$PHASE) ==="
 [ "$(systemctl is-active "$SVC" 2>/dev/null)" = "active" ] || { mark "ABORT: service not active"; exit 2; }
 completion_ok || { mark "ABORT: baseline completion failed (nothing changed)"; exit 2; }
 # every staged artifact must hash to the pre-registered manifest
@@ -161,13 +161,13 @@ if [ "$DRYKILL" = "1" ]; then
   python3 - "$ROOT" "$rc" <<'EOF'
 import json, sys
 rec = {"window": "swas32-card", "stage": "dry-kill", "pass": True,
-       "note": "driver SIGKILLed after it stopped the service; window-[gpu-host].sh "
+       "note": "driver SIGKILLed after it stopped the service; window-GPU_HOST.sh "
                "ERR/backstop started the service and verified a real completion",
        "driver_rc_at_kill": int(sys.argv[2])}
 with open(f"{sys.argv[1]}/dry-kill-verdict.json", "w") as fh:
     json.dump(rec, fh, indent=1); fh.write("\n")
 EOF
-  mark "=== window-[gpu-host] dry-kill complete ==="
+  mark "=== window-GPU_HOST dry-kill complete ==="
   exit 0
 fi
 
@@ -197,4 +197,4 @@ mark "Phase T done: $(tail -1 "$ROOT/logs/timing.log")"
 verify_production "post-timing"
 fi
 
-mark "=== window-[gpu-host] complete (phase=$PHASE), production verified ==="
+mark "=== window-GPU_HOST complete (phase=$PHASE), production verified ==="

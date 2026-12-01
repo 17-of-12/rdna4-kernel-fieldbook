@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the fulladv check fixtures (fa_meta.npy, fa_orig.npy) on [gpu-host].
+"""Generate the fulladv check fixtures (fa_meta.npy, fa_orig.npy) on GPU_HOST.
 
 Layout is owned by build_fulladv.py (same constants); this file only writes
 the numpy files the cases read via check.file.read.npy. Run from the staging

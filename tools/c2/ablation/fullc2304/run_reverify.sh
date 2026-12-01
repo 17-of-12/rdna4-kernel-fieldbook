@@ -23,7 +23,7 @@
 #           (deployed vs composite).
 #
 # Usage:
-#   QUAL=[user-home]/rocjitsu-[ci-host] bash run_reverify.sh [ff|cf|all]
+#   QUAL=[user-home]/rocjitsu-CI_HOST bash run_reverify.sh [ff|cf|all]
 #
 # Exit 0 iff every bridge run succeeded and every byte comparison passed.
 set -u
@@ -31,7 +31,7 @@ set -u
 INK=[project-home]/projects/inkling
 LEAN=[project-home]/projects/lean-kernel
 BR="$INK/tools/c2/ablation/fullc2304"
-QUAL=${QUAL:-[user-home]/rocjitsu-[ci-host]}
+QUAL=${QUAL:-[user-home]/rocjitsu-CI_HOST}
 LOOMC=${LOOMC:-[user-home]/loom-0.3.0/.venv/bin/loom-compile}
 OUT=$BR/run
 HS=$OUT/hsaco

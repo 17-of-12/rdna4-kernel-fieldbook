@@ -1,10 +1,10 @@
-# L1 span timing run — 2026-11-23 ([gpu-host] R9700, gfx1201)
+# L1 span timing run — 2026-11-23 (GPU_HOST R9700, gfx1201)
 
 Deliverable run for `g_ink_attn_split_span` per-dispatch DEVICE timings at
 184,000 context depth, span lengths 1/2/4/8/16 (production decode with
 draft_depth=0 verifies ~1 token per span, so length=1 is the shape that matters).
 
-[gpu-host] run dir: `[user-home]/c2/results/l1final-20261123-084547`
+GPU_HOST run dir: `[user-home]/c2/results/l1final-20261123-084547`
 Fixtures: `[user-home]/c2/scratch/fixtures-l2` (2.09 GB, C25_DEPTHS=8192,184000)
 Driver: `../run_l1_final.sh` (this run's output: `driver.out`)
 
@@ -55,7 +55,7 @@ loom-test on the self-contained module: `c25_span8192`, `c25_span184000`
 3. **l1 check cases read nonexistent `sspan_*_l1_q/r.npy`.** q/r are shared with
    the base span; `gen_checks25.span_case` now reads them from the base tag.
 
-## Reproduce (on [gpu-host])
+## Reproduce (on GPU_HOST)
 
 ```bash
 cd [user-home]/c2/scratch

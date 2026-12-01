@@ -2,8 +2,8 @@
   "window": "moepad2-win-20261126",
   "pre_registered": true,
   "written_before_first_run": "2026-11-26T11:41:02Z (UTC)",
-  "window_dir_venus": "[project-home]/projects/inkling/tools/c2/moepad2-win-20261126",
-  "window_dir_casper": "[user-home]/c2/moepad2-win-20261126",
+  "window_dir_CI_HOST": "[project-home]/projects/inkling/tools/c2/moepad2-win-20261126",
+  "window_dir_GPU_HOST": "[user-home]/c2/moepad2-win-20261126",
   "window_files_sha256": {
     "README.md": "9d471acbbd026ed25f499c41d754f3afd8a6c6e02fe81b9329293c250f73a11d",
     "analyze_moepad2.py": "297e26dcb59001484a32c69e3b33e8fef76fd4a8a1ca15561e658b4957aa4ec8",
@@ -19,12 +19,12 @@
     "B": {"sha": "472c4e015ad0d6ef6677bd453c2e41d5b64373f5d0f235dfa116811088f960ae", "bytes": 5812454}
   },
   "reused_from_section37_window_sha256": {
-    "note": "hardlinked from [user-home]/c2/moepad-win-20261127 on [gpu-host]; byte-identical, re-verified by setup_window2.sh",
+    "note": "hardlinked from [user-home]/c2/moepad-win-20261127 on GPU_HOST; byte-identical, re-verified by setup_window2.sh",
     "moe_checks.loom": "ea5b29f94c4bd55c519afbf6d799fd4d20963cb07e215ed12a536297547210d7",
     "module_A.loom": "5321a562242e59f5c516900284b89503864822fd9842989d7dc981bf91f48708",
     "module_B.loom": "77ade4129244932cc2d0b2c3e9219923465c8764c36b0ce2045f158ee9e3ac1e"
   },
-  "casper_tools_sha256": {
+  "GPU_HOST_tools_sha256": {
     "[user-home]/c2/c4_ladder.py": "af3cfadb762fbf73189a0620728777aa1f8779020b3f7fb872f3b21a2a8b05b5"
   },
   "selftests": {

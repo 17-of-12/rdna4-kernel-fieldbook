@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # setup_window.sh — build both arms' scratch packages + deploy docs + a fresh
-# production drop-in backup ON [gpu-host]. Read-only with respect to [deploy-root]
-# (hardlinks). Run as [user] on [gpu-host], before preflight/run_window.sh.
+# production drop-in backup ON GPU_HOST. Read-only with respect to [deploy-root]
+# (hardlinks). Run as [user] on GPU_HOST, before preflight/run_window.sh.
 set -Eeuo pipefail
 
 W=[user-home]/c2/deployfail-20261127

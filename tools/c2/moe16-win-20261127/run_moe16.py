@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""run_moe16.py — [gpu-host]: one arm of one pair of the M16 A/B window.
+"""run_moe16.py — GPU_HOST: one arm of one pair of the M16 A/B window.
 
 Window: MoE M=16 row tile A/B on the card (tools/c2/moe16-win-20261127/).
 Protocol (moe_pad window, RESULTS 37/38; trap 29 additions):
-  - the arm's program (sha + size verified against the [gpu-host] package) must
+  - the arm's program (sha + size verified against the GPU_HOST package) must
     be what the service is running (deploy verified that before this runs);
     the service must be ACTIVE before this runs;
   - exclusive GPU lock for the whole measurement (acquire_lock);
@@ -39,7 +39,7 @@ WIN = "[user-home]/c2/moe16-win-20261127"
 sys.path.insert(0, "[user-home]/c2/scratch")
 import measure_span as ms  # noqa: E402
 
-# Arm programs: (sha256, bytes) of the exact .loom on [gpu-host].
+# Arm programs: (sha256, bytes) of the exact .loom on GPU_HOST.
 # Arm A IS the current production program (13762314b8c0…); arm B is the
 # moe16 staging fix (cf58e1a1…).
 PROG_SHA = {
@@ -103,7 +103,7 @@ def main():
     psha = sha256(prog)
     size = os.path.getsize(prog)
     if psha != PROG_SHA[arm] or size != PROG_SIZE[arm]:
-        log(f"REFUSING: arm {arm} program on [gpu-host] is {psha} ({size} B), "
+        log(f"REFUSING: arm {arm} program on GPU_HOST is {psha} ({size} B), "
             f"expected {PROG_SHA[arm]} ({PROG_SIZE[arm]} B)", logf)
         sys.exit(1)
     log(f"arm {arm} program sha {psha} ({size} B) verified", logf)

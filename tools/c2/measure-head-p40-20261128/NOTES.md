@@ -1,6 +1,6 @@
 # head GEMM A/B: q8 vs 4-bit (p40) head at the real batching shape
 
-Open 2026-11-27. Card: [gpu-host] (192.0.2.15), R9700 (GPU-df296ae94fa9916a).
+Open 2026-11-27. Card: GPU_HOST (192.0.2.15), R9700 (GPU-df296ae94fa9916a).
 Live program: `13762314b8c0…` (comb_l1, 5,872,118 B), verified.
 
 ## Question
@@ -154,7 +154,7 @@ emulator eq is the wrong gate by design.
 
 ## Run record
 
-Card: [gpu-host] R9700, device amdgpu://GPU-df296ae94fa9916a (gpu_idx 1,
+Card: GPU_HOST R9700, device amdgpu://GPU-df296ae94fa9916a (gpu_idx 1,
 card3), power level forced high. Window 2026-11-27 18:35:14Z → 18:35:48Z
 (34 s total: drain → zero in-flight confirmed → stop → 2 warmups → 12
 cases → open → restore with completion probe, all-or-nothing held;
@@ -210,7 +210,7 @@ not part of any rule.
 
 Artifacts: `results/{table.txt,verdict.txt,results.json,rules.json,
 manifest.sha256,run2.log}`; raw replays under
-`/tmp/headp40/results/raw/` on [gpu-host] (kept for the campaign window).
+`/tmp/headp40/results/raw/` on GPU_HOST (kept for the campaign window).
 
 Driver note (honest record): the first card run (18:32Z) produced the
 same measurements but its verdict block consumed a units bug (GB/s

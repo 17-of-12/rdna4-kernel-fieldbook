@@ -993,7 +993,7 @@ emit("c25_q8b", body)
 
 hdr = ("// C2.5 decode-path t=16 per-kernel instrument (llm.new.loom f16 program).\n"
        "// Self-contained module built by build_module25.py: verbatim kernel extraction +\n"
-       "// helper closure + these checks. Fixtures: fixtures/ (gen: fixtures25.py, [gpu-host]).\n")
+       "// helper closure + these checks. Fixtures: fixtures/ (gen: fixtures25.py, GPU_HOST).\n")
 out = hdr + "\n\n".join(blocks) + "\n\n" + "\n".join(benchmarks) + "\n"
 # Phase-3 split-count sweep (make_splits.py program variants): the pm/pl/po
 # split dimension is 64 in the shipped program; the N-split variants

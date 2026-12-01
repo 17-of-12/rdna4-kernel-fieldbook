@@ -96,7 +96,7 @@ reasoning content (drafting still live on the `draft2` deploy doc).
 ## Reproduce
 
 ```
-scp tools/c2/normconv-timing-20261130/run_normconv.py [gpu-host]:[user-home]/nconv-t4/c2/normconv-timing-20261130/
-ssh [gpu-host] 'cd [user-home]/nconv-t4/c2/normconv-timing-20261130 && \
+scp tools/c2/normconv-timing-20261130/run_normconv.py GPU_HOST:[user-home]/nconv-t4/c2/normconv-timing-20261130/
+ssh GPU_HOST 'cd [user-home]/nconv-t4/c2/normconv-timing-20261130 && \
   timeout 2700 python3 run_normconv.py module.loom plan.json <outdir> 3'
 ```

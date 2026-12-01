@@ -88,8 +88,8 @@ checked the data).
 
 Committed: `tools/c2/results-fulladv-t4-20261127/fixtures/fa_orig.npy`
 (md5 c8afe66c…); broken original kept as `fa_orig.broken-20261127.npy`
-(md5 3f9e8003…, matches all three pre-fix copies: project, [gpu-host]
-spanfault/, [gpu-host] fulladv/).
+(md5 3f9e8003…, matches all three pre-fix copies: project, GPU_HOST
+spanfault/, GPU_HOST fulladv/).
 
 ## The class gate
 
@@ -107,7 +107,7 @@ Proof it refuses:
   (7748 and 12288/12288 out of range each);
 - repaired fixture → exit 0 for both the span geometry (blocks 12288,
   pool 65536, planes 16) and the swa geometry (+layer_bytes 3833856);
-- deployed to [gpu-host], gate passes on the live fixture in situ.
+- deployed to GPU_HOST, gate passes on the live fixture in situ.
 
 General rule (AGENTS.md §5 trap 34, docs/21 ledger): **fixtures that a
 kernel dereferences as index/pointer tables are inputs, not decoration —

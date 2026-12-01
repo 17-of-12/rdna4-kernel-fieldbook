@@ -8,7 +8,7 @@ never by hand (trap 20).
 
 | arm | program | sha256 |
 |---|---|---|
-| A | deployed (live on [gpu-host] `[deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom`) | `9bcdfe186111f89a68fa7e1a3755c7cdf0b08e0f4d1bbab1292a0c729d7672fb`, 5,844,674 B |
+| A | deployed (live on GPU_HOST `[deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom`) | `9bcdfe186111f89a68fa7e1a3755c7cdf0b08e0f4d1bbab1292a0c729d7672fb`, 5,844,674 B |
 | B | T1 level-1 tiled combine (variant) | `13762314b8c0693dc5ee09068a180e6a808c9515a5972096dc2211fccfeaa3e6`, 5,872,118 B |
 
 B is regenerated from A with `tools/c2/ablation/combinel1/make_comb_l1.py`

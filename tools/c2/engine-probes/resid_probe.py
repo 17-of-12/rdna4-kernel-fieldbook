@@ -21,7 +21,7 @@ Every step records the pool retained block
 registration/phase, so the sequence that tips admission can be read from the
 record without re-running.
 
-Usage (on [gpu-host]):
+Usage (on GPU_HOST):
   python3 resid_probe.py --mode seq --out [user-home]/resid/run1
   python3 resid_probe.py --mode retry --out [user-home]/resid/run2 \
       --poll-s 30 --poll-max-s 600

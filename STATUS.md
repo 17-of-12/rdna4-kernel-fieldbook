@@ -7,7 +7,7 @@ bottom). Reproduction steps, exact commands and the trap list live in [REPRODUCE
 
 | item | value |
 |---|---|
-| service | `loom-serve-gfx12.service` on [gpu-host], port `0.0.0.0:8402`, model id **`inkling-fp8-4x192k`** |
+| service | `loom-serve-gfx12.service` on GPU_HOST, port `0.0.0.0:8402`, model id **`inkling-fp8-4x192k`** |
 | device | R9700 `0000:64:00.0` (`amdgpu://GPU-df296ae94fa9916a`); `0000:05:00.0` is the vLLM card, never touch it |
 | package | `[deploy-root]/Inkling-2-Mini-fp8kv` — locally patched: 4 gfx1201 attention twins + e4m3 K/V |
 | deployment | `[deploy-root]/deploy-fp8-4x192k.json` (4 rows x 196,608, prefill_capacity 2048, draft_depth 0, `--memory_bytes=28gib`) |
@@ -35,8 +35,8 @@ simulation) which does not fit 4x192K — it would cost one row.
 
 ## Wired
 
-- pi provider **`[gpu-host]-loom-r9700`** -> `http://192.0.2.15:8402/v1`, model `inkling-fp8-4x192k`.
-  This is the only local Inkling provider. The old `[gpu-host]-loom` (iGPU, :8400, `inkling-2x192k`) was
+- pi provider **`GPU_HOST-loom-r9700`** -> `http://192.0.2.15:8402/v1`, model `inkling-fp8-4x192k`.
+  This is the only local Inkling provider. The old `GPU_HOST-loom` (iGPU, :8400, `inkling-2x192k`) was
   removed 2026-11-22; backups in `~/.pi/agent/models.json.bak-*`. Sessions created before that
   change still hold the retired id and need one `/model` re-selection.
 - `mcp.json` now holds only `mcpServers`; its `settings` moved to `mcp-adapter.json` as the adapter
@@ -78,7 +78,7 @@ hand-maintained Loom fork with a first-class architecture. Full recon in
 [RADIANCE-PIVOT.md](RADIANCE-PIVOT.md). Summary:
 
 - PRs #584/#585/#586 on Codeberg `StillDeadcode/radiance`, all **open, unmerged, zero comments**;
-  `main` contains no inkling code. Heads fetched on [gpu-host] as branches `pr584`/`pr585`/`pr586`.
+  `main` contains no inkling code. Heads fetched on GPU_HOST as branches `pr584`/`pr585`/`pr586`.
 - Radiance Inkling serves **bf16 or int8 KV, not fp8** (`arch/inkling2/inkling2.cpp` accepts only those
   two; `fp8` is GLM-5.3's alone).
 - That is not a downgrade: Radiance measured their i8 cache at **mean KL 0.000436, top-1 99.37%, KL
@@ -129,7 +129,7 @@ repetition after the cache is fixed, the weights are the cause and context is wh
 ## PINNED 2026-11-22 — this is the build to beat
 
 Operator decision: stop optimising until something better exists. Everything below was measured on
-[gpu-host] today, not estimated.
+GPU_HOST today, not estimated.
 
 | property | value | how it was measured |
 |---|---|---|
@@ -233,7 +233,7 @@ These match the historical figures (68.0 tok/s at 1,500 tokens; ~29 ms/step at 1
 errors, not observations: "46.1 tok/s" came from a 26,175-token generation whose average depth climbed to
 ~30K, and "3.0 tok/s at 194K" was wall clock divided by output tokens, which charged 88.7 s of prefill
 against 14 s of decode. Full ledger rows (program sha, deployment sha, mclk, VRAM, resident sessions,
-TTFT, decode rate) append to `results/throughput-ledger.jsonl` on [gpu-host].
+TTFT, decode rate) append to `results/throughput-ledger.jsonl` on GPU_HOST.
 
 ### Throughput after the C=256 deploy (2026-11-24, current program)
 
@@ -256,7 +256,7 @@ The deep rung — the operating point of the 4×192K deployment — gains 3.4 ms
 loss (0.8–3.3%) is the 256-split fixed cost at contexts where the re-partitioning gain has not yet
 dominated; shallow is inside the day-over-day drift band (today's C=64 re-run: +1.3 to +2.2% vs
 yesterday's baseline at every rung). Ledger: `results/ladder-c256-*.jsonl`, `results/ladder-c64-*.jsonl`
-on [gpu-host].
+on GPU_HOST.
 
 ### Reading discipline
 

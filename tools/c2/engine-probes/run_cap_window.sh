@@ -1,5 +1,5 @@
 #!/bin/bash
-# run_cap_window.sh — the capacity-2-vs-8 window driver (probe 1c), [gpu-host].
+# run_cap_window.sh — the capacity-2-vs-8 window driver (probe 1c), GPU_HOST.
 #
 #   deploy cap8 arm (scratch deploy doc, production program + model.json
 #       UNCHANGED) -> verify the arm's effective capacity from telemetry ->

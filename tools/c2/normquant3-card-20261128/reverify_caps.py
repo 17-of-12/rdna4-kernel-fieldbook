@@ -12,7 +12,7 @@ The G1 host-side half of this window's equivalence re-verification
      (0, 1, 11, 12, 43, 44, 80, 144) x (h, xq) are re-diffed cross-arm
      explicitly (0 differing bytes required).
 
-Usage (on [gpu-host]):  reverify_caps.py <staging_root> <manifest.json> <outdir>
+Usage (on GPU_HOST):  reverify_caps.py <staging_root> <manifest.json> <outdir>
 staging_root = [user-home]/nqwin
 """
 import hashlib

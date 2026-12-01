@@ -33,7 +33,7 @@ Clock: the peak sclk sampled DURING the 2-run t4 warmup must clear the
 2095 MHz floor (measure_span gate). The service protocol is fulladv's:
 lock -> drain -> stop -> measure -> restore with completion probe.
 
-usage (on [gpu-host]):  run_headp40.py <module.loom> <outdir> [rounds]
+usage (on GPU_HOST):  run_headp40.py <module.loom> <outdir> [rounds]
 Env: HEADP40_TIMEOUT=s (per-case, default 600).
 """
 import hashlib

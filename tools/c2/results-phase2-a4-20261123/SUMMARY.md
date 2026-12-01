@@ -1,8 +1,8 @@
 # Phase 2: load-scheduling hypothesis (A) + independent softmax accumulators (B) — results
 
-Date: 2026-11-23 · Host: [gpu-host] (192.0.2.15) · GPU: Radeon AI PRO R9700 (gfx1201)
+Date: 2026-11-23 · Host: GPU_HOST (192.0.2.15) · GPU: Radeon AI PRO R9700 (gfx1201)
 Model: inkling-fp8-4x192k (Loom, fp8 e4m3 KV) · Raw results:
-`[user-home]/c2/results/phase2-a4-20261123-204410/` on [gpu-host]
+`[user-home]/c2/results/phase2-a4-20261123-204410/` on GPU_HOST
 Predecessor: `results-p0p1-u4-20261123/SUMMARY.md` (U4 four-key within-page unroll)
 
 ## Task
@@ -193,10 +193,10 @@ Why the accumulators don't help, even though Phase A says the loads overlap:
 ## Provenance
 
 - Driver: `tools/c2/ablation/run_phase2.sh` (committed 5903b95); per-run
-  driver logs in the raw dir on [gpu-host] (`evidence/driver.log` is the top-level
+  driver logs in the raw dir on GPU_HOST (`evidence/driver.log` is the top-level
   one).
 - Programs (sha256): L1 `36df971c…` (production prog_A body), A4 `fb226d09…`,
-  U4A4 `34ced817…`, U4 `0822c935…` (all byte-verified on [gpu-host] before runs).
+  U4A4 `34ced817…`, U4 `0822c935…` (all byte-verified on GPU_HOST before runs).
 - Kernels (extracted, sha256 prefix): A4 l1 `1b946cd0…`, L1 l1 (P0) —
   unchanged from `results-p0p1-u4-20261123`.
 - Session hygiene: before each run `held=0, in_flight=0`, resident tokens

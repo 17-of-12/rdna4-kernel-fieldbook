@@ -13,7 +13,7 @@ without disturbing the working gfx1151 (Radeon 8060S) deployment.
 | Same failure with hrx-loom 0.2.0 **and** 0.3.0 | two venvs, same deployment |
 | gfx1151 runs the same package: 41 tok/s single, 74 tok/s over 2 streams | `loom-serve` on `rdna://0` |
 | `dual_target.py` line 228 is a no-op on files containing `target.decl @device` | source read |
-| Public converter `flash2_rdna4.to_rdna4()` **succeeds only on `_ts2`** | inspection script run on [gpu-host] |
+| Public converter `flash2_rdna4.to_rdna4()` **succeeds only on `_ts2`** | inspection script run on GPU_HOST |
 | `_swa` and `_partial_swa` changed between HF revisions `9b1eedd` and `277f099`; `_ts2` and `_partial` are byte-identical | per-kernel sha256 |
 | Package came from a **modified** kit (`generator.kit.modified: true`, `example: null`), so a stock `port.sh` rebuild will not reproduce it | `llm_config.json` |
 

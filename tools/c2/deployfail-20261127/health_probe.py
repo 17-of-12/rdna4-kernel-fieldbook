@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One health check of the loom-serve card service ([gpu-host], port 8402).
+"""One health check of the loom-serve card service (GPU_HOST, port 8402).
 
 Usage: health_probe.py <out.json>
 Writes a JSON record: /v1/models state, a real completion probe, VRAM used,

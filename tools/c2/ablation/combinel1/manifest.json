@@ -45,7 +45,7 @@
     "file": "<outdir>/fullc2304/llm.fullc2304.loom",
     "sha256": "102d4f7caeff8ff98796ca66784fd906d806d2fb0588edd5fb9281b46eb8dafe",
     "bytes": 5844674,
-    "note": "fullc2304 regenerated 2026-11-30 (the predecessor 9bcdfe18\u2026 was the [gpu-host]-verified deployed program, [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom"
+    "note": "fullc2304 regenerated 2026-11-30 (the predecessor 9bcdfe18\u2026 was the GPU_HOST-verified deployed program, [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom"
   },
   "steps": [
     {

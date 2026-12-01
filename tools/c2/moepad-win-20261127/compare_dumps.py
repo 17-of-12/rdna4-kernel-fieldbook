@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""compare_dumps.py — A-vs-B card dump equivalence (runs on [gpu-host]).
+"""compare_dumps.py — A-vs-B card dump equivalence (runs on GPU_HOST).
 
 Reads the r1 dumps of one pair (A run + B run, same t) and checks the
-expected byte semantics from the [ci-host] evidence:
+expected byte semantics from the CI_HOST evidence:
   bucket: tile_info / rowmap / pos         bit-exact (untouched kernel)
   rs:     s_rows / act16                   bit-exact (fill == base zero-store
                                             values, so even dead rows match)
@@ -13,7 +13,7 @@ expected byte semantics from the [ci-host] evidence:
                                             may differ by design (reported)
   dn:     ys_sorted                        same as gu
 
-Also cross-checks arm A's cmb y_final against the [ci-host] base reference
+Also cross-checks arm A's cmb y_final against the CI_HOST base reference
 (informational: card-vs-emulator agreement for the untouched combine path;
 NOT a gate — the A/B comparison is the gate).
 
@@ -86,12 +86,12 @@ def main():
             continue
         out["checks"][name] = (cmp_full(name, a, b) if mode == "full"
                                else cmp_live(name, a, b, live))
-    # informational: arm A y_final vs [ci-host] base reference (card vs emulator)
+    # informational: arm A y_final vs CI_HOST base reference (card vs emulator)
     ref = f"{win}/fixtures/moe{t}_y_final.npy"
     a_y = f"{adir}/moe{t}_cmb/dumps/{tag}_cmb_y_final.npy"
     if os.path.exists(ref) and os.path.exists(a_y):
         R, A = np.load(ref), np.load(a_y)
-        out["a_vs_venus_ref"] = {
+        out["a_vs_CI_HOST_ref"] = {
             "shape_match": list(R.shape) == list(A.shape),
             "bit_exact": bool((R == A).all()) if R.shape == A.shape else None,
             "diff_elems": int((R != A).sum()) if R.shape == A.shape else None,

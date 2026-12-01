@@ -1,6 +1,6 @@
 # MoE bucketed padding-row kill (2026-11-26) — equivalence evidence
 
-Task: kill the MoE padding-row stores. [ci-host] only, no card. The bucketed
+Task: kill the MoE padding-row stores. CI_HOST only, no card. The bucketed
 rdna4 MoE path allocates a 64-row tile per expert plus a reserve pool of
 t/8 tiles (512/2048/4096 rows at t = 64/256/512); rows past each tile's
 live count (rowmap = -1, pos = -1) are padding. The base program computes and stores those padding rows on every
@@ -78,9 +78,9 @@ wave-granularity corner:
   rows and nothing else.
 - The patch writes no new values anywhere; it only skips stores.
 
-## Harness ([ci-host] emulator, no card)
+## Harness (CI_HOST emulator, no card)
 
-Everything lives in `[user-home]/moepad/` on [ci-host] (687 GB scratch;
+Everything lives in `[user-home]/moepad/` on CI_HOST (687 GB scratch;
 the earlier attempt died on EDQUOT by writing multi-GB fixtures to
 /tmp — do not move these to /tmp).
 
@@ -98,7 +98,7 @@ the earlier attempt died on EDQUOT by writing multi-GB fixtures to
   (`loom-compile --format=hsaco` from the bundle / moe_pad modules,
   one root per kernel; the 0.3.0 plugin refuses multi-root modules) and
   dispatches the chain bucket → gu → row_scale → dn → combine per shape
-  through the rocjitsu-qual loom-bridge harness on the [ci-host]
+  through the rocjitsu-qual loom-bridge harness on the CI_HOST
   emulators, capturing outputs, instruction-mix logs and wall time.
 - `compare.py` — the per-shape guarantee checker (below).
 
@@ -141,7 +141,7 @@ out-tiles × 16×16×4 B; dn the same × 36 out-tiles; row_scale skips the
 in-tile padding rows × (8 + 2304) B. The reserve tiles were already
 skipped by base's `%rt_used` guard — they are not part of the delta.
 
-## Emulator counters ([ci-host], host-sim wall time)
+## Emulator counters (CI_HOST, host-sim wall time)
 
 Per kernel, base → variant (Δ). Register pressure unchanged
 (sgprs/vgprs identical across arms). "load"/"store" split the
@@ -200,7 +200,7 @@ Artifacts under `[user-home]/moepad/`: `hsaco/{base,variant}/`,
 
 ## Boundaries / not claimed
 
-- No card was used; all numbers are [ci-host] emulator (host-sim).
+- No card was used; all numbers are CI_HOST emulator (host-sim).
 - The q8_0-fused rdna4 gu/dn kernels carry the identical guard (same
   probes, same epilogue text) but the bridge chain exercised the
   nvfp4 variants; the q8_0 pair is covered by patch-structure only.
@@ -211,13 +211,13 @@ Artifacts under `[user-home]/moepad/`: `hsaco/{base,variant}/`,
   them but requires per-row branching inside the fragment store — out
   of scope for this patch.
 
-## Card evidence ([gpu-host], 2026-11-26)
+## Card evidence (GPU_HOST, 2026-11-26)
 
 Measured on the card (gfx1201, SDK 0.3.0) in the window
 `tools/c2/moepad-win-20261127/`: A = deployed bundle `8d6a44e7…`,
 B = this variant, 3 interleaved A/B pairs at t=256 + 1 pair at t=512,
 5 single-kernel cases (bucket/gu/rs/dn/cmb) at the program's own
-max_tiles/max_rows, [ci-host] fixtures, 5 replays, medians.
+max_tiles/max_rows, CI_HOST fixtures, 5 replays, medians.
 
 - **Equivalence on the card: bit-exact everywhere it must be.**
   A-vs-B dumps: bucket's tile_info/rowmap/pos, rs's s_rows/act16 and
@@ -226,7 +226,7 @@ max_tiles/max_rows, [ci-host] fixtures, 5 replays, medians.
   (base's dead-row stores were the fill value); dn's ys_sorted fully
   bit-exact — the intra-wave staleness caveat is the zero case at both
   t (live rows fill whole 16-row waves). Arm A's card y_final is
-  bit-exact against the [ci-host] emulator base reference at both t.
+  bit-exact against the CI_HOST emulator base reference at both t.
 - **Timing (device dispatch p50, medians).** t=256: rs
   41.4 → 17.1 µs (−58.7%, steady across pairs), dn 493–494 → 422–425 µs
   (−14%), gu 898–907 → 874–880 µs (−2.1 to −3.6%), sum of the four
@@ -248,5 +248,5 @@ max_tiles/max_rows, [ci-host] fixtures, 5 replays, medians.
 
 Reproduce: `tools/c2/moepad-win-20261127/README.md` (evidence/ holds
 the copied summaries, raw logs, analyzer output and dump diffs; the
-~400 MB of dump .npy files stay on [gpu-host] under
+~400 MB of dump .npy files stay on GPU_HOST under
 `[user-home]/c2/moepad-win-20261127/runs/*/`).

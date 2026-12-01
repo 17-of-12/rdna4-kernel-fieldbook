@@ -98,7 +98,7 @@ def main():
         "// C2 per-kernel instrument for the Flash2 family (chunk C2 of TODO.md).\n"
         "// Linked against the f16 program (work/llm.new.loom, sha256 10d92c99...) by loom-link;\n"
         "// the kernels are its g_ink_attention_flash2_{ts2,partial}_rdna4 roots.\n"
-        "// Fixtures: [user-home]/c2/fixtures (gen: work/c2/fixtures.py, run on [gpu-host]).\n"
+        "// Fixtures: [user-home]/c2/fixtures (gen: work/c2/fixtures.py, run on GPU_HOST).\n"
     )
     with open(out, "w") as f:
         f.write(header + body)

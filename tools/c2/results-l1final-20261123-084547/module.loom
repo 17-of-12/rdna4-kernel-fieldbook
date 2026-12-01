@@ -5255,7 +5255,7 @@ kernel.def export("g_moe_combine") @g_moe_combine(%tokens: index) {
 
 // C2.5 decode-path t=16 per-kernel instrument (llm.new.loom f16 program).
 // Self-contained module built by build_module25.py: verbatim kernel extraction +
-// helper closure + these checks. Fixtures: fixtures/ (gen: fixtures25.py, [gpu-host]).
+// helper closure + these checks. Fixtures: fixtures/ (gen: fixtures25.py, GPU_HOST).
 check.case public @c25_span8192 {
   check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
   %t = check.literal value(16) : index

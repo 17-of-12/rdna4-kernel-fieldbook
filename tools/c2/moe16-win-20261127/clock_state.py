@@ -13,7 +13,7 @@ and the final verification asserts the forced DPM level did not change.
 Records, per DRM card: the forced performance level
 (power_dpm_force_performance_level) and the active sclk/mclk
 (pp_dpm_sclk / pp_dpm_mclk — the " *"-marked entries), plus our card's
-PCI id (card3 = 0000:64:00.0 on [gpu-host]).
+PCI id (card3 = 0000:64:00.0 on GPU_HOST).
 
 Usage: clock_state.py <out.json>
 """

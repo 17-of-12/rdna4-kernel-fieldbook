@@ -22,7 +22,7 @@ away (plan below).
    arguments are `(tokens, spans, swa_off, metadata, origins, q_in, r_in,
    rel_bias, arena, pm, pl, po)` — **no launch argument carries a window**.
    This program cannot express a larger window.
-2. **Model source inputs** ([gpu-host], read-only ssh, verified 2026-11-25):
+2. **Model source inputs** (GPU_HOST, read-only ssh, verified 2026-11-25):
    `[deploy-root]/Inkling-2-Mini-fp8kv/llm_config.json`, listed under
    `programs.source.inputs` in `model.json` (origin `@document`, pinned HF
    revision `ea0c79b2…` of `unsloth/Inkling-2-Mini-GGUF`), says
@@ -142,7 +142,7 @@ placement effect is still decidable only on hardware.
 Hold fixed (A = deployed `3037bff8…`, B = variant `55269bd2…` for span or
 `d837b610…` for both): the constants above are the only program differences
 (diffs are 1 line each). Same card
-([gpu-host] R9700, quiet), same serving binary and driver, same fixture seed and
+(GPU_HOST R9700, quiet), same serving binary and driver, same fixture seed and
 references, depth 184,000 (matches §27.3 for direct comparison), C=256
 geometry, full 1024-key window so `s_eff = 128` — the shape where all 128 dead
 z-workgroups per (span, kh) are removed. Grids: A = `(spans, 8, 256)`,
@@ -184,9 +184,9 @@ a loadable HSACO (no `loom-link` step needed), a generic HIP harness, and
 numbers above were produced; `run_swa_pair.sh` + `check_swa_diff.py` re-run
 either kernel's base-vs-variant pair and differential gate end-to-end.
 
-For production-identity checks on [gpu-host], the two-step chain the campaign's
+For production-identity checks on GPU_HOST, the two-step chain the campaign's
 `tools/gate_step24.sh` uses still stands (both binaries verified present on
-[gpu-host] 2026-11-25: `[deploy-root]/venv/bin/loom-compile`,
+GPU_HOST 2026-11-25: `[deploy-root]/venv/bin/loom-compile`,
 `[deploy-root]/venv/bin/loom-link`):
 
 ```
@@ -201,5 +201,5 @@ $V/loom-compile swaz.loombc --root=@g_ink_attn_split_swa_span \
 ```
 
 Run it in a scratch dir during the maintenance window (it writes output files
-on [gpu-host]); the resulting `gfx1201` HSACO loads in Rocjitsu for wave counting
+on GPU_HOST); the resulting `gfx1201` HSACO loads in Rocjitsu for wave counting
 of this kernel.

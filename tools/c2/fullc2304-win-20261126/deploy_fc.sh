@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # deploy_fc.sh — deploy the fullc2304 composite to the Inkling card and soak
-# it. RUN ON [gpu-host], ONLY after:
+# it. RUN ON GPU_HOST, ONLY after:
 #   (a) run_fc.sh fc0: all 10 oracle cases byte-exact, and
 #   (b) predeploy_fc.sh: verdict ok_health && ok_soak_floor (README rule).
 # AGENTS.md §1 deployment clause, verbatim in practice: backup the live

@@ -2,6 +2,6 @@
  "window": "swas32-card",
  "stage": "dry-kill",
  "pass": true,
- "note": "driver SIGKILLed after it stopped the service; window-[gpu-host].sh ERR/backstop started the service and verified a real completion",
+ "note": "driver SIGKILLed after it stopped the service; window-GPU_HOST.sh ERR/backstop started the service and verified a real completion",
  "driver_rc_at_kill": 0
 }

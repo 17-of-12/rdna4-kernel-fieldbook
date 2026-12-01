@@ -15,7 +15,7 @@ jobs:
       - name: No absolute home paths, deploy roots, or machine names
         run: |
           set -euo pipefail
-          pat='/home/([user]|user)(/|[^A-Za-z])|[deploy-root]|(^|[^A-Za-z])([gpu-host]|[compute-host-b]|[compute-host]|[ci-host])($|[^A-Za-z])'
+          pat='/home/([user]|user)(/|[^A-Za-z])|[deploy-root]|(^|[^A-Za-z])(GPU_HOST|COMPUTE_HOST_B|COMPUTE_HOST|CI_HOST)($|[^A-Za-z])'
           if hits=$(grep -rInE "$pat" -- . 2>/dev/null); then
             echo "::error::export carries host-specific material"
             echo "$hits" | head -20

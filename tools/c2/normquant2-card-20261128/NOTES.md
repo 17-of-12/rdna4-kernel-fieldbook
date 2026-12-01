@@ -74,10 +74,10 @@ applied this window to a freshly fetched, byte-verified live `9a074ca9…`
 
 ## Ladder
 
-1. `setup_nqwin2.sh` ([gpu-host]): scratch package `NORMQ8` (hardlinked from
+1. `setup_nqwin2.sh` (GPU_HOST): scratch package `NORMQ8` (hardlinked from
    production, ONLY `program/llm.loom` swapped), deploy doc, sha-pinned soak
    tools. Production read-only, hash-verified after.
-2. `window-nq2.sh --drykill` / `--dryfail` ([gpu-host]): trap-29 proofs by
+2. `window-nq2.sh --drykill` / `--dryfail` (GPU_HOST): trap-29 proofs by
    killing a dry run — the driver stops the service, writes STOPPED.flag,
    then dies (SIGTERM to its own PID / deliberate `false`); the INT/TERM /
    ERR backstop must restore the service, undrain, and verify a real
@@ -105,8 +105,8 @@ applied this window to a freshly fetched, byte-verified live `9a074ca9…`
 | `rules.json` | the pre-registration (this window's only source of verdict rules) |
 | `analyze_nq2.py` | verdict from rules.json + results; rules-sha integrity check |
 | `run_timing_nq2.py` | timing phase; tripwire bound loaded from rules.json |
-| `window-nq2.sh` | [gpu-host] driver: pre-gates, drykill/dryfail proofs, E/G2a/T, ERR+INT/TERM backstop |
-| `setup_nqwin2.sh` | [gpu-host] one-shot: scratch package, deploy doc, pinned tools |
+| `window-nq2.sh` | GPU_HOST driver: pre-gates, drykill/dryfail proofs, E/G2a/T, ERR+INT/TERM backstop |
+| `setup_nqwin2.sh` | GPU_HOST one-shot: scratch package, deploy doc, pinned tools |
 | `predeploy_nq2.sh` | same-session live floor (ctrl then pre on variant drop-in) |
 | `deploy_nq2.sh` | §1 deployment clause + post-deploy soak + keep rule + rollback |
 | `measure_span.py`, `run_eq_nq.py`, `run_service_level.py` | byte-identical copies of the 2026-11-28 window's verified phase runners (sha-checked against the old window at copy time) |

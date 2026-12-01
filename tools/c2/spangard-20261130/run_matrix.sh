@@ -19,7 +19,7 @@ set -u
 INK=[project-home]/projects/inkling
 LEAN=[project-home]/projects/lean-kernel
 BR=$INK/tools/c2/spangard-20261130
-QUAL=${QUAL:-[user-home]/rocjitsu-[ci-host]}
+QUAL=${QUAL:-[user-home]/rocjitsu-CI_HOST}
 LOOMC=${LOOMC:-[user-home]/loom-0.3.0/.venv/bin/loom-compile}
 LIVE=$INK/tmp/reproduce/live/llm.loom
 OUT=${1:-[user-home]/spanguard/matrix-$(date +%Y%m%d)}

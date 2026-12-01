@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# setup_nqwin2.sh - one-shot [gpu-host] setup for the normquant2 window.
+# setup_nqwin2.sh - one-shot GPU_HOST setup for the normquant2 window.
 # Creates the window's scratch package (hardlinked from production, ONLY
 # program/llm.loom swapped for the pinned candidate), the deploy doc, and
 # sha-pinned copies of the swas32 window's soak tools. Idempotent.

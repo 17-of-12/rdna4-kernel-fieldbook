@@ -11,7 +11,7 @@ path, svc/small/ = live service).
 
 ## Setup verified
 
-- Host: [gpu-host] (192.0.2.15). It carries **two Radeon AI PRO R9700 (gfx1201, 32 GB)**
+- Host: GPU_HOST (192.0.2.15). It carries **two Radeon AI PRO R9700 (gfx1201, 32 GB)**
   plus a Strix Halo iGPU (display only). Both `loom-serve` instances bind to R9700 UUIDs
   (`amdgpu://GPU-4797…` :8081, `amdgpu://GPU-df29…` :8402) — **same target as the
   fulladv runs** (`--target=amdgpu:gfx1201`). No target mismatch.

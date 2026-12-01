@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# setup_klcontrol.sh — stage the kl-control-20261129 window to [gpu-host] and
-# verify everything the ladder needs. Run from [ci-host] (the repo host).
+# setup_klcontrol.sh — stage the kl-control-20261129 window to GPU_HOST and
+# verify everything the ladder needs. Run from CI_HOST (the repo host).
 #
 # Steps:
 #   1. pin-check every repo file that will be staged (fail-closed);
 #   2. stage window + tools to [user-home]/kl-control/;
-#   3. on [gpu-host]: production state pre-check (read-only: program + prepare +
+#   3. on GPU_HOST: production state pre-check (read-only: program + prepare +
 #      drop-in sha, unit active, corpus + tokenizer pins);
-#   4. on [gpu-host]: copy the LIVE program from [deploy-root] (read-only) and build
+#   4. on GPU_HOST: copy the LIVE program from [deploy-root] (read-only) and build
 #      the bad arm with the pinned patcher — output sha MUST equal the
 #      pre-registered BAD_SHA (deterministic patcher);
-#   5. on [gpu-host]: compile gate (provenance, trap 32): the four p40 head-kernel
+#   5. on GPU_HOST: compile gate (provenance, trap 32): the four p40 head-kernel
 #      roots from live vs bad MUST produce DIFFERENT HSACOs (the patch must
 #      change the code — a no-op patch would silently defeat the control),
 #      and ALL EIGHT patched head kernels of the bad program must compile
@@ -21,12 +21,12 @@
 
 set -Eeuo pipefail
 
-[gpu-host]=[user]@192.0.2.15
+GPU_HOST=[user]@192.0.2.15
 ROOT_R=[user-home]/kl-control
 WIN=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$WIN/../../.." && pwd)
 
-# pins (fail-closed; checked on [ci-host] AND on [gpu-host])
+# pins (fail-closed; checked on CI_HOST AND on GPU_HOST)
 LIVE_SHA=113c95b7adade76d30b68366caa995cc6cb3f1c80c0caeb0553ffc9cc4238224
 LIVE_SIZE=5849037
 BAD_SHA=9e5697d9cfd51ba338af3aa76e16c4a985d2413fbf4f736e1d706814650dc033
@@ -62,19 +62,19 @@ chk "$REPO/tmp/reproduce/live/llm.loom" "$LIVE_SHA" "local live program copy"
 [ "$(stat -c %s "$REPO/tmp/reproduce/live/llm.loom")" = "$LIVE_SIZE" ] || die "local live copy size mismatch"
 say "ok: local pins"
 
-say "step 2: stage to $[gpu-host]:$ROOT_R"
-ssh -o BatchMode=yes "$[gpu-host]" "mkdir -p $ROOT_R/{bin,tools,progs,results,build,logs,runs}"
+say "step 2: stage to $GPU_HOST:$ROOT_R"
+ssh -o BatchMode=yes "$GPU_HOST" "mkdir -p $ROOT_R/{bin,tools,progs,results,build,logs,runs}"
 rsync -a --exclude 'results/' --exclude 'build/' --exclude 'logs/' --exclude 'runs/' \
-      "$WIN/" "$[gpu-host]:$ROOT_R/"
+      "$WIN/" "$GPU_HOST:$ROOT_R/"
 rsync -a "$REPO/bin/kl-arm.py" "$REPO/bin/kl-patch-seq.py" \
          "$REPO/tools/kl-depth2.py" "$WIN/make_headscale.py" \
-         "$[gpu-host]:$ROOT_R/bin/"
-rsync -a "$REPO/tools/c2/deployfail-20261127/health_probe.py" "$[gpu-host]:$ROOT_R/bin/"
-rsync -a "$REPO/tools/c2/deployfail-20261127/health_probe.py" "$[gpu-host]:$ROOT_R/tools/"
+         "$GPU_HOST:$ROOT_R/bin/"
+rsync -a "$REPO/tools/c2/deployfail-20261127/health_probe.py" "$GPU_HOST:$ROOT_R/bin/"
+rsync -a "$REPO/tools/c2/deployfail-20261127/health_probe.py" "$GPU_HOST:$ROOT_R/tools/"
 say "ok: staged"
 
-say "steps 3-6: [gpu-host]-side verification, bad-arm build, compile gate"
-ssh -o BatchMode=yes "$[gpu-host]" "bash -s" <<EOSH
+say "steps 3-6: GPU_HOST-side verification, bad-arm build, compile gate"
+ssh -o BatchMode=yes "$GPU_HOST" "bash -s" <<EOSH
 set -Eeuo pipefail
 ROOT=$ROOT_R
 LIVE_SHA=$LIVE_SHA; LIVE_SIZE=$LIVE_SIZE
@@ -85,8 +85,8 @@ PIN_RULES=$PIN_RULES; PIN_KLARM=$PIN_KLARM; PIN_KLPS=$PIN_KLPS
 PIN_KLDEPTH=$PIN_KLDEPTH; PIN_HEADSCALE=$PIN_HEADSCALE
 PIN_PROBE=$PIN_PROBE; PIN_VERDICT=$PIN_VERDICT; PIN_RUNNER=$PIN_RUNNER
 sha() { sha256sum "\$1" | cut -d' ' -f1; }
-say() { echo "[setup-klctl/[gpu-host]] \$*"; }
-die() { echo "[setup-klctl/[gpu-host]] REFUSING: \$*" >&2; exit 1; }
+say() { echo "[setup-klctl/GPU_HOST] \$*"; }
+die() { echo "[setup-klctl/GPU_HOST] REFUSING: \$*" >&2; exit 1; }
 chk() { [ -f "\$1" ] || die "missing \$3: \$1"; [ "\$(sha \$1)" = "\$2" ] || die "\$3 is \$(sha \$1), expected \$2"; }
 
 # --- production state pre-check (read-only) ------------------------------------
@@ -175,7 +175,7 @@ root = sys.argv[1]
 def sha(p):
     return hashlib.sha256(open(p, "rb").read()).hexdigest()
 rec = {"created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-       "card": "[gpu-host] 192.0.2.15",
+       "card": "GPU_HOST 192.0.2.15",
        "files": {}}
 for p in ["rules.json", "score_and_verdict.py", "run-control-window.sh",
           "make_headscale.py", "bin/kl-arm.py", "bin/kl-patch-seq.py",

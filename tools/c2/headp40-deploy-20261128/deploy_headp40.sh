@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # deploy_headp40.sh — the AGENTS.md §1 deployment clause, applied to BOTH
-# files of the headp40 variant (llm.loom + prepare.loom). RUN ON [gpu-host],
+# files of the headp40 variant (llm.loom + prepare.loom). RUN ON GPU_HOST,
 # ONLY after: (a) results/kl_verdict.json verdict PASS, (b)
 # results/compile-gate.json identical, (c) results/predeploy_verdict.json
 # ok_health && ok_soak_floor.

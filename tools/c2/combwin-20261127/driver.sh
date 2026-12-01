@@ -3,7 +3,7 @@
 # Protocol pre-registered in README.md (same dir):
 #   A0 B0 (oracle, expectation-gated, 1 replay) then
 #   A1 B1 A2 B2 A3 B3 (diagnostic timing, 5 replays per case).
-# A = deployed 9bcdfe18... (live on [gpu-host]); B = comb_l1 13762314...
+# A = deployed 9bcdfe18... (live on GPU_HOST); B = comb_l1 13762314...
 # (regenerated from A, pinned). Fixtures are per-program stamped dirs
 # (trap 19): fixtures/A stamped with A, fixtures/B stamped with B (the
 # cmb/swa inputs are program-independent random draws; B's dir additionally

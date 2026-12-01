@@ -123,7 +123,7 @@ retention can always outgrow the headroom the budget needs.
    of the trim event so recovery does not require the operator to know the
    flag.
 
-## Measurements supporting this (window 2026-11-29, [gpu-host] GPU1)
+## Measurements supporting this (window 2026-11-29, GPU_HOST GPU1)
 
 - R1 (escalation ladder): plateau 27.57 GiB after 8×60k; 4×84k → 4/4 503 →
   FAILED; 10 min idle, 30/30 probes 503, zero pool movement, service request
@@ -138,7 +138,7 @@ retention can always outgrow the headroom the budget needs.
   only observed recovery path.
 
 Records: inkling `tools/c2/engine-probes/resid-20261129/NOTES.md`; raw
-probe records on [gpu-host] `[user-home]/resid/` (`run2-20261129T034259Z`,
+probe records on GPU_HOST `[user-home]/resid/` (`run2-20261129T034259Z`,
 `run-retry-20261129T035638Z`, `run24-20261129T041300Z`,
 `run-w3-20261129T042828Z`, `stuck-status.json`).
 

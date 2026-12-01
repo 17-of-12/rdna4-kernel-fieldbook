@@ -7,7 +7,7 @@ verdict is printed by the script that owns the rule — no hand arithmetic, no
 mean of means, no threshold moved after seeing data.
 
 Engine source under test: `/tmp/hrx` (Loom, Apache-2.0) at the SDK 0.3.0 tree.
-Live deployment: [gpu-host] `loom-serve-gfx12`, port 8402, program `472c4e01…`
+Live deployment: GPU_HOST `loom-serve-gfx12`, port 8402, program `472c4e01…`
 (5,812,454 B), config `[deploy-root]/deploy-fp8-4x192k-big.json`.
 
 ## Facts established from source before any card work
@@ -55,7 +55,7 @@ was captured; 16,384 proves the near-end extension survived into a second,
 differently-named session. Source prediction: `SHARED`, because nothing in
 `find()` looks at session identity.
 
-Command (on [gpu-host], under the GPU lock):
+Command (on GPU_HOST, under the GPU lock):
 
 ```
 python3 [user-home]/c2/engine-probes/probe_prefix_reuse.py \

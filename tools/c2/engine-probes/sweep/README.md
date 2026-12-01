@@ -42,11 +42,11 @@ Only the registration definition differs, so the program stays the deployed
 `472c4e01` and no kernel changes. Expect a fresh compile per arm (~6.5 min of
 compile from `/v1/status`) because the prefill shape is compiled.
 
-## Commands (on [gpu-host], once the GPU lock is free)
+## Commands (on GPU_HOST, once the GPU lock is free)
 
 ```
 cd [user-home]/c2/engine-probes/sweep
-cp [project-home]/projects/inkling/tools/c2/engine-probes/serve-variant.sh .   # from [ci-host]
+cp [project-home]/projects/inkling/tools/c2/engine-probes/serve-variant.sh .   # from CI_HOST
 ./run_sweep.sh preflight         # live sha, service, lock, no existing backup
 ./run_sweep.sh 2048              # deploy -> probe -> verified restore
 ./run_sweep.sh 1024              # deploy -> probe -> verified restore

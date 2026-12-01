@@ -1,6 +1,6 @@
 # drafter-fp8: fp8-KV drafter fork — pre-registered card window, STOPped at step 1 (CPU-only)
 
-Window 2026-11-29. CPU-only: no card, no [gpu-host] invocation, no deployment. The pre-registered
+Window 2026-11-29. CPU-only: no card, no GPU_HOST invocation, no deployment. The pre-registered
 stop rule (task step 1) fired during static analysis of the live program, **before any card
 contact**. This file records the intended pre-registration, the stop, the evidence, and the
 required prep change, so the next window starts from this record (normquant-card-20261128
@@ -8,7 +8,7 @@ convention: a STOPped window is recorded, not amended, and not reopened silently
 
 ## Intended pre-registration (as dispatched — now void)
 
-Arms (fp8 package, [gpu-host] `loom-serve-gfx12`, card3 only):
+Arms (fp8 package, GPU_HOST `loom-serve-gfx12`, card3 only):
 
 | arm | draft_depth | what |
 |---|---:|---|
@@ -119,7 +119,7 @@ weigh that before any window reopens.
   14 `g_dsp_*` bodies, the SWA ring, and the draft-region geometry) is described here and in
   the dispatch report and can be reconstructed from `tools/gen_fp8.py`'s style if the prep
   change lands.
-- No card window opened, no deployment, no `[deploy-root]` contact, no [gpu-host] invocation of any
+- No card window opened, no deployment, no `[deploy-root]` contact, no GPU_HOST invocation of any
   kind (CPU-only task; the stop made card work moot).
 - No changes to the deployed program, the production package, or any `g_dsp_*` / SWA /
   drafter-region bytes.

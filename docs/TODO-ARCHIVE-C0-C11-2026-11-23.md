@@ -19,7 +19,7 @@ and content-addressed.
 
 ## C0 — Toolchain and parameter-space audit (DONE 2026-11-21)
 
-- [x] Inventory the real CLIs on [gpu-host]: `loom-*` 0.3.0 (latest published; no version lever), and the
+- [x] Inventory the real CLIs on GPU_HOST: `loom-*` 0.3.0 (latest published; no version lever), and the
       absence of `rocprofv3`/ROCm userland -> no PMC counters, no kernel traces. `TOOLCHAIN.md`
 - [x] Audit the served program for tuning surface: 10 `config.decl` facts, all model shape; 2,376
       `template.apply`; **0** `check.*` records. The handoff's loop-schedule sweep has no targets.
@@ -288,7 +288,7 @@ unscaled f8E4M3. Plan: `kernel-autotune/FP8-KV-PLAN.md`. Ledger: `kernel-autotun
 
 **Operating rules for this chunk (operator-set, non-negotiable):**
 - Testing uses ONLY the R9700 at 0000:64:00.0 (card3, amdgpu://GPU-df296ae94fa9916a).
-- Do not touch, stop or crash production services: vLLM (:8081), radiance on [compute-host] (:8000),
+- Do not touch, stop or crash production services: vLLM (:8081), radiance on COMPUTE_HOST (:8000),
   the embedding/tag/timer sidecars, plumb-gate, or `loom-serve.service` (:8400, iGPU).
 - `loom-serve-gfx12.service` (:8402) is this project's own deployment: stop it only when a test
   needs the whole card, and restore it when the test ends. Record each stop/start in FP8-RESULTS.md.

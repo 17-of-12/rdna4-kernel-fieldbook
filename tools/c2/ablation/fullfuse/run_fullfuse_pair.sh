@@ -2,7 +2,7 @@
 # Fusion-A (FULL 5->2) fused-vs-base equivalence runs under the rocjitsu
 # bridge.
 #
-#   QUAL=[user-home]/rocjitsu-[ci-host] bash run_fullfuse_pair.sh [cases...]
+#   QUAL=[user-home]/rocjitsu-CI_HOST bash run_fullfuse_pair.sh [cases...]
 #
 # For each case runs:
 #   base chain : dyn_k -> commit_k -> dyn_v -> commit_v -> kv_prep_store
@@ -19,7 +19,7 @@ set -u
 INK=[project-home]/projects/inkling
 LEAN=[project-home]/projects/lean-kernel
 BR="$INK/tools/c2/ablation/fullfuse"
-QUAL=${QUAL:-[user-home]/rocjitsu-[ci-host]}
+QUAL=${QUAL:-[user-home]/rocjitsu-CI_HOST}
 LOOMC=${LOOMC:-[user-home]/loom-0.3.0/.venv/bin/loom-compile}
 BUNDLE=$INK/tmp/reproduce/bundle/llm.bundle.loom
 FUSE_PROG=$BR/llm.fullfuse.loom

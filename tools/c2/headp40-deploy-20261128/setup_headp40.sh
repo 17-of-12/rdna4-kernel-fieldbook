@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# setup_headp40.sh — stage the headp40 deploy window to [gpu-host] and prepare
-# everything the ladder needs. Run from [ci-host] (the repo host).
+# setup_headp40.sh — stage the headp40 deploy window to GPU_HOST and prepare
+# everything the ladder needs. Run from CI_HOST (the repo host).
 #
 # Steps:
 #   1. pin-check every repo file that will be staged (fail-closed);
 #   2. stage window + tools + variant programs to [user-home]/headp40-deploy/;
-#   3. on [gpu-host]: copy the LIVE program from [deploy-root] (read-only), re-verify
+#   3. on GPU_HOST: copy the LIVE program from [deploy-root] (read-only), re-verify
 #      every sha on the card, write results/stage-manifest.json;
-#   4. on [gpu-host]: COMPILE GATE (trap 32 instrument side) - compile the four
+#   4. on GPU_HOST: COMPILE GATE (trap 32 instrument side) - compile the four
 #      p40 head-kernel roots from the live program and from the variant with
 #      the production SDK (loom-compile 0.3.0, amdgpu-hsaco) and require the
 #      HSACOs to be byte-identical (the variant must not have changed a p40
 #      kernel body);
-#   5. on [gpu-host]: build the scratch package for the soak (cp -al hardlink
+#   5. on GPU_HOST: build the scratch package for the soak (cp -al hardlink
 #      copy of the production package with program/llm.loom +
 #      program/prepare.loom swapped for the variants) + the deploy doc;
 #   6. serve-variant selftest (no card).
@@ -21,12 +21,12 @@
 
 set -Eeuo pipefail
 
-[gpu-host]=[user]@192.0.2.15
+GPU_HOST=[user]@192.0.2.15
 ROOT_R=[user-home]/headp40-deploy
 WIN=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$WIN/../../.." && pwd)
 
-# pins (fail-closed; every one of these is checked on [ci-host] AND on [gpu-host])
+# pins (fail-closed; every one of these is checked on CI_HOST AND on GPU_HOST)
 LIVE_SHA=13762314b8c0693dc5ee09068a180e6a808c9515a5972096dc2211fccfeaa3e6
 LIVE_SIZE=5872118
 VARIANT_SHA=648c2f3c0a88c69361c0161af40c417e634f1b532f71212f326a73e43b3c986e
@@ -69,20 +69,20 @@ chk "$REPO/tmp/reproduce/headp40v2/prepare/prepare.headp40v2.loom" "$PREP_VARIAN
   || die "variant prepare size mismatch"
 say "ok: local pins"
 
-say "step 2: stage to $[gpu-host]:$ROOT_R"
-ssh -o BatchMode=yes "$[gpu-host]" "mkdir -p $ROOT_R/{bin,tools,progs,pkgs,docs,results,build,logs}"
+say "step 2: stage to $GPU_HOST:$ROOT_R"
+ssh -o BatchMode=yes "$GPU_HOST" "mkdir -p $ROOT_R/{bin,tools,progs,pkgs,docs,results,build,logs}"
 rsync -a --exclude 'results/' --exclude 'build/' --exclude 'patched/' \
       --exclude 'progs/' --exclude 'pkgs/' --exclude 'docs/' --exclude 'logs/' \
-      "$WIN/" "$[gpu-host]:$ROOT_R/"
-rsync -a "$REPO/bin/kl-arm.py" "$REPO/bin/kl-patch-seq.py" "$[gpu-host]:$ROOT_R/bin/"
-rsync -a "$REPO/tools/kl-depth2.py" "$REPO/tools/c2/ablation/make_prep_headp40_v2.py" "$[gpu-host]:$ROOT_R/bin/"
-rsync -a "$REPO/tools/c2/c4_ladder.py" "$REPO/tools/c2/deployfail-20261127/health_probe.py" "$[gpu-host]:$ROOT_R/tools/"
-rsync -a "$REPO/tmp/reproduce/headp40v2/llm.headp40v2.loom" "$[gpu-host]:$ROOT_R/progs/"
-rsync -a "$REPO/tmp/reproduce/headp40v2/prepare/prepare.headp40v2.loom" "$[gpu-host]:$ROOT_R/progs/"
+      "$WIN/" "$GPU_HOST:$ROOT_R/"
+rsync -a "$REPO/bin/kl-arm.py" "$REPO/bin/kl-patch-seq.py" "$GPU_HOST:$ROOT_R/bin/"
+rsync -a "$REPO/tools/kl-depth2.py" "$REPO/tools/c2/ablation/make_prep_headp40_v2.py" "$GPU_HOST:$ROOT_R/bin/"
+rsync -a "$REPO/tools/c2/c4_ladder.py" "$REPO/tools/c2/deployfail-20261127/health_probe.py" "$GPU_HOST:$ROOT_R/tools/"
+rsync -a "$REPO/tmp/reproduce/headp40v2/llm.headp40v2.loom" "$GPU_HOST:$ROOT_R/progs/"
+rsync -a "$REPO/tmp/reproduce/headp40v2/prepare/prepare.headp40v2.loom" "$GPU_HOST:$ROOT_R/progs/"
 say "ok: staged"
 
-say "step 3-6: [gpu-host]-side verification, compile gate, scratch package"
-ssh -o BatchMode=yes "$[gpu-host]" "bash -s" <<EOSH
+say "step 3-6: GPU_HOST-side verification, compile gate, scratch package"
+ssh -o BatchMode=yes "$GPU_HOST" "bash -s" <<EOSH
 set -Eeuo pipefail
 ROOT=$ROOT_R
 LIVE_SHA=$LIVE_SHA; LIVE_SIZE=$LIVE_SIZE
@@ -94,8 +94,8 @@ PIN_KLDEPTH=$PIN_KLDEPTH; PIN_PATCHER=$PIN_PATCHER
 PIN_VERIFY=$PIN_VERIFY; PIN_VERDICT=$PIN_VERDICT
 C4_SHA=$C4_SHA; HP_SHA=$HP_SHA; SV_SHA=$SV_SHA
 sha() { sha256sum "\$1" | cut -d' ' -f1; }
-say() { echo "[setup-hp40/[gpu-host]] \$*"; }
-die() { echo "[setup-hp40/[gpu-host]] REFUSING: \$*" >&2; exit 1; }
+say() { echo "[setup-hp40/GPU_HOST] \$*"; }
+die() { echo "[setup-hp40/GPU_HOST] REFUSING: \$*" >&2; exit 1; }
 chk() { [ -f "\$1" ] || die "missing \$3: \$1"; [ "\$(sha "\$1")" = "\$2" ] || die "\$3 is \$(sha "\$1"), expected \$2"; }
 
 # --- production state pre-check (read-only) -----------------------------------
@@ -204,7 +204,7 @@ import os
 def sha(p):
     return hashlib.sha256(open(p, "rb").read()).hexdigest()
 rec = {"created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-       "card": "[gpu-host] 192.0.2.15", "clock_state_card3":
+       "card": "GPU_HOST 192.0.2.15", "clock_state_card3":
             open("/sys/class/drm/card3/device/power_dpm_force_performance_level").read().strip(),
        "files": {}}
 for p in ["rules.json", "verify_seq_identity.py", "score_and_verdict.py",

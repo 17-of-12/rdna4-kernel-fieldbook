@@ -177,7 +177,7 @@ def integrity(repo):
                   f"got {sha_file(p)[:12]}...")
     # The archive must be self-contained: no symlinks (an older revision
     # linked run dirs into the benchmark host's scratch fixtures dirs; those
-    # dangle outside [gpu-host]. Run dirs now carry fixtures.txt pointers into
+    # dangle outside GPU_HOST. Run dirs now carry fixtures.txt pointers into
     # evidence/FIXTURES-MANIFEST.md instead).
     evp = os.path.join(arch_dir, "evidence")
     links = []

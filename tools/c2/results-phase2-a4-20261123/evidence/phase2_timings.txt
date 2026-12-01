@@ -1,5 +1,5 @@
 Phase 2 measurement timings — device-side span-kernel times (IRPF profile),
-[gpu-host], R9700/gfx1201, inkling-fp8-4x192k, fp8 e4m3 KV, s4deepx fixture (4 pages, 1 row).
+GPU_HOST, R9700/gfx1201, inkling-fp8-4x192k, fp8 e4m3 KV, s4deepx fixture (4 pages, 1 row).
 5 replays per case. med = median of replay p50s.
 
 Order of execution: P2base, A4_oracle, A4, P2baseB, U4A4_oracle, U4A4, P2baseC, (then) U4 re-run.

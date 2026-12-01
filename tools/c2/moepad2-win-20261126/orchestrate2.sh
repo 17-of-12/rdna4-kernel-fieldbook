@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # orchestrate2.sh — moe_pad re-run card window (corrected control rule),
-# on [gpu-host]. Sequence is pre-registered in README.md (frozen before the
+# on GPU_HOST. Sequence is pre-registered in README.md (frozen before the
 # first run):
 #
 #   0 preflight: pinned shas, service active, drop-in's program == A

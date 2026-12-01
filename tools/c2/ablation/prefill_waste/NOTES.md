@@ -1,7 +1,7 @@
 # Prefill waste fixes (2026-11-26) — equivalence evidence
 
 Task: two prefill waste fixes, implemented and equivalence-proven on the
-[ci-host] emulator (no card access). Both are text-exact patches of the
+CI_HOST emulator (no card access). Both are text-exact patches of the
 deployed program, `3037bff8d13c88a2…` (6,054,850 B), through pinned
 patchers with fail-closed probes.
 
@@ -64,7 +64,7 @@ g_embed apply that mask itself:
   4. The `g_ink_copy_buf` / `g_ink_copy_buf_lv` kernel defs are kept —
      still used by the bank-rotation copies (x → bank_last).
 
-## Equivalence proof ([ci-host] emulator, gfx1201_r9700 preset)
+## Equivalence proof (CI_HOST emulator, gfx1201_r9700 preset)
 
 Method: the loom-bridge harness. Base-side and variant-side kernels are
 compiled with

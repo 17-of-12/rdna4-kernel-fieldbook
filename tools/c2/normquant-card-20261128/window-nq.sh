@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# window-nq.sh - normquant card window ([gpu-host]): equivalence + service
+# window-nq.sh - normquant card window (GPU_HOST): equivalence + service
 # level + timing.
 #
 # Phase PREP: extract_weights.py (gguf -> 17.4 GB packed buffer + head_q8
@@ -22,7 +22,7 @@
 # aborting. G2a's program swap has its own emergency restore (driver finally
 # + the production-hash re-check below).
 #
-# usage (on [gpu-host]):  window-nq.sh [--prep | --phase-eq | --phase-g2a |
+# usage (on GPU_HOST):  window-nq.sh [--prep | --phase-eq | --phase-g2a |
 #                                    --phase-t | --all]
 set -Eeuo pipefail
 

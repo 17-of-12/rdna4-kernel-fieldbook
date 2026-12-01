@@ -1,4 +1,4 @@
-# Four-deep production-shape measurement — L1 vs generic ([gpu-host], 2026-11-23)
+# Four-deep production-shape measurement — L1 vs generic (GPU_HOST, 2026-11-23)
 
 Why this run exists: the published "13–17% at production shape" headline
 measured the s4/s4p 4-span fixtures, whose starts are `[0, 16, ctx-17,

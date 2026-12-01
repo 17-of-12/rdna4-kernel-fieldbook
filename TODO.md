@@ -163,7 +163,7 @@ never applied to: `g_ink_attn_split`, the `t == 1` path a single session actuall
 splits and has never had its body touched. So the trajectory is **ablate it, then transform it** (Bundle O),
 not "make everything smaller" — and structural changes get re-tested only after latency hiding is fixed.
 
-Durability: the two byte-pinned base programs existed only in `/tmp/fp8step24` on [gpu-host] with five scripts
+Durability: the two byte-pinned base programs existed only in `/tmp/fp8step24` on GPU_HOST with five scripts
 pointing there. They now live in `~/c2/programs` with matching shas and every reference in the repo was
 repointed; `L1_U2.loom`, which also existed only in /tmp, regenerates to its recorded hash. Bundle D
 remains the open strategic question, and Bundle O (the t==1 kernel) is the newly visible lever.

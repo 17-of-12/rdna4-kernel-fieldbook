@@ -19,7 +19,7 @@ Protocol (rules.json "boundaries", trap 29): drain -> verify zero in-flight
 -> stop; restore with a validated chat completion from the finally block.
 Clock sampled during warmup; peak sclk >= 2095 MHz required (GATE 1a).
 
-usage (on [gpu-host]):  run_timing.py <staging_timing> <outdir>
+usage (on GPU_HOST):  run_timing.py <staging_timing> <outdir>
 
 staging_timing must contain:
   module_base.loom  module_cand.loom  timing_pins.json

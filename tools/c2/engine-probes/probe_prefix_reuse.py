@@ -33,7 +33,7 @@ Source facts this predicts (docs/24 additions, verified at /tmp/hrx):
 Usage
     probe_prefix_reuse.py --base http://127.0.0.1:8402 [--run|--analyze F]
                           [--dry-run] [--selftest]
-Run on [gpu-host] (it needs the live service); the GPU lock is taken for the
+Run on GPU_HOST (it needs the live service); the GPU lock is taken for the
 duration unless --no-lock.
 """
 import argparse

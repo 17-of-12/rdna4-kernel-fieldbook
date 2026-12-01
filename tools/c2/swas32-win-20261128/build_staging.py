@@ -8,7 +8,7 @@ repo host).
 2. Emits timing_pins.json for run_timing.py: the two timing module shas, the
    sha of each timed kernel's case text (must be identical between arms), and
    the sha of the two arena fixtures exactly as they sit in
-   [user-home]/c2/fulladv/fixtures/ on [gpu-host] (the spanfault-REPAIRED
+   [user-home]/c2/fulladv/fixtures/ on GPU_HOST (the spanfault-REPAIRED
    fa_orig, proven on-card by the 2026-11-27 results-rerun: split_swa_span
    40.64 us, no faults).
 3. Emits the full staging manifest (everything that gets rsynced, sha256'd).
@@ -27,7 +27,7 @@ REGEN = "/tmp/swas32-staging-regen"
 TIMING_MODULES = "[user-home]/swas32-win"
 EMU_RUNS = "[user-home]/swa/runs"
 
-# pinned from the [gpu-host]-side verification (2026-11-28): the spanfault-repaired
+# pinned from the GPU_HOST-side verification (2026-11-28): the spanfault-repaired
 # arena fixtures that the 2026-11-27 results-rerun ran on the card without
 # faults (g_ink_attn_split_swa_span p50 40,640 ns, n=3).
 FIXTURE_PINS = {
@@ -113,10 +113,10 @@ def main():
             p = os.path.join(dirpath, fn)
             rel = os.path.relpath(p, root)
             manifest[rel] = sha256(p)
-    # the drivers + rules + analyzer that go to [gpu-host] (pinned by the setup
+    # the drivers + rules + analyzer that go to GPU_HOST (pinned by the setup
     # script, but recorded here for the manifest's completeness)
     for fn in ("run_equiv.py", "run_timing.py", "measure_span.py", "fixture_program.py",
-               "rules.json", "card_equiv_gate.py", "analyze_timing.py", "window-[gpu-host].sh",
+               "rules.json", "card_equiv_gate.py", "analyze_timing.py", "window-GPU_HOST.sh",
                "predeploy_swas32.sh", "deploy_swas32.sh", "win-setup.sh"):
         p = os.path.join(WIN, fn)
         if fn in ("measure_span.py", "fixture_program.py"):

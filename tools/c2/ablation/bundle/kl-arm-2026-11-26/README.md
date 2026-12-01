@@ -26,7 +26,7 @@ capture region, not exercised by the sequence service).
 
 ## Audit metadata (all four captures identical)
 
-- corpus: [gpu-host] `/tmp/kl-entropy.txt` — concatenated pygments Python source (hard text),
+- corpus: GPU_HOST `/tmp/kl-entropy.txt` — concatenated pygments Python source (hard text),
   **184,000 tokens** exactly, sha256 `030644e77e5e5a2d1358c72e05f019897b2ee0dc3856f565e4df174081cbc4c3`
 - tokenizer: package `tokenizer.json`, sha256 `a45fdc4e7e66a035de236d2694742fed5645327051caace5f8312013a879f9b1`
 - chunk: 512 → **360 rows**, positions 512..183999 (200,064 f32 logits/row; 6 padding cols excluded from all metrics)
@@ -61,7 +61,7 @@ capture region, not exercised by the sequence service).
 
 ## Card window & restore
 
-- Card: [gpu-host] GPU-df296ae94fa9916a (R9700, :8405). Window 2026-11-26 01:46:29Z–~02:02Z UTC
+- Card: GPU_HOST GPU-df296ae94fa9916a (R9700, :8405). Window 2026-11-26 01:46:29Z–~02:02Z UTC
   (~16 min; captures ~150 s each).
 - Pre-flight: production `inkling-fp8-4x192k` active (PID 3112946), program
   `3037bff8…` verified, capacity_tokens 1,835,008, salted completion OK.
@@ -70,7 +70,7 @@ capture region, not exercised by the sequence service).
 - Restore: production active (PID 3135297), same program hash, capacity_tokens 1,835,008,
   salted completion `ACK-klarm-verify-1795658524-10210` (121 tokens). `[deploy-root]` untouched
   (hash re-verified).
-- Scratch left on [gpu-host]: `[user-home]/kl-arm/{patched,pkgA-seq,pkgB-seq,deploy-kl-*.json,10-variant.conf.saved}`
+- Scratch left on GPU_HOST: `[user-home]/kl-arm/{patched,pkgA-seq,pkgB-seq,deploy-kl-*.json,10-variant.conf.saved}`
   (pkg* are hardlinks; ~25 MB of real additional data).
 
 ## Files

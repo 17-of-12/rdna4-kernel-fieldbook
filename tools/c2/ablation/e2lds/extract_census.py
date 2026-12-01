@@ -40,7 +40,7 @@ import struct
 import sys
 
 KERNEL = "g_ink_attention_flash2_partial_rdna4"
-QUAL = os.environ.get("QUAL", "[user-home]/rocjitsu-[ci-host]")
+QUAL = os.environ.get("QUAL", "[user-home]/rocjitsu-CI_HOST")
 
 
 def pick(path, kernel, schema=None):

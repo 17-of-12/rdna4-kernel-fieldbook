@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """gen_fuse_fixtures.py — fixtures + bridge references for fuse-win-20261127.
 
-Runs on [ci-host] (emulator bridge). Produces the flat fixture .npy set the card
+Runs on CI_HOST (emulator bridge). Produces the flat fixture .npy set the card
 checks read, plus the emulator-bridge byte-exact references for the NEW cases
 (a16f, b16p, b16f). The existing ablation cases (a16p == fullfuse `apop`,
 b4p == c2304 `b4p`) are reused byte-exact from their run dirs; this script
@@ -46,7 +46,7 @@ INK = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 FF = os.path.join(INK, "tools/c2/ablation/fullfuse")
 CF = os.path.join(INK, "tools/c2/ablation/c2304fuse")
 BRIDGE = os.path.join(INK, "..", "lean-kernel/scripts/rocjitsu-qual/loom-bridge/run_bridge.sh")
-QUAL = "[user-home]/rocjitsu-[ci-host]"
+QUAL = "[user-home]/rocjitsu-CI_HOST"
 
 MASK64 = (1 << 64) - 1
 ARENA_BYTES = 8 * 1024 * 1024

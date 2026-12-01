@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Residency-regression window runner v2 (2026-11-29, [gpu-host], GPU 1 only).
+# Residency-regression window runner v2 (2026-11-29, GPU_HOST, GPU 1 only).
 #
 # Ladder (all invocations bounded; each round is the deployfail-20261127 /
 # 4x124k incident shape: 4 concurrent sessions, 64 decode tokens, fresh salt):

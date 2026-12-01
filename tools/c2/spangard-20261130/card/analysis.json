@@ -9,7 +9,7 @@
  "R3": {},
  "provenance": {
   "window": "2026-12-01T01:13:36Z",
-  "host": "[gpu-host]",
+  "host": "GPU_HOST",
   "program_pre": "113c95b7adade76d",
   "program_post": "113c95b7adade76d",
   "clock_peak_mhz": 3475,
@@ -75,7 +75,7 @@
   {
    "rule": "R1_provenance",
    "ok": true,
-   "detail": "{\"window\": \"2026-12-01T01:13:36Z\", \"host\": \"[gpu-host]\", \"program_pre\": \"113c95b7adade76d\", \"program_post\": \"113c95b7adade76d\", \"clock_peak_mhz\": 3475, \"passed_on_card\": true, \"restore_ok\": true, \"service_post_active\": true, \"failure\": null}"
+   "detail": "{\"window\": \"2026-12-01T01:13:36Z\", \"host\": \"GPU_HOST\", \"program_pre\": \"113c95b7adade76d\", \"program_post\": \"113c95b7adade76d\", \"clock_peak_mhz\": 3475, \"passed_on_card\": true, \"restore_ok\": true, \"service_post_active\": true, \"failure\": null}"
   },
   {
    "rule": "R1_decision",

@@ -1,4 +1,4 @@
-# Residency regression window — 2026-11-29 ([gpu-host], GPU1, program `113c95b7…`)
+# Residency regression window — 2026-11-29 (GPU_HOST, GPU1, program `113c95b7…`)
 
 ## Question
 

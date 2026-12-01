@@ -22,7 +22,7 @@
 # the deployed 472c4e01 and no kernel is altered; only the epoch budget changes.
 # Expect a fresh compile (~6.5 min from /v1/status) per arm.
 #
-# Usage (on [gpu-host], from [user-home]/c2/engine-probes/sweep):
+# Usage (on GPU_HOST, from [user-home]/c2/engine-probes/sweep):
 #   ./run_sweep.sh preflight
 #   ./run_sweep.sh 2048
 #   ./run_sweep.sh 1024

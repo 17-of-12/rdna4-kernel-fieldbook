@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# draft195 KL capture window ([gpu-host] side) — the headp40 (2026-11-28) proven
+# draft195 KL capture window (GPU_HOST side) — the headp40 (2026-11-28) proven
 # protocol, parameterized for a config-only window:
 #
 #   doc CAP [WITH-DRAFT-DEPTH]   write the capture deploy doc for CAP

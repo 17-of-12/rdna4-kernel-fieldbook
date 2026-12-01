@@ -18,7 +18,7 @@ This script (card side):
      cap_base/x_{k}.npy as tensor<2304xf32>
   4. records the sha256 of every recovered file in <outdir>/caps_manifest.json
 
-usage (on [gpu-host]):  extract_caps.py <staging_root> <outdir>
+usage (on GPU_HOST):  extract_caps.py <staging_root> <outdir>
 """
 import glob
 import hashlib

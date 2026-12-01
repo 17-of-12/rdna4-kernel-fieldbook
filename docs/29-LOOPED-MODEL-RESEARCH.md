@@ -41,7 +41,7 @@ First experiment (only if a training lane materializes): train ~60–100M LoRA p
 60K depth; FP8-RESULTS protocol). Kill criterion: decode tok/s must beat the `draft_depth=0` baseline 36.6 tok/s by more
 than the 2.5% within-session repeatability band over ≥16 adjacent pairs (lean-kernel AGENTS.md §5:21) **and** beat the
 MTP's +5%; else kill. Cost: engine/generator work ≈ days–weeks; training ≈ days on a Strix Halo iGPU (lane unverified);
-card window ≈ 1–2 h on [gpu-host]. Expected: killed by the verify-cost term, not by acceptance.
+card window ≈ 1–2 h on GPU_HOST. Expected: killed by the verify-cost term, not by acceptance.
 
 ## PackLoop (arXiv:2611.30205) — right diagnosis, wrong prerequisites for us
 
@@ -53,7 +53,7 @@ KV, four sessions.
 It needs scheduler-level row packing inside loom-serve (SDK-owned; we only edit the program) and per-loop KV rows — our
 KV is per-visit planes (48 visits, 8 global). And their premise "positions inside a row are nearly free" (8 pos = 1.37×,
 their §3) fails on our current kernel: span 16 costs 8× span 1 (0.844 vs 0.106 ms at 8K, h.md table), and comb_l1 `_l1`
-is span-1-only. First experiment: a program-only span sweep (2/4/8) at 196K on [gpu-host]. Kill criterion: if marginal
+is span-1-only. First experiment: a program-only span sweep (2/4/8) at 196K on GPU_HOST. Kill criterion: if marginal
 position cost ≥1.2× linear at span 2–4, their cost model is refuted on our hardware and the tiled-reader rewrite (h.md
 Option A) becomes a prerequisite — weeks before PackLoop itself is reachable. Honest cost: SDK scheduler change we
 cannot make alone + kernel rewrite; no card measurement justified yet.

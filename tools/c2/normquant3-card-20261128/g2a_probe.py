@@ -7,7 +7,7 @@ prompt/params as the normquant2 G2a (trap 20: the probe is a constant, not a
 choice). Writes <outdir>/g2a/<arm>_rep{1..3}.json and
 <outdir>/g2a/<arm>.json. The cross-arm comparison is the analyzer's job.
 
-Usage (on [gpu-host]):  g2a_probe.py <arm> <runsd dir>
+Usage (on GPU_HOST):  g2a_probe.py <arm> <runsd dir>
 arm in {ctrl, var}
 """
 import json

@@ -1,7 +1,7 @@
 # Reproducing the Inkling-2-Mini fp8-KV deployment on an R9700 (gfx1201)
 
 Status: this is the live description as of 2026-11-22. Everything here was executed on
-[gpu-host] (192.0.2.15). Nothing in this file is aspirational.
+GPU_HOST (192.0.2.15). Nothing in this file is aspirational.
 
 ## The standing system
 
@@ -41,7 +41,7 @@ Editing the unit file alone therefore changes nothing. Confirm what is actually 
 - Loom package document: `loom-fun/unsloth-Inkling-2-Mini-loom` @ `277f099b5003b725e099d48caa1a2c0db1f9b650`
 - Server: `loom-serve 0.3.0 (commit e2c41a720363911c04606ce0f4417e2d55630352)` from `[deploy-root]/venv03`
 - Engine source used for the build: `ROCm/hrx-system` @ `54b42d1d0c4c91a4cfd29b554152ca173a02ce39`,
-  vendored (untracked) at `reference/hrx-system`. Build tree on [gpu-host]: `[user-home]/build/hrx-system`.
+  vendored (untracked) at `reference/hrx-system`. Build tree on GPU_HOST: `[user-home]/build/hrx-system`.
 
 The published package ships 53 gfx12 twins for its MoE and GEMM kernels and **none** for the
 `g_ink_attention_flash2_*` family, which is why it cannot JIT on gfx1201. It also has no KV
@@ -82,7 +82,7 @@ norm-clip K at 22.627 and RMS-normalize V, so the stored value is directly e4m3-
 `@g_kv_offset8` at a 1024 B position stride), plus the storage document (`%kv_position_bytes`
 2048 -> 1024, `%block_bytes` 32768 -> 16384). Outputs `llm.fp8.loom` and `storage.fp8.loom`.
 
-**4. Offline gates.** `SSHPASS=... python3 run_gate.py` ships the fork to [gpu-host] `/tmp/fp8step24`
+**4. Offline gates.** `SSHPASS=... python3 run_gate.py` ships the fork to GPU_HOST `/tmp/fp8step24`
 and runs `gate_step24.sh`: `loom-link` on the whole program, then `loom-compile --target=gfx1201
 --compile-report=details` per root. Pass criteria: every fp8 root compiles rc=0, link succeeds, no
 scalarized ops, no register spills, WMMA counts unchanged, LDS unchanged, and the SWA/drafter bodies
@@ -108,8 +108,8 @@ should read about 16.85 GiB with one row loaded.
 ## Verifying speed
 
 ```
-scp tools/bench-egpu.py [gpu-host]:/tmp/ && ssh [gpu-host] python3 /tmp/bench-egpu.py    # single, prefill, 2-stream
-scp tools/bench-depth.py [gpu-host]:/tmp/ && ssh [gpu-host] python3 /tmp/bench-depth.py  # prefill at 24K/54K, decode at depth
+scp tools/bench-egpu.py GPU_HOST:/tmp/ && ssh GPU_HOST python3 /tmp/bench-egpu.py    # single, prefill, 2-stream
+scp tools/bench-depth.py GPU_HOST:/tmp/ && ssh GPU_HOST python3 /tmp/bench-depth.py  # prefill at 24K/54K, decode at depth
 ```
 
 Expect 85.3 tok/s single-stream and 129.7 tok/s aggregate two-stream. Every timing must come from a
@@ -163,7 +163,7 @@ the recorded 0.00304 scale; top-1 99.72%, RMS Δp 1.709% match exactly), A-vs-B 
 Same model family, same KV format, for a cross-engine sanity check:
 
 ```
-loom docs aside, on [gpu-host]:
+loom docs aside, on GPU_HOST:
 M=/opt/llama.cpp/models/Inkling-2-Mini-IQ4_NL.gguf
 ./llama-perplexity -m $M -f corpus.txt -c 4096 -np 1 --parallel 1 -ctk f16 -ctv f16 -ngl 999 \
     --save-all-logits /tmp/base.logits
