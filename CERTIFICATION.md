@@ -36,8 +36,34 @@ is 16,165 B, the local copy was 16,155 B).
 | norm/conv family (`g_ink_mix2`, `g_ink_sconv_*` x17, rms-norm) | none | `not_attempted` | nothing | **no certificate** |
 | Strata R9700 sources | `kernels/strata-r9700` | `not_attempted` x4 | nothing | source intake, not this program |
 
-Counted honestly: **0 of 164 deployed kernels** have a certificate that is known to apply to the
-deployed text. Two packages prove something adjacent and useful — the zero-state value semantics and
+### Text identity, measured 2026-12-01
+
+`tools/check_kernel_identity.py` extracts every `kernel.def` from the deployed program and compares it,
+whitespace-normalised, against every certificate listing. Result:
+
+| | count |
+|---|---:|
+| deployed kernels | 164 |
+| certificate listings | 10 (5 kernel names) |
+| **text-identical to a certificate** | **1** — `g_dsp_zero_state`, 778 B, sha256 `6e9f2f3c26f5d561` |
+| same name, different text (collision) | 2 — `g_dsp_kv_store_paged`, `g_ink_attention_flash2_ts2_rdna4` |
+| no certificate listing at all | 161 |
+
+The collisions matter more than the coverage: a package that certifies a kernel with the *same name*
+but different text is the shape that gets mistaken for coverage. `g_dsp_zero_state` is genuinely the
+deployed text; the two collisions are not.
+
+### Scope, which is the remaining gap
+
+Text identity is not certification. The five `g_dsp_zero_state` claims are each scoped
+`demo shape (task.json)` — grid 1, block 256, `proved_concrete` — while the deployed listing is
+parametric in `%blocks` (`index.assume ... range(%blocks_arg, 1, 1024)`). So the certificate covers the
+demo instantiation, and the deployed call is covered only if either (a) the proof is lifted over the
+declared `blocks` range, or (b) the deployed invocation is shown to use grid 1. Neither is established
+today.
+
+Counted honestly: **0 of 164 deployed kernels** have a certificate known to apply to the deployed
+invocation, and **1 of 164** has a certificate whose listing is byte-identical to the deployed text. Two packages prove something adjacent and useful — the zero-state value semantics and
 the indirect address scheme — and both stop short of the deployed copy.
 
 ## What would close a row

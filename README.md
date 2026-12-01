@@ -93,9 +93,16 @@ given. No gate yet compares a certificate's listing with the copy inside the dep
 correspondence is *not established* rather than assumed. That is the honest number, and it is the
 number this repository exists to keep visible.
 
-What would close it: extracting `g_dsp_zero_state` from the deployed program and comparing it
-byte-for-byte with the verified listing, recording both hashes. The mathematics is already done; only
-identity checking remains. The attention split family at 96 threads x 8,192 workgroups with
+Text identity has since been measured (`tools/check_kernel_identity.py`): **1 of 164** deployed
+kernels is byte-identical to a certificate listing — `g_dsp_zero_state`, 778 B, sha256
+`6e9f2f3c26f5d561`. Two more share a *name* with a certificate but not its text
+(`g_dsp_kv_store_paged`, `g_ink_attention_flash2_ts2_rdna4`), which is the shape most easily mistaken
+for coverage, and the other 161 have no listing at all.
+
+Identity is not certification. The five `g_dsp_zero_state` claims are scoped to `demo shape (task.json)`
+— grid 1, block 256 — while the deployed listing is parametric in `%blocks` over `[1, 1024]`, so the
+certificate covers the deployed invocation only once the proof is lifted over that range or the
+deployed call is shown to use grid 1. The attention split family at 96 threads x 8,192 workgroups with
 page-mapped fp8 KV and a z-grid needs two additions to the verification machine first — a z axis and a
 load index — which is CPU and Lean work, not card work.
 
