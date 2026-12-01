@@ -104,7 +104,7 @@ BIN = os.path.join(REPO, "bin")
 C4_LADDER = os.path.join(WIN_DIR, "..", "c4_ladder.py")
 
 GIB = 2 ** 30
-CASPER = "austinsr@192.168.4.15"
+CASPER = "[user]@192.0.2.15"
 SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", CASPER]
 STAGE = "[user-home][user-home]/draft195"         # window scratch on the card — MUST equal kl_window.sh's hardcoded ROOT (pinned helper); the run-1-era contents were archived to [user-home][user-home]/draft195-20261129-evidence before this window (deviation G2_SCRATCH_ROOT_CONSTRUCTION)
 MODEL = "inkling-fp8-4x192k"
@@ -114,8 +114,8 @@ PROD_DOC = "[deploy-root]/deploy-fp8-4x192k-big.json"
 DROPIN = "/etc/systemd/system/loom-serve-gfx12.service.d/10-variant.conf"
 KL_CORPUS = "/tmp/kl-entropy.txt"
 
-OUR_GPU_ID = "0xdf296ae94fa9916a"           # the Inkling card (GPU 1)
-QWEN_GPU_ID = "0x4797dac4c488b2e2"          # the qwen card (GPU 0) — read-only observation only
+OUR_GPU_ID = "[gpu-uuid-1]"           # the Inkling card (GPU 1)
+QWEN_GPU_ID = "[gpu-uuid-0]"          # the qwen card (GPU 0) — read-only observation only
 QWEN_UNIT = "loom-serve-qwen35"
 
 POD_DIR = "tmp/drafter-preflight-cache/Inkling-2-Mini-fp8kv/program"
@@ -1477,8 +1477,8 @@ def cmd_selftest():
     # -- card state
     rocm = """============================ ROCm System Management Interface ============================
 ======================================= Unique ID ========================================
-GPU[0]\t\t: Unique ID: 0x4797dac4c488b2e2
-GPU[1]\t\t: Unique ID: 0xdf296ae94fa9916a
+GPU[0]\t\t: Unique ID: [gpu-uuid-0]
+GPU[1]\t\t: Unique ID: [gpu-uuid-1]
 GPU[2]\t\t: Unique ID: 0x0
 ==========================================================================================
 ================================== Memory Usage (Bytes) ==================================

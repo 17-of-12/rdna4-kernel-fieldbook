@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # run_pair_window.sh — end-to-end A/B pair window driver (2026-11-26).
-# Runs AS austinsr ON CASPER. The redesign of the void batch window of the
+# Runs AS [user] ON CASPER. The redesign of the void batch window of the
 # same day (AGENTS.md traps 20/21): 16 adjacent A/B pairs + 4 A nulls, and
 # the decision is computed by analyze_pairs.py (pre-registered, written
 # before the window), decode-only as the primary statistic.

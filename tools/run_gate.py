@@ -15,7 +15,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 WORK = HERE.parent
 GATES = HERE / "gate-logs"
-HOST = "austinsr@192.168.4.15"
+HOST = "[user]@192.0.2.15"
 # Persistent location. /tmp is wiped on reboot and this directory holds the
 # byte-pinned base programs every measurement derives from.
 REMOTE_DIR = "[user-home]/c2/programs"

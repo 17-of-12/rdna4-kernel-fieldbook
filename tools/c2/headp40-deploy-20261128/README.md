@@ -1,6 +1,6 @@
 # headp40: 4-bit target head on the decode + verify paths — variant to production
 
-Window 2026-11-28. Card: [gpu-host] (192.168.4.15), R9700 (GPU-df296ae94fa9916a,
+Window 2026-11-28. Card: [gpu-host] (192.0.2.15), R9700 (GPU-df296ae94fa9916a,
 0000:64:00.0, card3 — the only card this window touches).
 
 ## What is being deployed

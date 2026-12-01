@@ -1,6 +1,6 @@
 # Phase 2: load-scheduling hypothesis (A) + independent softmax accumulators (B) — results
 
-Date: 2026-11-23 · Host: [gpu-host] (192.168.4.15) · GPU: Radeon AI PRO R9700 (gfx1201)
+Date: 2026-11-23 · Host: [gpu-host] (192.0.2.15) · GPU: Radeon AI PRO R9700 (gfx1201)
 Model: inkling-fp8-4x192k (Loom, fp8 e4m3 KV) · Raw results:
 `[user-home]/c2/results/phase2-a4-20261123-204410/` on [gpu-host]
 Predecessor: `results-p0p1-u4-20261123/SUMMARY.md` (U4 four-key within-page unroll)

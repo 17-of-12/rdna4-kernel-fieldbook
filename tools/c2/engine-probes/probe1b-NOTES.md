@@ -80,7 +80,7 @@ the same 4,096. All of today's single-request diagnostics
 
 A clean cold-cache re-test on `113c95b7` was attempted: `systemctl restart
 loom-serve-gfx12` was **denied by polkit** (no interactive authentication for
-`austinsr`), so the service was never stopped; the exit trap verified
+`[user]`), so the service was never stopped; the exit trap verified
 `active` + sha unchanged on every path. It could not be forced via sudo:
 inkling AGENTS.md forbids starting services on [gpu-host]. The 11-26 record plus
 the full source trace is the evidence instead; the mechanism prediction for a

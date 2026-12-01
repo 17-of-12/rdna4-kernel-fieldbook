@@ -30,7 +30,7 @@ profile_schema.h, read 2026-12-01):
            | binding_count u32 @24 | param_count u32 @28 | wg_size[3] @32
            | name_length u32 @44 | hash[2] u64 @48 | name (not NUL-terminated)
 
-Tick scale: on the [gpu-host] card (GPU 0xdf296ae94fa9916a, hrx-loom 0.3.0)
+Tick scale: on the [gpu-host] card (GPU [gpu-uuid-1], hrx-loom 0.3.0)
 device ticks are 10 ns each. Verified 2026-12-01 against the tool's own
 dispatch_distribution on a 104-launch replay: raw p50 252 ticks = tool
 2520 ns, raw p90 (nearest rank) 320 = 3200, raw min 228 = 2280; per-dispatch

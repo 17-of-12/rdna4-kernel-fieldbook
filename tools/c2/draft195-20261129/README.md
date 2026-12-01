@@ -129,7 +129,7 @@ restore is byte-identical (sha-verified) + hash-verified (program sha,
 `/v1/models`, a real completion, quiescent status). **A failed restore voids
 the window** (`REJECTED-VOID-RESTORE`; operator restores by hand from
 `[user-home][user-home]/draft195/backup/10-variant.conf`). The qwen card
-(`0x4797dac4c488b2e2`) is observed, never touched.
+(`[gpu-uuid-0]`) is observed, never touched.
 
 ## The two things most likely to invalidate the run
 

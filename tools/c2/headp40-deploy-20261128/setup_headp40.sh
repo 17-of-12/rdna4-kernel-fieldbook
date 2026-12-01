@@ -21,7 +21,7 @@
 
 set -Eeuo pipefail
 
-CASPER=austinsr@192.168.4.15
+CASPER=[user]@192.0.2.15
 ROOT_R=[user-home]/headp40-deploy
 WIN=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$WIN/../../.." && pwd)
@@ -204,7 +204,7 @@ import os
 def sha(p):
     return hashlib.sha256(open(p, "rb").read()).hexdigest()
 rec = {"created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-       "card": "[gpu-host] 192.168.4.15", "clock_state_card3":
+       "card": "[gpu-host] 192.0.2.15", "clock_state_card3":
             open("/sys/class/drm/card3/device/power_dpm_force_performance_level").read().strip(),
        "files": {}}
 for p in ["rules.json", "verify_seq_identity.py", "score_and_verdict.py",

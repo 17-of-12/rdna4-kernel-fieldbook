@@ -1025,7 +1025,7 @@ PINS = {
                     "Inkling-2-Mini"),
 }
 
-CASPER = "ssh -o BatchMode=yes -o ConnectTimeout=8 austinsr@192.168.4.15"
+CASPER = "ssh -o BatchMode=yes -o ConnectTimeout=8 [user]@192.0.2.15"
 LEAN_KERNEL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                            "..", "lean-kernel")
 

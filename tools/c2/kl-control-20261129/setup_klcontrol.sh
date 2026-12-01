@@ -21,7 +21,7 @@
 
 set -Eeuo pipefail
 
-CASPER=austinsr@192.168.4.15
+CASPER=[user]@192.0.2.15
 ROOT_R=[user-home]/kl-control
 WIN=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$WIN/../../.." && pwd)
@@ -175,7 +175,7 @@ root = sys.argv[1]
 def sha(p):
     return hashlib.sha256(open(p, "rb").read()).hexdigest()
 rec = {"created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-       "card": "[gpu-host] 192.168.4.15",
+       "card": "[gpu-host] 192.0.2.15",
        "files": {}}
 for p in ["rules.json", "score_and_verdict.py", "run-control-window.sh",
           "make_headscale.py", "bin/kl-arm.py", "bin/kl-patch-seq.py",

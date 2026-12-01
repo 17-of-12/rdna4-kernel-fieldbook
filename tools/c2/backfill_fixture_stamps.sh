@@ -2,7 +2,7 @@
 # backfill_fixture_stamps.sh — stamp the EXISTING [gpu-host] fixture dirs that predate
 # the PROGRAM.sha256 gate (added 2026-11-27, see BENCHMARK-METHOD.md §1).
 #
-# Run ON CASPER (austen...@192.168.4.15), next card window, after scp'ing
+# Run ON CASPER (austen...@192.0.2.15), next card window, after scp'ing
 # fixture_program.py next to this script. It is a one-shot manifest: every
 # dir gets its stamp from the program it was generated for where that pairing
 # is evidenced by the project docs, or UNKNOWN where it is not — never an

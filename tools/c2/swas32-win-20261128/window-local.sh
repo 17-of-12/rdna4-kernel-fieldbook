@@ -15,7 +15,7 @@ set -Eeuo pipefail
 
 WIN=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$WIN/../../.." && pwd)
-CASPER=austinsr@192.168.4.15
+CASPER=[user]@192.0.2.15
 CASPER_ROOT=[user-home]/swas32-win
 RES=$WIN/results
 LOG=$WIN/logs/orchestrator.log

@@ -136,10 +136,10 @@ restore, and the verdict is flagged **UNDERPOWERED** (what ran is reported).
 ## Reproduce / run
 
 ```
-scp -r tools/c2/deployfail-20261127/ austinsr@192.168.4.15:[user-home]/c2/
-ssh austinsr@192.168.4.15 'bash [user-home]/c2/deployfail-20261127/setup_window.sh'
+scp -r tools/c2/deployfail-20261127/ [user]@192.0.2.15:[user-home]/c2/
+ssh [user]@192.0.2.15 'bash [user-home]/c2/deployfail-20261127/setup_window.sh'
 # read pins.json, then:
-ssh austinsr@192.168.4.15 'nohup bash [user-home]/c2/deployfail-20261127/run_window.sh >[user-home]/c2/deployfail-20261127/driver.nohup 2>&1 &'
+ssh [user]@192.0.2.15 'nohup bash [user-home]/c2/deployfail-20261127/run_window.sh >[user-home]/c2/deployfail-20261127/driver.nohup 2>&1 &'
 # monitor: tail -f driver.log ; on completion: restore evidence is in driver.log
 # pull runs/ back into this directory for the report
 ```

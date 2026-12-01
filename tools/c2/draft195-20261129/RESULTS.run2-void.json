@@ -20,11 +20,11 @@
  },
  "card_states": [
   {
-   "0x4797dac4c488b2e2": {
+   "[gpu-uuid-0]": {
     "total_b": 34208743424,
     "used_b": 31940767744
    },
-   "0xdf296ae94fa9916a": {
+   "[gpu-uuid-1]": {
     "total_b": 34208743424,
     "used_b": 21018296320
    },

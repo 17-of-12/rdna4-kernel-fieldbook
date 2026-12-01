@@ -15,7 +15,7 @@
 # The production drop-in is backed up at $ROOT/backup/10-variant.conf (by the
 # driver, before any arm is deployed). `restore` refuses if the backup is not
 # the pinned production drop-in. Every action is under a timeout (trap 29).
-# Nothing in this script touches the qwen card (unique id 0x4797dac4c488b2e2).
+# Nothing in this script touches the qwen card (unique id [gpu-uuid-0]).
 set -Eeuo pipefail
 
 ROOT=[user-home][user-home]/draft195

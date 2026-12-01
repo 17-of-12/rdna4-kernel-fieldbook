@@ -59,6 +59,6 @@ which construct, and notes item 3 needs the loop-bound fact `kp < hi_pos` even t
 
 ```
 python3 /tmp/kernel-task2.py     # regenerated prompt; both endpoints OpenAI-compatible
-  inkling  http://192.168.4.15:8402/v1  model inkling-fp8-4x192k
-  qwen27b  http://192.168.6.122:8000/v1 model Qwen3.6-27B-[compute-host]
+  inkling  http://192.0.2.15:8402/v1  model inkling-fp8-4x192k
+  qwen27b  http://192.0.2.122:8000/v1 model Qwen3.6-27B-[compute-host]
 ```

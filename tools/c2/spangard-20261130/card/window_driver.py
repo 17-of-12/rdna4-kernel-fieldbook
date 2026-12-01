@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STATE_F = os.path.join(HERE, "window-state.json")
 FETCH_DIR = os.path.join(HERE, "card-results")
 
-CARD = "austinsr@192.168.4.15"
+CARD = "[user]@192.0.2.15"
 SG = "[user-home]/spangard"
 LIVE = "113c95b7adade76d30b68366caa995cc6cb3f1c80c0caeb0553ffc9cc4238224"
 PATCH = "de234b0751fe64f6979d67803b0c4a457cce4891ce48a37932fd84e141a3a6aa"

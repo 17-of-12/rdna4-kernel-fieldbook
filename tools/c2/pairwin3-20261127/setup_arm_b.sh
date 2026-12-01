@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # setup_arm_b.sh — build arm B's scratch package + deploy doc ON CASPER.
-# Run as austinsr on [gpu-host], after the bundle program has been transferred to
+# Run as [user] on [gpu-host], after the bundle program has been transferred to
 # $B/arms/llm.B.loom and BEFORE preflight_pairwin3.sh. No service changes.
 #
 # The scratch package is a cp -al hardlink copy of the production package

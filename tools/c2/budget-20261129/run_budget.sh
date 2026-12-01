@@ -144,8 +144,8 @@ snap preflight
 [ "$(limit_bytes)" = "$LIMIT_EXPECT" ] && log "note: limit already ${LIMIT_EXPECT}" || log "current limit=$(limit_bytes) expected=${LIMIT_EXPECT}"
 
 # ---------------------------------------------------------------- backup
-sudo -n cp "$DROPIN" "$BACKDROP" && sudo -n chown austinsr:austinsr "$BACKDROP"
-sudo -n cp "$DOC" "$BACKDOC" && sudo -n chown austinsr:austinsr "$BACKDOC"
+sudo -n cp "$DROPIN" "$BACKDROP" && sudo -n chown [user]:[user] "$BACKDROP"
+sudo -n cp "$DOC" "$BACKDOC" && sudo -n chown [user]:[user] "$BACKDOC"
 ( cd "$B" && sha256sum "$(basename "$BACKDROP")" > "$(basename "$BACKDROP").sha256" \
              && sha256sum "$(basename "$BACKDOC")" > "$(basename "$BACKDOC").sha256" )
 log "backup: $(sha256sum "$BACKDROP")"

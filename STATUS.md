@@ -35,7 +35,7 @@ simulation) which does not fit 4x192K — it would cost one row.
 
 ## Wired
 
-- pi provider **`[gpu-host]-loom-r9700`** -> `http://192.168.4.15:8402/v1`, model `inkling-fp8-4x192k`.
+- pi provider **`[gpu-host]-loom-r9700`** -> `http://192.0.2.15:8402/v1`, model `inkling-fp8-4x192k`.
   This is the only local Inkling provider. The old `[gpu-host]-loom` (iGPU, :8400, `inkling-2x192k`) was
   removed 2026-11-22; backups in `~/.pi/agent/models.json.bak-*`. Sessions created before that
   change still hold the retired id and need one `/model` re-selection.

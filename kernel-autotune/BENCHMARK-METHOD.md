@@ -193,7 +193,7 @@ The driver re-verifies both hashes on every run. The program text comes from
 on [gpu-host] — the package under `[deploy-root]/Inkling-2-Mini-fp8kv` is hardlinked and is
 never opened for writing.
 
-## Driver (`run_c2.sh`, runs on [gpu-host] as austinsr)
+## Driver (`run_c2.sh`, runs on [gpu-host] as [user])
 
 ```
 preflight (service 200, inputs present)

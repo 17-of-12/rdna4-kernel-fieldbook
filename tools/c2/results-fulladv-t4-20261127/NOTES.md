@@ -1,6 +1,6 @@
 # fulladv t=4 — per-family dispatch timing at the operating shape
 
-Run 2026-11-27T17:32–17:44Z on [gpu-host] (192.168.4.15), R9700 (GPU-df296ae94fa9916a).
+Run 2026-11-27T17:32–17:44Z on [gpu-host] (192.0.2.15), R9700 (GPU-df296ae94fa9916a).
 Ledger item #1 (30-REMAINING-LEDGER.md): per-family dispatch timing at the operating shape, t=4.
 
 ## What is measured

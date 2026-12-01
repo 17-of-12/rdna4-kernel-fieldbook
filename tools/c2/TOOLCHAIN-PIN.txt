@@ -1,7 +1,7 @@
 # Toolchain pin for the fp8 attention kernel handoff (P0 deliverable)
 #
 # Every result in this archive (ablation p1/p2, L1 qualification) was produced
-# with EXACTLY this toolchain on [gpu-host] (192.168.4.15, "strix-halo" class host,
+# with EXACTLY this toolchain on [gpu-host] (192.0.2.15, "strix-halo" class host,
 # 2x AMD Radeon AI PRO R9700). Re-running any result with a different SDK
 # build, driver, or program invalidates the comparison — the L1 -27.4% /
 # -28.5% numbers are pinned to the toolchain below, not to "some 0.3.0".
@@ -33,9 +33,9 @@
 # ============================================================================
 #   kernel/driver: 7.0.0-38-generic (amdgpu; uname -r == driver version)
 #   GPUs (rocm-smi):
-#     GPU[0]  unique id 0x4797dac4c488b2e2  R9700 gfx1201 SKU APM107573
+#     GPU[0]  unique id [gpu-uuid-0]  R9700 gfx1201 SKU APM107573
 #             (serves qwen35 :8081 — NOT used by any result in this archive)
-#     GPU[1]  unique id 0xdf296ae94fa9916a  R9700 gfx1201 SKU APM107573
+#     GPU[1]  unique id [gpu-uuid-1]  R9700 gfx1201 SKU APM107573
 #             (the benchmark device: --device=amdgpu://GPU-df296ae94fa9916a,
 #              production service loom-serve-gfx12 on :8402)
 #   KNOWN DEFECT (harness, fixed in P1): the provenance.json "gpu_unique_id"

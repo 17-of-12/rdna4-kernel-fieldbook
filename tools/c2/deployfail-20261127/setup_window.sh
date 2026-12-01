@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # setup_window.sh — build both arms' scratch packages + deploy docs + a fresh
 # production drop-in backup ON CASPER. Read-only with respect to [deploy-root]
-# (hardlinks). Run as austinsr on [gpu-host], before preflight/run_window.sh.
+# (hardlinks). Run as [user] on [gpu-host], before preflight/run_window.sh.
 set -Eeuo pipefail
 
 W=[user-home]/c2/deployfail-20261127

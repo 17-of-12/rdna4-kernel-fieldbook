@@ -36,8 +36,8 @@ that was supposed to make it safe is what broke it.**
   **4 × ~185,000**; the deploy doc's declared 196,608 leaves ~1.0 GiB. The declared ceiling is
   therefore honest to within 1% of the card, and no `--memory_bytes` raise was needed.
 - **The co-tenant is on a different physical card** (`loom-serve-qwen35` = `GPU[0]`,
-  `0x4797dac4c488b2e2`, 29.75 GiB used of its own 31.86 GiB; Inkling = `GPU[1]`,
-  `0xdf296ae94fa9916a`). It does not constrain Inkling's pool.
+  `[gpu-uuid-0]`, 29.75 GiB used of its own 31.86 GiB; Inkling = `GPU[1]`,
+  `[gpu-uuid-1]`). It does not constrain Inkling's pool.
 
 ## Shipped change
 

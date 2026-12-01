@@ -74,8 +74,8 @@ Encoded in `tools/c2/measure_span.py`, so they run whether or not anyone remembe
   production is fp8" in a commit and then ran the sweep on f16 anyway. If you notice a defect, the same
   change must add the gate, the config, or the fixture that makes it impossible - or it will recur.
 - **Credentials belong in a key, not in a task description.** Dispatched work is text: it is logged,
-  quoted back in reviews and archived. For [gpu-host], `ssh austinsr@192.168.4.15` already works by key
-  (`~/.ssh/fleet_dispatch_key`, set as the default `IdentityFile`), so an agent needs no secret at all;
+  quoted back in reviews and archived. For [gpu-host], `ssh [user]@192.0.2.15` already works by key
+  (`~/.ssh/[ssh-key]`, set as the default `IdentityFile`), so an agent needs no secret at all;
   tell it the access line and nothing else. `sshpass` with an inline password is a last resort that has
   never been necessary here.
 - **State the dtype and the denominator next to every number**, in the doc, not in a footnote.

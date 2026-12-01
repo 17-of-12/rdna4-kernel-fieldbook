@@ -1,13 +1,13 @@
 # Reproducing the Inkling-2-Mini fp8-KV deployment on an R9700 (gfx1201)
 
 Status: this is the live description as of 2026-11-22. Everything here was executed on
-[gpu-host] (192.168.4.15). Nothing in this file is aspirational.
+[gpu-host] (192.0.2.15). Nothing in this file is aspirational.
 
 ## The standing system
 
 | item | value |
 |---|---|
-| service | `loom-serve-gfx12.service` (systemd, runs as `austinsr`) |
+| service | `loom-serve-gfx12.service` (systemd, runs as `[user]`) |
 | device | R9700 `0000:64:00.0`, `amdgpu://GPU-df296ae94fa9916a`. Never `0000:05:00.0` - that is the vLLM card |
 | listener | `0.0.0.0:8402`, served model id **`inkling-fp8-4x192k`** |
 | deployment | `[deploy-root]/deploy-fp8-4x192k.json` |

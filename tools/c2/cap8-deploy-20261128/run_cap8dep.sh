@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # run_cap8dep.sh — window driver for the cap8 deploy-doc gate (cap8-deploy-20261128).
 #
-# Phases (run on [gpu-host], as austinsr, from [user-home]/cap8dep/):
+# Phases (run on [gpu-host], as [user], from [user-home]/cap8dep/):
 #   --pregate   read-only pre-registered state checks (nothing is written)
 #   --drykill   TRAP PROOF (trap 29): install candidate, verify up, self-TERM;
 #               the EXIT/TERM trap must restore the backup + restart + verify

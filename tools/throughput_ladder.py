@@ -12,7 +12,7 @@ program sha, deployment config, sampler, resident sessions, TTFT, decode rate, a
 
 Usage:
   python3 throughput_ladder.py --out /path/ledger.jsonl --arm-program [deploy-root]/pkgs/<arm>/program/llm.loom
-      [--base http://192.168.4.15:8402/v1] [--deploy-doc [deploy-root]/deploy-fp8-4x192k-big.json] [--repeats N]
+      [--base http://192.0.2.15:8402/v1] [--deploy-doc [deploy-root]/deploy-fp8-4x192k-big.json] [--repeats N]
   python3 throughput_ladder.py --selftest    # offline; no card, no network
 
 The ARM hash is an explicit input (--arm-program, REQUIRED): the program that is
@@ -201,7 +201,7 @@ def card_state(arm_program=None, deploy_doc=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default="http://192.168.4.15:8402/v1")
+    ap.add_argument("--base", default="http://192.0.2.15:8402/v1")
     ap.add_argument("--out", default=None)
     ap.add_argument("--repeats", type=int, default=1)
     ap.add_argument("--arm-program", default=None,

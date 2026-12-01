@@ -21,7 +21,7 @@
     "fcae2b3f1af302f1b9a0fc6d64a91a204c6df47178fbec0e296a98209ad03129",
     "fda8b7b229fc968fc7681201abb4d9bb33b7e75164f31c75f7d59044a8e2783e"
   ],
-  "gpu_unique_id": "0xdf296ae94fa9916a",
+  "gpu_unique_id": "[gpu-uuid-1]",
   "driver": "n/a",
   "variant": "s4deep_main",
   "diagnostic": false,

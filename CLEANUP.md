@@ -21,7 +21,7 @@
 ## Regeneration
 
 ```
-ssh austinsr@192.168.4.15
+ssh [user]@192.0.2.15
 cd ~/c2/scratch
 # C25_P3=1 is REQUIRED: the P3 qualification matrices, the paged-row cases and the
 # s4deep families are generated only under `if P3:` in fixtures25.py. Without it this

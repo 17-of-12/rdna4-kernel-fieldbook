@@ -1,6 +1,6 @@
 # fullc2304-win-20261126 — the next-deployment composite window ([gpu-host] card)
 
-**Window opened:** 2026-11-26. **Host:** [gpu-host] (`192.168.4.15`), GPU
+**Window opened:** 2026-11-26. **Host:** [gpu-host] (`192.0.2.15`), GPU
 `0000:64:00.0` (gfx12, the Inkling card), service `loom-serve-gfx12` port
 8402, model `inkling-fp8-4x192k`.
 

@@ -1,6 +1,6 @@
 # head GEMM A/B: q8 vs 4-bit (p40) head at the real batching shape
 
-Open 2026-11-27. Card: [gpu-host] (192.168.4.15), R9700 (GPU-df296ae94fa9916a).
+Open 2026-11-27. Card: [gpu-host] (192.0.2.15), R9700 (GPU-df296ae94fa9916a).
 Live program: `13762314b8c0…` (comb_l1, 5,872,118 B), verified.
 
 ## Question

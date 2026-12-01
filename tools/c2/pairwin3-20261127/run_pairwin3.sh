@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run_pairwin3.sh — end-to-end A/B pair window 3 driver. Runs AS austinsr ON
+# run_pairwin3.sh — end-to-end A/B pair window 3 driver. Runs AS [user] ON
 # CASPER. Redesign of pairwin-20261126 (window 2, UNRESOLVED on the null gate):
 # 8 real pairs (A_i B_i) + 8 structural null pairs (N_ja N_jb = two
 # consecutive runs of the SAME arm, A, same workload), interleaved in a fixed

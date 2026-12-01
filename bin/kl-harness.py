@@ -2,11 +2,11 @@
 """Phase 0 KL harness: Inkling-2-Mini f16 vs fp8 KV, teacher-forced logits.
 
 Reference arms (production chat services, [gpu-host]):
-  f16: http://192.168.4.15:8400/v1/chat/completions
-  fp8: http://192.168.4.15:8402/v1/chat/completions
+  f16: http://192.0.2.15:8400/v1/chat/completions
+  fp8: http://192.0.2.15:8402/v1/chat/completions
 Capture arms (sequence services with llm.capture_logits, [ci-host]):
-  f16: http://192.168.6.148:8501/v1/sequences
-  fp8: http://192.168.6.148:8502/v1/sequences
+  f16: http://192.0.2.148:8501/v1/sequences
+  fp8: http://192.0.2.148:8502/v1/sequences
 
 For each prompt: greedy chat completion (temperature 0 by service default) on
 both chat arms; the f16 completion is the teacher sequence. The seq arms are
@@ -27,10 +27,10 @@ import sys
 import time
 import urllib.request
 
-CHAT_F16 = ("http://192.168.4.15:8400/v1/chat/completions", "inkling-2x192k")
-CHAT_FP8 = ("http://192.168.4.15:8402/v1/chat/completions", "inkling-fp8-4x192k")
-SEQ_F16 = ("http://192.168.6.148:8501/v1/sequences", "kl-f16-seq")
-SEQ_FP8 = ("http://192.168.6.148:8502/v1/sequences", "kl-fp8kv-seq")
+CHAT_F16 = ("http://192.0.2.15:8400/v1/chat/completions", "inkling-2x192k")
+CHAT_FP8 = ("http://192.0.2.15:8402/v1/chat/completions", "inkling-fp8-4x192k")
+SEQ_F16 = ("http://192.0.2.148:8501/v1/sequences", "kl-f16-seq")
+SEQ_FP8 = ("http://192.0.2.148:8502/v1/sequences", "kl-fp8kv-seq")
 
 VOCAB = 200058
 PADDed = 200064

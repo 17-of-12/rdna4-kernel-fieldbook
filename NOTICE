@@ -1,0 +1,24 @@
+NOTICE
+
+RDNA4 Kernel Fieldbook — measured GPU kernel engineering for AMD RDNA4
+(gfx1201), published as an engineering record by 17 of 12 Research.
+
+Split, as in the companion WaveTheorem repository:
+
+  * Original work (MIT, see LICENSE): the methodology documents, experiment
+    briefs, harnesses under tools/, measurement records and summaries under
+    kernel-autotune/, and CERTIFICATION.md.
+  * Program listings (.loom) in this repository are generated artifacts of a
+    kernel toolchain, not hand-written sources; they are published as evidence
+    of shape and geometry, without model weights.
+  * Upstream material referenced but not redistributed: the Inkling 2 Mini
+    model (weights and tokenizer are not in this repository), the Loom SDK
+    runtime, and the pinned LARK verifier (MIT, harsh-nod/lark) used by
+    WaveTheorem.
+
+No model weights, no deployed parameter blobs, and no host credentials or
+private network detail are included. Absolute paths and machine names are
+replaced with placeholders at export time.
+
+If you believe something here derives from your work without attribution,
+open an issue and it will be corrected or removed.

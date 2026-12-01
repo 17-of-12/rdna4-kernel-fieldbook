@@ -1,6 +1,6 @@
 # drafting-on: enable speculative decoding on the fp8 package — pre-registered config-only decision window
 
-Window 2026-11-29. Card: [gpu-host] (192.168.4.15), R9700 (GPU-df296ae94fa9916a,
+Window 2026-11-29. Card: [gpu-host] (192.0.2.15), R9700 (GPU-df296ae94fa9916a,
 0000:64:00.0, card3 — the only card this window touches). **Status:
 PRE-REGISTERED — no card contact yet.** Every limit, rule and stop condition
 below was written BEFORE any card invocation and is the single source of truth
