@@ -1,0 +1,59 @@
+{
+ "steps": {
+  "state0": {
+   "rc": 0,
+   "conn_lost": false,
+   "window": "2026-12-01T00:24:53Z"
+  },
+  "preflight": {
+   "rc": 0,
+   "conn_lost": false,
+   "window": "2026-12-01T00:24:54Z"
+  },
+  "svc_p0": {
+   "rc": 0,
+   "conn_lost": false,
+   "window": "2026-12-01T00:25:49Z"
+  },
+  "smoke_p0a": {
+   "rc": 0,
+   "conn_lost": false,
+   "window": "2026-12-01T00:32:26Z"
+  },
+  "soak_p0_124": {
+   "rc": 0,
+   "conn_lost": false,
+   "window": "2026-12-01T01:07:51Z"
+  },
+  "soak_p0_190": {
+   "rc": 0,
+   "conn_lost": false,
+   "window": "2026-12-01T01:13:29Z"
+  },
+  "smoke_p0b": {
+   "rc": 0,
+   "conn_lost": false,
+   "window": "2026-12-01T01:13:36Z"
+  },
+  "window": {
+   "rc": 0,
+   "conn_lost": false,
+   "window": "2026-12-01T01:24:19Z"
+  },
+  "state_post_window": {
+   "rc": 0,
+   "conn_lost": false,
+   "window": "2026-12-01T01:24:19Z"
+  },
+  "smoke_p0c": {
+   "rc": 0,
+   "conn_lost": false,
+   "window": "2026-12-01T01:24:26Z"
+  },
+  "deploy_p1": {
+   "rc": 1,
+   "conn_lost": false,
+   "window": "2026-12-01T03:20:21Z"
+  }
+ }
+}

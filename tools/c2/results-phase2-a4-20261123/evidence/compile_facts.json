@@ -1,0 +1,27 @@
+{
+  "source": "g_ink_attn_split_span_l1 compile reports, phase2-a4-20261123-204410 on [gpu-host] (R9700/gfx1201)",
+  "L1": {
+    "vgpr": 64, "sgpr": 34, "vgpr_peak_live": 76, "spill_count": 0,
+    "occupancy_percent_modelled": 100, "limiting_resource": "max_waves",
+    "vector_alu": 185, "scalar_alu": 141, "global_loads": 15,
+    "branch": 22, "control": 33, "conversion": 10, "register_move": 43, "descriptor": 356
+  },
+  "A4": {
+    "vgpr": 72, "sgpr": 37, "vgpr_peak_live": 81, "spill_count": 0,
+    "occupancy_percent_modelled": 100, "limiting_resource": "max_waves",
+    "vector_alu": 293, "scalar_alu": 154, "global_loads": 15,
+    "branch": 36, "control": 50, "conversion": 10, "register_move": 99, "descriptor": 477,
+    "note": "same 15 global loads as L1; +108 VALU (+58%), +14 branch, +56 mov, +121 descriptor"
+  },
+  "U4": {
+    "vgpr": 66, "sgpr": 35, "vgpr_peak_live": 76, "spill_count": 0,
+    "occupancy_percent_modelled": 100, "limiting_resource": "max_waves",
+    "source_note": "from p0p1 run, same body (prog 0822c935..., unchanged)"
+  },
+  "U4A4": {
+    "vgpr": 90, "sgpr": 38, "vgpr_peak_live": 89, "spill_count": 0,
+    "occupancy_percent_modelled": 100, "limiting_resource": "max_waves",
+    "vector_alu": 515, "scalar_alu": 164, "global_loads": 23,
+    "branch": 46, "control": 63, "conversion": 26, "register_move": 170, "descriptor": 717
+  }
+}

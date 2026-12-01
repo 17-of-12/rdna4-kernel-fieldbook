@@ -1,0 +1,10 @@
+{
+ "window": "pairwin3-20261127",
+ "design": "8 real pairs (A_i B_i) + 8 structural null pairs (N_ja N_jb, same arm A), interleaved: A1 B1 N1a N1b ... A8 B8 N8a N8b",
+ "arm_A": "3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2",
+ "arm_B": "8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478",
+ "workload": "c4_ladder.py depth_target=184000 (actual ~124,43x), 64 decode tokens, temperature 1.0, salt per run",
+ "statistic": "rho = S_first/S_second on decode-only (S = mean per-stream decode_s); exact one-sided Mann-Whitney on rho_real vs rho_null",
+ "hard_cap_s": 10800,
+ "stop_buffer_s": 600
+}

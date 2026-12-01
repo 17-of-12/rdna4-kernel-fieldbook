@@ -1,0 +1,13 @@
+{
+ "label": "p0",
+ "window": "2026-12-01T00:32:26Z",
+ "effective_program": "[deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom",
+ "effective_sha": "113c95b7adade76d30b68366caa995cc6cb3f1c80c0caeb0553ffc9cc4238224",
+ "expected_sha": "113c95b7adade76d30b68366caa995cc6cb3f1c80c0caeb0553ffc9cc4238224",
+ "hash_ok": true,
+ "production_bundle_sha": "113c95b7adade76d30b68366caa995cc6cb3f1c80c0caeb0553ffc9cc4238224",
+ "production_bundle_untouched": true,
+ "completion_http_ok": true,
+ "completion_text": "The user asks: \"Reply with the single word: ok (spangard-p0-1796085140-122513)\".",
+ "completion_ok": true
+}

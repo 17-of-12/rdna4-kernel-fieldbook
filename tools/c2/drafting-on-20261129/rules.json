@@ -1,0 +1,102 @@
+{
+  "window": "drafting-on-20261129",
+  "status": "pre-registered",
+  "package": "[deploy-root]/Inkling-2-Mini-fp8kv",
+  "production_doc": "[deploy-root]/deploy-fp8-4x192k-big.json",
+  "config_only": true,
+  "fixed": {
+    "definition.continuation_epochs": 1,
+    "excluded": {
+      "draft_depth 4": "measured regression (FP8-RESULTS.md:633-641): 29.4/31.1 tok/s vs 30.6/36.6 baseline; verify cost grows with the MoE expert union, no amortisation",
+      "continuation_epochs > 1": "silent server crash past 60K depth (FP8-RESULTS.md:624-625); operating shape ~124k exceeds 60K"
+    }
+  },
+  "arms": {
+    "A": {"draft_depth": 0, "role": "baseline"},
+    "B": {"draft_depth": 1},
+    "C": {"draft_depth": 2}
+  },
+  "expectations_not_results": {
+    "source": "kernel-autotune/FP8-RESULTS.md:622-646 (prior session, <=60K depth, 4 rows, epochs=1)",
+    "acceptance": {"B": 0.53, "C": 0.83},
+    "decode_gain_pct": {"B": 5.0, "C": 3.6},
+    "depth4": "regression",
+    "epochs2": "crash past 60K"
+  },
+  "gates": {
+    "G0_static_preflight": {
+      "when": "CPU, before any card contact; re-run by serve-variant before every systemd step",
+      "cmd": "python3 bin/drafter_preflight.py --storage <pkg>/program/storage.loom --control <pkg>/program/control.loom --program <pkg>/program/llm.loom --config <arm-doc>",
+      "pass": "exit 0, verdict PASS (advisory for arm A), region-vs-binding agreement printed",
+      "on_fail": "STOP, no card contact for that arm"
+    },
+    "G1_materialisation": {
+      "when": "card, per arm, at registration",
+      "checks": [
+        "/v1/status: model id inkling-fp8-4x192k, registration ready, status.phase idle, admission open, incarnation exactly +1 vs previous arm",
+        "pool committed delta vs production baseline == draft-region declared charge (2 planes x 2048 B/position x pool positions + page-table copy; ~3.0 GiB static at declared 4x196608, or the measured elastic per-depth form); no other delta",
+        "4/4 sessions admitted at operating shape (3/4 = run failure)",
+        "/metrics: draft_accepted_inputs and completed_epochs incrementing on B/C, flat on A"
+      ],
+      "budget_rule": {
+        "if": "measured committed (25.57 GiB after 4x124k round) + draft-region delta > 28 GiB",
+        "then": "re-deploy that arm with --memory_bytes=30gib (maximum allowed; arm drop-in only; pinned exactly-once flag swap; production drop-in never edited)",
+        "if_30gib_also_fails": "window REJECTED as budgeted"
+      }
+    },
+    "G2_quality_mechanistic": {
+      "instrument": "L2 logit capture (bin/kl-arm.py patch + tools/kl-depth2.py), pinned 184k corpus /tmp/kl-entropy.txt, single-session sequence service",
+      "arms": ["A'", "A''", "B'", "C'"],
+      "floor": "A' vs A'' bit-identical (kl_mean == 0.0 exactly); otherwise instrument/restore contaminated, no arm may be judged",
+      "pass": "A' vs B' AND A' vs C' bit-identical (kl_mean == 0.0 exactly)",
+      "rationale": "deterministic pipeline + full-attention read of every target-pool slot within the 184k sequence => any drafter write landing in the target region (aliased table, wrong allocation, materialisation stride slip) changes later logits; this is the pool-region byte audit in executable form (no pool-dump instrument exists on the card, verified 2026-11-29)",
+      "on_fail": "REJECT, STOP, investigation (runtime aliasing hazard materialised or verify bug)"
+    },
+    "G3_quality_end_to_end": {
+      "set": "holdout.json (32 problems, pinned)",
+      "shape": "4 sessions x 8 problems, operating shape, temperature 0, fixed seed, greedy",
+      "runs": ["A1", "A2", "B", "C"],
+      "scoring": "exact match after trim/casefold; numeric answers compared numerically",
+      "floor": "A1 == A2 on all 32 (otherwise floor contaminated, no arm may be judged)",
+      "pass_per_arm": "score >= 30/32 AND score >= A1_score - 2",
+      "miscalibration": "A1 < 30/32 => STOP, recalibrate set before judging any arm",
+      "rationale": "multi-session draft-region coverage + user-visible quality on the production build; G2 (single-session) cannot see cross-session draft-slot interaction"
+    },
+    "G4_acceptance": {
+      "measurement": "/metrics draft_accepted_inputs / completed_epochs per G5 ladder run",
+      "expectation": {"B": 0.53, "C": 0.83},
+      "role": "recorded; deviation > 2x expectation => investigation (does not by itself pass/fail)"
+    },
+    "G5_throughput_decision": {
+      "protocol": "c4_ladder.py, 4 sessions, depth target 184000 (~124k actual), 64 decode tokens, temperature 1.0, aggregate decode tok/s",
+      "order": "A1 B1 C1 A2 B2 C2 A3 B3 C3 A4 (one card session; production drop-in restored + hash-verified between arm switches; health probe after every run)",
+      "health_probe": ["/v1/models 200 + model id", "real completion", "VRAM", "cumulative page faults 0000:64:00.0", "ExecMainPID"],
+      "pairing": {"B": ["B1/A1", "B2/A2", "B3/A3"], "C": ["C1/A1", "C2/A2", "C3/A3"], "floor_anchor": "A4"},
+      "resolution": "SE = IQR(A1..A4)/1.349, MDE = 2*SE (measured this window; normquant3's 1.62% is calibration only)",
+      "adopt": "median(pair ratios) >= 1 + MDE, per arm, independent; both pass => higher median adopted; none => nothing deployed, window REJECTED",
+      "run_fail": "any run not admitting 4/4 sessions or not completing 64 tokens voids the ladder",
+      "crash_stop": "any server death (any arm/run, silent or logged) => immediate STOP, restore + verify production, investigation, ladder void, dead arm not retried",
+      "page_faults": "first B run compiles the g_dsp_* family (service has never run them): its fault count is the compilation baseline; no new faults on any subsequent run",
+      "post_deploy": "two same-session runs at the operating shape >= 0.98 * min(A1..A4 aggregate), 4/4 admission, no new faults; any failure => automatic restore"
+    }
+  },
+  "decision": {
+    "deploy_iff": "G0..G4 all pass AND exactly one arm adopted by G5",
+    "deploy": "adopted arm's drop-in via serve-variant deploy (arm doc; 30gib budget only per G1 budget rule)",
+    "else": "window REJECTED, recorded not amended, draft_depth stays 0",
+    "always": "production restored, hash-verified; RESULTS.md written with numbers, verdict, rollback state"
+  },
+  "pins": {
+    "llm.loom": "113c95b7adade76d30b68366caa995cc6cb3f1c80c0caeb0553ffc9cc4238224",
+    "control.loom": "fb363c74f39b2006ab0b3300c2a88dc7f2270c4f97352e2b3476dd185ba3f65a",
+    "storage.loom": "5133094f7abd220a5daab1f4a352942af1086791ba7e51dea578b151e1fd173f",
+    "production_deploy_doc": "50b7453cb4e59af4a7ce0de30616a3fc03b88d9ab8e6884e4d2fe06ac0891516",
+    "production_dropin": "d000fe82c9a55a21da2bee29307aaaf2774c4ee6aef437c3316b30c9796245c0",
+    "serve_variant_sh": "0e9c219ae57e5c9b578f1bc97aca3f1d52a18e986b030ea343ed18fa1f681bb8",
+    "drafter_preflight_py": "bc5a2f6c2a3b4e53773cb2f8be7d6e943df67cc57f67dd8d1654b0231a27a41b",
+    "holdout_json": "72ff28b48c857e6ff2680888574895f62fac496b986cd4459705a09afa6a1c2a",
+    "c4_ladder_py": "572d764fbaced4dc852cb1edf0823af4ed6ce503756797f987ba8fa32b9607ac",
+    "kl_corpus": "030644e77e5e5a2d1358c72e05f019897b2ee0dc3856f565e4df174081cbc4c3",
+    "tokenizer": "a45fdc4e7e66a035de236d2694742fed5645327051caace5f8312013a879f9b1"
+  }
+}

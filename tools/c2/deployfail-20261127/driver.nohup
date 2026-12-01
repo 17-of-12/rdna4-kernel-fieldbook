@@ -1,0 +1,106 @@
+=== 2026-11-26T08:47:48Z === driver start: 2026-11-26T08:47:48Z (T0 epoch 1795682868, budget 3900s) ===
+preflight: all pins verified
+[selftest] ok: 'both drop-in dirs existing refused -> AMBIGUOUS_DROPIN_DIR'
+[selftest] ok: 'restore --from /tmp/tmp.8nhInsHojf/broken.conf'
+serve-variant.sh selftest: PASS
+{"models_http": 200, "model_ids": ["inkling-fp8-4x192k"], "capacity_tokens": 1835008, "pool": {"capacity_tokens": 1835008, "reserved_tokens": 0, "resident_tokens": 32}, "completion_http": 200, "completion_text": "The user asks: \"Reply with the single word", "vram_used_b": 18441011200, "page_faults_cum": 50, "ExecMainPID": 3194368, "healthy": true}
+=== 2026-11-26T08:47:50Z preflight PASS (baseline: faults 50 vram 18441011200 pid 3194368)
+=== 2026-11-26T08:47:50Z DEPLOY arm B (drain first)
+[serve-variant] deploy: [user-home]/c2/deployfail-20261127/pkgs/B/program/llm.loom
+[serve-variant]          sha256 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478
+[serve-variant]          deploy doc: [user-home]/c2/deployfail-20261127/docs/B-deploy.json (1c4267e4f2483c345cc71e69a2094a954a56c0f1593afd75ab42364a12dc0a52)
+[serve-variant]          base ExecStart: [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+[serve-variant]          arm ExecStart:  [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/deployfail-20261127/docs/B-deploy.json
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478 matches the expected arm
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: arm deployed, completion verified
+=== 2026-11-26T08:48:07Z DEPLOY B done pid=3198722
+=== 2026-11-26T08:48:07Z RUN c4 B84r1 start (arm B, depth target 124000, 64 new tokens)
+=== 2026-11-26T08:49:36Z RUN c4 B84r1 done rc=0
+=== 2026-11-26T08:49:41Z B outcome: dead:health1
+=== 2026-11-26T08:49:41Z DEPLOY arm A (drain first)
+[serve-variant] deploy: [user-home]/c2/deployfail-20261127/pkgs/A/program/llm.loom
+[serve-variant]          sha256 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+[serve-variant]          deploy doc: [user-home]/c2/deployfail-20261127/docs/A-deploy.json (3da666c24aa6a8a9a629fd6da580a976dea8c6cbc19d855388f4598638001263)
+[serve-variant]          base ExecStart: [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/deployfail-20261127/docs/B-deploy.json
+[serve-variant]          arm ExecStart:  [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/deployfail-20261127/docs/A-deploy.json
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2 matches the expected arm
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: arm deployed, completion verified
+=== 2026-11-26T08:49:58Z DEPLOY A done pid=3199094
+=== 2026-11-26T08:49:58Z RUN c4 A84r1 start (arm A, depth target 124000, 64 new tokens)
+=== 2026-11-26T08:51:27Z RUN c4 A84r1 done rc=0
+=== 2026-11-26T08:51:32Z A outcome: dead:health1
+=== 2026-11-26T08:51:32Z B died (dead:health1) — follow-up H2: B at D32, same 3-run sequence
+=== 2026-11-26T08:51:32Z DEPLOY arm B (drain first)
+[serve-variant] deploy: [user-home]/c2/deployfail-20261127/pkgs/B/program/llm.loom
+[serve-variant]          sha256 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478
+[serve-variant]          deploy doc: [user-home]/c2/deployfail-20261127/docs/B-deploy.json (1c4267e4f2483c345cc71e69a2094a954a56c0f1593afd75ab42364a12dc0a52)
+[serve-variant]          base ExecStart: [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/deployfail-20261127/docs/A-deploy.json
+[serve-variant]          arm ExecStart:  [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/deployfail-20261127/docs/B-deploy.json
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478 matches the expected arm
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: arm deployed, completion verified
+=== 2026-11-26T08:51:49Z DEPLOY B done pid=3199597
+=== 2026-11-26T08:51:49Z RUN c4 B32r1 start (arm B, depth target 47500, 64 new tokens)
+=== 2026-11-26T08:52:27Z RUN c4 B32r1 done rc=0
+=== cap check: projected 843s (budget 3900s)
+=== 2026-11-26T08:52:28Z RUN c4 B32r2 start (arm B, depth target 47500, 64 new tokens)
+=== 2026-11-26T08:53:06Z RUN c4 B32r2 done rc=0
+=== cap check: projected 742s (budget 3900s)
+=== 2026-11-26T08:53:07Z RUN c4 B32r3 start (arm B, depth target 47500, 64 new tokens)
+=== 2026-11-26T08:53:45Z RUN c4 B32r3 done rc=0
+=== cap check: projected 659s (budget 3900s)
+=== 2026-11-26T08:53:46Z B@32k outcome: survived
+=== cap check: projected 776s (budget 3900s)
+=== 2026-11-26T08:53:46Z follow-up H3: B at D124 (window shape), single run
+=== 2026-11-26T08:53:46Z DEPLOY arm B (drain first)
+[serve-variant] deploy: [user-home]/c2/deployfail-20261127/pkgs/B/program/llm.loom
+[serve-variant]          sha256 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478
+[serve-variant]          deploy doc: [user-home]/c2/deployfail-20261127/docs/B-deploy.json (1c4267e4f2483c345cc71e69a2094a954a56c0f1593afd75ab42364a12dc0a52)
+[serve-variant]          base ExecStart: [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/deployfail-20261127/docs/B-deploy.json
+[serve-variant]          arm ExecStart:  [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/deployfail-20261127/docs/B-deploy.json
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478 matches the expected arm
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: arm deployed, completion verified
+=== 2026-11-26T08:54:03Z DEPLOY B done pid=3200387
+=== 2026-11-26T08:54:03Z RUN c4 B124r1 start (arm B, depth target 184000, 64 new tokens)
+=== 2026-11-26T08:57:21Z RUN c4 B124r1 done rc=0
+=== cap check: projected 874s (budget 3900s)
+=== 2026-11-26T08:57:22Z B@124k-single outcome: survived
+{
+ "B_84k_x3": "dead:health1",
+ "A_84k_x3": "dead:health1",
+ "B_32k_x3": "survived",
+ "B_124k_single": "survived",
+ "B_124k_x2_bonus": "not_run",
+ "underpowered": false,
+ "verdict": "not bundle-specific \u2014 the consecutive-load pattern kills both arms"
+}
+=== 2026-11-26T08:57:22Z verdict written: not bundle-specific — the consecutive-load pattern kills both arms
+=== 2026-11-26T08:57:22Z FINAL RESTORE production (window backup [user-home]/c2/deployfail-20261127/backup/10-variant.conf)
+[serve-variant] backup sha verified: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+==============================================================
+ about to install (production):
+   drop-in:     [user-home]/c2/deployfail-20261127/backup/10-variant.conf
+   drop-in sha: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+   deploy doc:  [deploy-root]/deploy-fp8-4x192k-big.json (dbf2947d770fd5cf450abc13aa8635b6cc4f19e52b7653c5d4222200cbad8175)
+   model.json:  [deploy-root]/Inkling-2-Mini-fp8kv/model.json
+   program:     [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom
+   program sha: 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+--- drop-in content ------------------------------
+   [Service]
+   ExecStart=
+   ExecStart=[deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+==============================================================
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2 matches the expected arm
+[serve-variant] restored context capacity: 196608 (production 4x192K = 196608)
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: production restored to program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+=== 2026-11-26T08:57:39Z FINAL RESTORE done pid=3201013
+=== 2026-11-26T08:57:39Z === driver complete: production restored, window done ===

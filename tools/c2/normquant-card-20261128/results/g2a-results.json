@@ -1,0 +1,89 @@
+{
+  "provenance": {
+    "window": "normquant-card-g2a",
+    "started_utc": "2026-11-28T08:57:06Z",
+    "service": "loom-serve-gfx12",
+    "model": "inkling-fp8-4x192k",
+    "fixed_prompt": [
+      {
+        "role": "user",
+        "content": "Explain in three sentences why the sky is blue."
+      }
+    ],
+    "fixed_params": {
+      "temperature": 0.0,
+      "enable_thinking": false,
+      "max_tokens": 512,
+      "stream": false
+    },
+    "step_params": {
+      "temperature": 0.0,
+      "enable_thinking": false,
+      "max_tokens": 200,
+      "stream": false
+    },
+    "note": "final-logits byte-identity evidence = phase E (G1) module logits capture; the installed adapter exposes no logits readback (probed). This phase = the deterministic greedy token stream + the 200-step secondary metric.",
+    "finished_utc": "2026-11-28T08:59:22Z"
+  },
+  "results": {
+    "phases": {
+      "precheck": {
+        "phase": "precheck",
+        "state": "ok"
+      },
+      "control": {
+        "phase": "control",
+        "state": "ok",
+        "content_bytes": 299,
+        "finish": "stop",
+        "op_depth_prompt_tokens": 123629,
+        "filler_reps": 981,
+        "est_fill_tokens": 123607,
+        "step_walls": [
+          42.83,
+          4.19,
+          4.18
+        ]
+      },
+      "swap_candidate": {
+        "phase": "swap_candidate",
+        "state": "ok",
+        "backup": "[user-home]/deploy/llm.loom.pre-nq-g2a.20261128T035706Z"
+      },
+      "candidate": {
+        "phase": "candidate",
+        "state": "ok",
+        "step_walls": [
+          43.01,
+          4.08,
+          4.08
+        ]
+      },
+      "restore_control": {
+        "phase": "restore_control",
+        "state": "ok"
+      },
+      "verdict": {
+        "phase": "verdict",
+        "stream_byte_identical": true,
+        "usage_identical": true,
+        "thinking_mode": "always-on (adapter ignores enable_thinking; identity check includes reasoning bytes)",
+        "thinking_uniform": true,
+        "finished_naturally": true,
+        "control_200step_walls_s": [
+          42.83,
+          4.19,
+          4.18
+        ],
+        "candidate_200step_walls_s": [
+          43.01,
+          4.08,
+          4.08
+        ],
+        "control_200step_median_s": 4.19,
+        "candidate_200step_median_s": 4.08,
+        "ok": true
+      }
+    }
+  }
+}

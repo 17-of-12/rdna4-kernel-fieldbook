@@ -1,0 +1,5 @@
+# full-advance per-family dispatch timing, t=4 operating shape
+# device amdgpu://GPU-df296ae94fa9916a  peak sclk during warmup 3274 MHz
+kernel                                           p50_ns         us   n spread_ppm
+g_ink_attn_split_span_l1                      1,772,920   1772.920   3       5097
+g_ink_attn_split_swa_span                        40,640     40.640   3        985

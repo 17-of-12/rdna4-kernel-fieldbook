@@ -1,0 +1,7 @@
+# head GEMM A/B: q8 vs 4-bit (p40) head, t=1 and t=4, depth 124,434
+# device amdgpu://GPU-df296ae94fa9916a  peak sclk during warmup 3273 MHz
+case           p50_ns         us   eff_GBps   roof_us   %roof
+t1            812,680    812.680      603.6     766.5    94.3
+t4            827,400    827.400      595.8     770.3    93.1
+t1p40         490,240    490.240      530.5     406.4    82.9
+t4p40         474,360    474.360      553.5     410.2    86.5

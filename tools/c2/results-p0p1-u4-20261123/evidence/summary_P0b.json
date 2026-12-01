@@ -1,0 +1,538 @@
+{
+  "variant": "phase0_generic_L1_s4deepx_repeat",
+  "diagnostic": false,
+  "span_kernel": "g_ink_attn_split_span",
+  "program": {
+    "program_path": "[user-home]/c2/ablation/variants/prog_L1.loom",
+    "program_sha256": "36df971c7c6a76c0c7950828989c90a6c4f6dfe043aa52445426423fb2a5eab6",
+    "program_dtype": "fp8",
+    "e4m3_refs_program": 162,
+    "e4m3_refs_module": 24,
+    "extracted_kernel_hashes": [
+      "40f8bb56bc13a2d3664f85815ba90c44c4f80b3c6b1bf4f3d3d0d13e8c91a3c3",
+      "410cae851248ae47dca4c045d4419709c37a497022da832527ff2fcd91925d5b",
+      "525ac890ee742993bc80c6a74a0d4e9af7947e69550d240c96015c19e51c7655",
+      "5745d89a65c81377516c29cad7dbd361c3f39583a899e7d68384126961a1c593",
+      "6fbfa9bed485deb3a6b78b3d2332d540f96066b47e61538136834e319c0d86b2",
+      "709f156b8ac33b8402c187f5dc950ab9951c862d0e49c8b36b727e7078e847f4",
+      "85281f9b1e66b7d688d15f43e609587f837d7608e35bf7df17b2d5b9918efc6b",
+      "a6f2c87aa563a620dd9586f0b383f1d8872c8df4063de0d59e2cf8a3a6233470",
+      "ad827ee6fc2c6c5d4a506f226124cc4c7898476d1b37698b2d6d08e38c22101a",
+      "ba1db4791df317fdb2061414ba020cfac63808666fb16a6758b231eae8bcfed9",
+      "c0f8e8dfd95feecb60dc2f601ee01a3415525782445c80306c55901914618dc5",
+      "ca8c732ae7ebb9a6df142cf94f8a7b3ce394f16d92404ccb8d40a21d58d3f59b",
+      "cf16c551990cdcbc965dd02700814e0dbdbf1da68b93141753e80c695a6091fd",
+      "fcae2b3f1af302f1b9a0fc6d64a91a204c6df47178fbec0e296a98209ad03129",
+      "fda8b7b229fc968fc7681201abb4d9bb33b7e75164f31c75f7d59044a8e2783e"
+    ],
+    "gpu_unique_id": "0xdf296ae94fa9916a",
+    "driver": "n/a",
+    "variant": "phase0_generic_L1_s4deepx_repeat",
+    "diagnostic": false,
+    "span_kernel": "g_ink_attn_split_span",
+    "no_expect": false,
+    "timestamp": "2026-11-23T20:00:55"
+  },
+  "replays": 5,
+  "depths": [
+    184000,
+    196608
+  ],
+  "lengths": [
+    1,
+    16
+  ],
+  "p3": true,
+  "cases_run": [
+    "p3_184000_s4deepx_gen",
+    "p3_184000_s4deepx_l1",
+    "p3_196608_s4deepx_gen",
+    "p3_196608_s4deepx_l1"
+  ],
+  "cases": {
+    "p3_184000_s4deepx_gen": {
+      "replays": [
+        {
+          "replay": 1,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 8598942,
+          "diagnostic": false,
+          "entry": "g_ink_attn_split_span",
+          "compile_entry": "g_ink_attn_split_span",
+          "profile_entries": [
+            "g_ink_attn_split_span"
+          ],
+          "expectation_count": 3,
+          "passed_count": 3
+        },
+        {
+          "replay": 2,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 8589504,
+          "diagnostic": false,
+          "entry": "g_ink_attn_split_span",
+          "compile_entry": "g_ink_attn_split_span",
+          "profile_entries": [
+            "g_ink_attn_split_span"
+          ],
+          "expectation_count": 3,
+          "passed_count": 3
+        },
+        {
+          "replay": 3,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 8586850,
+          "diagnostic": false,
+          "entry": "g_ink_attn_split_span",
+          "compile_entry": "g_ink_attn_split_span",
+          "profile_entries": [
+            "g_ink_attn_split_span"
+          ],
+          "expectation_count": 3,
+          "passed_count": 3
+        },
+        {
+          "replay": 4,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 8574474,
+          "diagnostic": false,
+          "entry": "g_ink_attn_split_span",
+          "compile_entry": "g_ink_attn_split_span",
+          "profile_entries": [
+            "g_ink_attn_split_span"
+          ],
+          "expectation_count": 3,
+          "passed_count": 3
+        },
+        {
+          "replay": 5,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 8560761,
+          "diagnostic": false,
+          "entry": "g_ink_attn_split_span",
+          "compile_entry": "g_ink_attn_split_span",
+          "profile_entries": [
+            "g_ink_attn_split_span"
+          ],
+          "expectation_count": 3,
+          "passed_count": 3
+        }
+      ],
+      "device_p50_ns": [
+        8074080,
+        8067800,
+        7986840,
+        8033800,
+        8048000
+      ],
+      "device_median_ns": 8048000,
+      "device_min_ns": 7986840,
+      "device_max_ns": 8074080,
+      "correctness": "passed",
+      "require_entry": "g_ink_attn_split_span",
+      "forbid_entry": null,
+      "compile": {
+        "vgpr": 148,
+        "sgpr": 53,
+        "vgpr_peak_live": 163,
+        "residency_subgroups_per_simd": 9,
+        "occupancy_percent_modelled": 56,
+        "limiting_resource": "amdgpu.vgpr",
+        "spill_count": 0,
+        "static_instruction_mix": {
+          "scalar_alu_count": 329,
+          "vector_alu_count": 444,
+          "wmma_count": 0,
+          "mfma_count": 0,
+          "dot_count": 0,
+          "global_load_count": 42,
+          "global_store_count": 24,
+          "local_memory_count": 0,
+          "scalar_memory_count": 9,
+          "branch_count": 66,
+          "control_count": 92,
+          "conversion_count": 10,
+          "register_move_count": 207,
+          "descriptor_count": 848,
+          "global_load_byte_count": 604
+        },
+        "entry": "g_ink_attn_split_span",
+        "state": "ok"
+      },
+      "kv_bytes_unique": 376832000
+    },
+    "p3_184000_s4deepx_l1": {
+      "replays": [
+        {
+          "replay": 1,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 6280935,
+          "diagnostic": false,
+          "entry": "g_ink_attn_split_span_l1",
+          "compile_entry": "g_ink_attn_split_span_l1",
+          "profile_entries": [
+            "g_ink_attn_split_span_l1"
+          ],
+          "expectation_count": 3,
+          "passed_count": 3
+        },
+        {
+          "replay": 2,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 6247272,
+          "diagnostic": false,
+          "entry": "g_ink_attn_split_span_l1",
+          "compile_entry": "g_ink_attn_split_span_l1",
+          "profile_entries": [
+            "g_ink_attn_split_span_l1"
+          ],
+          "expectation_count": 3,
+          "passed_count": 3
+        },
+        {
+          "replay": 3,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 6188492,
+          "diagnostic": false,
+          "entry": "g_ink_attn_split_span_l1",
+          "compile_entry": "g_ink_attn_split_span_l1",
+          "profile_entries": [
+            "g_ink_attn_split_span_l1"
+          ],
+          "expectation_count": 3,
+          "passed_count": 3
+        },
+        {
+          "replay": 4,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 6325209,
+          "diagnostic": false,
+          "entry": "g_ink_attn_split_span_l1",
+          "compile_entry": "g_ink_attn_split_span_l1",
+          "profile_entries": [
+            "g_ink_attn_split_span_l1"
+          ],
+          "expectation_count": 3,
+          "passed_count": 3
+        },
+        {
+          "replay": 5,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 6272730,
+          "diagnostic": false,
+          "entry": "g_ink_attn_split_span_l1",
+          "compile_entry": "g_ink_attn_split_span_l1",
+          "profile_entries": [
+            "g_ink_attn_split_span_l1"
+          ],
+          "expectation_count": 3,
+          "passed_count": 3
+        }
+      ],
+      "device_p50_ns": [
+        5769560,
+        5773040,
+        5560760,
+        5744560,
+        5700760
+      ],
+      "device_median_ns": 5744560,
+      "device_min_ns": 5560760,
+      "device_max_ns": 5773040,
+      "correctness": "passed",
+      "require_entry": "g_ink_attn_split_span_l1",
+      "forbid_entry": null,
+      "compile": {
+        "vgpr": 64,
+        "sgpr": 34,
+        "vgpr_peak_live": 76,
+        "residency_subgroups_per_simd": 16,
+        "occupancy_percent_modelled": 100,
+        "limiting_resource": "max_waves",
+        "spill_count": 0,
+        "static_instruction_mix": {
+          "scalar_alu_count": 141,
+          "vector_alu_count": 185,
+          "wmma_count": 0,
+          "mfma_count": 0,
+          "dot_count": 0,
+          "global_load_count": 15,
+          "global_store_count": 6,
+          "local_memory_count": 0,
+          "scalar_memory_count": 9,
+          "branch_count": 22,
+          "control_count": 33,
+          "conversion_count": 10,
+          "register_move_count": 43,
+          "descriptor_count": 356,
+          "global_load_byte_count": 172
+        },
+        "entry": "g_ink_attn_split_span_l1",
+        "state": "ok"
+      },
+      "kv_bytes_unique": 376832000
+    },
+    "p3_196608_s4deepx_gen": {
+      "replays": [
+        {
+          "replay": 1,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 9007999,
+          "diagnostic": false,
+          "entry": "g_ink_attn_split_span",
+          "compile_entry": "g_ink_attn_split_span",
+          "profile_entries": [
+            "g_ink_attn_split_span"
+          ],
+          "expectation_count": 3,
+          "passed_count": 3
+        },
+        {
+          "replay": 2,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 8986759,
+          "diagnostic": false,
+          "entry": "g_ink_attn_split_span",
+          "compile_entry": "g_ink_attn_split_span",
+          "profile_entries": [
+            "g_ink_attn_split_span"
+          ],
+          "expectation_count": 3,
+          "passed_count": 3
+        },
+        {
+          "replay": 3,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 9065977,
+          "diagnostic": false,
+          "entry": "g_ink_attn_split_span",
+          "compile_entry": "g_ink_attn_split_span",
+          "profile_entries": [
+            "g_ink_attn_split_span"
+          ],
+          "expectation_count": 3,
+          "passed_count": 3
+        },
+        {
+          "replay": 4,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 9055177,
+          "diagnostic": false,
+          "entry": "g_ink_attn_split_span",
+          "compile_entry": "g_ink_attn_split_span",
+          "profile_entries": [
+            "g_ink_attn_split_span"
+          ],
+          "expectation_count": 3,
+          "passed_count": 3
+        },
+        {
+          "replay": 5,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 9033336,
+          "diagnostic": false,
+          "entry": "g_ink_attn_split_span",
+          "compile_entry": "g_ink_attn_split_span",
+          "profile_entries": [
+            "g_ink_attn_split_span"
+          ],
+          "expectation_count": 3,
+          "passed_count": 3
+        }
+      ],
+      "device_p50_ns": [
+        8403640,
+        8475680,
+        8553600,
+        8524120,
+        8446000
+      ],
+      "device_median_ns": 8475680,
+      "device_min_ns": 8403640,
+      "device_max_ns": 8553600,
+      "correctness": "passed",
+      "require_entry": "g_ink_attn_split_span",
+      "forbid_entry": null,
+      "compile": {
+        "vgpr": 148,
+        "sgpr": 53,
+        "vgpr_peak_live": 163,
+        "residency_subgroups_per_simd": 9,
+        "occupancy_percent_modelled": 56,
+        "limiting_resource": "amdgpu.vgpr",
+        "spill_count": 0,
+        "static_instruction_mix": {
+          "scalar_alu_count": 329,
+          "vector_alu_count": 444,
+          "wmma_count": 0,
+          "mfma_count": 0,
+          "dot_count": 0,
+          "global_load_count": 42,
+          "global_store_count": 24,
+          "local_memory_count": 0,
+          "scalar_memory_count": 9,
+          "branch_count": 66,
+          "control_count": 92,
+          "conversion_count": 10,
+          "register_move_count": 207,
+          "descriptor_count": 848,
+          "global_load_byte_count": 604
+        },
+        "entry": "g_ink_attn_split_span",
+        "state": "ok"
+      },
+      "kv_bytes_unique": 402653184
+    },
+    "p3_196608_s4deepx_l1": {
+      "replays": [
+        {
+          "replay": 1,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 6088515,
+          "diagnostic": false,
+          "entry": "g_ink_attn_split_span_l1",
+          "compile_entry": "g_ink_attn_split_span_l1",
+          "profile_entries": [
+            "g_ink_attn_split_span_l1"
+          ],
+          "expectation_count": 3,
+          "passed_count": 3
+        },
+        {
+          "replay": 2,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 6586308,
+          "diagnostic": false,
+          "entry": "g_ink_attn_split_span_l1",
+          "compile_entry": "g_ink_attn_split_span_l1",
+          "profile_entries": [
+            "g_ink_attn_split_span_l1"
+          ],
+          "expectation_count": 3,
+          "passed_count": 3
+        },
+        {
+          "replay": 3,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 6566530,
+          "diagnostic": false,
+          "entry": "g_ink_attn_split_span_l1",
+          "compile_entry": "g_ink_attn_split_span_l1",
+          "profile_entries": [
+            "g_ink_attn_split_span_l1"
+          ],
+          "expectation_count": 3,
+          "passed_count": 3
+        },
+        {
+          "replay": 4,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 6563105,
+          "diagnostic": false,
+          "entry": "g_ink_attn_split_span_l1",
+          "compile_entry": "g_ink_attn_split_span_l1",
+          "profile_entries": [
+            "g_ink_attn_split_span_l1"
+          ],
+          "expectation_count": 3,
+          "passed_count": 3
+        },
+        {
+          "replay": 5,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 6730539,
+          "diagnostic": false,
+          "entry": "g_ink_attn_split_span_l1",
+          "compile_entry": "g_ink_attn_split_span_l1",
+          "profile_entries": [
+            "g_ink_attn_split_span_l1"
+          ],
+          "expectation_count": 3,
+          "passed_count": 3
+        }
+      ],
+      "device_p50_ns": [
+        6031320,
+        6036040,
+        5943280,
+        6054040,
+        6225400
+      ],
+      "device_median_ns": 6036040,
+      "device_min_ns": 5943280,
+      "device_max_ns": 6225400,
+      "correctness": "passed",
+      "require_entry": "g_ink_attn_split_span_l1",
+      "forbid_entry": null,
+      "compile": {
+        "vgpr": 64,
+        "sgpr": 34,
+        "vgpr_peak_live": 76,
+        "residency_subgroups_per_simd": 16,
+        "occupancy_percent_modelled": 100,
+        "limiting_resource": "max_waves",
+        "spill_count": 0,
+        "static_instruction_mix": {
+          "scalar_alu_count": 141,
+          "vector_alu_count": 185,
+          "wmma_count": 0,
+          "mfma_count": 0,
+          "dot_count": 0,
+          "global_load_count": 15,
+          "global_store_count": 6,
+          "local_memory_count": 0,
+          "scalar_memory_count": 9,
+          "branch_count": 22,
+          "control_count": 33,
+          "conversion_count": 10,
+          "register_move_count": 43,
+          "descriptor_count": 356,
+          "global_load_byte_count": 172
+        },
+        "entry": "g_ink_attn_split_span_l1",
+        "state": "ok"
+      },
+      "kv_bytes_unique": 402653184
+    }
+  }
+}

@@ -1,0 +1,30 @@
+# Op counts inside the g_ink_attn_split_span_l1 kernel, after the scheduling
+# pass (realize-pipeline-workgroup), amdgpu:gfx1201 target, extracted from
+# loom-compile --dump-ir-after-all on the exact module.loom each run used.
+#   L1: [user-home]/c2/results/p0p1-20261123-195725/P0/module.loom
+#   U4: [user-home]/c2/results/p0p1-20261123-195725/P1/module.loom
+# Sliced kernel dumps: l1_l1_sched_ir.loom, u4_l1_sched_ir.loom
+
+op                      L1    U4   delta   U4 far full-page U-loop body vs L1 scalar far-loop body
+vector.load (K/V)        7    15   +8      4 K loads per group vs 1
+vector.extf (e4m3->f32)  4    12   +8      4 per group vs 1
+vector.splat             4    12   +8      alpha/beta broadcast, 2 per group
+vector.dotf              3     7   +4      q.k per key
+vector.fmaf              2     6   +4      a = a*alpha + v*beta
+vector.mulf              3     7   +4      alpha rescale of accumulator
+scalar.expf<afn>         4    12   +8      2 per group (alpha, beta)
+scalar.subf              4    12   +8      (m-m'), (s-m')
+scalar.mulf              2     6   +4      l*alpha
+scalar.maxnumf           2     6   +4      max update
+scalar.addf              3     7   +4      score+bias, l update
+kernel.subgroup.reduce   4     8   +4      q.k reduction
+scf.for                  3     4   +1      the U loop
+scf.if                   8     9   +1      full-page predicate
+scf.yield               11    14   +3      if/else region yields
+buffer.view             14    22   +8      K/V views
+index.* (addr math)     ~45   ~60   +15    4-key addressing
+
+Identical in both: vector.dot4i (0 in slice; page/sentinel integer work lives
+in shared prologue), vector.store (2), vector.splatf (2), kernel.workgroup (3).
+The partial-page path (causal boundary + rel-bias extension) keeps the L1
+scalar loop unchanged; only full pages (n_in_pg == 16) take the U path.

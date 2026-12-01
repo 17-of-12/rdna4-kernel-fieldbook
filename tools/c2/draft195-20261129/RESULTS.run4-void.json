@@ -1,0 +1,76 @@
+{
+ "mode": "run",
+ "ts_start": "2026-11-30T00:57:08Z",
+ "arms": {},
+ "gates": {
+  "baseline_status": {
+   "model_id": "inkling-fp8-4x192k",
+   "incarnation": 1,
+   "registration": "ready",
+   "phase": "idle",
+   "admission": "open",
+   "active_requests": 0,
+   "committed_bytes": 0,
+   "reserved_bytes": 17384951808,
+   "primary_committed_bytes": 0,
+   "primary_reserved_bytes": 17384951808,
+   "n_components": 1
+  },
+  "restore_verified": true
+ },
+ "card_states": [
+  {
+   "0x4797dac4c488b2e2": {
+    "total_b": 34208743424,
+    "used_b": 31940767744
+   },
+   "0xdf296ae94fa9916a": {
+    "total_b": 34208743424,
+    "used_b": 19944534016
+   },
+   "0x0": {
+    "total_b": 4294967296,
+    "used_b": 4279316480
+   },
+   "_qwen_unit_active": "active",
+   "_ts": "2026-11-30T00:57:13Z",
+   "_tag": "baseline"
+  }
+ ],
+ "decisions": {},
+ "void": true,
+ "void_reason": "G2_KLARM_FAIL: G2_KLARM_FAIL: rc=1 in timeout 1800 bash [user-home][user-home]/draft195/tools/kl_window.sh deploy [user-home][user-home]/draft195/caps/C-seq [user-home]/dr\u2026: [d195-kl] REFUSING: no package at [user-home][user-home]/draft195/caps/C-seq\n ",
+ "ts_end": "2026-11-30T01:20:04Z",
+ "duration_h": 0.382,
+ "budget": {
+  "units": "GiB (2^30 B)",
+  "weights": 16.19,
+  "storage": 0.14,
+  "drafter_weights": 0.375,
+  "row_charge_2x196k_bytes": 3.163,
+  "draft_region_bytes": 1610612736,
+  "pool_limit_bytes": 30064771072,
+  "A": {
+   "expected_bytes": 23404993603.786083,
+   "conservative_bytes": 25879968508.106083,
+   "expected_spare_gib": 6.202401098063138,
+   "conservative_spare_gib": 3.8974010980631384
+  },
+  "B_C": {
+   "expected_bytes": 25418259523.786083,
+   "conservative_bytes": 27893234428.106083,
+   "expected_spare_gib": 4.327401098063138,
+   "conservative_spare_gib": 2.0224010980631384
+  },
+  "row_slab_model": {
+   "base_per_session_bytes": 458378616.111124,
+   "charge_per_token_bytes": 6304.569197,
+   "fit_points": "4 x 124,430 -> 4.63 GiB; 4 x 190,000 -> 6.17 GiB (docs/34, measured)"
+  },
+  "workspace_2rows": {
+   "expected_bytes": 2.305,
+   "conservative_bound_bytes": 4.61,
+   "derivation": "no 2-row measurement; expected = per-row linearity on the measured 4-row range [4.07, 4.61] GiB; conservative = the measured 4-row maximum (covers per-row and pre-allocated scratch)"
+  }
+ }
+}

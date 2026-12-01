@@ -1,0 +1,147 @@
+{
+  "name": "bundle post-composition reverify",
+  "created": "2026-11-25T20:23:11-05:00",
+  "bundle": {
+    "path": "tmp/reproduce/bundle/llm.bundle.loom",
+    "sha256": "8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478"
+  },
+  "base": {
+    "path": "tmp/reproduce/guarded.loom",
+    "sha256": "3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2"
+  },
+  "emulator": "rocjitsu-[ci-host] (no card access)",
+  "gates": {
+    "sconv_arena_byte_identical": "PASS",
+    "combine_inputs_identical": "PASS",
+    "combine_8bit_bitexact_s256": "PASS",
+    "combine_8bit_one_code_step_s128": "PASS",
+    "combine_bridge_runs_ok": "PASS",
+    "quant_xq_byte_identical_4shapes": "PASS",
+    "text_identity_and_launch_set": "PASS"
+  },
+  "sconv_cases": {
+    "pop": {
+      "arena_base_sha": "50475d843082afe1e3c7efc99394aeeaa584e596784cdc7bc6734cd1474a5508",
+      "arena_fused_sha": "50475d843082afe1e3c7efc99394aeeaa584e596784cdc7bc6734cd1474a5508",
+      "arena_t1_sha": null,
+      "identical": true
+    },
+    "fresh": {
+      "arena_base_sha": "9811c7d14f112ecb7dfdfa6d5c3fc26da0aec386437459a80cfcc0011c83e3b6",
+      "arena_fused_sha": "9811c7d14f112ecb7dfdfa6d5c3fc26da0aec386437459a80cfcc0011c83e3b6",
+      "arena_t1_sha": null,
+      "identical": true
+    },
+    "t1": {
+      "arena_base_sha": "6efc437b3b94d4027a354a1cf046fe7637082ac0893fa1ae2412ce97c57e7d42",
+      "arena_fused_sha": "6efc437b3b94d4027a354a1cf046fe7637082ac0893fa1ae2412ce97c57e7d42",
+      "arena_t1_sha": "6efc437b3b94d4027a354a1cf046fe7637082ac0893fa1ae2412ce97c57e7d42",
+      "identical": true,
+      "t1_control_identical": true
+    }
+  },
+  "combine": {
+    "s0": {
+      "qv_bytes": 49152,
+      "qv_differ": 0,
+      "qv_max_code_distance": 0,
+      "meta_d_differ": 0,
+      "meta_d_maxabs": 0.0,
+      "meta_qsum_differ": 0,
+      "meta_qsum_maxabs": 0.0,
+      "out_sha_base": "a827a27fc52066d7cc2e3d5226392819712a2d3e92b2d59c301b9be7623b91a9",
+      "out_sha_bundle": "a827a27fc52066d7cc2e3d5226392819712a2d3e92b2d59c301b9be7623b91a9"
+    },
+    "s1": {
+      "qv_bytes": 49152,
+      "qv_differ": 2,
+      "qv_max_code_distance": 1,
+      "meta_d_differ": 0,
+      "meta_d_maxabs": 0.0,
+      "meta_qsum_differ": 2,
+      "meta_qsum_maxabs": 1.0,
+      "out_sha_base": "b6b4e1d2dd4acdfde414d94f7978b253aa8ba582efb74482ec47688c62eed0df",
+      "out_sha_bundle": "035a84a8701880141d2db7d9dc27dca79a9063a19fff0d342eac0e02c30f9d96"
+    }
+  },
+  "quant_xq_sha256_prefix": {
+    "s1": "f1f6f72dfcb94be9",
+    "s2": "60d046f93138441e",
+    "s3": "ec0601590872f7f4",
+    "s4": "42dcd45ee9b4f16c"
+  },
+  "text_checks": {
+    "span_checks": [
+      {
+        "check": "g_ink_attn_split_swa_span: bundle == swaz128-both",
+        "byte_identical": true,
+        "bytes": 21273
+      },
+      {
+        "check": "g_ink_attn_split_swa: bundle == swaz128-both",
+        "byte_identical": true,
+        "bytes": 7140
+      },
+      {
+        "check": "g_ink_attn_combine: bundle == cmb-merge",
+        "byte_identical": true,
+        "bytes": 7111
+      },
+      {
+        "check": "g_ink_sconvt_swa_kv_prep_store: bundle == sconvtfuse",
+        "byte_identical": true,
+        "bytes": 15824
+      },
+      {
+        "check": "g_ink_sconv_commit_kv_c1024: bundle == sconvtfuse",
+        "byte_identical": true,
+        "bytes": 8875
+      },
+      {
+        "check": "llm_advance (command): bundle after step 3 == sconvtfuse (step 5 rewrites it later; compare at the composition point)",
+        "byte_identical": true,
+        "bytes": 1324274
+      },
+      {
+        "check": "g_quant_q8: bundle == qgrid32",
+        "byte_identical": true,
+        "bytes": 3028
+      },
+      {
+        "check": "g_ink_sconv_stat_c1024: bundle == deployed (unchanged)",
+        "byte_identical": true,
+        "bytes": 7146
+      },
+      {
+        "check": "g_ink_sconv_commit_c1024: bundle == deployed (unchanged)",
+        "byte_identical": true,
+        "bytes": 4797
+      },
+      {
+        "check": "g_ink_kv_prep_store_swa_ring: bundle == deployed (unchanged)",
+        "byte_identical": true,
+        "bytes": 4105
+      },
+      {
+        "check": "g_ink_sconv1_swa_kv_prep_store: bundle == deployed (unchanged)",
+        "byte_identical": true,
+        "bytes": 11000
+      }
+    ],
+    "launch": {
+      "base": 153,
+      "bundle": 154,
+      "only_in_base": [
+        "g_mv_f32_k2304_t4"
+      ],
+      "only_in_bundle": [
+        "g_ink_sconv_commit_kv_c1024",
+        "g_ink_sconvt_swa_kv_prep_store"
+      ],
+      "diff_is_orphan_minus_new_sconvt": true
+    },
+    "dead_refs": [],
+    "overall": "PASS"
+  },
+  "overall": "PASS"
+}

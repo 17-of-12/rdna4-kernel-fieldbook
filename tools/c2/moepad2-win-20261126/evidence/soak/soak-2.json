@@ -1,0 +1,68 @@
+{
+ "label": "soak-2",
+ "depth_target": 184000,
+ "max_new": 64,
+ "aggregate_tok_s": 101.22,
+ "wall_s": 197.1,
+ "sampler": {
+  "temperature": 1.0,
+  "seed": 7,
+  "note": "top_p/top_k/min_p are server defaults; see BENCHMARK-METHOD.md \u00a70"
+ },
+ "salt": "ff40668e05bf4eb8",
+ "cached_tokens_all_zero": true,
+ "rows": [
+  {
+   "session": 0,
+   "ttft": 96.253,
+   "decode_s": 2.629,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user asks: \"Session 0, run salt ff40668e05bf4eb8. The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank. ... In one word, what was inspected?\"\n\nNeed answer one word.",
+   "prompt_tokens": 124433,
+   "full_s": 98.882,
+   "tok_s": 23.96,
+   "all_tok_s": 0.65
+  },
+  {
+   "session": 1,
+   "ttft": 96.251,
+   "decode_s": 2.629,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user has given a huge repetitive prompt: \"Session 1, run salt ff40668e05bf4eb8. The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" repeated many times. They ask: \"In one",
+   "prompt_tokens": 124433,
+   "full_s": 98.88,
+   "tok_s": 23.96,
+   "all_tok_s": 0.65
+  },
+  {
+   "session": 2,
+   "ttft": 194.723,
+   "decode_s": 2.364,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user asks: \"In one word, what was inspected?\" The text is repeated many times: \"The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" So what was inspected? They want one word. The phrase lists",
+   "prompt_tokens": 124433,
+   "full_s": 197.088,
+   "tok_s": 26.65,
+   "all_tok_s": 0.32
+  },
+  {
+   "session": 3,
+   "ttft": 194.722,
+   "decode_s": 2.364,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user has given a huge prompt with repeated sentence: \"The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" And asks: \"In one word, what was inspected?\" Need answer one word. We need determine what was inspect",
+   "prompt_tokens": 124433,
+   "full_s": 197.086,
+   "tok_s": 26.65,
+   "all_tok_s": 0.32
+  }
+ ]
+}

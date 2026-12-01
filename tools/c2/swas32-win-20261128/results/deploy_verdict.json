@@ -1,0 +1,34 @@
+{
+ "window": "swas32-card-20261128",
+ "stage": "deploy",
+ "verdict": "DEPLOYED",
+ "live_program": "9a074ca9e0ae3b53755d2cbeab335a0a913a8430585abd650b0bb1bce719e504",
+ "live_prepare": "3a111c8a5efd8251e3546dd8dddf53d927873cef95058952f89bd7c6502e4d54",
+ "deploy_scope": "program/llm.loom only (prepare.loom asserted byte-identical)",
+ "rollback_files": [
+  "[user-home]/deploy/llm.loom.pre-swas32.20261128T024659Z"
+ ],
+ "a_floor_tok_s": 122.696,
+ "ctrl-1_agg_tok_s": 125.2,
+ "ctrl-2_agg_tok_s": 125.68,
+ "pre-1_agg_tok_s": 123.44,
+ "pre-2_agg_tok_s": 123.48,
+ "sanity_agg_tok_s": 131.41,
+ "postsoak-1_agg_tok_s": 131.74,
+ "postsoak-2_agg_tok_s": 127.97,
+ "page_faults": {
+  "pre-deploy": 104,
+  "soak-0": 104,
+  "sanity": 104,
+  "postsoak-1": 104,
+  "postsoak-2": 104
+ },
+ "healths": {
+  "pre-deploy": true,
+  "soak-0": true,
+  "sanity": true,
+  "postsoak-1": true,
+  "postsoak-2": true
+ },
+ "dropin_untouched": true
+}

@@ -1,0 +1,22 @@
+{
+  "name": "inkling-fp8-4x192k",
+  "model": {
+    "path": "[deploy-root]/Inkling-2-Mini-fp8kv/model.json",
+    "preset": "chat",
+    "programs": "source"
+  },
+  "definition": {
+    "kind": "text",
+    "max_sessions": 4,
+    "rows": 4,
+    "context_capacity": 196608,
+    "prefill_capacity": 4096,
+    "max_tokens": 32768,
+    "draft_depth": 1,
+    "continuation_epochs": 1,
+    "prefix_cache_capacity": 2,
+    "options": {
+      "notes": "prefix_cache_capacity=8: probe 1c (2026-11-28, inkling tools/c2/engine-probes/probe1c-NOTES.md) measured shared-head recovery whole (99.98% cached_tokens, 0.19s TTFT vs 15.8s cold at 60k; 15s at the auto cap of 2) for 4.0-4.3 GiB (13-14%) of the 28 GiB pool at four sessions, no refusals. SDK auto cap is iree_min(2,...) (cache_policy.c); explicit field bypasses it (configuration.c). Gated+soaked in inkling tools/c2/cap8-deploy-20261128/; ledger row in lean-kernel docs/34 (first deploy-doc-only row). Parser is strict: do NOT add keys outside definition.options (free-form; program never reads it, prepare.loom line 79). FOUR-SESSION BUDGET (2026-11-29, measured; lean-kernel docs/34 'four-session configuration budget'): the pool charge for four deep rows is weights 16.19 GiB + storage 0.14 + workspace 4.07-4.61 + row slabs; row slabs measured 4.63 GiB for four 124k sessions and 6.17 GiB for four 190k sessions, i.e. 4,096 B/token incremental (the 16,384 B/token figure is 4x the measured charge). committed is 25.57 GiB after a 4x124k round and 26.57 GiB after a 4x190,003 round (4/4 sessions, 126.54 tok/s), so a 28gib limit leaves 2.43 / 1.43 GiB. Largest four-session shape at the 1.5 GiB-spare line is ~185,000 tokens; the declared 196,608 leaves ~1.0 GiB. The drop-in therefore keeps 28gib and adds --parameter_idle_ms=15000. Do NOT set --workspace_idle_ms short: it re-grows the workspace every round, pushes committed to 28.44 of a 29 GiB limit and makes the fourth session a coin flip (measured 3/4 twice, then a terminal registration failure)."
+    }
+  }
+}

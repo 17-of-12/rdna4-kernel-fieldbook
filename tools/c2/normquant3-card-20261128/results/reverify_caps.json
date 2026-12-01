@@ -1,0 +1,132 @@
+{
+ "dumps": {
+  "base": {
+   "path": "[user-home]/nqwin/scenario-swalk_base/configuration-0/trial-0-0/actual/cap_base/capbuf.npy",
+   "sha256": "75b5a90501b86c5c41cdd427e21799b84f7f835c58fcc75abf9fa507aa33771e",
+   "size_bytes": 5325696,
+   "match_recorded": true
+  },
+  "cand": {
+   "path": "[user-home]/nqwin/scenario-swalk_cand/configuration-0/trial-0-0/actual/cap_cand/capbuf.npy",
+   "sha256": "75b5a90501b86c5c41cdd427e21799b84f7f835c58fcc75abf9fa507aa33771e",
+   "size_bytes": 5325696,
+   "match_recorded": true
+  }
+ },
+ "caps": {
+  "base": {
+   "n": 459,
+   "mismatch": 0
+  },
+  "cand": {
+   "n": 459,
+   "mismatch": 0
+  },
+  "total": 918,
+  "mismatch_total": 0
+ },
+ "gate8": {
+  "n": 16,
+  "total_diff_bytes": 0,
+  "pairs": [
+   {
+    "pair": 0,
+    "kind": "h",
+    "bytes": 9344,
+    "diff_bytes": 0
+   },
+   {
+    "pair": 0,
+    "kind": "xq",
+    "bytes": 4736,
+    "diff_bytes": 0
+   },
+   {
+    "pair": 1,
+    "kind": "h",
+    "bytes": 9344,
+    "diff_bytes": 0
+   },
+   {
+    "pair": 1,
+    "kind": "xq",
+    "bytes": 4736,
+    "diff_bytes": 0
+   },
+   {
+    "pair": 11,
+    "kind": "h",
+    "bytes": 9344,
+    "diff_bytes": 0
+   },
+   {
+    "pair": 11,
+    "kind": "xq",
+    "bytes": 4736,
+    "diff_bytes": 0
+   },
+   {
+    "pair": 12,
+    "kind": "h",
+    "bytes": 9344,
+    "diff_bytes": 0
+   },
+   {
+    "pair": 12,
+    "kind": "xq",
+    "bytes": 4736,
+    "diff_bytes": 0
+   },
+   {
+    "pair": 43,
+    "kind": "h",
+    "bytes": 9344,
+    "diff_bytes": 0
+   },
+   {
+    "pair": 43,
+    "kind": "xq",
+    "bytes": 4736,
+    "diff_bytes": 0
+   },
+   {
+    "pair": 44,
+    "kind": "h",
+    "bytes": 9344,
+    "diff_bytes": 0
+   },
+   {
+    "pair": 44,
+    "kind": "xq",
+    "bytes": 4736,
+    "diff_bytes": 0
+   },
+   {
+    "pair": 80,
+    "kind": "h",
+    "bytes": 9344,
+    "diff_bytes": 0
+   },
+   {
+    "pair": 80,
+    "kind": "xq",
+    "bytes": 4736,
+    "diff_bytes": 0
+   },
+   {
+    "pair": 144,
+    "kind": "h",
+    "bytes": 9344,
+    "diff_bytes": 0
+   },
+   {
+    "pair": 144,
+    "kind": "xq",
+    "bytes": 4736,
+    "diff_bytes": 0
+   }
+  ]
+ },
+ "ok": true,
+ "problems": []
+}

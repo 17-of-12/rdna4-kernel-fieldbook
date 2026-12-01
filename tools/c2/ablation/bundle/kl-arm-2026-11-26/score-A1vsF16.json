@@ -1,0 +1,187 @@
+{
+  "tool": "bin/kl-arm.py score",
+  "created": "2026-11-25T21:08:02",
+  "corpus": {
+    "file": "[user-home]/kl-arm/pull/kl-entropy.txt",
+    "sha256": "030644e77e5e5a2d1358c72e05f019897b2ee0dc3856f565e4df174081cbc4c3",
+    "tokens": 184000,
+    "chunk": 512,
+    "note": "positions are chunk-boundary rows (kl-depth2.py keeps the last row of each chunk append) \u2014 prefill-like positions (RESEARCH-2026.md:22)"
+  },
+  "tokenizer": {
+    "file": "[user-home]/kl-arm/pull/tokenizer.json",
+    "sha256": "a45fdc4e7e66a035de236d2694742fed5645327051caace5f8312013a879f9b1"
+  },
+  "arms": {
+    "reference": {
+      "label": "A-fp8-C256(3037bff8)",
+      "npz": "[user-home]/kl-arm/build/kl-a1.npz",
+      "npz_sha256": "e9a43ff7efef106c142f604b04ce00bdea55e4abfc14f0d0b582275d0a674694",
+      "rows": 360,
+      "cols": 200064,
+      "position_min": 512,
+      "position_max": 183999
+    },
+    "candidate": {
+      "label": "f16-KV-seq",
+      "npz": "[user-home]/kl-arm/build/kl-f16-fresh.npz",
+      "npz_sha256": "46ca61a7543b426dec2fc6bc7d0e76d477522b09cf550a8af9c4732ac00b862c",
+      "rows": 360,
+      "cols": 200064,
+      "position_min": 512,
+      "position_max": 183999
+    }
+  },
+  "metrics": {
+    "n_positions": 360,
+    "position_min": 512,
+    "position_max": 183999,
+    "kl_direction": "KL(softmax(ref) || softmax(cand)), full vocabulary, nats",
+    "kl_mean": 0.0028036202845328033,
+    "kl_p50": 5.967902860592237e-05,
+    "kl_p95": 0.014264318354886391,
+    "kl_p99": 0.04131490223103649,
+    "kl_max": 0.0813318252195063,
+    "kl_trunc_llama_rule_mean": 0.0028041509854382306,
+    "top1_agree_pct": 99.72222222222223,
+    "top1_agree": "359/360",
+    "top5_exact_pct": 68.88888888888889,
+    "top5_mean_overlap": 0.9283333333333335,
+    "rms_dp_pct": 1.709031727122558,
+    "nonfinite_vocab": {
+      "ref": 0,
+      "cand": 0
+    },
+    "nonfinite_padding": {
+      "ref": 0,
+      "cand": 0,
+      "expected_nonfinite": 0,
+      "note": "padding columns 200058..200063 hold uninitialised (denormal) values, not -inf; all metrics use columns 0..200057 only"
+    },
+    "depth_buckets": [
+      {
+        "bucket": "0-1k",
+        "n": 1,
+        "pos_min": 512,
+        "pos_max": 512,
+        "kl_mean": 3.886766495630846e-06,
+        "kl_p99": 3.886766495630846e-06,
+        "kl_max": 3.886766495630846e-06,
+        "top1_pct": 100.0
+      },
+      {
+        "bucket": "1-4k",
+        "n": 6,
+        "pos_min": 1024,
+        "pos_max": 3584,
+        "kl_mean": 0.0013193322401553428,
+        "kl_p99": 0.004694830110227908,
+        "kl_max": 0.0047887751877697185,
+        "top1_pct": 100.0
+      },
+      {
+        "bucket": "4-16k",
+        "n": 24,
+        "pos_min": 4096,
+        "pos_max": 15872,
+        "kl_mean": 0.0037971821971483875,
+        "kl_p99": 0.04310910153918317,
+        "kl_max": 0.05161526060882511,
+        "top1_pct": 100.0
+      },
+      {
+        "bucket": "16-64k",
+        "n": 93,
+        "pos_min": 16384,
+        "pos_max": 63488,
+        "kl_mean": 0.0033617471832899396,
+        "kl_p99": 0.03597715197546172,
+        "kl_max": 0.0813318252195063,
+        "top1_pct": 98.9247311827957
+      },
+      {
+        "bucket": "64k+",
+        "n": 236,
+        "pos_min": 64000,
+        "pos_max": 183999,
+        "kl_mean": 0.0025322396671476942,
+        "kl_p99": 0.03210961555840111,
+        "kl_max": 0.08031464583597178,
+        "top1_pct": 100.0
+      }
+    ],
+    "worst_positions": [
+      {
+        "pos": 35328,
+        "kl": 0.0813318252195063,
+        "top1_ref": 198332,
+        "top1_cand": 198332,
+        "same_top": true
+      },
+      {
+        "pos": 134144,
+        "kl": 0.08031464583597178,
+        "top1_ref": 154664,
+        "top1_cand": 154664,
+        "same_top": true
+      },
+      {
+        "pos": 81408,
+        "kl": 0.0743377491188032,
+        "top1_ref": 151614,
+        "top1_cand": 151614,
+        "same_top": true
+      },
+      {
+        "pos": 9728,
+        "kl": 0.05161526060882511,
+        "top1_ref": 155398,
+        "top1_cand": 155398,
+        "same_top": true
+      },
+      {
+        "pos": 111104,
+        "kl": 0.03415702607019959,
+        "top1_ref": 150583,
+        "top1_cand": 150583,
+        "same_top": true
+      },
+      {
+        "pos": 56320,
+        "kl": 0.03203326734554489,
+        "top1_ref": 8,
+        "top1_cand": 8,
+        "same_top": true
+      },
+      {
+        "pos": 45568,
+        "kl": 0.030541354000351524,
+        "top1_ref": 55,
+        "top1_cand": 55,
+        "same_top": true
+      },
+      {
+        "pos": 166912,
+        "kl": 0.02830728175077528,
+        "top1_ref": 146180,
+        "top1_cand": 146180,
+        "same_top": true
+      },
+      {
+        "pos": 133120,
+        "kl": 0.025703722917799463,
+        "top1_ref": 150056,
+        "top1_cand": 150056,
+        "same_top": true
+      },
+      {
+        "pos": 56832,
+        "kl": 0.025461232025800383,
+        "top1_ref": 150215,
+        "top1_cand": 150215,
+        "same_top": true
+      }
+    ]
+  },
+  "note": "SCALE REFERENCE: fresh captures; f16 arm = [deploy-root]/Inkling-2-Mini-f16-seq (Nov 22, C=64-SWA f16 base) re-captured on same corpus; recorded reference 0.00304/99.72%/1.709% used C=64 fp8 arm"
+}

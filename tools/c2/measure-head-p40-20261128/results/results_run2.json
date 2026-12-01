@@ -1,0 +1,175 @@
+{
+  "provenance": {
+    "window": "head-gemm-ab-q8-vs-p40",
+    "started_utc": "2026-11-27T18:35:14Z",
+    "module": "/tmp/headp40/headp40.module.loom",
+    "module_sha256": "191aff47f3623342bb49be30671c05802ec55fb7ec17d1da56b726ca3af260f3",
+    "device": "amdgpu://GPU-df296ae94fa9916a",
+    "geometry": {
+      "spans": 4,
+      "tokens": 4,
+      "depth": 124434,
+      "vocab_rows": 200058,
+      "hidden": 2304,
+      "w_q8_bytes": 492106752,
+      "w_p40_bytes": 259275168
+    },
+    "warmup": {
+      "benchmark": "@bhp_t4",
+      "runs": 2,
+      "rc": 0
+    },
+    "clock": {
+      "source": "sampled-during-warmup",
+      "gpu_idx": 1,
+      "peak_sclk_mhz_during_warmup": 3273,
+      "samples_sclk_mhz": [
+        41,
+        3266,
+        31,
+        6,
+        29,
+        6,
+        41,
+        3273,
+        41,
+        6,
+        32,
+        41,
+        12
+      ],
+      "sclk_idle_mhz": 0,
+      "mclk_idle_mhz": 96,
+      "power_level": "high",
+      "power_source": "/sys/class/drm/card3/device/power_dpm_force_performance_level"
+    },
+    "finished_utc": "2026-11-27T18:35:48Z"
+  },
+  "results": {
+    "t4": {
+      "per_round_ns": {
+        "1": 830640,
+        "2": 827400,
+        "3": 825520
+      },
+      "meta": {
+        "sample_passed": true,
+        "correctness_state": "passed",
+        "benchmark_state": "ok",
+        "host_p50_ns": 1013791,
+        "diagnostic": false,
+        "entry": "g_head_mv_t4_q8",
+        "compile_entry": "g_head_mv_t4_q8",
+        "profile_entries": [
+          "g_head_mv_t4_q8"
+        ],
+        "expectation_count": 1,
+        "passed_count": 1
+      },
+      "p50_ns": 827400,
+      "spread_ppm": 6202,
+      "gbps_eff": 595.8477930867779,
+      "roofline_us": 770.319475,
+      "pct_of_roofline": 93.10121766980903
+    },
+    "t4p40": {
+      "per_round_ns": {
+        "1": 476280,
+        "2": 474360,
+        "3": 473280
+      },
+      "meta": {
+        "sample_passed": true,
+        "correctness_state": "passed",
+        "benchmark_state": "ok",
+        "host_p50_ns": 554390,
+        "diagnostic": false,
+        "entry": "g_head_mv_t4_q8_p40",
+        "compile_entry": "g_head_mv_t4_q8_p40",
+        "profile_entries": [
+          "g_head_mv_t4_q8_p40"
+        ],
+        "expectation_count": 1,
+        "passed_count": 1
+      },
+      "p50_ns": 474360,
+      "spread_ppm": 6338,
+      "gbps_eff": 553.4565477696265,
+      "roofline_us": 410.215075,
+      "pct_of_roofline": 86.47758558900414
+    },
+    "t1": {
+      "per_round_ns": {
+        "1": 815280,
+        "2": 811600,
+        "3": 812680
+      },
+      "meta": {
+        "sample_passed": true,
+        "correctness_state": "passed",
+        "benchmark_state": "ok",
+        "host_p50_ns": 927028,
+        "diagnostic": false,
+        "entry": "g_head_mv_q8",
+        "compile_entry": "g_head_mv_q8",
+        "profile_entries": [
+          "g_head_mv_q8"
+        ],
+        "expectation_count": 1,
+        "passed_count": 1
+      },
+      "p50_ns": 812680,
+      "spread_ppm": 4534,
+      "gbps_eff": 603.6295023871635,
+      "roofline_us": 766.4962875,
+      "pct_of_roofline": 94.3171097479943
+    },
+    "t1p40": {
+      "per_round_ns": {
+        "1": 490240,
+        "2": 465000,
+        "3": 491200
+      },
+      "meta": {
+        "sample_passed": true,
+        "correctness_state": "passed",
+        "benchmark_state": "ok",
+        "host_p50_ns": 566161,
+        "diagnostic": false,
+        "entry": "g_head_mv_q8_p40",
+        "compile_entry": "g_head_mv_q8_p40",
+        "profile_entries": [
+          "g_head_mv_q8_p40"
+        ],
+        "expectation_count": 1,
+        "passed_count": 1
+      },
+      "p50_ns": 490240,
+      "spread_ppm": 56344,
+      "gbps_eff": 530.5377121409922,
+      "roofline_us": 406.3918875,
+      "pct_of_roofline": 82.89651752203004
+    }
+  },
+  "by_round_ns": {
+    "1": {
+      "t4": 830640,
+      "t4p40": 476280,
+      "t1": 815280,
+      "t1p40": 490240
+    },
+    "2": {
+      "t4p40": 474360,
+      "t4": 827400,
+      "t1p40": 465000,
+      "t1": 811600
+    },
+    "3": {
+      "t4": 825520,
+      "t4p40": 473280,
+      "t1": 812680,
+      "t1p40": 491200
+    }
+  },
+  "verdict": null
+}

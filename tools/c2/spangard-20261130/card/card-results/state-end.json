@@ -1,0 +1,15 @@
+{
+ "tag": "end",
+ "window": "2026-12-01T04:52:43Z",
+ "unit_active": "active",
+ "dropin_sha": "a5ec832a0f11e19ea9649391f20a98639a8d4f6a4cd7aae70efb6afe9a8c712c",
+ "production_program_sha": "113c95b7adade76d30b68366caa995cc6cb3f1c80c0caeb0553ffc9cc4238224",
+ "models": [
+  "inkling-fp8-4x192k"
+ ],
+ "gpu_unique": "============================ ROCm System Management Interface ============================\n======================================= Unique ID ========================================\nGPU[0]\t\t: Unique ID: 0x4797dac4c488b2e2\nGPU[1]\t\t: Unique ID: 0xdf296ae94fa9916a\nGPU[2]\t\t: Unique ID: 0x0\n==========================================================================================\n================================== End of ROCm SMI Log ===================================",
+ "gpu_vram": "============================ ROCm System Management Interface ============================\n================================== Memory Usage (Bytes) ==================================\nGPU[0]\t\t: VRAM Total Memory (B): 34208743424\nGPU[0]\t\t: VRAM Total Used Memory (B): 31941025792\nGPU[1]\t\t: VRAM Total Memory (B): 34208743424\nGPU[1]\t\t: VRAM Total Used Memory (B): 573542400\nGPU[2]\t\t: VRAM Total Memory (B): 4294967296\nGPU[2]\t\t: VRAM Total Used Memory (B): 4277243904\n==========================================================================================\n================================== End of ROCm SMI Log ===================================",
+ "dpm_level": "high",
+ "dpm_source": "/sys/class/drm/card3/device/power_dpm_force_performance_level",
+ "qwen35_unit": "active"
+}

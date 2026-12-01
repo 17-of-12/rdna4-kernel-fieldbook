@@ -1,0 +1,68 @@
+{
+ "label": "N4b",
+ "depth_target": 184000,
+ "max_new": 64,
+ "aggregate_tok_s": 98.88,
+ "wall_s": 203.8,
+ "sampler": {
+  "temperature": 1.0,
+  "seed": 7,
+  "note": "top_p/top_k/min_p are server defaults; see BENCHMARK-METHOD.md \u00a70"
+ },
+ "salt": "04bd12b413b34f13",
+ "cached_tokens_all_zero": true,
+ "rows": [
+  {
+   "session": 0,
+   "ttft": 201.362,
+   "decode_s": 2.436,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user asks: \"Session 0, run salt 04bd12b413b34f13. The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank. The maintenance log records ... [repeated] ... In one word, what was inspect",
+   "prompt_tokens": 124434,
+   "full_s": 203.799,
+   "tok_s": 25.86,
+   "all_tok_s": 0.31
+  },
+  {
+   "session": 1,
+   "ttft": 102.564,
+   "decode_s": 2.671,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user is asking: \"In one word, what was inspected?\" The text repeats: \"The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\"\n\nThey want one word. The phrase \"what was inspected?\"",
+   "prompt_tokens": 124434,
+   "full_s": 105.235,
+   "tok_s": 23.58,
+   "all_tok_s": 0.61
+  },
+  {
+   "session": 2,
+   "ttft": 102.562,
+   "decode_s": 2.672,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user is asking: \"In one word, what was inspected?\" The text repeats: \"The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" They want one word. The question says \"what was inspected?\"",
+   "prompt_tokens": 124434,
+   "full_s": 105.234,
+   "tok_s": 23.58,
+   "all_tok_s": 0.61
+  },
+  {
+   "session": 3,
+   "ttft": 201.355,
+   "decode_s": 2.436,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user pasted a long repeated sentence: \"Session 3, run salt 04bd12b413b34f13. The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" repeated many times. Then asks: \"In one",
+   "prompt_tokens": 124434,
+   "full_s": 203.791,
+   "tok_s": 25.86,
+   "all_tok_s": 0.31
+  }
+ ]
+}

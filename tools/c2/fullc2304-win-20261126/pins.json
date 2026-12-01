@@ -1,0 +1,30 @@
+{
+ "window": "fullc2304-win-20261126",
+ "base": {
+  "file": "tmp/reproduce/moe_pad/llm.moe_pad.loom",
+  "sha256": "472c4e015ad0d6ef6677bd453c2e41d5b64373f5d0f235dfa116811088f960ae",
+  "size": 5812454,
+  "live_on_[gpu-host]": "472c4e015ad0d6ef6677bd453c2e41d5b64373f5d0f235dfa116811088f960ae"
+ },
+ "programs": {
+  "llm.fullc2304.loom": "9bcdfe186111f89a68fa7e1a3755c7cdf0b08e0f4d1bbab1292a0c729d7672fb",
+  "FC_cardmod.loom": "f73dc75670936c31534f0ae8aadfcd10443d5e307e78f69324eb2aeaad780f75"
+ },
+ "sizes": {
+  "llm.fullc2304.loom": 5844674,
+  "FC_cardmod.loom": 5845010
+ },
+ "fixture_agg_49_npy": "32c64c0630e2b4ea4931c9c2f951b0d2fd64915ac0509a88a73d6200700ce43a",
+ "scripts": {
+  "run_fc.sh": "f8909c85ef6662b04c90d7225d22d0d478828c1d10a304faf44e1abd173075c5",
+  "setup_fcwin.sh": "860c5fd954c0b22ed892f6b58834f2917693335cf2a0e328ed65d9374bfaa487",
+  "predeploy_fc.sh": "a7200863155eca23613f7751a42651f4c32ce76ad0a9e1993c947a760ead9584",
+  "deploy_fc.sh": "39bd3d5676cfc19de4d45e3e7be5d56a114b86141707b2656f1d920d6511a5ec",
+  "health_probe.py": "d02a8082e2636b93c3dc7a03ba1be9d59cb0642b4e1a3942d321f6390bc565a6",
+  "make_cardmod_fc.py": "e4f53f868f8e382f43b7066d6c85241add575c71f9fbab5d0d1ea129990ac9cc"
+ },
+ "fixture_agg_note": "sha256 of the sorted (LC_ALL=C) sha256sum output of the 49 fuse_*.npy with bare filenames, computed inside the fixture dir",
+ "work": {
+  "c4_ladder.py": "572d764fbaced4dc852cb1edf0823af4ed6ce503756797f987ba8fa32b9607ac"
+ }
+}

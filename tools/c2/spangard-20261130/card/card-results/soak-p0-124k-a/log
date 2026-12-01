@@ -1,0 +1,36 @@
+[00:44:47] soak p0/124k-a mode=round depth=184000 maxnew=64 dropin=a5ec832a0f11e19ea9649391f20a98639a8d4f6a4cd7aae70efb6afe9a8c712c
+[00:44:47] pre-round restart (fresh pool)
+STATUS pre        reg=ready  committed=  0.31 cached=  0.05 peak=  0.31 limit=28.00
+[00:45:25] ladder rc=1
+     0        None       0    None      None    None          None  ''
+     2        None       0    None      None    None          None  ''
+STATUS post       reg=failed committed= 26.25 cached= 21.41 peak= 26.80 limit=28.00
+STATUS heal-t20   reg=failed committed= 26.25 cached= 21.41 peak= 26.80 limit=28.00
+[00:45:45]   t=20s reg=failed
+STATUS heal-t40   reg=failed committed= 26.25 cached= 21.41 peak= 26.80 limit=28.00
+[00:46:05]   t=40s reg=failed
+STATUS heal-t60   reg=failed committed= 26.25 cached= 21.41 peak= 26.80 limit=28.00
+[00:46:25]   t=60s reg=failed
+STATUS heal-t80   reg=failed committed= 26.25 cached= 21.41 peak= 26.80 limit=28.00
+[00:46:45]   t=80s reg=failed
+STATUS heal-t100  reg=failed committed= 26.25 cached= 21.41 peak= 26.80 limit=28.00
+[00:47:05]   t=100s reg=failed
+STATUS heal-t120  reg=failed committed= 26.25 cached= 21.41 peak= 26.80 limit=28.00
+[00:47:25]   t=120s reg=failed
+STATUS heal-t140  reg=failed committed= 26.25 cached= 21.41 peak= 26.80 limit=28.00
+[00:47:45]   t=140s reg=failed
+STATUS heal-t160  reg=failed committed= 26.25 cached= 21.41 peak= 26.80 limit=28.00
+[00:48:05]   t=160s reg=failed
+STATUS heal-t180  reg=failed committed= 26.25 cached= 21.41 peak= 26.80 limit=28.00
+[00:48:25]   t=180s reg=failed
+STATUS heal-t200  reg=failed committed= 26.25 cached= 21.41 peak= 26.80 limit=28.00
+[00:48:45]   t=200s reg=failed
+STATUS heal-t220  reg=failed committed= 26.25 cached= 21.41 peak= 26.80 limit=28.00
+[00:49:05]   t=220s reg=failed
+STATUS heal-t240  reg=failed committed= 26.25 cached= 21.41 peak= 26.80 limit=28.00
+[00:49:26]   t=240s reg=failed
+[00:49:26] no self-heal -> restart (same drop-in) to leave production verified
+STATUS recover    reg=ready  committed=  0.31 cached=  0.05 peak=  0.31 limit=28.00
+STATUS final      reg=ready  committed=  0.31 cached=  0.05 peak=  0.31 limit=28.00
+SOAK p0/124k-a: 0/4 sessions ok, refusal=True agg=None reg=None heal=restart
+SOAK FAILED p0/124k-a

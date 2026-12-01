@@ -1,0 +1,9 @@
+{
+ "deploy-cap8.json": "2521af2f0835bd2dca50d428556f3458f4235a43f3268964d47f2b6fee606b22",
+ "c4_ladder.py": "572d764fbaced4dc852cb1edf0823af4ed6ce503756797f987ba8fa32b9607ac",
+ "health_probe.py": "d02a8082e2636b93c3dc7a03ba1be9d59cb0642b4e1a3942d321f6390bc565a6",
+ "cap8_benefit_probe.py": "a5b1baa4e3dc4287cbe161801b36b8949d6ddd1eea16c54b21d596ce36c51683",
+ "run_cap8dep.sh": "534a9c3637a96cf70b73a356556c6d52c45b33d51ce21184a74f99df896d7885",
+ "README.md": "58f651da1cbfa925dadb3882901f2d05993e5a97404bc8d539f7feaecca34372",
+ "deploy-doc-current.json": "dbf2947d770fd5cf450abc13aa8635b6cc4f19e52b7653c5d4222200cbad8175"
+}

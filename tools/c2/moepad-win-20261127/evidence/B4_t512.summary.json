@@ -1,0 +1,512 @@
+{
+ "arm": "B",
+ "t": 512,
+ "module_sha": "77ade4129244932cc2d0b2c3e9219923465c8764c36b0ce2045f158ee9e3ac1e",
+ "prog_sha": "472c4e015ad0d6ef6677bd453c2e41d5b64373f5d0f235dfa116811088f960ae",
+ "replays": 5,
+ "was_active_before": true,
+ "kernels": {
+  "moe512_bucket": {
+   "p50s_ns": [
+    16040,
+    14600,
+    14360,
+    14720,
+    14080
+   ],
+   "median_ns": 14600,
+   "entry": "g_moe_bucket",
+   "host_p50s_ns": [
+    56315,
+    59662,
+    62988,
+    63019,
+    64170
+   ],
+   "metas": [
+    {
+     "replay": 1,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 56315,
+     "diagnostic": true,
+     "entry": "g_moe_bucket",
+     "compile_entry": "g_moe_bucket",
+     "profile_entries": [
+      "g_moe_bucket"
+     ],
+     "expectation_count": 0
+    },
+    {
+     "replay": 2,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 59662,
+     "diagnostic": true,
+     "entry": "g_moe_bucket",
+     "compile_entry": "g_moe_bucket",
+     "profile_entries": [
+      "g_moe_bucket"
+     ],
+     "expectation_count": 0
+    },
+    {
+     "replay": 3,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 62988,
+     "diagnostic": true,
+     "entry": "g_moe_bucket",
+     "compile_entry": "g_moe_bucket",
+     "profile_entries": [
+      "g_moe_bucket"
+     ],
+     "expectation_count": 0
+    },
+    {
+     "replay": 4,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 63019,
+     "diagnostic": true,
+     "entry": "g_moe_bucket",
+     "compile_entry": "g_moe_bucket",
+     "profile_entries": [
+      "g_moe_bucket"
+     ],
+     "expectation_count": 0
+    },
+    {
+     "replay": 5,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 64170,
+     "diagnostic": true,
+     "entry": "g_moe_bucket",
+     "compile_entry": "g_moe_bucket",
+     "profile_entries": [
+      "g_moe_bucket"
+     ],
+     "expectation_count": 0
+    }
+   ],
+   "dumps": [
+    "moe512_bucket_tile_info.npy",
+    "moe512_bucket_rowmap.npy",
+    "moe512_bucket_pos.npy",
+    "moe512_bucket_tile_info.npy",
+    "moe512_bucket_rowmap.npy",
+    "moe512_bucket_pos.npy",
+    "moe512_bucket_tile_info.npy",
+    "moe512_bucket_rowmap.npy",
+    "moe512_bucket_pos.npy",
+    "moe512_bucket_tile_info.npy",
+    "moe512_bucket_rowmap.npy",
+    "moe512_bucket_pos.npy",
+    "moe512_bucket_tile_info.npy",
+    "moe512_bucket_rowmap.npy",
+    "moe512_bucket_pos.npy"
+   ]
+  },
+  "moe512_gu": {
+   "p50s_ns": [
+    905680,
+    911040,
+    889840,
+    883760,
+    906520
+   ],
+   "median_ns": 905680,
+   "entry": "g_moe_ggu_nvfp4_fused_sc_k2304_rdna4",
+   "host_p50s_ns": [
+    1022496,
+    976981,
+    997960,
+    1001056,
+    1002609
+   ],
+   "metas": [
+    {
+     "replay": 1,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 1022496,
+     "diagnostic": true,
+     "entry": "g_moe_ggu_nvfp4_fused_sc_k2304_rdna4",
+     "compile_entry": "g_moe_ggu_nvfp4_fused_sc_k2304_rdna4",
+     "profile_entries": [
+      "g_moe_ggu_nvfp4_fused_sc_k2304_rdna4"
+     ],
+     "expectation_count": 0
+    },
+    {
+     "replay": 2,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 976981,
+     "diagnostic": true,
+     "entry": "g_moe_ggu_nvfp4_fused_sc_k2304_rdna4",
+     "compile_entry": "g_moe_ggu_nvfp4_fused_sc_k2304_rdna4",
+     "profile_entries": [
+      "g_moe_ggu_nvfp4_fused_sc_k2304_rdna4"
+     ],
+     "expectation_count": 0
+    },
+    {
+     "replay": 3,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 997960,
+     "diagnostic": true,
+     "entry": "g_moe_ggu_nvfp4_fused_sc_k2304_rdna4",
+     "compile_entry": "g_moe_ggu_nvfp4_fused_sc_k2304_rdna4",
+     "profile_entries": [
+      "g_moe_ggu_nvfp4_fused_sc_k2304_rdna4"
+     ],
+     "expectation_count": 0
+    },
+    {
+     "replay": 4,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 1001056,
+     "diagnostic": true,
+     "entry": "g_moe_ggu_nvfp4_fused_sc_k2304_rdna4",
+     "compile_entry": "g_moe_ggu_nvfp4_fused_sc_k2304_rdna4",
+     "profile_entries": [
+      "g_moe_ggu_nvfp4_fused_sc_k2304_rdna4"
+     ],
+     "expectation_count": 0
+    },
+    {
+     "replay": 5,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 1002609,
+     "diagnostic": true,
+     "entry": "g_moe_ggu_nvfp4_fused_sc_k2304_rdna4",
+     "compile_entry": "g_moe_ggu_nvfp4_fused_sc_k2304_rdna4",
+     "profile_entries": [
+      "g_moe_ggu_nvfp4_fused_sc_k2304_rdna4"
+     ],
+     "expectation_count": 0
+    }
+   ],
+   "dumps": [
+    "moe512_gu_act_sorted.npy",
+    "moe512_gu_act_sorted.npy",
+    "moe512_gu_act_sorted.npy",
+    "moe512_gu_act_sorted.npy",
+    "moe512_gu_act_sorted.npy"
+   ]
+  },
+  "moe512_rs": {
+   "p50s_ns": [
+    28080,
+    27440,
+    26680,
+    26880,
+    27120
+   ],
+   "median_ns": 27120,
+   "entry": "g_row_scale_f16_tiles",
+   "host_p50s_ns": [
+    79098,
+    78267,
+    78267,
+    65964,
+    82695
+   ],
+   "metas": [
+    {
+     "replay": 1,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 79098,
+     "diagnostic": true,
+     "entry": "g_row_scale_f16_tiles",
+     "compile_entry": "g_row_scale_f16_tiles",
+     "profile_entries": [
+      "g_row_scale_f16_tiles"
+     ],
+     "expectation_count": 0
+    },
+    {
+     "replay": 2,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 78267,
+     "diagnostic": true,
+     "entry": "g_row_scale_f16_tiles",
+     "compile_entry": "g_row_scale_f16_tiles",
+     "profile_entries": [
+      "g_row_scale_f16_tiles"
+     ],
+     "expectation_count": 0
+    },
+    {
+     "replay": 3,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 78267,
+     "diagnostic": true,
+     "entry": "g_row_scale_f16_tiles",
+     "compile_entry": "g_row_scale_f16_tiles",
+     "profile_entries": [
+      "g_row_scale_f16_tiles"
+     ],
+     "expectation_count": 0
+    },
+    {
+     "replay": 4,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 65964,
+     "diagnostic": true,
+     "entry": "g_row_scale_f16_tiles",
+     "compile_entry": "g_row_scale_f16_tiles",
+     "profile_entries": [
+      "g_row_scale_f16_tiles"
+     ],
+     "expectation_count": 0
+    },
+    {
+     "replay": 5,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 82695,
+     "diagnostic": true,
+     "entry": "g_row_scale_f16_tiles",
+     "compile_entry": "g_row_scale_f16_tiles",
+     "profile_entries": [
+      "g_row_scale_f16_tiles"
+     ],
+     "expectation_count": 0
+    }
+   ],
+   "dumps": [
+    "moe512_rs_s_rows.npy",
+    "moe512_rs_act16.npy",
+    "moe512_rs_s_rows.npy",
+    "moe512_rs_act16.npy",
+    "moe512_rs_s_rows.npy",
+    "moe512_rs_act16.npy",
+    "moe512_rs_s_rows.npy",
+    "moe512_rs_act16.npy",
+    "moe512_rs_s_rows.npy",
+    "moe512_rs_act16.npy"
+   ]
+  },
+  "moe512_dn": {
+   "p50s_ns": [
+    451440,
+    447040,
+    446200,
+    445840,
+    445840
+   ],
+   "median_ns": 446200,
+   "entry": "g_moe_gdn_nvfp4_k1152_rdna4",
+   "host_p50s_ns": [
+    500808,
+    499716,
+    498725,
+    499396,
+    499777
+   ],
+   "metas": [
+    {
+     "replay": 1,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 500808,
+     "diagnostic": true,
+     "entry": "g_moe_gdn_nvfp4_k1152_rdna4",
+     "compile_entry": "g_moe_gdn_nvfp4_k1152_rdna4",
+     "profile_entries": [
+      "g_moe_gdn_nvfp4_k1152_rdna4"
+     ],
+     "expectation_count": 0
+    },
+    {
+     "replay": 2,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 499716,
+     "diagnostic": true,
+     "entry": "g_moe_gdn_nvfp4_k1152_rdna4",
+     "compile_entry": "g_moe_gdn_nvfp4_k1152_rdna4",
+     "profile_entries": [
+      "g_moe_gdn_nvfp4_k1152_rdna4"
+     ],
+     "expectation_count": 0
+    },
+    {
+     "replay": 3,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 498725,
+     "diagnostic": true,
+     "entry": "g_moe_gdn_nvfp4_k1152_rdna4",
+     "compile_entry": "g_moe_gdn_nvfp4_k1152_rdna4",
+     "profile_entries": [
+      "g_moe_gdn_nvfp4_k1152_rdna4"
+     ],
+     "expectation_count": 0
+    },
+    {
+     "replay": 4,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 499396,
+     "diagnostic": true,
+     "entry": "g_moe_gdn_nvfp4_k1152_rdna4",
+     "compile_entry": "g_moe_gdn_nvfp4_k1152_rdna4",
+     "profile_entries": [
+      "g_moe_gdn_nvfp4_k1152_rdna4"
+     ],
+     "expectation_count": 0
+    },
+    {
+     "replay": 5,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 499777,
+     "diagnostic": true,
+     "entry": "g_moe_gdn_nvfp4_k1152_rdna4",
+     "compile_entry": "g_moe_gdn_nvfp4_k1152_rdna4",
+     "profile_entries": [
+      "g_moe_gdn_nvfp4_k1152_rdna4"
+     ],
+     "expectation_count": 0
+    }
+   ],
+   "dumps": [
+    "moe512_dn_ys_sorted.npy",
+    "moe512_dn_ys_sorted.npy",
+    "moe512_dn_ys_sorted.npy",
+    "moe512_dn_ys_sorted.npy",
+    "moe512_dn_ys_sorted.npy"
+   ]
+  },
+  "moe512_cmb": {
+   "p50s_ns": [
+    31120,
+    49360,
+    49360,
+    49600,
+    49360
+   ],
+   "median_ns": 49360,
+   "entry": "g_moe_combine_sorted_lv",
+   "host_p50s_ns": [
+    99547,
+    100238,
+    99466,
+    99476,
+    99466
+   ],
+   "metas": [
+    {
+     "replay": 1,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 99547,
+     "diagnostic": true,
+     "entry": "g_moe_combine_sorted_lv",
+     "compile_entry": "g_moe_combine_sorted_lv",
+     "profile_entries": [
+      "g_moe_combine_sorted_lv"
+     ],
+     "expectation_count": 0
+    },
+    {
+     "replay": 2,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 100238,
+     "diagnostic": true,
+     "entry": "g_moe_combine_sorted_lv",
+     "compile_entry": "g_moe_combine_sorted_lv",
+     "profile_entries": [
+      "g_moe_combine_sorted_lv"
+     ],
+     "expectation_count": 0
+    },
+    {
+     "replay": 3,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 99466,
+     "diagnostic": true,
+     "entry": "g_moe_combine_sorted_lv",
+     "compile_entry": "g_moe_combine_sorted_lv",
+     "profile_entries": [
+      "g_moe_combine_sorted_lv"
+     ],
+     "expectation_count": 0
+    },
+    {
+     "replay": 4,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 99476,
+     "diagnostic": true,
+     "entry": "g_moe_combine_sorted_lv",
+     "compile_entry": "g_moe_combine_sorted_lv",
+     "profile_entries": [
+      "g_moe_combine_sorted_lv"
+     ],
+     "expectation_count": 0
+    },
+    {
+     "replay": 5,
+     "sample_passed": true,
+     "correctness_state": "passed",
+     "benchmark_state": "ok",
+     "host_p50_ns": 99466,
+     "diagnostic": true,
+     "entry": "g_moe_combine_sorted_lv",
+     "compile_entry": "g_moe_combine_sorted_lv",
+     "profile_entries": [
+      "g_moe_combine_sorted_lv"
+     ],
+     "expectation_count": 0
+    }
+   ],
+   "dumps": [
+    "moe512_cmb_y_final.npy",
+    "moe512_cmb_y_final.npy",
+    "moe512_cmb_y_final.npy",
+    "moe512_cmb_y_final.npy",
+    "moe512_cmb_y_final.npy"
+   ]
+  }
+ },
+ "started": "2026-11-26T06:18:25.607014",
+ "finished": "2026-11-26T06:18:44.620316"
+}

@@ -1,0 +1,55 @@
+{
+ "window": "batch-20261126",
+ "statistic": "per-round rho = S_A/S_X, S = 4000/R, R = aggregate 4-stream tok/s",
+ "runs": {
+  "A1": 102.88,
+  "B1": 101.08,
+  "C1": 98.72,
+  "D1": 97.32,
+  "An1": 97.8,
+  "An2": 100.32,
+  "B2": 104.79,
+  "C2": 101.44,
+  "D2": 102.75,
+  "A2": 98.08,
+  "C3": 104.59,
+  "D3": 97.15,
+  "A3": 97.0,
+  "B3": 101.74
+ },
+ "per_round_rho": {
+  "B": {
+   "r1": 1.0178,
+   "r2": 0.936,
+   "r3": 0.9534
+  },
+  "C": {
+   "r1": 1.0421,
+   "r2": 0.9669,
+   "r3": 0.9274
+  },
+  "D": {
+   "r1": 1.0571,
+   "r2": 0.9545,
+   "r3": 0.9985
+  }
+ },
+ "mean_rho": {
+  "B": 0.9691,
+  "C": 0.9788,
+  "D": 1.0034
+ },
+ "n_gt_1": {
+  "B": 1,
+  "C": 1,
+  "D": 1
+ },
+ "null_gates": {
+  "tight_An1_An2": 0.0251,
+  "wide_A1_A3": 0.0606,
+  "tight_gate": 0.005,
+  "wide_gate": 0.01
+ },
+ "verdict": "VOID - null gates fail (2.5% and 6.1% drift on A-vs-A); mean rho_B 0.9691 with n=1, so neither the ship nor the reject clause is met",
+ "note": "The +3.3% headline in the window card is a ratio of per-arm MEANS across a session that drifts up to 6%, not the pre-registered per-round paired statistic. Unpaired, it is not evidence."
+}

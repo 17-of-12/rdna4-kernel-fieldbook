@@ -1,0 +1,46 @@
+{
+ "ts": "2026-11-26T11:52:25Z",
+ "models_http": 200,
+ "models_elapsed_s": 0.004,
+ "model_ids": [
+  "inkling-fp8-4x192k"
+ ],
+ "pool": {
+  "capacity_tokens": 1835008,
+  "reserved_tokens": 64,
+  "resident_tokens": 248976
+ },
+ "capacity_tokens": 1835008,
+ "completion_http": 200,
+ "completion_elapsed_s": 0.286,
+ "completion_usage": {
+  "prompt_tokens": 22,
+  "completion_tokens": 12,
+  "total_tokens": 34,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "completion_text": "The user asks: \"Reply with the single word",
+ "vram_used_b": 29381304320,
+ "page_faults_cum": 50,
+ "ExecMainPID": 3234995,
+ "journal_tail": [
+  "Nov 26 06:45:39 [gpu-host] systemd[1]: loom-serve-gfx12.service: Consumed 45.453s CPU time over 16.586s wall clock time, 456.9M memory peak.",
+  "Nov 26 06:45:58 [gpu-host] systemd[1]: Started loom-serve-gfx12.service - Loom model server - Inkling-2-Mini on Radeon AI PRO R9700 (gfx1201, patched twin package).",
+  "Nov 26 06:45:58 [gpu-host] loom-serve-gfx12[3231943]: {\"event\":\"ready\",\"address\":\"0.0.0.0:8402\",\"models\":1}",
+  "Nov 26 06:46:14 [gpu-host] systemd[1]: Stopping loom-serve-gfx12.service - Loom model server - Inkling-2-Mini on Radeon AI PRO R9700 (gfx1201, patched twin package)...",
+  "Nov 26 06:46:14 [gpu-host] systemd[1]: loom-serve-gfx12.service: Deactivated successfully.",
+  "Nov 26 06:46:14 [gpu-host] systemd[1]: Stopped loom-serve-gfx12.service - Loom model server - Inkling-2-Mini on Radeon AI PRO R9700 (gfx1201, patched twin package).",
+  "Nov 26 06:46:14 [gpu-host] systemd[1]: loom-serve-gfx12.service: Consumed 43.313s CPU time over 16.602s wall clock time, 434.9M memory peak.",
+  "Nov 26 06:46:33 [gpu-host] systemd[1]: Started loom-serve-gfx12.service - Loom model server - Inkling-2-Mini on Radeon AI PRO R9700 (gfx1201, patched twin package).",
+  "Nov 26 06:46:33 [gpu-host] loom-serve-gfx12[3232419]: {\"event\":\"ready\",\"address\":\"0.0.0.0:8402\",\"models\":1}",
+  "Nov 26 06:48:18 [gpu-host] systemd[1]: Stopping loom-serve-gfx12.service - Loom model server - Inkling-2-Mini on Radeon AI PRO R9700 (gfx1201, patched twin package)...",
+  "Nov 26 06:48:18 [gpu-host] systemd[1]: loom-serve-gfx12.service: Deactivated successfully.",
+  "Nov 26 06:48:18 [gpu-host] systemd[1]: Stopped loom-serve-gfx12.service - Loom model server - Inkling-2-Mini on Radeon AI PRO R9700 (gfx1201, patched twin package).",
+  "Nov 26 06:48:18 [gpu-host] systemd[1]: loom-serve-gfx12.service: Consumed 43.493s CPU time over 1min 45.322s wall clock time, 445.2M memory peak.",
+  "Nov 26 06:48:18 [gpu-host] systemd[1]: Started loom-serve-gfx12.service - Loom model server - Inkling-2-Mini on Radeon AI PRO R9700 (gfx1201, patched twin package).",
+  "Nov 26 06:48:18 [gpu-host] loom-serve-gfx12[3234995]: {\"event\":\"ready\",\"address\":\"0.0.0.0:8402\",\"models\":1}"
+ ],
+ "healthy": true
+}

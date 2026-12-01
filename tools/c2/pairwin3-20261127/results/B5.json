@@ -1,0 +1,68 @@
+{
+ "label": "B5",
+ "depth_target": 184000,
+ "max_new": 64,
+ "aggregate_tok_s": 100.64,
+ "wall_s": 197.8,
+ "sampler": {
+  "temperature": 1.0,
+  "seed": 7,
+  "note": "top_p/top_k/min_p are server defaults; see BENCHMARK-METHOD.md \u00a70"
+ },
+ "salt": "ef2617ff7ae5489d",
+ "cached_tokens_all_zero": true,
+ "rows": [
+  {
+   "session": 0,
+   "ttft": 96.567,
+   "decode_s": 2.647,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user has given a huge prompt with repeated sentence: \"The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" And asks: \"In one word, what was inspected?\"\n\nNeed answer one word. We need infer what was",
+   "prompt_tokens": 124433,
+   "full_s": 99.214,
+   "tok_s": 23.8,
+   "all_tok_s": 0.65
+  },
+  {
+   "session": 1,
+   "ttft": 96.564,
+   "decode_s": 2.647,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user has given a huge prompt with repeated sentence: \"The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" Repeated many times. They ask: \"In one word, what was inspected?\"\n\nNeed answer one word.",
+   "prompt_tokens": 124433,
+   "full_s": 99.211,
+   "tok_s": 23.8,
+   "all_tok_s": 0.65
+  },
+  {
+   "session": 2,
+   "ttft": 195.37,
+   "decode_s": 2.375,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user has given a huge prompt with repeated sentence: \"The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" Repeated many times. They ask: \"In one word, what was inspected?\"\n\nNeed answer one word.",
+   "prompt_tokens": 124433,
+   "full_s": 197.745,
+   "tok_s": 26.52,
+   "all_tok_s": 0.32
+  },
+  {
+   "session": 3,
+   "ttft": 195.368,
+   "decode_s": 2.375,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user has provided a huge amount of repeated text: \"Session 3, run salt ef2617ff7ae5489d. The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" repeated many times. Then asks: \"In",
+   "prompt_tokens": 124433,
+   "full_s": 197.744,
+   "tok_s": 26.52,
+   "all_tok_s": 0.32
+  }
+ ]
+}

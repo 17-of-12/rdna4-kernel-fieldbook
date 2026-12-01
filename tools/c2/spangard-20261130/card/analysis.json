@@ -1,0 +1,444 @@
+{
+ "verdict": {
+  "R1": true,
+  "R2": true,
+  "R3": true
+ },
+ "R1": {},
+ "R2": {},
+ "R3": {},
+ "provenance": {
+  "window": "2026-12-01T01:13:36Z",
+  "host": "[gpu-host]",
+  "program_pre": "113c95b7adade76d",
+  "program_post": "113c95b7adade76d",
+  "clock_peak_mhz": 3475,
+  "passed_on_card": true,
+  "restore_ok": true,
+  "service_post_active": true,
+  "failure": null
+ },
+ "r2_ab_bitwise": [
+  true,
+  true,
+  true
+ ],
+ "service": null,
+ "kl": null,
+ "soaks": {
+  "p0/124k-a": {
+   "mode": null,
+   "sessions_ok": 0,
+   "sessions": 4,
+   "refusal": true,
+   "aggregate_decode_tok_s": null,
+   "registration_final": null,
+   "heal": "restart",
+   "depth": "184000",
+   "refusal_reason": "ladder summary missing: [user-home]/spangard/window/soak-p0-124k-a/ladder.json"
+  },
+  "p0/170k-a": {
+   "mode": "round",
+   "sessions_ok": 4,
+   "sessions": 4,
+   "refusal": false,
+   "aggregate_decode_tok_s": 129.58,
+   "registration_final": "ready",
+   "heal": "",
+   "depth": "170000",
+   "refusal_reason": null
+  },
+  "p0/170k-test": {
+   "mode": "round",
+   "sessions_ok": 4,
+   "sessions": 4,
+   "refusal": false,
+   "aggregate_decode_tok_s": 130.08,
+   "registration_final": null,
+   "heal": "",
+   "depth": "170000",
+   "refusal_reason": null
+  },
+  "p0/190k-a": {
+   "mode": "probe",
+   "sessions_ok": 4,
+   "sessions": 4,
+   "refusal": false,
+   "aggregate_decode_tok_s": 161.74,
+   "registration_final": "ready",
+   "heal": "",
+   "depth": "281000",
+   "refusal_reason": null
+  }
+ },
+ "findings": [
+  {
+   "rule": "R1_provenance",
+   "ok": true,
+   "detail": "{\"window\": \"2026-12-01T01:13:36Z\", \"host\": \"[gpu-host]\", \"program_pre\": \"113c95b7adade76d\", \"program_post\": \"113c95b7adade76d\", \"clock_peak_mhz\": 3475, \"passed_on_card\": true, \"restore_ok\": true, \"service_post_active\": true, \"failure\": null}"
+  },
+  {
+   "rule": "R1_decision",
+   "ok": true,
+   "detail": "P0_S1: dec=[0, 1] expected=[0, 1]"
+  },
+  {
+   "rule": "R1_walk",
+   "ok": true,
+   "detail": "P0_S1: 8 span launches ['g_ink_attn_split_span_l1'] expected [g_ink_attn_split_span_l1] (guard_bit=1); guard_sites=0 guard_if_sites=0"
+  },
+  {
+   "rule": "R1_chain",
+   "ok": true,
+   "detail": "P0_S1: routed=g_ink_attn_split_span_l1 metas=[(['g_ink_attn_split_span_l1'], 8), (['g_ink_attn_split_span_l1'], 8)]"
+  },
+  {
+   "rule": "R1_decision",
+   "ok": true,
+   "detail": "P0_S2: dec=[1, 1] expected=[1, 1]"
+  },
+  {
+   "rule": "R1_walk",
+   "ok": true,
+   "detail": "P0_S2: 8 span launches ['g_ink_attn_split_span_l1'] expected [g_ink_attn_split_span_l1] (guard_bit=1); guard_sites=0 guard_if_sites=0"
+  },
+  {
+   "rule": "R1_chain",
+   "ok": true,
+   "detail": "P0_S2: routed=g_ink_attn_split_span_l1 metas=[(['g_ink_attn_split_span_l1'], 8), (['g_ink_attn_split_span_l1'], 8)]"
+  },
+  {
+   "rule": "R1_decision",
+   "ok": true,
+   "detail": "P0_S5: dec=[0, 1] expected=[0, 1]"
+  },
+  {
+   "rule": "R1_walk",
+   "ok": true,
+   "detail": "P0_S5: 8 span launches ['g_ink_attn_split_span_l1'] expected [g_ink_attn_split_span_l1] (guard_bit=1); guard_sites=0 guard_if_sites=0"
+  },
+  {
+   "rule": "R1_chain",
+   "ok": true,
+   "detail": "P0_S5: routed=g_ink_attn_split_span_l1 metas=[(['g_ink_attn_split_span_l1'], 8), (['g_ink_attn_split_span_l1'], 8)]"
+  },
+  {
+   "rule": "R1_decision",
+   "ok": true,
+   "detail": "P0_S6: dec=[1, 1] expected=[1, 1]"
+  },
+  {
+   "rule": "R1_walk",
+   "ok": true,
+   "detail": "P0_S6: 8 span launches ['g_ink_attn_split_span_l1'] expected [g_ink_attn_split_span_l1] (guard_bit=1); guard_sites=0 guard_if_sites=0"
+  },
+  {
+   "rule": "R1_chain",
+   "ok": true,
+   "detail": "P0_S6: routed=g_ink_attn_split_span_l1 metas=[(['g_ink_attn_split_span_l1'], 8), (['g_ink_attn_split_span_l1'], 8)]"
+  },
+  {
+   "rule": "R1_decision",
+   "ok": true,
+   "detail": "P1_S1: dec=[0, 1] expected=[0, 1]"
+  },
+  {
+   "rule": "R1_walk",
+   "ok": true,
+   "detail": "P1_S1: 8 span launches ['g_ink_attn_split_span'] expected [g_ink_attn_split_span] (guard_bit=0); guard_sites=1 guard_if_sites=8"
+  },
+  {
+   "rule": "R1_chain",
+   "ok": true,
+   "detail": "P1_S1: routed=g_ink_attn_split_span metas=[(['g_ink_attn_split_span'], 8), (['g_ink_attn_split_span'], 8)]"
+  },
+  {
+   "rule": "R1_decision",
+   "ok": true,
+   "detail": "P1_S2: dec=[1, 1] expected=[1, 1]"
+  },
+  {
+   "rule": "R1_walk",
+   "ok": true,
+   "detail": "P1_S2: 8 span launches ['g_ink_attn_split_span_l1'] expected [g_ink_attn_split_span_l1] (guard_bit=1); guard_sites=1 guard_if_sites=8"
+  },
+  {
+   "rule": "R1_chain",
+   "ok": true,
+   "detail": "P1_S2: routed=g_ink_attn_split_span_l1 metas=[(['g_ink_attn_split_span_l1'], 8), (['g_ink_attn_split_span_l1'], 8)]"
+  },
+  {
+   "rule": "R1_decision",
+   "ok": true,
+   "detail": "P1_S3: dec=[1, 1] expected=[1, 1]"
+  },
+  {
+   "rule": "R1_walk",
+   "ok": true,
+   "detail": "P1_S3: 8 span launches ['g_ink_attn_split_span_l1'] expected [g_ink_attn_split_span_l1] (guard_bit=1); guard_sites=1 guard_if_sites=8"
+  },
+  {
+   "rule": "R1_chain",
+   "ok": true,
+   "detail": "P1_S3: routed=g_ink_attn_split_span_l1 metas=[(['g_ink_attn_split_span_l1'], 8), (['g_ink_attn_split_span_l1'], 8)]"
+  },
+  {
+   "rule": "R1_decision",
+   "ok": true,
+   "detail": "P1_S4: dec=[0, 0] expected=[0, 0]"
+  },
+  {
+   "rule": "R1_walk",
+   "ok": true,
+   "detail": "P1_S4: 8 span launches ['g_ink_attn_split_span'] expected [g_ink_attn_split_span] (guard_bit=0); guard_sites=1 guard_if_sites=8"
+  },
+  {
+   "rule": "R1_chain",
+   "ok": true,
+   "detail": "P1_S4: routed=g_ink_attn_split_span metas=[(['g_ink_attn_split_span'], 8), (['g_ink_attn_split_span'], 8)]"
+  },
+  {
+   "rule": "R1_decision",
+   "ok": true,
+   "detail": "P1_S5: dec=[0, 1] expected=[0, 1]"
+  },
+  {
+   "rule": "R1_walk",
+   "ok": true,
+   "detail": "P1_S5: 8 span launches ['g_ink_attn_split_span'] expected [g_ink_attn_split_span] (guard_bit=0); guard_sites=1 guard_if_sites=8"
+  },
+  {
+   "rule": "R1_chain",
+   "ok": true,
+   "detail": "P1_S5: routed=g_ink_attn_split_span metas=[(['g_ink_attn_split_span'], 8), (['g_ink_attn_split_span'], 8)]"
+  },
+  {
+   "rule": "R1_decision",
+   "ok": true,
+   "detail": "P1_S6: dec=[1, 1] expected=[1, 1]"
+  },
+  {
+   "rule": "R1_walk",
+   "ok": true,
+   "detail": "P1_S6: 8 span launches ['g_ink_attn_split_span_l1'] expected [g_ink_attn_split_span_l1] (guard_bit=1); guard_sites=1 guard_if_sites=8"
+  },
+  {
+   "rule": "R1_chain",
+   "ok": true,
+   "detail": "P1_S6: routed=g_ink_attn_split_span_l1 metas=[(['g_ink_attn_split_span_l1'], 8), (['g_ink_attn_split_span_l1'], 8)]"
+  },
+  {
+   "rule": "R2_ab_bitwise",
+   "ok": true,
+   "detail": "P1 gen S1 vs P0 gen S1 bitwise: [True, True, True] (pm, pl, po)"
+  },
+  {
+   "rule": "R2_c_untouched",
+   "ok": true,
+   "detail": "P0 l1 S1: fill-exact outside the written mask (counts [6144, 6144, 786432])"
+  },
+  {
+   "rule": "R2_c_stale",
+   "ok": true,
+   "detail": "P0 l1 S1 token-1 stale rows: pm 6144/6144, pl 6144/6144 (fixture vs write-back); pre-registered: 6144 per buffer; buffer shapes [(2, 24, 256), (2, 24, 256), (2, 24, 256, 128)]"
+  },
+  {
+   "rule": "R2_c_tol",
+   "ok": true,
+   "detail": "{\"P0_l1_S1_pm\": {\"max_abs_diff\": 4.76837158203125e-07, \"violations\": 0}, \"P0_l1_S1_pl\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"P0_l1_S1_po\": {\"max_abs_diff\": 5.960464477539062e-07, \"violations\": 0}}"
+  },
+  {
+   "rule": "R2_oracle",
+   "ok": true,
+   "detail": "P0_S1/gen: {\"pm\": {\"max_abs_diff\": 4.76837158203125e-07, \"violations\": 0}, \"pl\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"po\": {\"max_abs_diff\": 7.152557373046875e-07, \"violations\": 0}, \"stale_violations\": 0}"
+  },
+  {
+   "rule": "R2_oracle",
+   "ok": true,
+   "detail": "P0_S1/l1: {\"pm\": {\"max_abs_diff\": 4.76837158203125e-07, \"violations\": 0}, \"pl\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"po\": {\"max_abs_diff\": 5.960464477539062e-07, \"violations\": 0}, \"stale_violations\": 0}"
+  },
+  {
+   "rule": "R2_chain_exact",
+   "ok": true,
+   "detail": "P0_S1: chain write-backs bit-exact vs zero-input expectations: True"
+  },
+  {
+   "rule": "R2_oracle",
+   "ok": true,
+   "detail": "P0_S2/gen: {\"pm\": {\"max_abs_diff\": 4.76837158203125e-07, \"violations\": 0}, \"pl\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"po\": {\"max_abs_diff\": 7.748603820800781e-07, \"violations\": 0}, \"stale_violations\": 0}"
+  },
+  {
+   "rule": "R2_oracle",
+   "ok": true,
+   "detail": "P0_S2/l1: {\"pm\": {\"max_abs_diff\": 4.76837158203125e-07, \"violations\": 0}, \"pl\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"po\": {\"max_abs_diff\": 7.748603820800781e-07, \"violations\": 0}, \"stale_violations\": 0}"
+  },
+  {
+   "rule": "R2_chain_exact",
+   "ok": true,
+   "detail": "P0_S2: chain write-backs bit-exact vs zero-input expectations: True"
+  },
+  {
+   "rule": "R2_oracle",
+   "ok": true,
+   "detail": "P0_S5/gen: {\"pm\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"pl\": {\"max_abs_diff\": 1.430511474609375e-06, \"violations\": 0}, \"po\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"stale_violations\": 0}"
+  },
+  {
+   "rule": "R2_oracle",
+   "ok": true,
+   "detail": "P0_S5/l1: {\"pm\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"pl\": {\"max_abs_diff\": 1.430511474609375e-06, \"violations\": 0}, \"po\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"stale_violations\": 0}"
+  },
+  {
+   "rule": "R2_chain_exact",
+   "ok": true,
+   "detail": "P0_S5: chain write-backs bit-exact vs zero-input expectations: True"
+  },
+  {
+   "rule": "R2_oracle",
+   "ok": true,
+   "detail": "P0_S6/gen: {\"pm\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"pl\": {\"max_abs_diff\": 1.430511474609375e-06, \"violations\": 0}, \"po\": {\"max_abs_diff\": 1.430511474609375e-06, \"violations\": 0}, \"stale_violations\": 0}"
+  },
+  {
+   "rule": "R2_oracle",
+   "ok": true,
+   "detail": "P0_S6/l1: {\"pm\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"pl\": {\"max_abs_diff\": 1.430511474609375e-06, \"violations\": 0}, \"po\": {\"max_abs_diff\": 1.430511474609375e-06, \"violations\": 0}, \"stale_violations\": 0}"
+  },
+  {
+   "rule": "R2_chain_exact",
+   "ok": true,
+   "detail": "P0_S6: chain write-backs bit-exact vs zero-input expectations: True"
+  },
+  {
+   "rule": "R2_oracle",
+   "ok": true,
+   "detail": "P1_S1/gen: {\"pm\": {\"max_abs_diff\": 4.76837158203125e-07, \"violations\": 0}, \"pl\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"po\": {\"max_abs_diff\": 7.152557373046875e-07, \"violations\": 0}, \"stale_violations\": 0}"
+  },
+  {
+   "rule": "R2_oracle",
+   "ok": true,
+   "detail": "P1_S1/l1: {\"pm\": {\"max_abs_diff\": 4.76837158203125e-07, \"violations\": 0}, \"pl\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"po\": {\"max_abs_diff\": 5.960464477539062e-07, \"violations\": 0}, \"stale_violations\": 0}"
+  },
+  {
+   "rule": "R2_chain_exact",
+   "ok": true,
+   "detail": "P1_S1: chain write-backs bit-exact vs zero-input expectations: True"
+  },
+  {
+   "rule": "R2_oracle",
+   "ok": true,
+   "detail": "P1_S2/gen: {\"pm\": {\"max_abs_diff\": 4.76837158203125e-07, \"violations\": 0}, \"pl\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"po\": {\"max_abs_diff\": 7.748603820800781e-07, \"violations\": 0}, \"stale_violations\": 0}"
+  },
+  {
+   "rule": "R2_oracle",
+   "ok": true,
+   "detail": "P1_S2/l1: {\"pm\": {\"max_abs_diff\": 4.76837158203125e-07, \"violations\": 0}, \"pl\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"po\": {\"max_abs_diff\": 7.748603820800781e-07, \"violations\": 0}, \"stale_violations\": 0}"
+  },
+  {
+   "rule": "R2_chain_exact",
+   "ok": true,
+   "detail": "P1_S2: chain write-backs bit-exact vs zero-input expectations: True"
+  },
+  {
+   "rule": "R2_oracle",
+   "ok": true,
+   "detail": "P1_S3/gen: {\"pm\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"pl\": {\"max_abs_diff\": 1.430511474609375e-06, \"violations\": 0}, \"po\": {\"max_abs_diff\": 1.1920928955078125e-06, \"violations\": 0}, \"stale_violations\": 0}"
+  },
+  {
+   "rule": "R2_oracle",
+   "ok": true,
+   "detail": "P1_S3/l1: {\"pm\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"pl\": {\"max_abs_diff\": 1.430511474609375e-06, \"violations\": 0}, \"po\": {\"max_abs_diff\": 1.1920928955078125e-06, \"violations\": 0}, \"stale_violations\": 0}"
+  },
+  {
+   "rule": "R2_chain_exact",
+   "ok": true,
+   "detail": "P1_S3: chain write-backs bit-exact vs zero-input expectations: True"
+  },
+  {
+   "rule": "R2_oracle",
+   "ok": true,
+   "detail": "P1_S4/gen: {\"pm\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"pl\": {\"max_abs_diff\": 1.430511474609375e-06, \"violations\": 0}, \"po\": {\"max_abs_diff\": 1.1920928955078125e-06, \"violations\": 0}, \"stale_violations\": 0}"
+  },
+  {
+   "rule": "R2_oracle",
+   "ok": true,
+   "detail": "P1_S4/l1: {\"pm\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"pl\": {\"max_abs_diff\": 1.430511474609375e-06, \"violations\": 0}, \"po\": {\"max_abs_diff\": 1.1920928955078125e-06, \"violations\": 0}, \"stale_violations\": 0}"
+  },
+  {
+   "rule": "R2_chain_exact",
+   "ok": true,
+   "detail": "P1_S4: chain write-backs bit-exact vs zero-input expectations: True"
+  },
+  {
+   "rule": "R2_oracle",
+   "ok": true,
+   "detail": "P1_S5/gen: {\"pm\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"pl\": {\"max_abs_diff\": 1.430511474609375e-06, \"violations\": 0}, \"po\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"stale_violations\": 0}"
+  },
+  {
+   "rule": "R2_oracle",
+   "ok": true,
+   "detail": "P1_S5/l1: {\"pm\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"pl\": {\"max_abs_diff\": 1.430511474609375e-06, \"violations\": 0}, \"po\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"stale_violations\": 0}"
+  },
+  {
+   "rule": "R2_chain_exact",
+   "ok": true,
+   "detail": "P1_S5: chain write-backs bit-exact vs zero-input expectations: True"
+  },
+  {
+   "rule": "R2_oracle",
+   "ok": true,
+   "detail": "P1_S6/gen: {\"pm\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"pl\": {\"max_abs_diff\": 1.430511474609375e-06, \"violations\": 0}, \"po\": {\"max_abs_diff\": 1.430511474609375e-06, \"violations\": 0}, \"stale_violations\": 0}"
+  },
+  {
+   "rule": "R2_oracle",
+   "ok": true,
+   "detail": "P1_S6/l1: {\"pm\": {\"max_abs_diff\": 9.5367431640625e-07, \"violations\": 0}, \"pl\": {\"max_abs_diff\": 1.430511474609375e-06, \"violations\": 0}, \"po\": {\"max_abs_diff\": 1.430511474609375e-06, \"violations\": 0}, \"stale_violations\": 0}"
+  },
+  {
+   "rule": "R2_chain_exact",
+   "ok": true,
+   "detail": "P1_S6: chain write-backs bit-exact vs zero-input expectations: True"
+  },
+  {
+   "rule": "R2_service",
+   "ok": null,
+   "detail": "P1 service arm infeasible on this runtime: portable command scheduler cannot represent a command-stream metadata read (patched program 503 at native planning, measured on the v1 loop form and the v2 straight-line form); P0 arm recorded"
+  },
+  {
+   "rule": "R2_service_identical",
+   "ok": null,
+   "detail": "SKIPPED - no P1 service arm (see R2_service)"
+  },
+  {
+   "rule": "R2_kl",
+   "ok": null,
+   "detail": "KL lane SKIPPED - the P1-capture arm is infeasible on this runtime (portable command scheduler cannot represent a command-stream metadata read; the patched program 503s at native planning), so the pre-registered A/B band has no meaning without the pair; the emulator matrix already established P0/P1 output identity on the all-one layouts"
+  },
+  {
+   "rule": "R3_170k",
+   "ok": null,
+   "detail": "P1 170k-a: SKIPPED - no P1 service arm (portable command scheduler constraint; see R2_service)"
+  },
+  {
+   "rule": "R3_170k",
+   "ok": null,
+   "detail": "P1 170k-b: SKIPPED - no P1 service arm (portable command scheduler constraint; see R2_service)"
+  },
+  {
+   "rule": "R3_190k",
+   "ok": null,
+   "detail": "P1 190k-b: SKIPPED - no P1 service arm (see R2_service)"
+  },
+  {
+   "rule": "R3_probe",
+   "ok": true,
+   "detail": "p0/190k-a (probe): reg_final=ready ok=4/4 agg=161.74 heal="
+  }
+ ],
+ "skipped": [
+  "R2_service",
+  "R2_service_identical",
+  "R2_kl",
+  "R3_170k",
+  "R3_170k",
+  "R3_190k"
+ ]
+}

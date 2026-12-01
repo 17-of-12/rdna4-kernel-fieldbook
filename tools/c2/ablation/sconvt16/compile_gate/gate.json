@@ -1,0 +1,110 @@
+{
+ "kernels": {
+  "base_stat": {
+   "size": 9192,
+   "sha256": "39105de05c69cbcfbac564ab5aed20f159b760186840ae77b89cde1f04a38bd6",
+   "vgpr": 16,
+   "sgpr": 22,
+   "lds": 0,
+   "spill_count": 0,
+   "spill_store_bytes": 0,
+   "spill_storage_bytes": 0
+  },
+  "base_commit": {
+   "size": 9200,
+   "sha256": "ffebde6d2c2e4003ddb86f06111d8968d87a4b87b474b0ab02b33a6a2f910e27",
+   "vgpr": 4,
+   "sgpr": 22,
+   "lds": 0,
+   "spill_count": 0,
+   "spill_store_bytes": 0,
+   "spill_storage_bytes": 0
+  },
+  "base_ringstore": {
+   "size": 9208,
+   "sha256": "7b929a2f9bd89f8c92c7300bb4eb9fba73b6c5b7a86da53acdb39af5c806fe51",
+   "vgpr": 16,
+   "sgpr": 17,
+   "lds": 0,
+   "spill_count": 0,
+   "spill_store_bytes": 0,
+   "spill_storage_bytes": 0
+  },
+  "base_t1": {
+   "size": 9208,
+   "sha256": "c77e6ce7181ce4f92822fac914f75beed26a06ced014cb16f04f95ad4a0c549d",
+   "vgpr": 42,
+   "sgpr": 32,
+   "lds": 0,
+   "spill_count": 0,
+   "spill_store_bytes": 0,
+   "spill_storage_bytes": 0
+  },
+  "base_control": {
+   "size": 13296,
+   "sha256": "e05ce34529586b900c661e239d4d841eab545007018de2bb88c65f4de7becbc0",
+   "vgpr": 140,
+   "sgpr": 55,
+   "lds": 0,
+   "spill_count": 0,
+   "spill_store_bytes": 0,
+   "spill_storage_bytes": 0
+  },
+  "fused_A": {
+   "size": 9208,
+   "sha256": "ba8c9cac70fbdf0f34c725ef7a7244d8c905eca3b651c291b1db568a2e33ac8f",
+   "vgpr": 39,
+   "sgpr": 34,
+   "lds": 0,
+   "spill_count": 0,
+   "spill_store_bytes": 0,
+   "spill_storage_bytes": 0
+  },
+  "fused_B": {
+   "size": 9208,
+   "sha256": "855cccb2b2f85aab9ac403aae79502d4af36de37f217b7f89c6fbed52e4f458b",
+   "vgpr": 16,
+   "sgpr": 22,
+   "lds": 0,
+   "spill_count": 0,
+   "spill_store_bytes": 0,
+   "spill_storage_bytes": 0
+  },
+  "fused_ringstore": {
+   "size": 9208,
+   "sha256": "7b929a2f9bd89f8c92c7300bb4eb9fba73b6c5b7a86da53acdb39af5c806fe51",
+   "vgpr": 16,
+   "sgpr": 17,
+   "lds": 0,
+   "spill_count": 0,
+   "spill_store_bytes": 0,
+   "spill_storage_bytes": 0
+  },
+  "fused_t1": {
+   "size": 9208,
+   "sha256": "c77e6ce7181ce4f92822fac914f75beed26a06ced014cb16f04f95ad4a0c549d",
+   "vgpr": 42,
+   "sgpr": 32,
+   "lds": 0,
+   "spill_count": 0,
+   "spill_store_bytes": 0,
+   "spill_storage_bytes": 0
+  },
+  "fused_control": {
+   "size": 13296,
+   "sha256": "e05ce34529586b900c661e239d4d841eab545007018de2bb88c65f4de7becbc0",
+   "vgpr": 140,
+   "sgpr": 55,
+   "lds": 0,
+   "spill_count": 0,
+   "spill_store_bytes": 0,
+   "spill_storage_bytes": 0
+  }
+ },
+ "control_identical_ab": true,
+ "shared_identical_ab": [
+  "ringstore",
+  "t1",
+  "control"
+ ]
+}

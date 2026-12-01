@@ -1,0 +1,184 @@
+{
+  "provenance": {
+    "window": "normquant2-card-timing",
+    "rules_sha256": "7abb857df3a7acd8aadbaa781f6c4c3afb47a48d7ed0ab45ccacfc4eb1fd3e81",
+    "tripwire_bound_chain_ns": 415880,
+    "tripwire_model": "removed_launches x (queue_gap + per_kernel_fixed_cost)",
+    "started_utc": "2026-11-28T11:21:31Z",
+    "device": "amdgpu://GPU-df296ae94fa9916a",
+    "service": "loom-serve-gfx12",
+    "replays_per_block": 5,
+    "pairs": 3,
+    "n_pair_dispatches": 256,
+    "module_base": "ee0840790df6f19ec9aaf578e0872863ddac05fa5484d67342140c2268ebbe18",
+    "module_cand": "5dc4530e8dc8aa3c89825bcaea1495e13b1d707bc94ccc9441eef38694c02385",
+    "x_row_000": "f66c5e705972de6765ff0785950c25c09068b76636b4c330171833664e783e15",
+    "x_row_011": "81f9c3ebad5ffef88d1e45c97edf43889f75ac060f5a6aabc7a8d2b6cf60bed8",
+    "x_row_144": "358751463a28ed6cb184dcc5d4ef5f53d03a6744046da3767049b8d1e5944b04",
+    "was_active": true,
+    "clock": {
+      "source": "sampled-during-warmup",
+      "gpu_idx": 1,
+      "peak_sclk_mhz_during_warmup": 3291,
+      "samples_sclk_mhz": [
+        3289,
+        3291
+      ],
+      "sclk_idle_mhz": 0,
+      "mclk_idle_mhz": 96,
+      "power_level": "high",
+      "power_source": "/sys/class/drm/card3/device/power_dpm_force_performance_level"
+    },
+    "tripwire_ns": 415880,
+    "tripwire_median_saving_ns": 381800.0,
+    "finished_utc": "2026-11-28T11:21:56Z"
+  },
+  "results": {
+    "p0": {
+      "A1": {
+        "arm": "base",
+        "samples_ns": [
+          1129360.0,
+          1107000.0,
+          1129080.0,
+          1148800.0,
+          1108120.0
+        ],
+        "p50_ns": 1129080.0,
+        "max_ppm": 37759
+      },
+      "B": {
+        "arm": "cand",
+        "samples_ns": [
+          728000.0,
+          728240.0,
+          728920.0,
+          727440.0,
+          728640.0
+        ],
+        "p50_ns": 728240.0,
+        "max_ppm": 2034
+      },
+      "A2": {
+        "arm": "base",
+        "samples_ns": [
+          1108160.0,
+          1146840.0,
+          1109440.0,
+          1110040.0,
+          1110640.0
+        ],
+        "p50_ns": 1110040.0,
+        "max_ppm": 34904
+      }
+    },
+    "p11": {
+      "A1": {
+        "arm": "base",
+        "samples_ns": [
+          1124240.0,
+          1230240.0,
+          1125040.0,
+          1124960.0,
+          1156320.0
+        ],
+        "p50_ns": 1125040.0,
+        "max_ppm": 94285
+      },
+      "B": {
+        "arm": "cand",
+        "samples_ns": [
+          742880.0,
+          742160.0,
+          742840.0,
+          741720.0,
+          742160.0
+        ],
+        "p50_ns": 742160.0,
+        "max_ppm": 1563
+      },
+      "A2": {
+        "arm": "base",
+        "samples_ns": [
+          1122160.0,
+          1136400.0,
+          1124960.0,
+          1138760.0,
+          1433000.0
+        ],
+        "p50_ns": 1136400.0,
+        "max_ppm": 277001
+      }
+    },
+    "p144": {
+      "A1": {
+        "arm": "base",
+        "samples_ns": [
+          1109560.0,
+          1108280.0,
+          1221160.0,
+          1133880.0,
+          1107720.0
+        ],
+        "p50_ns": 1109560.0,
+        "max_ppm": 102408
+      },
+      "B": {
+        "arm": "cand",
+        "samples_ns": [
+          729640.0,
+          729640.0,
+          729800.0,
+          728920.0,
+          729120.0
+        ],
+        "p50_ns": 729640.0,
+        "max_ppm": 1207
+      },
+      "A2": {
+        "arm": "base",
+        "samples_ns": [
+          1109440.0,
+          1107960.0,
+          1108000.0,
+          1109400.0,
+          1166080.0
+        ],
+        "p50_ns": 1109400.0,
+        "max_ppm": 52456
+      }
+    }
+  },
+  "summary": {
+    "p0": {
+      "p50_A1_ns": 1129080.0,
+      "p50_B_ns": 728240.0,
+      "p50_A2_ns": 1110040.0,
+      "ctl_ns": 1110040.0,
+      "ratio_B_over_ctl": 0.6560484306871824,
+      "saving_ns": 381800.0,
+      "control_bracket": 0.016863286923867182,
+      "tripwire_saving_exceeded": false
+    },
+    "p11": {
+      "p50_A1_ns": 1125040.0,
+      "p50_B_ns": 742160.0,
+      "p50_A2_ns": 1136400.0,
+      "ctl_ns": 1125040.0,
+      "ratio_B_over_ctl": 0.6596743226907488,
+      "saving_ns": 382880.0,
+      "control_bracket": 0.010097418758444165,
+      "tripwire_saving_exceeded": false
+    },
+    "p144": {
+      "p50_A1_ns": 1109560.0,
+      "p50_B_ns": 729640.0,
+      "p50_A2_ns": 1109400.0,
+      "ctl_ns": 1109400.0,
+      "ratio_B_over_ctl": 0.6576888408148549,
+      "saving_ns": 379760.0,
+      "control_bracket": 0.00014420130502179607,
+      "tripwire_saving_exceeded": false
+    }
+  }
+}

@@ -1,0 +1,699 @@
+// C2.5 decode-path t=16 per-kernel instrument (llm.new.loom f16 program).
+// Self-contained module built by build_module25.py: verbatim kernel extraction +
+// helper closure + these checks. Fixtures: fixtures/ (gen: fixtures25.py, [gpu-host]).
+check.case public @c25_span8192 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(16) : index
+  %spans = check.literal value(1) : index
+  %one = check.literal value(1) : index
+  %c8 = check.literal value(8) : index
+  %c64 = check.literal value(64) : index
+  %blocks = check.literal value(512) : index
+  %pool = check.literal value(8192) : index
+  %layer = check.literal value(0) : index
+  %meta = check.file.read.npy path("fixtures/sspan_8192_meta.npy") : tensor<14xi32>
+  %orig = check.file.read.npy path("fixtures/sspan_8192_origins.npy") : tensor<522xi32>
+  %q = check.file.read.npy path("fixtures/sspan_8192_q.npy") : tensor<16x3072xf32>
+  %r = check.file.read.npy path("fixtures/sspan_8192_r.npy") : tensor<16x384xf32>
+  %rb = check.file.read.npy path("fixtures/rel_bias.npy") : tensor<1024x16xf32>
+  %arena = check.file.read.npy path("fixtures/kv8192_arena.npy") : tensor<2x8192x1024xf16>
+  %out_pm = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_pl = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_po = check.generate.fill value(0.0) : tensor<16x24x64x32x4f32>
+  %ref_pm = check.file.read.npy path("fixtures/sspan_8192_pm.npy") : tensor<16x24x64xf32>
+  %ref_pl = check.file.read.npy path("fixtures/sspan_8192_pl.npy") : tensor<16x24x64xf32>
+  %ref_po = check.file.read.npy path("fixtures/sspan_8192_po.npy") : tensor<16x24x64x32x4xf32>
+  check.expect.approximate actual(%out_pm) expected(%ref_pm) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_pl) expected(%ref_pl) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_po) expected(%ref_po) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64x32x4f32>, tensor<16x24x64x32x4f32>
+  kernel.launch @g_ink_attn_split_span[%spans](%t, %spans, %blocks, %pool, %layer, %meta, %orig, %q, %r, %rb, %arena, %out_pm, %out_pl, %out_po) : [index](index, index, index, index, index, tensor<14xi32>, tensor<522xi32>, tensor<16x3072xf32>, tensor<16x384xf32>, tensor<1024x16xf32>, tensor<2x8192x1024xf16>, tensor<16x24x64xf32>, tensor<16x24x64xf32>, tensor<16x24x64x32x4xf32>)
+  check.return
+}
+
+check.case public @c25_swa8192 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(16) : index
+  %spans = check.literal value(1) : index
+  %one = check.literal value(1) : index
+  %c8 = check.literal value(8) : index
+  %c64 = check.literal value(64) : index
+  %swa_off = check.literal value(0) : index
+  %meta = check.file.read.npy path("fixtures/swa_8192_meta.npy") : tensor<14xi32>
+  %orig = check.file.read.npy path("fixtures/swa_8192_origins.npy") : tensor<10xi32>
+  %q = check.file.read.npy path("fixtures/swa_8192_q.npy") : tensor<16x3072xf32>
+  %r = check.file.read.npy path("fixtures/swa_8192_r.npy") : tensor<16x384xf32>
+  %rb = check.file.read.npy path("fixtures/rel_bias.npy") : tensor<1024x16xf32>
+  %arena = check.file.read.npy path("fixtures/swa_8192_arena.npy") : tensor<2x1040x1024xf16>
+  %out_pm = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_pl = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_po = check.generate.fill value(0.0) : tensor<16x24x64x32x4f32>
+  %ref_pm = check.file.read.npy path("fixtures/swa_8192_pm.npy") : tensor<16x24x64xf32>
+  %ref_pl = check.file.read.npy path("fixtures/swa_8192_pl.npy") : tensor<16x24x64xf32>
+  %ref_po = check.file.read.npy path("fixtures/swa_8192_po.npy") : tensor<16x24x64x32x4xf32>
+  check.expect.approximate actual(%out_pm) expected(%ref_pm) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_pl) expected(%ref_pl) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_po) expected(%ref_po) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64x32x4f32>, tensor<16x24x64x32x4f32>
+  kernel.launch @g_ink_attn_split_swa_span[%spans](%t, %spans, %swa_off, %meta, %orig, %q, %r, %rb, %arena, %out_pm, %out_pl, %out_po) : [index](index, index, index, tensor<14xi32>, tensor<10xi32>, tensor<16x3072xf32>, tensor<16x384xf32>, tensor<1024x16xf32>, tensor<2x1040x1024xf16>, tensor<16x24x64xf32>, tensor<16x24x64xf32>, tensor<16x24x64x32x4xf32>)
+  check.return
+}
+
+check.case public @c25_span32768 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(16) : index
+  %spans = check.literal value(1) : index
+  %one = check.literal value(1) : index
+  %c8 = check.literal value(8) : index
+  %c64 = check.literal value(64) : index
+  %blocks = check.literal value(2048) : index
+  %pool = check.literal value(32768) : index
+  %layer = check.literal value(0) : index
+  %meta = check.file.read.npy path("fixtures/sspan_32768_meta.npy") : tensor<14xi32>
+  %orig = check.file.read.npy path("fixtures/sspan_32768_origins.npy") : tensor<2058xi32>
+  %q = check.file.read.npy path("fixtures/sspan_32768_q.npy") : tensor<16x3072xf32>
+  %r = check.file.read.npy path("fixtures/sspan_32768_r.npy") : tensor<16x384xf32>
+  %rb = check.file.read.npy path("fixtures/rel_bias.npy") : tensor<1024x16xf32>
+  %arena = check.file.read.npy path("fixtures/kv32768_arena.npy") : tensor<2x32768x1024xf16>
+  %out_pm = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_pl = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_po = check.generate.fill value(0.0) : tensor<16x24x64x32x4f32>
+  %ref_pm = check.file.read.npy path("fixtures/sspan_32768_pm.npy") : tensor<16x24x64xf32>
+  %ref_pl = check.file.read.npy path("fixtures/sspan_32768_pl.npy") : tensor<16x24x64xf32>
+  %ref_po = check.file.read.npy path("fixtures/sspan_32768_po.npy") : tensor<16x24x64x32x4xf32>
+  check.expect.approximate actual(%out_pm) expected(%ref_pm) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_pl) expected(%ref_pl) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_po) expected(%ref_po) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64x32x4f32>, tensor<16x24x64x32x4f32>
+  kernel.launch @g_ink_attn_split_span[%spans](%t, %spans, %blocks, %pool, %layer, %meta, %orig, %q, %r, %rb, %arena, %out_pm, %out_pl, %out_po) : [index](index, index, index, index, index, tensor<14xi32>, tensor<2058xi32>, tensor<16x3072xf32>, tensor<16x384xf32>, tensor<1024x16xf32>, tensor<2x32768x1024xf16>, tensor<16x24x64xf32>, tensor<16x24x64xf32>, tensor<16x24x64x32x4xf32>)
+  check.return
+}
+
+check.case public @c25_swa32768 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(16) : index
+  %spans = check.literal value(1) : index
+  %one = check.literal value(1) : index
+  %c8 = check.literal value(8) : index
+  %c64 = check.literal value(64) : index
+  %swa_off = check.literal value(0) : index
+  %meta = check.file.read.npy path("fixtures/swa_32768_meta.npy") : tensor<14xi32>
+  %orig = check.file.read.npy path("fixtures/swa_32768_origins.npy") : tensor<10xi32>
+  %q = check.file.read.npy path("fixtures/swa_32768_q.npy") : tensor<16x3072xf32>
+  %r = check.file.read.npy path("fixtures/swa_32768_r.npy") : tensor<16x384xf32>
+  %rb = check.file.read.npy path("fixtures/rel_bias.npy") : tensor<1024x16xf32>
+  %arena = check.file.read.npy path("fixtures/swa_32768_arena.npy") : tensor<2x1040x1024xf16>
+  %out_pm = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_pl = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_po = check.generate.fill value(0.0) : tensor<16x24x64x32x4f32>
+  %ref_pm = check.file.read.npy path("fixtures/swa_32768_pm.npy") : tensor<16x24x64xf32>
+  %ref_pl = check.file.read.npy path("fixtures/swa_32768_pl.npy") : tensor<16x24x64xf32>
+  %ref_po = check.file.read.npy path("fixtures/swa_32768_po.npy") : tensor<16x24x64x32x4xf32>
+  check.expect.approximate actual(%out_pm) expected(%ref_pm) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_pl) expected(%ref_pl) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_po) expected(%ref_po) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64x32x4f32>, tensor<16x24x64x32x4f32>
+  kernel.launch @g_ink_attn_split_swa_span[%spans](%t, %spans, %swa_off, %meta, %orig, %q, %r, %rb, %arena, %out_pm, %out_pl, %out_po) : [index](index, index, index, tensor<14xi32>, tensor<10xi32>, tensor<16x3072xf32>, tensor<16x384xf32>, tensor<1024x16xf32>, tensor<2x1040x1024xf16>, tensor<16x24x64xf32>, tensor<16x24x64xf32>, tensor<16x24x64x32x4xf32>)
+  check.return
+}
+
+check.case public @c25_span54272 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(16) : index
+  %spans = check.literal value(1) : index
+  %one = check.literal value(1) : index
+  %c8 = check.literal value(8) : index
+  %c64 = check.literal value(64) : index
+  %blocks = check.literal value(3392) : index
+  %pool = check.literal value(54272) : index
+  %layer = check.literal value(0) : index
+  %meta = check.file.read.npy path("fixtures/sspan_54272_meta.npy") : tensor<14xi32>
+  %orig = check.file.read.npy path("fixtures/sspan_54272_origins.npy") : tensor<3402xi32>
+  %q = check.file.read.npy path("fixtures/sspan_54272_q.npy") : tensor<16x3072xf32>
+  %r = check.file.read.npy path("fixtures/sspan_54272_r.npy") : tensor<16x384xf32>
+  %rb = check.file.read.npy path("fixtures/rel_bias.npy") : tensor<1024x16xf32>
+  %arena = check.file.read.npy path("fixtures/kv54272_arena.npy") : tensor<2x54272x1024xf16>
+  %out_pm = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_pl = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_po = check.generate.fill value(0.0) : tensor<16x24x64x32x4f32>
+  %ref_pm = check.file.read.npy path("fixtures/sspan_54272_pm.npy") : tensor<16x24x64xf32>
+  %ref_pl = check.file.read.npy path("fixtures/sspan_54272_pl.npy") : tensor<16x24x64xf32>
+  %ref_po = check.file.read.npy path("fixtures/sspan_54272_po.npy") : tensor<16x24x64x32x4xf32>
+  check.expect.approximate actual(%out_pm) expected(%ref_pm) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_pl) expected(%ref_pl) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_po) expected(%ref_po) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64x32x4f32>, tensor<16x24x64x32x4f32>
+  kernel.launch @g_ink_attn_split_span[%spans](%t, %spans, %blocks, %pool, %layer, %meta, %orig, %q, %r, %rb, %arena, %out_pm, %out_pl, %out_po) : [index](index, index, index, index, index, tensor<14xi32>, tensor<3402xi32>, tensor<16x3072xf32>, tensor<16x384xf32>, tensor<1024x16xf32>, tensor<2x54272x1024xf16>, tensor<16x24x64xf32>, tensor<16x24x64xf32>, tensor<16x24x64x32x4xf32>)
+  check.return
+}
+
+check.case public @c25_swa54272 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(16) : index
+  %spans = check.literal value(1) : index
+  %one = check.literal value(1) : index
+  %c8 = check.literal value(8) : index
+  %c64 = check.literal value(64) : index
+  %swa_off = check.literal value(0) : index
+  %meta = check.file.read.npy path("fixtures/swa_54272_meta.npy") : tensor<14xi32>
+  %orig = check.file.read.npy path("fixtures/swa_54272_origins.npy") : tensor<10xi32>
+  %q = check.file.read.npy path("fixtures/swa_54272_q.npy") : tensor<16x3072xf32>
+  %r = check.file.read.npy path("fixtures/swa_54272_r.npy") : tensor<16x384xf32>
+  %rb = check.file.read.npy path("fixtures/rel_bias.npy") : tensor<1024x16xf32>
+  %arena = check.file.read.npy path("fixtures/swa_54272_arena.npy") : tensor<2x1040x1024xf16>
+  %out_pm = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_pl = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_po = check.generate.fill value(0.0) : tensor<16x24x64x32x4f32>
+  %ref_pm = check.file.read.npy path("fixtures/swa_54272_pm.npy") : tensor<16x24x64xf32>
+  %ref_pl = check.file.read.npy path("fixtures/swa_54272_pl.npy") : tensor<16x24x64xf32>
+  %ref_po = check.file.read.npy path("fixtures/swa_54272_po.npy") : tensor<16x24x64x32x4xf32>
+  check.expect.approximate actual(%out_pm) expected(%ref_pm) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_pl) expected(%ref_pl) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_po) expected(%ref_po) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64x32x4f32>, tensor<16x24x64x32x4f32>
+  kernel.launch @g_ink_attn_split_swa_span[%spans](%t, %spans, %swa_off, %meta, %orig, %q, %r, %rb, %arena, %out_pm, %out_pl, %out_po) : [index](index, index, index, tensor<14xi32>, tensor<10xi32>, tensor<16x3072xf32>, tensor<16x384xf32>, tensor<1024x16xf32>, tensor<2x1040x1024xf16>, tensor<16x24x64xf32>, tensor<16x24x64xf32>, tensor<16x24x64x32x4xf32>)
+  check.return
+}
+
+check.case public @c25_span65536 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(16) : index
+  %spans = check.literal value(1) : index
+  %one = check.literal value(1) : index
+  %c8 = check.literal value(8) : index
+  %c64 = check.literal value(64) : index
+  %blocks = check.literal value(4096) : index
+  %pool = check.literal value(65536) : index
+  %layer = check.literal value(0) : index
+  %meta = check.file.read.npy path("fixtures/sspan_65536_meta.npy") : tensor<14xi32>
+  %orig = check.file.read.npy path("fixtures/sspan_65536_origins.npy") : tensor<4106xi32>
+  %q = check.file.read.npy path("fixtures/sspan_65536_q.npy") : tensor<16x3072xf32>
+  %r = check.file.read.npy path("fixtures/sspan_65536_r.npy") : tensor<16x384xf32>
+  %rb = check.file.read.npy path("fixtures/rel_bias.npy") : tensor<1024x16xf32>
+  %arena = check.file.read.npy path("fixtures/kv65536_arena.npy") : tensor<2x65536x1024xf16>
+  %out_pm = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_pl = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_po = check.generate.fill value(0.0) : tensor<16x24x64x32x4f32>
+  %ref_pm = check.file.read.npy path("fixtures/sspan_65536_pm.npy") : tensor<16x24x64xf32>
+  %ref_pl = check.file.read.npy path("fixtures/sspan_65536_pl.npy") : tensor<16x24x64xf32>
+  %ref_po = check.file.read.npy path("fixtures/sspan_65536_po.npy") : tensor<16x24x64x32x4xf32>
+  check.expect.approximate actual(%out_pm) expected(%ref_pm) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_pl) expected(%ref_pl) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_po) expected(%ref_po) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64x32x4f32>, tensor<16x24x64x32x4f32>
+  kernel.launch @g_ink_attn_split_span[%spans](%t, %spans, %blocks, %pool, %layer, %meta, %orig, %q, %r, %rb, %arena, %out_pm, %out_pl, %out_po) : [index](index, index, index, index, index, tensor<14xi32>, tensor<4106xi32>, tensor<16x3072xf32>, tensor<16x384xf32>, tensor<1024x16xf32>, tensor<2x65536x1024xf16>, tensor<16x24x64xf32>, tensor<16x24x64xf32>, tensor<16x24x64x32x4xf32>)
+  check.return
+}
+
+check.case public @c25_swa65536 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(16) : index
+  %spans = check.literal value(1) : index
+  %one = check.literal value(1) : index
+  %c8 = check.literal value(8) : index
+  %c64 = check.literal value(64) : index
+  %swa_off = check.literal value(0) : index
+  %meta = check.file.read.npy path("fixtures/swa_65536_meta.npy") : tensor<14xi32>
+  %orig = check.file.read.npy path("fixtures/swa_65536_origins.npy") : tensor<10xi32>
+  %q = check.file.read.npy path("fixtures/swa_65536_q.npy") : tensor<16x3072xf32>
+  %r = check.file.read.npy path("fixtures/swa_65536_r.npy") : tensor<16x384xf32>
+  %rb = check.file.read.npy path("fixtures/rel_bias.npy") : tensor<1024x16xf32>
+  %arena = check.file.read.npy path("fixtures/swa_65536_arena.npy") : tensor<2x1040x1024xf16>
+  %out_pm = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_pl = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_po = check.generate.fill value(0.0) : tensor<16x24x64x32x4f32>
+  %ref_pm = check.file.read.npy path("fixtures/swa_65536_pm.npy") : tensor<16x24x64xf32>
+  %ref_pl = check.file.read.npy path("fixtures/swa_65536_pl.npy") : tensor<16x24x64xf32>
+  %ref_po = check.file.read.npy path("fixtures/swa_65536_po.npy") : tensor<16x24x64x32x4xf32>
+  check.expect.approximate actual(%out_pm) expected(%ref_pm) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_pl) expected(%ref_pl) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_po) expected(%ref_po) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64x32x4f32>, tensor<16x24x64x32x4f32>
+  kernel.launch @g_ink_attn_split_swa_span[%spans](%t, %spans, %swa_off, %meta, %orig, %q, %r, %rb, %arena, %out_pm, %out_pl, %out_po) : [index](index, index, index, tensor<14xi32>, tensor<10xi32>, tensor<16x3072xf32>, tensor<16x384xf32>, tensor<1024x16xf32>, tensor<2x1040x1024xf16>, tensor<16x24x64xf32>, tensor<16x24x64xf32>, tensor<16x24x64x32x4xf32>)
+  check.return
+}
+
+check.case public @c25_span131072 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(16) : index
+  %spans = check.literal value(1) : index
+  %one = check.literal value(1) : index
+  %c8 = check.literal value(8) : index
+  %c64 = check.literal value(64) : index
+  %blocks = check.literal value(8192) : index
+  %pool = check.literal value(131072) : index
+  %layer = check.literal value(0) : index
+  %meta = check.file.read.npy path("fixtures/sspan_131072_meta.npy") : tensor<14xi32>
+  %orig = check.file.read.npy path("fixtures/sspan_131072_origins.npy") : tensor<8202xi32>
+  %q = check.file.read.npy path("fixtures/sspan_131072_q.npy") : tensor<16x3072xf32>
+  %r = check.file.read.npy path("fixtures/sspan_131072_r.npy") : tensor<16x384xf32>
+  %rb = check.file.read.npy path("fixtures/rel_bias.npy") : tensor<1024x16xf32>
+  %arena = check.file.read.npy path("fixtures/kv131072_arena.npy") : tensor<2x131072x1024xf16>
+  %out_pm = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_pl = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_po = check.generate.fill value(0.0) : tensor<16x24x64x32x4f32>
+  %ref_pm = check.file.read.npy path("fixtures/sspan_131072_pm.npy") : tensor<16x24x64xf32>
+  %ref_pl = check.file.read.npy path("fixtures/sspan_131072_pl.npy") : tensor<16x24x64xf32>
+  %ref_po = check.file.read.npy path("fixtures/sspan_131072_po.npy") : tensor<16x24x64x32x4xf32>
+  check.expect.approximate actual(%out_pm) expected(%ref_pm) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_pl) expected(%ref_pl) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_po) expected(%ref_po) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64x32x4f32>, tensor<16x24x64x32x4f32>
+  kernel.launch @g_ink_attn_split_span[%spans](%t, %spans, %blocks, %pool, %layer, %meta, %orig, %q, %r, %rb, %arena, %out_pm, %out_pl, %out_po) : [index](index, index, index, index, index, tensor<14xi32>, tensor<8202xi32>, tensor<16x3072xf32>, tensor<16x384xf32>, tensor<1024x16xf32>, tensor<2x131072x1024xf16>, tensor<16x24x64xf32>, tensor<16x24x64xf32>, tensor<16x24x64x32x4xf32>)
+  check.return
+}
+
+check.case public @c25_swa131072 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(16) : index
+  %spans = check.literal value(1) : index
+  %one = check.literal value(1) : index
+  %c8 = check.literal value(8) : index
+  %c64 = check.literal value(64) : index
+  %swa_off = check.literal value(0) : index
+  %meta = check.file.read.npy path("fixtures/swa_131072_meta.npy") : tensor<14xi32>
+  %orig = check.file.read.npy path("fixtures/swa_131072_origins.npy") : tensor<10xi32>
+  %q = check.file.read.npy path("fixtures/swa_131072_q.npy") : tensor<16x3072xf32>
+  %r = check.file.read.npy path("fixtures/swa_131072_r.npy") : tensor<16x384xf32>
+  %rb = check.file.read.npy path("fixtures/rel_bias.npy") : tensor<1024x16xf32>
+  %arena = check.file.read.npy path("fixtures/swa_131072_arena.npy") : tensor<2x1040x1024xf16>
+  %out_pm = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_pl = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_po = check.generate.fill value(0.0) : tensor<16x24x64x32x4f32>
+  %ref_pm = check.file.read.npy path("fixtures/swa_131072_pm.npy") : tensor<16x24x64xf32>
+  %ref_pl = check.file.read.npy path("fixtures/swa_131072_pl.npy") : tensor<16x24x64xf32>
+  %ref_po = check.file.read.npy path("fixtures/swa_131072_po.npy") : tensor<16x24x64x32x4xf32>
+  check.expect.approximate actual(%out_pm) expected(%ref_pm) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_pl) expected(%ref_pl) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_po) expected(%ref_po) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64x32x4f32>, tensor<16x24x64x32x4f32>
+  kernel.launch @g_ink_attn_split_swa_span[%spans](%t, %spans, %swa_off, %meta, %orig, %q, %r, %rb, %arena, %out_pm, %out_pl, %out_po) : [index](index, index, index, tensor<14xi32>, tensor<10xi32>, tensor<16x3072xf32>, tensor<16x384xf32>, tensor<1024x16xf32>, tensor<2x1040x1024xf16>, tensor<16x24x64xf32>, tensor<16x24x64xf32>, tensor<16x24x64x32x4xf32>)
+  check.return
+}
+
+check.case public @c25_span184000 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(16) : index
+  %spans = check.literal value(1) : index
+  %one = check.literal value(1) : index
+  %c8 = check.literal value(8) : index
+  %c64 = check.literal value(64) : index
+  %blocks = check.literal value(11500) : index
+  %pool = check.literal value(184000) : index
+  %layer = check.literal value(0) : index
+  %meta = check.file.read.npy path("fixtures/sspan_184000_meta.npy") : tensor<14xi32>
+  %orig = check.file.read.npy path("fixtures/sspan_184000_origins.npy") : tensor<11510xi32>
+  %q = check.file.read.npy path("fixtures/sspan_184000_q.npy") : tensor<16x3072xf32>
+  %r = check.file.read.npy path("fixtures/sspan_184000_r.npy") : tensor<16x384xf32>
+  %rb = check.file.read.npy path("fixtures/rel_bias.npy") : tensor<1024x16xf32>
+  %arena = check.file.read.npy path("fixtures/kv184000_arena.npy") : tensor<2x184000x1024xf16>
+  %out_pm = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_pl = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_po = check.generate.fill value(0.0) : tensor<16x24x64x32x4f32>
+  %ref_pm = check.file.read.npy path("fixtures/sspan_184000_pm.npy") : tensor<16x24x64xf32>
+  %ref_pl = check.file.read.npy path("fixtures/sspan_184000_pl.npy") : tensor<16x24x64xf32>
+  %ref_po = check.file.read.npy path("fixtures/sspan_184000_po.npy") : tensor<16x24x64x32x4xf32>
+  check.expect.approximate actual(%out_pm) expected(%ref_pm) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_pl) expected(%ref_pl) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_po) expected(%ref_po) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64x32x4f32>, tensor<16x24x64x32x4f32>
+  kernel.launch @g_ink_attn_split_span[%spans](%t, %spans, %blocks, %pool, %layer, %meta, %orig, %q, %r, %rb, %arena, %out_pm, %out_pl, %out_po) : [index](index, index, index, index, index, tensor<14xi32>, tensor<11510xi32>, tensor<16x3072xf32>, tensor<16x384xf32>, tensor<1024x16xf32>, tensor<2x184000x1024xf16>, tensor<16x24x64xf32>, tensor<16x24x64xf32>, tensor<16x24x64x32x4xf32>)
+  check.return
+}
+
+check.case public @c25_swa184000 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(16) : index
+  %spans = check.literal value(1) : index
+  %one = check.literal value(1) : index
+  %c8 = check.literal value(8) : index
+  %c64 = check.literal value(64) : index
+  %swa_off = check.literal value(0) : index
+  %meta = check.file.read.npy path("fixtures/swa_184000_meta.npy") : tensor<14xi32>
+  %orig = check.file.read.npy path("fixtures/swa_184000_origins.npy") : tensor<10xi32>
+  %q = check.file.read.npy path("fixtures/swa_184000_q.npy") : tensor<16x3072xf32>
+  %r = check.file.read.npy path("fixtures/swa_184000_r.npy") : tensor<16x384xf32>
+  %rb = check.file.read.npy path("fixtures/rel_bias.npy") : tensor<1024x16xf32>
+  %arena = check.file.read.npy path("fixtures/swa_184000_arena.npy") : tensor<2x1040x1024xf16>
+  %out_pm = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_pl = check.generate.fill value(0.0) : tensor<16x24x64f32>
+  %out_po = check.generate.fill value(0.0) : tensor<16x24x64x32x4f32>
+  %ref_pm = check.file.read.npy path("fixtures/swa_184000_pm.npy") : tensor<16x24x64xf32>
+  %ref_pl = check.file.read.npy path("fixtures/swa_184000_pl.npy") : tensor<16x24x64xf32>
+  %ref_po = check.file.read.npy path("fixtures/swa_184000_po.npy") : tensor<16x24x64x32x4xf32>
+  check.expect.approximate actual(%out_pm) expected(%ref_pm) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_pl) expected(%ref_pl) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64f32>, tensor<16x24x64f32>
+  check.expect.approximate actual(%out_po) expected(%ref_po) atol(0.005) rtol(0.005) nan(different) : tensor<16x24x64x32x4f32>, tensor<16x24x64x32x4f32>
+  kernel.launch @g_ink_attn_split_swa_span[%spans](%t, %spans, %swa_off, %meta, %orig, %q, %r, %rb, %arena, %out_pm, %out_pl, %out_po) : [index](index, index, index, tensor<14xi32>, tensor<10xi32>, tensor<16x3072xf32>, tensor<16x384xf32>, tensor<1024x16xf32>, tensor<2x1040x1024xf16>, tensor<16x24x64xf32>, tensor<16x24x64xf32>, tensor<16x24x64x32x4xf32>)
+  check.return
+}
+
+check.case public @c25_cmb {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(16) : index
+  %sliding = check.literal value(0) : i32
+  %info = check.file.read.npy path("fixtures/cmb_info.npy") : tensor<16x4xi32>
+  %pm = check.file.read.npy path("fixtures/cmb_pm.npy") : tensor<16x24x64xf32>
+  %pl = check.file.read.npy path("fixtures/cmb_pl.npy") : tensor<16x24x64xf32>
+  %po = check.file.read.npy path("fixtures/cmb_po.npy") : tensor<16x24x64x32x4xf32>
+  %sinks = check.file.read.npy path("fixtures/cmb_sinks.npy") : tensor<16x24xf32>
+  %gate = check.file.read.npy path("fixtures/cmb_gate.npy") : tensor<16x24x32x4xf32>
+  %out_flat = check.generate.fill value(0) : tensor<61440xi8>
+  %outc = check.tensor.view %out_flat offset(0) : tensor<61440xi8> -> tensor<16x96x8xi32>
+  %outm = check.tensor.view %out_flat offset(49152) : tensor<61440xi8> -> tensor<16x96x2xf32>
+  %refc = check.file.read.npy path("fixtures/cmb_codes.npy") : tensor<16x96x8xi32>
+  %refm = check.file.read.npy path("fixtures/cmb_meta.npy") : tensor<16x96x2xf32>
+  check.expect.close.signed actual(%outc) expected(%refc) max_distance(40000000) : tensor<16x96x8xi32>, tensor<16x96x8xi32>
+  check.expect.approximate actual(%outm) expected(%refm) atol(2.0) rtol(0.002) nan(different) : tensor<16x96x2f32>, tensor<16x96x2f32>
+  kernel.launch @g_ink_attn_combine[%t](%t, %sliding, %info, %pm, %pl, %po, %sinks, %gate, %out_flat) : [index](index, i32, tensor<16x4xi32>, tensor<16x24x64xf32>, tensor<16x24x64xf32>, tensor<16x24x64x32x4xf32>, tensor<16x24xf32>, tensor<16x24x32x4xf32>, tensor<61440xi8>)
+  check.return
+}
+
+check.case public @c25_cmb_swa {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(16) : index
+  %sliding = check.literal value(1) : i32
+  %info = check.file.read.npy path("fixtures/cmb_swa_info.npy") : tensor<16x4xi32>
+  %pm = check.file.read.npy path("fixtures/cmb_swa_pm.npy") : tensor<16x24x64xf32>
+  %pl = check.file.read.npy path("fixtures/cmb_swa_pl.npy") : tensor<16x24x64xf32>
+  %po = check.file.read.npy path("fixtures/cmb_swa_po.npy") : tensor<16x24x64x32x4xf32>
+  %sinks = check.file.read.npy path("fixtures/cmb_swa_sinks.npy") : tensor<16x24xf32>
+  %gate = check.file.read.npy path("fixtures/cmb_swa_gate.npy") : tensor<16x24x32x4xf32>
+  %out_flat = check.generate.fill value(0) : tensor<61440xi8>
+  %outc = check.tensor.view %out_flat offset(0) : tensor<61440xi8> -> tensor<16x96x8xi32>
+  %outm = check.tensor.view %out_flat offset(49152) : tensor<61440xi8> -> tensor<16x96x2xf32>
+  %refc = check.file.read.npy path("fixtures/cmb_swa_codes.npy") : tensor<16x96x8xi32>
+  %refm = check.file.read.npy path("fixtures/cmb_swa_meta.npy") : tensor<16x96x2xf32>
+  check.expect.close.signed actual(%outc) expected(%refc) max_distance(40000000) : tensor<16x96x8xi32>, tensor<16x96x8xi32>
+  check.expect.approximate actual(%outm) expected(%refm) atol(2.0) rtol(0.002) nan(different) : tensor<16x96x2f32>, tensor<16x96x2f32>
+  kernel.launch @g_ink_attn_combine[%t](%t, %sliding, %info, %pm, %pl, %po, %sinks, %gate, %out_flat) : [index](index, i32, tensor<16x4xi32>, tensor<16x24x64xf32>, tensor<16x24x64xf32>, tensor<16x24x64x32x4xf32>, tensor<16x24xf32>, tensor<16x24x32x4xf32>, tensor<61440xi8>)
+  check.return
+}
+
+check.case public @c25_mvq384 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %zero = check.literal value(0) : i32
+  %n = check.literal value(384) : index
+  %t = check.literal value(16) : index
+  %x_flat = check.file.read.npy path("fixtures/mvq_x_flat.npy") : tensor<46080xi8>
+  %w = check.file.read.npy path("fixtures/mvq_384_w.npy") : tensor<384x2448xi8>
+  %out = check.generate.fill value(0.0) : tensor<16x384f32>
+  %ref = check.file.read.npy path("fixtures/mvq_384_y.npy") : tensor<16x384xf32>
+  check.expect.approximate actual(%out) expected(%ref) atol(0.005) rtol(0.005) nan(different) : tensor<16x384f32>, tensor<16x384f32>
+  kernel.launch @g_mv_q8_0_k2304_t16_q8[%n, %t](%n, %t, %zero, %x_flat, %w, %out) : [index, index](index, index, i32, tensor<46080xi8>, tensor<384x2448xi8>, tensor<16x384f32>)
+  check.return
+}
+
+check.case public @c25_mvq1024 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %zero = check.literal value(0) : i32
+  %n = check.literal value(1024) : index
+  %t = check.literal value(16) : index
+  %x_flat = check.file.read.npy path("fixtures/mvq_x_flat.npy") : tensor<46080xi8>
+  %w = check.file.read.npy path("fixtures/mvq_1024_w.npy") : tensor<1024x2448xi8>
+  %out = check.generate.fill value(0.0) : tensor<16x1024f32>
+  %ref = check.file.read.npy path("fixtures/mvq_1024_y.npy") : tensor<16x1024xf32>
+  check.expect.approximate actual(%out) expected(%ref) atol(0.005) rtol(0.005) nan(different) : tensor<16x1024f32>, tensor<16x1024f32>
+  kernel.launch @g_mv_q8_0_k2304_t16_q8[%n, %t](%n, %t, %zero, %x_flat, %w, %out) : [index, index](index, index, i32, tensor<46080xi8>, tensor<1024x2448xi8>, tensor<16x1024f32>)
+  check.return
+}
+
+check.case public @c25_mvq3072 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %zero = check.literal value(0) : i32
+  %n = check.literal value(3072) : index
+  %t = check.literal value(16) : index
+  %x_flat = check.file.read.npy path("fixtures/mvq_x_flat.npy") : tensor<46080xi8>
+  %w = check.file.read.npy path("fixtures/mvq_3072_w.npy") : tensor<3072x2448xi8>
+  %out = check.generate.fill value(0.0) : tensor<16x3072f32>
+  %ref = check.file.read.npy path("fixtures/mvq_3072_y.npy") : tensor<16x3072xf32>
+  check.expect.approximate actual(%out) expected(%ref) atol(0.005) rtol(0.005) nan(different) : tensor<16x3072f32>, tensor<16x3072f32>
+  kernel.launch @g_mv_q8_0_k2304_t16_q8[%n, %t](%n, %t, %zero, %x_flat, %w, %out) : [index, index](index, index, i32, tensor<46080xi8>, tensor<3072x2448xi8>, tensor<16x3072f32>)
+  check.return
+}
+
+check.case public @c25_mvpkv1024 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %zero = check.literal value(0) : i32
+  %n = check.literal value(1024) : index
+  %t = check.literal value(16) : index
+  %x_flat = check.file.read.npy path("fixtures/mvq_x_flat.npy") : tensor<46080xi8>
+  %w1 = check.file.read.npy path("fixtures/mvqp_kv_1024_w1.npy") : tensor<1024x2448xi8>
+  %w2 = check.file.read.npy path("fixtures/mvqp_kv_1024_w2.npy") : tensor<1024x2448xi8>
+  %y1 = check.generate.fill value(0.0) : tensor<16x1024f32>
+  %y2 = check.generate.fill value(0.0) : tensor<16x1024f32>
+  %ref1 = check.file.read.npy path("fixtures/mvqp_kv_1024_y1.npy") : tensor<16x1024xf32>
+  %ref2 = check.file.read.npy path("fixtures/mvqp_kv_1024_y2.npy") : tensor<16x1024xf32>
+  check.expect.approximate actual(%y1) expected(%ref1) atol(0.005) rtol(0.005) nan(different) : tensor<16x1024f32>, tensor<16x1024f32>
+  check.expect.approximate actual(%y2) expected(%ref2) atol(0.005) rtol(0.005) nan(different) : tensor<16x1024f32>, tensor<16x1024f32>
+  kernel.launch @g_mv_q8_0_k2304_pair_t16_q8[%n, %t](%n, %t, %zero, %x_flat, %w1, %w2, %y1, %y2) : [index, index](index, index, i32, tensor<46080xi8>, tensor<1024x2448xi8>, tensor<1024x2448xi8>, tensor<16x1024f32>, tensor<16x1024f32>)
+  check.return
+}
+
+check.case public @c25_mvpqg3072 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %zero = check.literal value(0) : i32
+  %n = check.literal value(3072) : index
+  %t = check.literal value(16) : index
+  %x_flat = check.file.read.npy path("fixtures/mvq_x_flat.npy") : tensor<46080xi8>
+  %w1 = check.file.read.npy path("fixtures/mvqp_qg_3072_w1.npy") : tensor<3072x2448xi8>
+  %w2 = check.file.read.npy path("fixtures/mvqp_qg_3072_w2.npy") : tensor<3072x2448xi8>
+  %y1 = check.generate.fill value(0.0) : tensor<16x3072f32>
+  %y2 = check.generate.fill value(0.0) : tensor<16x3072f32>
+  %ref1 = check.file.read.npy path("fixtures/mvqp_qg_3072_y1.npy") : tensor<16x3072xf32>
+  %ref2 = check.file.read.npy path("fixtures/mvqp_qg_3072_y2.npy") : tensor<16x3072xf32>
+  check.expect.approximate actual(%y1) expected(%ref1) atol(0.005) rtol(0.005) nan(different) : tensor<16x3072f32>, tensor<16x3072f32>
+  check.expect.approximate actual(%y2) expected(%ref2) atol(0.005) rtol(0.005) nan(different) : tensor<16x3072f32>, tensor<16x3072f32>
+  kernel.launch @g_mv_q8_0_k2304_pair_t16_q8[%n, %t](%n, %t, %zero, %x_flat, %w1, %w2, %y1, %y2) : [index, index](index, index, i32, tensor<46080xi8>, tensor<3072x2448xi8>, tensor<3072x2448xi8>, tensor<16x3072f32>, tensor<16x3072f32>)
+  check.return
+}
+
+check.case public @c25_mvqk3072 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %zero = check.literal value(0) : i32
+  %n = check.literal value(2304) : index
+  %t = check.literal value(16) : index
+  %x_flat = check.file.read.npy path("fixtures/mvqk3072_x_flat.npy") : tensor<61440xi8>
+  %w = check.file.read.npy path("fixtures/mvqk3072_w.npy") : tensor<2304x3264xi8>
+  %out = check.generate.fill value(0.0) : tensor<16x2304f32>
+  %ref = check.file.read.npy path("fixtures/mvqk3072_y.npy") : tensor<16x2304xf32>
+  check.expect.approximate actual(%out) expected(%ref) atol(0.005) rtol(0.005) nan(different) : tensor<16x2304f32>, tensor<16x2304f32>
+  kernel.launch @g_mv_q8_0_k3072_t16_q8[%n, %t](%n, %t, %zero, %x_flat, %w, %out) : [index, index](index, index, i32, tensor<61440xi8>, tensor<2304x3264xi8>, tensor<16x2304f32>)
+  check.return
+}
+
+check.case public @c25_mvr128 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %zero = check.literal value(0) : i32
+  %n = check.literal value(128) : index
+  %t = check.literal value(16) : index
+  %x = check.file.read.npy path("fixtures/h2304.npy") : tensor<16x2304xf32>
+  %w = check.file.read.npy path("fixtures/mvf32_router_w.npy") : tensor<128x2304xf32>
+  %out = check.generate.fill value(0.0) : tensor<16x128f32>
+  %ref = check.file.read.npy path("fixtures/mvf32_router_y.npy") : tensor<16x128xf32>
+  check.expect.approximate actual(%out) expected(%ref) atol(0.005) rtol(0.005) nan(different) : tensor<16x128f32>, tensor<16x128f32>
+  kernel.launch @g_mv_f32_k2304_t4_r1[%n, %t](%n, %t, %zero, %x, %w, %out) : [index, index](index, index, i32, tensor<16x2304xf32>, tensor<128x2304xf32>, tensor<16x128f32>)
+  check.return
+}
+
+check.case public @c25_mvc64 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %zero = check.literal value(0) : i32
+  %n = check.literal value(64) : index
+  %t = check.literal value(16) : index
+  %x = check.file.read.npy path("fixtures/ctrlx4608.npy") : tensor<16x4608xf32>
+  %w = check.file.read.npy path("fixtures/mvf32_ctrl_w.npy") : tensor<64x4608xf32>
+  %out = check.generate.fill value(0.0) : tensor<16x64f32>
+  %ref = check.file.read.npy path("fixtures/mvf32_ctrl_y.npy") : tensor<16x64xf32>
+  check.expect.approximate actual(%out) expected(%ref) atol(0.005) rtol(0.005) nan(different) : tensor<16x64f32>, tensor<16x64f32>
+  kernel.launch @g_mv_f32_k4608_t4_r1[%n, %t](%n, %t, %zero, %x, %w, %out) : [index, index](index, index, i32, tensor<16x4608xf32>, tensor<64x4608xf32>, tensor<16x64f32>)
+  check.return
+}
+
+check.case public @c25_mvgu {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %n = check.literal value(1152) : index
+  %t = check.literal value(16) : index
+  %ids = check.file.read.npy path("fixtures/moe_ids.npy") : tensor<128xi32>
+  %x_flat = check.file.read.npy path("fixtures/moe_gu_x_flat.npy") : tensor<5760xi8>
+  %w = check.file.read.npy path("fixtures/moe_gu_w.npy") : tensor<382205952xi8>
+  %gus = check.file.read.npy path("fixtures/moe_gus.npy") : tensor<128xf32>
+  %out = check.generate.fill value(0.0) : tensor<16x1152f32>
+  %ref = check.file.read.npy path("fixtures/moe_gu_y.npy") : tensor<16x1152xf32>
+  check.expect.approximate actual(%out) expected(%ref) atol(0.005) rtol(0.005) nan(different) : tensor<16x1152f32>, tensor<16x1152f32>
+  kernel.launch @g_ink_moe_gu_nvfp4_w1_k2304_r4[%n, %t](%n, %t, %ids, %x_flat, %w, %gus, %out) : [index, index](index, index, tensor<128xi32>, tensor<5760xi8>, tensor<382205952xi8>, tensor<128xf32>, tensor<16x1152f32>)
+  check.return
+}
+
+check.case public @c25_mvgu1 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %n = check.literal value(1152) : index
+  %t = check.literal value(16) : index
+  %ids = check.file.read.npy path("fixtures/moe_ids0.npy") : tensor<128xi32>
+  %x_flat = check.file.read.npy path("fixtures/moe_gu_x_flat.npy") : tensor<5760xi8>
+  %w = check.file.read.npy path("fixtures/moe_gu_w.npy") : tensor<382205952xi8>
+  %gus = check.file.read.npy path("fixtures/moe_gus.npy") : tensor<128xf32>
+  %out = check.generate.fill value(0.0) : tensor<16x1152f32>
+  %ref = check.file.read.npy path("fixtures/moe_gu_y1.npy") : tensor<16x1152xf32>
+  check.expect.approximate actual(%out) expected(%ref) atol(0.005) rtol(0.005) nan(different) : tensor<16x1152f32>, tensor<16x1152f32>
+  kernel.launch @g_ink_moe_gu_nvfp4_w1_k2304_r4[%n, %t](%n, %t, %ids, %x_flat, %w, %gus, %out) : [index, index](index, index, tensor<128xi32>, tensor<5760xi8>, tensor<382205952xi8>, tensor<128xf32>, tensor<16x1152f32>)
+  check.return
+}
+
+check.case public @c25_mvgu128 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %n = check.literal value(1152) : index
+  %t = check.literal value(128) : index
+  %ids = check.file.read.npy path("fixtures/moe_ids.npy") : tensor<128xi32>
+  %x_flat = check.file.read.npy path("fixtures/moe_gu_x_flat128.npy") : tensor<46080xi8>
+  %w = check.file.read.npy path("fixtures/moe_gu_w.npy") : tensor<382205952xi8>
+  %gus = check.file.read.npy path("fixtures/moe_gus.npy") : tensor<128xf32>
+  %out = check.generate.fill value(0.0) : tensor<128x1152f32>
+  %ref = check.file.read.npy path("fixtures/moe_gu_y128.npy") : tensor<128x1152xf32>
+  check.expect.approximate actual(%out) expected(%ref) atol(0.005) rtol(0.005) nan(different) : tensor<128x1152f32>, tensor<128x1152f32>
+  kernel.launch @g_ink_moe_gu_nvfp4_w1_k2304_r4[%n, %t](%n, %t, %ids, %x_flat, %w, %gus, %out) : [index, index](index, index, tensor<128xi32>, tensor<46080xi8>, tensor<382205952xi8>, tensor<128xf32>, tensor<128x1152f32>)
+  check.return
+}
+
+check.case public @c25_mvgu1128 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %n = check.literal value(1152) : index
+  %t = check.literal value(128) : index
+  %ids = check.file.read.npy path("fixtures/moe_ids0.npy") : tensor<128xi32>
+  %x_flat = check.file.read.npy path("fixtures/moe_gu_x_flat128.npy") : tensor<46080xi8>
+  %w = check.file.read.npy path("fixtures/moe_gu_w.npy") : tensor<382205952xi8>
+  %gus = check.file.read.npy path("fixtures/moe_gus.npy") : tensor<128xf32>
+  %out = check.generate.fill value(0.0) : tensor<128x1152f32>
+  %ref = check.file.read.npy path("fixtures/moe_gu_y1128.npy") : tensor<128x1152xf32>
+  check.expect.approximate actual(%out) expected(%ref) atol(0.005) rtol(0.005) nan(different) : tensor<128x1152f32>, tensor<128x1152f32>
+  kernel.launch @g_ink_moe_gu_nvfp4_w1_k2304_r4[%n, %t](%n, %t, %ids, %x_flat, %w, %gus, %out) : [index, index](index, index, tensor<128xi32>, tensor<46080xi8>, tensor<382205952xi8>, tensor<128xf32>, tensor<128x1152f32>)
+  check.return
+}
+
+check.case public @c25_mvdn {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %n = check.literal value(2304) : index
+  %t = check.literal value(128) : index
+  %ids = check.file.read.npy path("fixtures/moe_ids.npy") : tensor<128xi32>
+  %x_flat = check.file.read.npy path("fixtures/moe_act_x_flat.npy") : tensor<184320xi8>
+  %w = check.file.read.npy path("fixtures/moe_dn_w.npy") : tensor<191102976xi8>
+  %out = check.generate.fill value(0.0) : tensor<128x2304f32>
+  %ref = check.file.read.npy path("fixtures/moe_dn_y.npy") : tensor<128x2304xf32>
+  check.expect.approximate actual(%out) expected(%ref) atol(0.005) rtol(0.005) nan(different) : tensor<128x2304f32>, tensor<128x2304f32>
+  kernel.launch @g_ink_moe_dn_nvfp4_w1_k1152_r4[%n, %t](%n, %t, %ids, %x_flat, %w, %out) : [index, index](index, index, tensor<128xi32>, tensor<184320xi8>, tensor<191102976xi8>, tensor<128x2304f32>)
+  check.return
+}
+
+check.case public @c25_mvdn1 {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %n = check.literal value(2304) : index
+  %t = check.literal value(128) : index
+  %ids = check.file.read.npy path("fixtures/moe_ids0.npy") : tensor<128xi32>
+  %x_flat = check.file.read.npy path("fixtures/moe_act_x_flat.npy") : tensor<184320xi8>
+  %w = check.file.read.npy path("fixtures/moe_dn_w.npy") : tensor<191102976xi8>
+  %out = check.generate.fill value(0.0) : tensor<128x2304f32>
+  %ref = check.file.read.npy path("fixtures/moe_dn_y1.npy") : tensor<128x2304xf32>
+  check.expect.approximate actual(%out) expected(%ref) atol(0.005) rtol(0.005) nan(different) : tensor<128x2304f32>, tensor<128x2304f32>
+  kernel.launch @g_ink_moe_dn_nvfp4_w1_k1152_r4[%n, %t](%n, %t, %ids, %x_flat, %w, %out) : [index, index](index, index, tensor<128xi32>, tensor<184320xi8>, tensor<191102976xi8>, tensor<128x2304f32>)
+  check.return
+}
+
+check.case public @c25_topk {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(16) : index
+  %use = check.literal value(1) : i32
+  %logits = check.file.read.npy path("fixtures/topk_logits.npy") : tensor<16x128xf32>
+  %bias = check.file.read.npy path("fixtures/topk_bias.npy") : tensor<128xf32>
+  %ds = check.file.read.npy path("fixtures/topk_dn_scale.npy") : tensor<128xf32>
+  %ids_flat = check.generate.fill value(0) : tensor<512xi8>
+  %ids = check.tensor.view %ids_flat offset(0) : tensor<512xi8> -> tensor<16x8xi32>
+  %wts = check.generate.fill value(0.0) : tensor<16x8f32>
+  %refi = check.file.read.npy path("fixtures/topk_ids.npy") : tensor<16x8xi32>
+  %refw = check.file.read.npy path("fixtures/topk_wts.npy") : tensor<16x8xf32>
+  check.expect.equal actual(%ids) expected(%refi) : tensor<16x8xi32>
+  check.expect.approximate actual(%wts) expected(%refw) atol(0.0001) rtol(0.0001) nan(different) : tensor<16x8f32>, tensor<16x8f32>
+  kernel.launch @g_ink_moe_topk[%t](%t, %use, %logits, %bias, %ds, %ids_flat, %wts) : [index](index, i32, tensor<16x128xf32>, tensor<128xf32>, tensor<128xf32>, tensor<512xi8>, tensor<16x8xf32>)
+  check.return
+}
+
+check.case public @c25_mcomb {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(16) : index
+  %ys = check.file.read.npy path("fixtures/mcomb_ys.npy") : tensor<16x8x2304xf32>
+  %wts = check.file.read.npy path("fixtures/mcomb_wts.npy") : tensor<16x8xf32>
+  %out = check.generate.fill value(0.0) : tensor<16x2304f32>
+  %ref = check.file.read.npy path("fixtures/mcomb_y.npy") : tensor<16x2304xf32>
+  check.expect.approximate actual(%out) expected(%ref) atol(0.005) rtol(0.005) nan(different) : tensor<16x2304f32>, tensor<16x2304f32>
+  kernel.launch @g_moe_combine[%t](%t, %ys, %wts, %out) : [index](index, tensor<16x8x2304xf32>, tensor<16x8xf32>, tensor<16x2304xf32>)
+  check.return
+}
+
+check.case public @c25_hmv {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(16) : index
+  %spans = check.literal value(1) : index
+  %x_flat = check.file.read.npy path("fixtures/mvq_x_flat.npy") : tensor<46080xi8>
+  %meta = check.file.read.npy path("fixtures/head_meta.npy") : tensor<14xi32>
+  %w = check.file.read.npy path("fixtures/head_w.npy") : tensor<200064x2448xi8>
+  %partials = check.generate.fill value(0.0) : tensor<1563x16f32>
+  %logits = check.generate.fill value(0.0) : tensor<200064f32>
+  %ref = check.file.read.npy path("fixtures/head_logits.npy") : tensor<200064xf32>
+  check.expect.approximate actual(%logits) expected(%ref) atol(0.005) rtol(0.005) nan(different) : tensor<200064f32>, tensor<200064f32>
+  kernel.launch @g_head_mv_q8[%spans](%spans, %t, %meta, %x_flat, %w, %partials, %logits) : [index](index, index, tensor<14xi32>, tensor<46080xi8>, tensor<200064x2448xi8>, tensor<1563x16xf32>, tensor<200064xf32>)
+  check.return
+}
+
+check.case public @c25_q8a {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %rows = check.literal value(16) : index
+  %width = check.literal value(2304) : index
+  %x = check.file.read.npy path("fixtures/q8a_x.npy") : tensor<16x2304xf32>
+  %out_flat = check.generate.fill value(0) : tensor<46080xi8>
+  %out = check.tensor.view %out_flat offset(0) : tensor<46080xi8> -> tensor<16x72x8xi32>
+  %outm = check.tensor.view %out_flat offset(36864) : tensor<46080xi8> -> tensor<16x72x2xf32>
+  %refc = check.file.read.npy path("fixtures/q8a_codes.npy") : tensor<16x72x8xi32>
+  %refm = check.file.read.npy path("fixtures/q8a_meta.npy") : tensor<16x72x2xf32>
+  check.expect.equal actual(%out) expected(%refc) : tensor<16x72x8xi32>
+  check.expect.equal actual(%outm) expected(%refm) : tensor<16x72x2xf32>
+  kernel.launch @g_quant_q8[%rows, %width](%rows, %width, %x, %out_flat) : [index, index](index, index, tensor<16x2304xf32>, tensor<46080xi8>)
+  check.return
+}
+
+check.case public @c25_q8b {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %rows = check.literal value(128) : index
+  %width = check.literal value(1152) : index
+  %x = check.file.read.npy path("fixtures/q8b_x.npy") : tensor<128x1152xf32>
+  %out_flat = check.generate.fill value(0) : tensor<184320xi8>
+  %out = check.tensor.view %out_flat offset(0) : tensor<184320xi8> -> tensor<128x36x8xi32>
+  %outm = check.tensor.view %out_flat offset(147456) : tensor<184320xi8> -> tensor<128x36x2xf32>
+  %refc = check.file.read.npy path("fixtures/q8b_codes.npy") : tensor<128x36x8xi32>
+  %refm = check.file.read.npy path("fixtures/q8b_meta.npy") : tensor<128x36x2xf32>
+  check.expect.equal actual(%out) expected(%refc) : tensor<128x36x8xi32>
+  check.expect.equal actual(%outm) expected(%refm) : tensor<128x36x2xf32>
+  kernel.launch @g_quant_q8[%rows, %width](%rows, %width, %x, %out_flat) : [index, index](index, index, tensor<128x1152xf32>, tensor<184320xi8>)
+  check.return
+}
+
+check.benchmark<@c25_span8192> @c25bm_span8192
+check.benchmark<@c25_swa8192> @c25bm_swa8192
+check.benchmark<@c25_span32768> @c25bm_span32768
+check.benchmark<@c25_swa32768> @c25bm_swa32768
+check.benchmark<@c25_span54272> @c25bm_span54272
+check.benchmark<@c25_swa54272> @c25bm_swa54272
+check.benchmark<@c25_span65536> @c25bm_span65536
+check.benchmark<@c25_swa65536> @c25bm_swa65536
+check.benchmark<@c25_span131072> @c25bm_span131072
+check.benchmark<@c25_swa131072> @c25bm_swa131072
+check.benchmark<@c25_span184000> @c25bm_span184000
+check.benchmark<@c25_swa184000> @c25bm_swa184000
+check.benchmark<@c25_cmb> @c25bm_cmb
+check.benchmark<@c25_cmb_swa> @c25bm_cmb_swa
+check.benchmark<@c25_mvq384> @c25bm_mvq384
+check.benchmark<@c25_mvq1024> @c25bm_mvq1024
+check.benchmark<@c25_mvq3072> @c25bm_mvq3072
+check.benchmark<@c25_mvpkv1024> @c25bm_mvpkv1024
+check.benchmark<@c25_mvpqg3072> @c25bm_mvpqg3072
+check.benchmark<@c25_mvqk3072> @c25bm_mvqk3072
+check.benchmark<@c25_mvr128> @c25bm_mvr128
+check.benchmark<@c25_mvc64> @c25bm_mvc64
+check.benchmark<@c25_mvgu> @c25bm_mvgu
+check.benchmark<@c25_mvgu1> @c25bm_mvgu1
+check.benchmark<@c25_mvgu128> @c25bm_mvgu128
+check.benchmark<@c25_mvgu1128> @c25bm_mvgu1128
+check.benchmark<@c25_mvdn> @c25bm_mvdn
+check.benchmark<@c25_mvdn1> @c25bm_mvdn1
+check.benchmark<@c25_topk> @c25bm_topk
+check.benchmark<@c25_mcomb> @c25bm_mcomb
+check.benchmark<@c25_hmv> @c25bm_hmv
+check.benchmark<@c25_q8a> @c25bm_q8a
+check.benchmark<@c25_q8b> @c25bm_q8b

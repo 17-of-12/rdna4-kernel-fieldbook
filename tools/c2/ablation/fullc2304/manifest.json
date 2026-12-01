@@ -1,0 +1,43 @@
+{
+  "name": "inkling-c2-fullc2304",
+  "created": "2026-11-30",
+  "purpose": "Next deployment composite: the moe_pad program (bundle + moe_pad, f5a9251c...; deployed 2026-11-26 as 472c4e01..., regenerated 2026-11-30 through the fixed split patcher) plus the two SHIP conv-chain fusions of the fuse-win-20261127 card window, composed in order through their existing fail-closed patchers (FULL 5->2 first, then c2304 3->2), each step's output hash pinned as the next step's input (PIN_SHA).",
+  "generator": "tools/c2/reproduce_program.sh <outdir> fullc2304",
+  "reproduce": "cd [project-home]/projects/inkling && ./tools/c2/reproduce_program.sh tmp/reproduce fullc2304\n# -> <outdir>/fullc2304/llm.fullc2304.loom (final) plus the llm.fullc2304-full.loom intermediate",
+  "base": {
+    "file": "<outdir>/moe_pad/llm.moe_pad.loom",
+    "sha256": "f5a9251c6d5e64a8afb5d1cb96d0cfb080b19cf9d8b95f699b5759a19b694129",
+    "bytes": 5812454
+  },
+  "steps": [
+    {
+      "n": 1,
+      "change": "llm_advance FULL-attention c1024 tail (8 FULL steps 5,11,...,47, 2 <= t < 64): 5-launch chain (dyn k, commit k, dyn v, commit v, kv_prep_store[_lv]) -> 2-launch fused pair (g_ink_sconvt_dyn_kv_prep_store, g_ink_sconv_commit_kv_c1024); -3 dispatches/visit = -24/step",
+      "patcher": "tools/c2/ablation/make_fullfuse.py (PIN_SHA = deployed sha)",
+      "input_sha256": "f5a9251c6d5e64a8afb5d1cb96d0cfb080b19cf9d8b95f699b5759a19b694129",
+      "output_file": "llm.fullc2304-full.loom",
+      "standalone_on_bundle": "fead6bc20dcdaba9c689d74622c644f32a458a040485ae075f6f36f6e0445a3a (tools/c2/ablation/fullfuse/llm.fullfuse.loom, from the bundle base)",
+      "evidence": "kernel-autotune/RESULTS.md \u00a739: bridge (emulator) arenas byte-identical (afresh/apop/at1 vs base 5-launch and vs the deployed t1 twin); card chain-span medians 6,000/4,960 ns at t=16 (floor 1.6 us, same-run control 0 ns, oracles byte-exact) -> SHIP. tools/c2/ablation/fullfuse/NOTES.md; window tools/c2/fuse-win-20261127/ (results/analyze.md)"
+    },
+    {
+      "n": 2,
+      "change": "llm_advance c2304 state tail (88 add-bearing tails per 48-step ring: 40 SWA steps x 2 + 8 FULL steps x 1, t > 1 non-gemm branch): 3-launch chain (stat, commit, add[_lv]) -> 2-launch fused pair (g_ink_sconvt_stat_add_c2304[_lv], g_ink_sconv_commit_c2304 shared); -1 dispatch/visit = -88/step",
+      "patcher": "tools/c2/ablation/make_c2304fuse.py (PIN_SHA = step 1 output)",
+      "input_sha256": "8e1b6ad56d994b155327ad84d96de000dd54e009e22fbb916114f3402e23936e",
+      "output_file": "llm.fullc2304.loom",
+      "standalone_on_bundle": "e3444df53f7505419cb162c2ccdb8c6792d9c79ad2a7c2cdda72dc740c6937a8 (tools/c2/ablation/c2304fuse/llm.c2304fuse.loom, from the bundle base)",
+      "evidence": "kernel-autotune/RESULTS.md \u00a740: bridge (emulator) x + c2304 fp ring + whole arena byte-identical (b2f/b4p/b1p vs base 3-launch and vs the deployed t1 twin); card chain-span medians 1,320/1,400 ns at t=16 (floor 0.54 us, same-run control 0 ns, oracles byte-exact) -> SHIP. tools/c2/ablation/c2304fuse/NOTES.md; window tools/c2/fuse-win-20261127/ (results/analyze.md)"
+    }
+  ],
+  "final": {
+    "file": "llm.fullc2304.loom",
+    "sha256": "102d4f7caeff8ff98796ca66784fd906d806d2fb0588edd5fb9281b46eb8dafe",
+    "bytes": 5844674
+  },
+  "composition_checks": {
+    "pinning": "Each patcher pins the sha256 of its input (fail-closed) and re-verifies its own shape probes (exactly-N substitution sites, launch census) against the composed input; a disturbed input aborts. Step 2 runs with PIN_SHA = step 1's output, so the chain is regenerable end to end from the pinned deployed base.",
+    "per_step_bytes": "0 baseline 5,812,454 -> +11,157 (fullfuse) -> +21,063 (c2304) = 5,844,674 final.",
+    "diff_regions": "deployed -> full touches exactly the 8 FULL-step launch blocks of llm_advance + the inserted g_ink_sconvt_dyn_kv_prep_store def; full -> composite touches exactly the 88 c2304 tail launch blocks + the inserted g_ink_sconvt_stat_add_c2304[_lv] defs. The two regions are disjoint (the fusions touch different buffers: c1024 k/v planes vs the c2304 fp ring), so each fusion's bridge arena evidence carries over to the composite; the composition re-verification (kernels compiled FROM THE composite) is tools/c2/ablation/fullc2304/"
+  },
+  "what_only_the_card_can_check": "Per-kernel timing INTERACTIONS in a real four-session step and the end-to-end model-output equivalence of the composed program. The emulator counts instructions, it has no latency model."
+}

@@ -1,0 +1,204 @@
+{
+ "ts_utc": "2026-11-27T15:15:45Z",
+ "cards": {
+  "card1-DP-1": {
+   "pci": "0000:00:08.1",
+   "force_perf_level": null,
+   "sclk_table": null,
+   "mclk_table": null,
+   "sclk_active_mhz": [],
+   "mclk_active_mhz": []
+  },
+  "card1-DP-2": {
+   "pci": "0000:00:08.1",
+   "force_perf_level": null,
+   "sclk_table": null,
+   "mclk_table": null,
+   "sclk_active_mhz": [],
+   "mclk_active_mhz": []
+  },
+  "card1-DP-3": {
+   "pci": "0000:00:08.1",
+   "force_perf_level": null,
+   "sclk_table": null,
+   "mclk_table": null,
+   "sclk_active_mhz": [],
+   "mclk_active_mhz": []
+  },
+  "card1-DP-4": {
+   "pci": "0000:00:08.1",
+   "force_perf_level": null,
+   "sclk_table": null,
+   "mclk_table": null,
+   "sclk_active_mhz": [],
+   "mclk_active_mhz": []
+  },
+  "card1-DP-5": {
+   "pci": "0000:00:08.1",
+   "force_perf_level": null,
+   "sclk_table": null,
+   "mclk_table": null,
+   "sclk_active_mhz": [],
+   "mclk_active_mhz": []
+  },
+  "card1-DP-6": {
+   "pci": "0000:00:08.1",
+   "force_perf_level": null,
+   "sclk_table": null,
+   "mclk_table": null,
+   "sclk_active_mhz": [],
+   "mclk_active_mhz": []
+  },
+  "card1-DP-7": {
+   "pci": "0000:00:08.1",
+   "force_perf_level": null,
+   "sclk_table": null,
+   "mclk_table": null,
+   "sclk_active_mhz": [],
+   "mclk_active_mhz": []
+  },
+  "card1-DP-8": {
+   "pci": "0000:00:08.1",
+   "force_perf_level": null,
+   "sclk_table": null,
+   "mclk_table": null,
+   "sclk_active_mhz": [],
+   "mclk_active_mhz": []
+  },
+  "card1-HDMI-A-1": {
+   "pci": "0000:00:08.1",
+   "force_perf_level": null,
+   "sclk_table": null,
+   "mclk_table": null,
+   "sclk_active_mhz": [],
+   "mclk_active_mhz": []
+  },
+  "card1-Writeback-1": {
+   "pci": "0000:00:08.1",
+   "force_perf_level": null,
+   "sclk_table": null,
+   "mclk_table": null,
+   "sclk_active_mhz": [],
+   "mclk_active_mhz": []
+  },
+  "card1": {
+   "pci": "0000:00:08.1",
+   "force_perf_level": "high",
+   "sclk_table": "0: 2900Mhz \n1: 1100Mhz \n2: 2900Mhz *",
+   "mclk_table": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz *",
+   "sclk_active_mhz": [
+    2900
+   ],
+   "mclk_active_mhz": [
+    1000
+   ]
+  },
+  "card2-DP-10": {
+   "pci": "0000:00:01.1",
+   "force_perf_level": null,
+   "sclk_table": null,
+   "mclk_table": null,
+   "sclk_active_mhz": [],
+   "mclk_active_mhz": []
+  },
+  "card2-DP-11": {
+   "pci": "0000:00:01.1",
+   "force_perf_level": null,
+   "sclk_table": null,
+   "mclk_table": null,
+   "sclk_active_mhz": [],
+   "mclk_active_mhz": []
+  },
+  "card2-DP-12": {
+   "pci": "0000:00:01.1",
+   "force_perf_level": null,
+   "sclk_table": null,
+   "mclk_table": null,
+   "sclk_active_mhz": [],
+   "mclk_active_mhz": []
+  },
+  "card2-DP-9": {
+   "pci": "0000:00:01.1",
+   "force_perf_level": null,
+   "sclk_table": null,
+   "mclk_table": null,
+   "sclk_active_mhz": [],
+   "mclk_active_mhz": []
+  },
+  "card2-Writeback-2": {
+   "pci": "0000:00:01.1",
+   "force_perf_level": null,
+   "sclk_table": null,
+   "mclk_table": null,
+   "sclk_active_mhz": [],
+   "mclk_active_mhz": []
+  },
+  "card2": {
+   "pci": "0000:00:01.1",
+   "force_perf_level": "high",
+   "sclk_table": "S: 41Mhz *\n1: 500Mhz \n2: 2350Mhz",
+   "mclk_table": "0: 96Mhz *\n1: 456Mhz \n2: 772Mhz \n3: 875Mhz \n4: 1124Mhz \n5: 1258Mhz",
+   "sclk_active_mhz": [
+    41
+   ],
+   "mclk_active_mhz": [
+    96
+   ]
+  },
+  "card3-DP-13": {
+   "pci": "0000:00:01.2",
+   "force_perf_level": null,
+   "sclk_table": null,
+   "mclk_table": null,
+   "sclk_active_mhz": [],
+   "mclk_active_mhz": []
+  },
+  "card3-DP-14": {
+   "pci": "0000:00:01.2",
+   "force_perf_level": null,
+   "sclk_table": null,
+   "mclk_table": null,
+   "sclk_active_mhz": [],
+   "mclk_active_mhz": []
+  },
+  "card3-DP-15": {
+   "pci": "0000:00:01.2",
+   "force_perf_level": null,
+   "sclk_table": null,
+   "mclk_table": null,
+   "sclk_active_mhz": [],
+   "mclk_active_mhz": []
+  },
+  "card3-DP-16": {
+   "pci": "0000:00:01.2",
+   "force_perf_level": null,
+   "sclk_table": null,
+   "mclk_table": null,
+   "sclk_active_mhz": [],
+   "mclk_active_mhz": []
+  },
+  "card3-Writeback-3": {
+   "pci": "0000:00:01.2",
+   "force_perf_level": null,
+   "sclk_table": null,
+   "mclk_table": null,
+   "sclk_active_mhz": [],
+   "mclk_active_mhz": []
+  },
+  "card3": {
+   "pci": "0000:00:01.2",
+   "force_perf_level": "high",
+   "sclk_table": "0: 500Mhz \n1: 3336Mhz *\n2: 2350Mhz",
+   "mclk_table": "0: 96Mhz \n1: 456Mhz \n2: 772Mhz \n3: 875Mhz \n4: 1124Mhz \n5: 1258Mhz *",
+   "sclk_active_mhz": [
+    3336
+   ],
+   "mclk_active_mhz": [
+    1258
+   ]
+  }
+ },
+ "our_card": "card3",
+ "our_card_pci": "0000:64:00.0",
+ "note": "same-session base arm only; cross-day device-time references are NOT comparable (RESULTS 43)"
+}

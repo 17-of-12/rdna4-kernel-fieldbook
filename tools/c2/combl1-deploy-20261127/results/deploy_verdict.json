@@ -1,0 +1,25 @@
+{
+ "window": "combl1-deploy-20261127",
+ "stage": "deploy",
+ "verdict": "DEPLOYED",
+ "live_program": "13762314b8c0693dc5ee09068a180e6a808c9515a5972096dc2211fccfeaa3e6",
+ "rollback_file": null,
+ "sanity_agg_tok_s": 133.4,
+ "postsoak-1_agg_tok_s": 131.34,
+ "postsoak-2_agg_tok_s": 129.48,
+ "t16_rc": 0,
+ "healths": {
+  "pre-deploy": true,
+  "soak-0": true,
+  "sanity": true,
+  "postsoak-1": true,
+  "postsoak-2": true,
+  "post-t16-0": true,
+  "post-t16": true
+ },
+ "dropin_restored": true,
+ "rollback_files": [
+  null,
+  null
+ ]
+}

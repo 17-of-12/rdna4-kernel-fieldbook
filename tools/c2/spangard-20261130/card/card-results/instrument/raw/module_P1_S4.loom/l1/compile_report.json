@@ -1,0 +1,28 @@
+{
+  "vgpr": 66,
+  "sgpr": 35,
+  "vgpr_peak_live": 76,
+  "residency_subgroups_per_simd": 16,
+  "occupancy_percent_modelled": 100,
+  "limiting_resource": "max_waves",
+  "spill_count": 0,
+  "static_instruction_mix": {
+    "scalar_alu_count": 145,
+    "vector_alu_count": 350,
+    "wmma_count": 0,
+    "mfma_count": 0,
+    "dot_count": 0,
+    "global_load_count": 23,
+    "global_store_count": 6,
+    "local_memory_count": 0,
+    "scalar_memory_count": 9,
+    "branch_count": 26,
+    "control_count": 37,
+    "conversion_count": 26,
+    "register_move_count": 66,
+    "descriptor_count": 533,
+    "global_load_byte_count": 204
+  },
+  "entry": "g_ink_attn_split_span_l1",
+  "state": "ok"
+}

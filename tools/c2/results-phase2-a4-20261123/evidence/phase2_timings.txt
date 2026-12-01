@@ -1,0 +1,35 @@
+Phase 2 measurement timings — device-side span-kernel times (IRPF profile),
+[gpu-host], R9700/gfx1201, inkling-fp8-4x192k, fp8 e4m3 KV, s4deepx fixture (4 pages, 1 row).
+5 replays per case. med = median of replay p50s.
+
+Order of execution: P2base, A4_oracle, A4, P2baseB, U4A4_oracle, U4A4, P2baseC, (then) U4 re-run.
+
+### P2base (phase2_baseline_L1_a)
+  p3_184000_s4deepx_gen med=8046.1us min=7985.2 max=8135.1 replays_us=[8046.1, 8135.1, 8073.1, 7985.2, 8043.6] correctness=passed
+  p3_184000_s4deepx_l1 med=5771.5us min=5547.4 max=5807.3 replays_us=[5547.4, 5807.1, 5721.4, 5771.5, 5807.3] correctness=passed
+  p3_196608_s4deepx_gen med=8466.8us min=8425.5 max=8565.3 replays_us=[8466.8, 8435.7, 8425.5, 8477.9, 8565.3] correctness=passed
+  p3_196608_s4deepx_l1 med=6098.8us min=5889.5 max=6189.7 replays_us=[6133.4, 6098.8, 6046.3, 5889.5, 6189.7] correctness=passed
+
+### A4 (A4_s4deepx)
+  p3_184000_s4deepx_l1 med=5868.8us min=5809.0 max=6142.3 replays_us=[5811.8, 5868.8, 5809.0, 6024.4, 6142.3] correctness=passed
+  p3_196608_s4deepx_l1 med=6354.6us min=6281.2 max=6524.7 replays_us=[6524.7, 6281.2, 6367.6, 6299.6, 6354.6] correctness=passed
+
+### P2baseB (phase2_baseline_L1_b)
+  p3_184000_s4deepx_gen med=8036.0us min=8014.9 max=8054.2 replays_us=[8047.5, 8036.0, 8015.6, 8054.2, 8014.9] correctness=passed
+  p3_184000_s4deepx_l1 med=5662.2us min=5587.8 max=5745.6 replays_us=[5745.6, 5662.2, 5706.9, 5635.2, 5587.8] correctness=passed
+  p3_196608_s4deepx_gen med=8470.4us min=8389.6 max=8615.5 replays_us=[8389.6, 8615.5, 8507.2, 8470.4, 8469.0] correctness=passed
+  p3_196608_s4deepx_l1 med=6056.1us min=5944.4 max=6266.0 replays_us=[6009.2, 5944.4, 6056.1, 6266.0, 6151.9] correctness=passed
+
+### U4A4 (U4A4_s4deepx)
+  p3_184000_s4deepx_l1 med=4523.2us min=4445.8 max=4759.4 replays_us=[4445.8, 4759.4, 4523.2, 4578.5, 4508.7] correctness=passed
+  p3_196608_s4deepx_l1 med=4945.8us min=4884.9 max=4998.0 replays_us=[4945.8, 4942.0, 4884.9, 4982.4, 4998.0] correctness=passed
+
+### P2baseC (phase2_baseline_L1_c)
+  p3_184000_s4deepx_gen med=8047.5us min=7985.0 max=8147.1 replays_us=[8015.9, 7985.0, 8147.1, 8047.5, 8054.4] correctness=passed
+  p3_184000_s4deepx_l1 med=5693.5us min=5669.5 max=5736.5 replays_us=[5736.5, 5669.5, 5693.5, 5731.7, 5676.1] correctness=passed
+  p3_196608_s4deepx_gen med=8442.0us min=8403.4 max=8505.2 replays_us=[8442.0, 8413.2, 8505.2, 8471.4, 8403.4] correctness=passed
+  p3_196608_s4deepx_l1 med=6080.3us min=6067.8 max=6186.0 replays_us=[6067.8, 6155.4, 6080.3, 6186.0, 6075.6] correctness=passed
+
+### U4 (U4_s4deepx_phase2resession)
+  p3_184000_s4deepx_l1 med=4106.5us min=4081.6 max=4183.5 replays_us=[4106.5, 4183.5, 4144.4, 4093.6, 4081.6] correctness=passed
+  p3_196608_s4deepx_l1 med=4411.9us min=4370.8 max=4529.6 replays_us=[4411.9, 4422.6, 4408.2, 4370.8, 4529.6] correctness=passed

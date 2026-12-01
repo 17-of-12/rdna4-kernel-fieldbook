@@ -1,0 +1,78 @@
+{
+  "window": "kl-control-20261129",
+  "written_before_first_card_invocation": true,
+  "purpose": "in-window negative control of the L2 KL instrument (docs/23): one deliberately bad arm that MUST fail the pre-registered gate, plus a fresh in-window A-vs-A floor. The gate's sensitivity was previously established only historically (4-bit KV prescreen, fp8-KV-vs-f16 calibration); this window proves the instrument detects a known distribution shift inside a window — mislabeled arm, swapped arm, or contaminated restore included.",
+  "arms": {
+    "A_prime": "live deployed program 113c95b7adade76d30b68366caa995cc6cb3f1c80c0caeb0553ffc9cc4238224 (5,849,037 B), capture-patched sequence package (arm A-seq)",
+    "B_prime": "bad arm: make_headscale.py(A') = 9e5697d9cfd51ba338af3aa76e16c4a985d2413fbf4f736e1d706814650dc033 (5,853,205 B) — the eight head kernels (g_head_mv_{,t4_,t8_,t16_}q8_p40 live on @llm_advance/@llm_verify/@llm_dflash_propose + the four unreferenced q8 siblings) store 1.25 x the raw head logit into the logits buffer; the capture kernel (identical in both arms) then softcaps it, so the captured row is 30*tanh(1.25*arctanh(a/30)) = a fixed-temperature (1/1.25) sharpening of the model's own distribution; capture-patched sequence package (arm B-seq)",
+    "A_double_prime": "re-capture of A' with the SAME A-seq package after a full production restore (fresh in-window noise floor, per docs/23 'measure the floor before any candidate is judged')"
+  },
+  "capture": {
+    "instrument": "bin/kl-arm.py (patch + score) + tools/kl-depth2.py; both arms carry a byte-identical capture patch asserted at build time (every hunk exactly once per arm, marker regions byte-identical) and cross-checked against the proven e1dot4 A-seq package ([user-home]/e1dot4-kl/patched/A-seq/program)",
+    "corpus": "/tmp/kl-entropy.txt",
+    "corpus_sha256": "030644e77e5e5a2d1358c72e05f019897b2ee0dc3856f565e4df174081cbc4c3",
+    "corpus_tokens": 184000,
+    "chunk": 512,
+    "rows": 360,
+    "service": "sequence service on :8405, single session, one row per 512-token append (chunk-boundary positions, prefill-like)"
+  },
+  "kl_gate": {
+    "note": "pass limits reuse the headp40 anchors (tools/c2/headp40-deploy-20261128/rules.json; calibration docs/23 + tools/c2/ablation/bundle/kl-arm-2026-11-26/score-A1vsF16.json: accepted scale = fp8-KV-vs-f16). These are the limits the BAD ARM MUST FAIL.",
+    "cand_vs_ref": {
+      "kl_mean_max": 0.00280,
+      "top1_agree_pct_min": 99.7,
+      "nonfinite_vocab": [0, 0],
+      "reference_headp40_full_set": {
+        "kl_p99_max": 0.0413,
+        "kl_max_max": 0.0813,
+        "top5_mean_overlap_min": 0.92,
+        "rms_dp_pct_max": 1.71
+      }
+    },
+    "floor": {
+      "kl_mean_must_be": 0.0,
+      "kl_max_must_be": 0.0,
+      "note": "A' vs A'' must be bit-identical (the pipeline is deterministic; a positive floor means the instrument or a restore is contaminated)"
+    },
+    "control_rule": "the bad arm B' MUST violate the gate: kl_mean > 0.00280 AND/OR top1_agree_pct < 99.7. If B' does NOT violate (i.e. it would PASS the gate the fp8-KV-vs-f16 change set), the window is VOID (CONTROL FAILED): the instrument fails to detect a known distribution shift and MUST be investigated before any further KL verdict is trusted. Every prior KL verdict is suspect until then.",
+    "expected_failure": {
+      "method": "pre-computed on the REAL headp40-window A' capture (kasper [user-home]/headp40-deploy/build/kl-a1.npz, 258,757,277 B; captured from 13762314, three deploys from live: headp40 p40 head measured kl_mean 0.0011715 vs q8, then bit-exact swas32 + normquant) — the bad arm's captured row is the exact deterministic transform 30*tanh(1.25*arctanh(a/30)) of the reference row, scored with the identical kl-arm.py metric code",
+      "c_1.02": {"kl_mean": 0.000301, "disposition": "REJECTED as the factor: inside the gate — the control would VOID for the wrong reason (probe too small), defeating the window"},
+      "c_1.25": {"kl_mean": 0.049813, "kl_p99": 0.302208, "kl_max": 0.372442, "top1_agree_pct": 100.0, "top5_mean_overlap": 1.0, "rms_dp_pct": 11.4728, "nonfinite_vocab": [0, 0], "margin_over_anchor": "17.8x"},
+      "caveat": "proxy program 13762314, not live 113c95b7; the in-window capture is the measurement, this pre-computation is the margin analysis only"
+    },
+    "on_floor_contamination": "FLOOR_CONTAMINATED — window VOID; no verdict",
+    "on_bad_arm_pass": "CONTROL FAILED (instrument) — window VOID; investigate the instrument before any further KL verdict is trusted"
+  },
+  "procedure": {
+    "order": ["A' capture", "restore + verify", "B' capture", "restore + verify", "A'' capture", "restore + verify", "score A1vsB1 + A1vsA2", "verdict"],
+    "per_arm": "deploy the arm drop-in (production drop-in saved with sha sidecar, unit restarted, arm on :8405), health probe (capture path live: >=1 row), kl-depth2.py capture (timeout 180 s, ONE retry max), npz row-count assert (360), restore production drop-in, verify program + prepare sha, /v1/models, real completion",
+    "budgets": {
+      "per_arm_capture_s": 180,
+      "window_total_s": 3600,
+      "all_commands_timeout_bounded": true
+    },
+    "void_conditions": [
+      "any capture fails (after the single allowed retry)",
+      "any restore hash mismatch (program or prepare sha != live after restore)",
+      "any health probe unhealthy (models empty, capture probe no rows, completion empty)",
+      "the service 503s (on any arm or production)",
+      "window total exceeds 3600 s"
+    ],
+    "on_void": "stop, restore production, verify (hash + models + completion), leave the window VOID and report; do not retry beyond the one allowed capture retry"
+  },
+  "provenance_trap32": "both arms are compiled and served by the identical production load path (same unit, same SDK 0.3.0, same service specialization); the KL comparison is arm-vs-arm within one session, never instrument-vs-service. The only code difference between arms is the pre-registered 1.25 logit scale in the eight head kernels (B) — verified by the setup compile gate (p40 HSACOs must DIFFER between A and B; a no-op patch would silently defeat the control).",
+  "pins": {
+    "live_program": "113c95b7adade76d30b68366caa995cc6cb3f1c80c0caeb0553ffc9cc4238224",
+    "live_program_size": 5849037,
+    "live_prepare": "3a111c8a5efd8251e3546dd8dddf53d927873cef95058952f89bd7c6502e4d54",
+    "bad_program": "9e5697d9cfd51ba338af3aa76e16c4a985d2413fbf4f736e1d706814650dc033",
+    "bad_program_size": 5853205,
+    "kl_arm_py": "63451361a0af72d6f41d626077b8aee18cddb09d631b3f0ec34a7a7067ffab3d",
+    "kl_patch_seq_py": "0057f48b3f1b3fa31d05e4231d3067d465b51a73ac3082153663c84fe7d552d4",
+    "kl_depth2_py": "4a12e557c03c4178a40016884803f03cebc3ab3765b3c121b6baaa9c98ba99c9",
+    "health_probe_py": "d02a8082e2636b93c3dc7a03ba1be9d59cb0642b4e1a3942d321f6390bc565a6",
+    "make_headscale_py": "e7d90e254bf74069519cd29ada17c3a46de1e3f081d17b3eae73fe3ece0ac991",
+    "note": "score_and_verdict.py and run-control-window.sh are pinned by the driver (setup_klcontrol.sh), not by this file (avoids a sha cycle)"
+  }
+}

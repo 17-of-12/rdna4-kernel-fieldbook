@@ -1,0 +1,68 @@
+{
+ "label": "N4a",
+ "depth_target": 184000,
+ "max_new": 64,
+ "aggregate_tok_s": 99.96,
+ "wall_s": 197.4,
+ "sampler": {
+  "temperature": 1.0,
+  "seed": 7,
+  "note": "top_p/top_k/min_p are server defaults; see BENCHMARK-METHOD.md \u00a70"
+ },
+ "salt": "ce52571b43384aa9",
+ "cached_tokens_all_zero": true,
+ "rows": [
+  {
+   "session": 0,
+   "ttft": 96.335,
+   "decode_s": 2.631,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user repeats \"The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" They ask: \"In one word, what was inspected?\"\n\nNeed answer one word. The repeated text says inspection of cooling loop, pump duty cycle",
+   "prompt_tokens": 124432,
+   "full_s": 98.965,
+   "tok_s": 23.95,
+   "all_tok_s": 0.65
+  },
+  {
+   "session": 1,
+   "ttft": 96.333,
+   "decode_s": 2.631,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user says: \"Session 1, run salt ce52571b43384aa9. The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" repeated many times. \"In one word, what was inspected?\"\n\nThey",
+   "prompt_tokens": 124432,
+   "full_s": 98.963,
+   "tok_s": 23.95,
+   "all_tok_s": 0.65
+  },
+  {
+   "session": 2,
+   "ttft": 194.982,
+   "decode_s": 2.42,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user says: \"Session 2, run salt ce52571b43384aa9. The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" repeated many times. \"In one word, what was inspected?\"\n\nThey",
+   "prompt_tokens": 124432,
+   "full_s": 197.402,
+   "tok_s": 26.03,
+   "all_tok_s": 0.32
+  },
+  {
+   "session": 3,
+   "ttft": 194.979,
+   "decode_s": 2.42,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user repeats \"The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" They ask \"In one word, what was inspected?\" Need answer one word. Ambiguous: list includes cooling loop, pump duty cycle, pressure",
+   "prompt_tokens": 124432,
+   "full_s": 197.399,
+   "tok_s": 26.03,
+   "all_tok_s": 0.32
+  }
+ ]
+}

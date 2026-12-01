@@ -1,0 +1,13 @@
+[01:04:43] soak p0/170k-a mode=round depth=170000 maxnew=64 dropin=a5ec832a0f11e19ea9649391f20a98639a8d4f6a4cd7aae70efb6afe9a8c712c
+[01:04:43] pre-round restart (fresh pool)
+STATUS pre        reg=ready  committed=  0.31 cached=  0.05 peak=  0.31 limit=28.00
+[01:07:51] ladder rc=0
+     0      114953       0  79.849      2.11   29.86          0.78  ''
+     1      114953       0  79.847      2.11   29.86          0.78  ''
+     2      114953       0  155.717     1.804   34.93          0.41  ''
+     3      114953       0  155.716     1.804   34.93          0.41  ''
+  aggregate decode: 129.58 tok/s across 4 streams (prompt tokens 459812, wall 157.5s)
+STATUS post       reg=ready  committed= 27.43 cached=  0.05 peak= 27.43 limit=28.00
+STATUS final      reg=ready  committed= 27.43 cached=  0.05 peak= 27.43 limit=28.00
+SOAK p0/170k-a: 4/4 sessions ok, refusal=False agg=129.58 reg=ready heal=
+SOAK OK p0/170k-a

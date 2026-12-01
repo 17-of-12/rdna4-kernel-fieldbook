@@ -1,0 +1,116 @@
+{
+ "window": "normquant3-card-20261128",
+ "stage": "deploy",
+ "verdict": "DEPLOYED",
+ "live_program": "113c95b7adade76d30b68366caa995cc6cb3f1c80c0caeb0553ffc9cc4238224",
+ "live_prepare": "3a111c8a5efd8251e3546dd8dddf53d927873cef95058952f89bd7c6502e4d54",
+ "deploy_scope": "program/llm.loom only (prepare.loom asserted byte-identical)",
+ "rollback_files": [
+  "[user-home]/deploy/llm.loom.pre-nq3.20261128T124711Z"
+ ],
+ "soak_gate": {
+  "median_ratio_m": 1.004544,
+  "mde": 0.016215,
+  "iqr_r": 0.020033,
+  "floor_ratio": 0.983785,
+  "floor_tok_s": 125.521,
+  "resolution": "measured pair-ratio IQR = 2.00%; this gate resolves a relative throughput difference of MDE = 1.62% at 50% power (2 x MDE = 3.24% at ~98% power); differences smaller than 1.62% are NOT resolvable in this session. floor = 1 - MDE = 0.9838 (=125.521 tok/s against the control median 127.590).",
+  "measurably_faster": false,
+  "controls_tok_s": [
+   127.54,
+   127.64,
+   129.78,
+   123.2
+  ],
+  "variant_tok_s": [
+   127.58,
+   128.76,
+   128.3,
+   128.54
+  ],
+  "pairs": [
+   {
+    "pair": 1,
+    "ctrl_tok_s": 127.54,
+    "var_tok_s": 127.58,
+    "ctrl_wall_s": 168.1,
+    "var_wall_s": 168.4,
+    "salt_ctrl": "b4f08c12aa6d46ef",
+    "salt_var": "88db6384c11f4e64",
+    "ratio": 1.000314
+   },
+   {
+    "pair": 2,
+    "ctrl_tok_s": 127.64,
+    "var_tok_s": 128.76,
+    "ctrl_wall_s": 168.4,
+    "var_wall_s": 168.4,
+    "salt_ctrl": "c51f8f759f034c7c",
+    "salt_var": "1bcb8f1de7a44871",
+    "ratio": 1.008775
+   },
+   {
+    "pair": 3,
+    "ctrl_tok_s": 129.78,
+    "var_tok_s": 128.3,
+    "ctrl_wall_s": 168.3,
+    "var_wall_s": 168.4,
+    "salt_ctrl": "c775e95290ca4acc",
+    "salt_var": "53a74ca7cac14066",
+    "ratio": 0.988596
+   },
+   {
+    "pair": 4,
+    "ctrl_tok_s": 123.2,
+    "var_tok_s": 128.54,
+    "ctrl_wall_s": 168.7,
+    "var_wall_s": 168.5,
+    "salt_ctrl": "e29d1afd5efd4e7b",
+    "salt_var": "6b04a63d2c51456a",
+    "ratio": 1.043344
+   }
+  ],
+  "g2a": {
+   "ok": true,
+   "detail": {
+    "n_reps": [
+     3,
+     3
+    ],
+    "within_arm_identical": true,
+    "cross_arm_byte_identical": true,
+    "finished_naturally": true,
+    "thinking_uniform": true,
+    "ctrl_content_bytes": 299,
+    "usage": {
+     "prompt_tokens": 23,
+     "completion_tokens": 146,
+     "total_tokens": 169,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    }
+   }
+  }
+ },
+ "sanity_agg_tok_s": 131.73,
+ "postsoak-1_agg_tok_s": 134.84,
+ "postsoak-2_agg_tok_s": 129.2,
+ "floor_post_tok_s": 121.999,
+ "page_faults": {
+  "pre-deploy": 134,
+  "soak-0": 134,
+  "sanity": 134,
+  "postsoak-1": 134,
+  "postsoak-2": 134
+ },
+ "healths": {
+  "pre": true,
+  "pre-deploy": true,
+  "soak-0": true,
+  "sanity": true,
+  "postsoak-1": true,
+  "postsoak-2": true
+ },
+ "dropin_untouched": true
+}

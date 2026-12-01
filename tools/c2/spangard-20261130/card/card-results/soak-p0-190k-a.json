@@ -1,0 +1,51 @@
+{
+ "arm": "p0",
+ "label": "190k-a",
+ "mode": "probe",
+ "depth": "281000",
+ "max_new": 64,
+ "sessions_ok": 4,
+ "sessions": 4,
+ "refusal": false,
+ "cached_tokens": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "aggregate_decode_tok_s": 161.74,
+ "per_session": [
+  {
+   "tok_s": 40.22,
+   "ttft": 79.713,
+   "tokens": 64,
+   "prompt_tokens": 190004,
+   "cached": 0
+  },
+  {
+   "tok_s": 35.31,
+   "ttft": 230.536,
+   "tokens": 64,
+   "prompt_tokens": 190004,
+   "cached": 0
+  },
+  {
+   "tok_s": 38.86,
+   "ttft": 155.086,
+   "tokens": 64,
+   "prompt_tokens": 190004,
+   "cached": 0
+  },
+  {
+   "tok_s": 47.35,
+   "ttft": 305.828,
+   "tokens": 64,
+   "prompt_tokens": 190004,
+   "cached": 0
+  }
+ ],
+ "registration_final": "ready",
+ "heal": "",
+ "salt": "4cf4f8776c0c4dee",
+ "wall_s": 307.2
+}

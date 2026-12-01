@@ -1,0 +1,137 @@
+{
+ "bucket": {
+  "kernel": "g_moe_bucket_m16",
+  "dispatch_id": 8,
+  "grid": [
+   256,
+   1,
+   1
+  ],
+  "workgroups": 1,
+  "waves_per_workgroup": 8,
+  "wave_instructions": 3471,
+  "wall_seconds_host_sim": 0.002682323,
+  "families": {
+   "scalar": 357,
+   "vector": 1468,
+   "matrix": 0,
+   "lds": 136,
+   "global": 178,
+   "control": 1332,
+   "other": 0
+  },
+  "unique_mnemonics": 41,
+  "sgprs": 128,
+  "vgprs": 16,
+  "global_load_instructions": 88,
+  "global_store_instructions": 90
+ },
+ "gu": {
+  "kernel": "g_moe_ggu_nvfp4_fused_sc_k2304_rdna4_m16",
+  "dispatch_id": 10,
+  "grid": [
+   1152,
+   160,
+   1
+  ],
+  "workgroups": 2880,
+  "waves_per_workgroup": 2,
+  "wave_instructions": 122516352,
+  "wall_seconds_host_sim": 10.3201414,
+  "families": {
+   "scalar": 807552,
+   "vector": 100560384,
+   "matrix": 2654208,
+   "lds": 6349824,
+   "global": 1479168,
+   "control": 10665216,
+   "other": 0
+  },
+  "unique_mnemonics": 71,
+  "sgprs": 128,
+  "vgprs": 128,
+  "global_load_instructions": 1405440,
+  "global_store_instructions": 73728
+ },
+ "row_scale": {
+  "kernel": "g_row_scale_f16_tiles_m16",
+  "dispatch_id": 6,
+  "grid": [
+   655360,
+   1,
+   1
+  ],
+  "workgroups": 2560,
+  "waves_per_workgroup": 8,
+  "wave_instructions": 999424,
+  "wall_seconds_host_sim": 0.210099446,
+  "families": {
+   "scalar": 247808,
+   "vector": 272896,
+   "matrix": 0,
+   "lds": 12288,
+   "global": 96768,
+   "control": 369664,
+   "other": 0
+  },
+  "unique_mnemonics": 51,
+  "sgprs": 128,
+  "vgprs": 16,
+  "global_load_instructions": 91136,
+  "global_store_instructions": 5632
+ },
+ "dn": {
+  "kernel": "g_moe_gdn_nvfp4_k1152_rdna4_m16",
+  "dispatch_id": 7,
+  "grid": [
+   2304,
+   160,
+   1
+  ],
+  "workgroups": 5760,
+  "waves_per_workgroup": 2,
+  "wave_instructions": 64841472,
+  "wall_seconds_host_sim": 4.93240411,
+  "families": {
+   "scalar": 2462976,
+   "vector": 48720384,
+   "matrix": 1327104,
+   "lds": 3741696,
+   "global": 1082880,
+   "control": 7506432,
+   "other": 0
+  },
+  "unique_mnemonics": 61,
+  "sgprs": 128,
+  "vgprs": 96,
+  "global_load_instructions": 935424,
+  "global_store_instructions": 147456
+ },
+ "combine": {
+  "kernel": "g_moe_combine_sorted_lv",
+  "dispatch_id": 7,
+  "grid": [
+   16384,
+   1,
+   1
+  ],
+  "workgroups": 64,
+  "waves_per_workgroup": 8,
+  "wave_instructions": 960512,
+  "wall_seconds_host_sim": 0.072580221,
+  "families": {
+   "scalar": 163840,
+   "vector": 480768,
+   "matrix": 0,
+   "lds": 0,
+   "global": 116736,
+   "control": 199168,
+   "other": 0
+  },
+  "unique_mnemonics": 33,
+  "sgprs": 128,
+  "vgprs": 40,
+  "global_load_instructions": 112128,
+  "global_store_instructions": 4608
+ }
+}

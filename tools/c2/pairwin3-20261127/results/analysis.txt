@@ -1,0 +1,42 @@
+========================================================================
+ A/B pair window 3 — pre-registered analysis (analyze_pairs3.py)
+ Written before the window; the decision below is the pre-registered one.
+========================================================================
+ real pairs: 8 of 8   null pairs: 8 of 8
+
+ per-pair table (S = mean per-stream decode_s; rho = S_first / S_second)
+ pair | kind | S_first   S_second | rho
+    1 | real |   2.5470   2.4320 |  1.0473
+    2 | real |   2.6162   2.4992 |  1.0468
+    3 | real |   2.6145   2.4910 |  1.0496
+    4 | real |   2.5260   2.4750 |  1.0206
+    5 | real |   2.6145   2.5110 |  1.0412
+    6 | real |   2.5145   2.4360 |  1.0322
+    7 | real |   2.5425   2.4240 |  1.0489
+    8 | real |   2.5680   2.4250 |  1.0590
+    1 | null |   2.5335   2.6115 |  0.9701
+    2 | null |   2.5330   2.5500 |  0.9933
+    3 | null |   2.5335   2.5890 |  0.9786
+    4 | null |   2.5255   2.5537 |  0.9889
+    5 | null |   2.5500   2.5525 |  0.9990
+    6 | null |   2.5040   2.5335 |  0.9884
+    7 | null |   2.5420   2.5485 |  0.9974
+    8 | null |   2.5450   2.5115 |  1.0133
+
+ REAL rho (A vs B, decode-only): n=8  median=1.0471  mean=1.0432  sd=0.0119  >1: 8/8  range 1.0206-1.0590
+   all 8: 1.0473 1.0468 1.0496 1.0206 1.0412 1.0322 1.0489 1.0590
+ NULL rho (A vs A, decode-only): n=8  median=0.9911  mean=0.9911  sd=0.0132  >1: 1/8  range 0.9701-1.0133
+   all 8: 0.9701 0.9933 0.9786 0.9889 0.9990 0.9884 0.9974 1.0133
+
+ ONE-SIDED EXACT MANN-WHITNEY U (H1: real > null):
+   U = 64   p = 0.000078  (exact permutation over C(16,8) = 12870 labelings)
+
+ SIGN COUNTS (sanity, not deciding):
+   real pairs favouring B (rho_real > 1): 8 of 8
+   null pairs with rho_null > 1:          1 of 8
+
+ DECISION (pre-registered rule):
+   SHIP clause:   p 0.000078 < 0.01 ? YES | median real 1.0471 > median null 0.9911 + 0.01 ? YES
+   REJECT clause: median real 1.0471 <= median null 0.9911 ? no
+   -> SHIP
+========================================================================

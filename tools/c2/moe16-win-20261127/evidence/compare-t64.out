@@ -1,0 +1,28 @@
+[1.base] tile_info: 128 live tiles (want 128; experts in consecutive-tile order: True, per-tile counts: True, reserve (-1,0): True)
+[1.base] rowmap: live=512 (want 512), rowmap[pos[a]]==a for all ids: True; max_rows=8704
+[1.variant] tile_info: 128 live tiles (want 128; experts in consecutive-tile order: True, per-tile counts: True, reserve (-1,0): True)
+[1.variant] rowmap: live=512 (want 512), rowmap[pos[a]]==a for all ids: True; max_rows=2560
+[2] y_final (64 x 2304 f32): bit-exact
+[3] act_sorted.bin live rows (per id): bit-exact
+[3] s_rows.bin live rows (per id): bit-exact
+[3] act16.bin live rows (per id): bit-exact
+[3] ys_sorted.bin live rows (per id): bit-exact
+[4] act_sorted: write set == expected (2048 rows)
+[4] act_sorted_v: write set == expected (2048 rows)
+[4] s_rows: write set == expected (512 rows)
+[4] s_rows_v: write set == expected (512 rows)
+[4] act16: write set == expected (512 rows)
+[4] act16_v: write set == expected (512 rows)
+[4] ys_sorted: write set == expected (2048 rows)
+[4] ys_sorted_v: write set == expected (2048 rows)
+[4] act_sorted.bin dead rows (expert k in [4, 16)): bit-exact
+[4] ys_sorted.bin dead rows (expert k in [4, 16)): bit-exact
+[4] s_rows/act16 dead rows unwritten in both arms: ok
+[5] census t=64 (wave insts / global loads / global stores / workgroups):
+    bucket     base:        5,391      88/    282 wg=     1 | variant:        3,471      88/     90 wg=     1 | wave x0.64
+    gu         base:  154,402,560 4,220,928/ 73,728 wg= 2,448 | variant:  122,516,352 1,405,440/ 73,728 wg= 2,880 | wave x0.79
+    row_scale  base:    1,884,160 287,744/  5,632 wg= 8,704 | variant:      999,424  91,136/  5,632 wg= 2,560 | wave x0.53
+    dn         base:   99,325,440 3,004,416/147,456 wg= 4,896 | variant:   64,841,472 935,424/147,456 wg= 5,760 | wave x0.65
+    combine    base:      960,512 112,128/  4,608 wg=    64 | variant:      960,512 112,128/  4,608 wg=    64 | wave x1.00
+    chain      wave x0.738 (256,578,063 -> 189,321,231)
+PASS

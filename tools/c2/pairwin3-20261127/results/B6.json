@@ -1,0 +1,68 @@
+{
+ "label": "B6",
+ "depth_target": 184000,
+ "max_new": 64,
+ "aggregate_tok_s": 103.58,
+ "wall_s": 197.4,
+ "sampler": {
+  "temperature": 1.0,
+  "seed": 7,
+  "note": "top_p/top_k/min_p are server defaults; see BENCHMARK-METHOD.md \u00a70"
+ },
+ "salt": "ab927509dada4bc8",
+ "cached_tokens_all_zero": true,
+ "rows": [
+  {
+   "session": 0,
+   "ttft": 96.432,
+   "decode_s": 2.522,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user pasted a huge repeated sentence and asks: \"In one word, what was inspected?\" The repeated sentence: \"The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" So things inspected: cooling loop, pump duty",
+   "prompt_tokens": 124431,
+   "full_s": 98.954,
+   "tok_s": 24.98,
+   "all_tok_s": 0.65
+  },
+  {
+   "session": 1,
+   "ttft": 96.43,
+   "decode_s": 2.522,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user pasted a huge repeated sentence and asks: \"In one word, what was inspected?\" The repeated sentence: \"The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" So things inspected: cooling loop, pump duty",
+   "prompt_tokens": 124431,
+   "full_s": 98.952,
+   "tok_s": 24.98,
+   "all_tok_s": 0.65
+  },
+  {
+   "session": 2,
+   "ttft": 195.061,
+   "decode_s": 2.35,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user is asking: \"In one word, what was inspected?\"\n\nThe text is repeated many times: \"The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\"\n\nThey ask in one word what was inspected. The",
+   "prompt_tokens": 124431,
+   "full_s": 197.411,
+   "tok_s": 26.81,
+   "all_tok_s": 0.32
+  },
+  {
+   "session": 3,
+   "ttft": 195.059,
+   "decode_s": 2.35,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user pasted a huge repeated sentence and asks: \"In one word, what was inspected?\" The repeated text: \"The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" So multiple things were inspected: cooling loop,",
+   "prompt_tokens": 124431,
+   "full_s": 197.409,
+   "tok_s": 26.81,
+   "all_tok_s": 0.32
+  }
+ ]
+}

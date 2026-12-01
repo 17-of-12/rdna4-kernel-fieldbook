@@ -1,0 +1,893 @@
+kernel.def export("g_ink_attn_split_span_l1") @g_ink_attn_split_span_l1(%spans: index) {
+  %c1 = index.constant 1 : index
+  %cKH = index.constant 8 : index
+  %cS = index.constant 64 : index
+  %lanes = index.constant 96 : index
+  kernel.launch.config workgroups(%spans, %cKH, %cS) workgroup_size(%lanes, %c1, %c1) : index
+} launch(%tokens_arg: index, %spans_arg: index, %blocks_arg: index, %pool_arg: index, %layer_arg: index, %metadata: buffer, %origins: buffer, %q_in: buffer, %r_in: buffer, %rel_bias: buffer, %arena: buffer, %pm: buffer, %pl: buffer, %po: buffer) {
+  %tokens = index.assume %tokens_arg [range(%tokens_arg, 1, 8192)] : index
+  %spans = index.assume %spans_arg [range(%spans_arg, 1, 8192)] : index
+  %blocks = index.assume %blocks_arg [range(%blocks_arg, 1, 131072)] : index
+  %pool = index.assume %pool_arg [range(%pool_arg, 1, 2147483584)] : index
+  %layer = index.assume %layer_arg [range(%layer_arg, 0, 7)] : index
+  %span_id = kernel.workgroup.id<x> : index
+  %span = index.assume %span_id [lt(%span_id, %spans)] : index
+  %kh_id = kernel.workgroup.id<y> : index
+  %kh = index.assume %kh_id [range(%kh_id, 0, 7)] : index
+  %sp_id = kernel.workgroup.id<z> : index
+  %sp = index.assume %sp_id [range(%sp_id, 0, 63)] : index
+  %wave_raw = kernel.subgroup.id : index
+  %wave = index.assume %wave_raw [range(%wave_raw, 0, 2)] : index
+  %lane_raw = kernel.subgroup.lane.id : index
+  %lane = index.assume %lane_raw [range(%lane_raw, 0, 31)] : index
+  %c0 = index.constant 0 : index
+  %c1 = index.constant 1 : index
+  %c2 = index.constant 2 : index
+  %c7 = index.constant 7 : index
+  %c8 = index.constant 8 : index
+  %c16 = index.constant 16 : index
+  %cG = index.constant 3 : index
+  %cS = index.constant 64 : index
+  %cEXT = index.constant 1024 : index
+  %zero = index.constant 0 : offset
+  %zero_f = scalar.constant 0.0 : f32
+  %neg_inf = scalar.constant -3.40282347e+38 : f32
+  %zero4 = vector.splatf 0.0 : vector<4xf32>
+  %scale = scalar.constant 0.08838834764831843 : f32
+  %scale4 = vector.splat %scale : vector<4xf32>
+  %c3 = index.constant 3 : index
+  %c4 = index.constant 4 : index
+  %c12 = index.constant 12 : index
+  %c32 = index.constant 32 : index
+  %c64 = index.constant 64 : index
+  %c96 = index.constant 96 : index
+  %c512 = index.constant 512 : offset
+  %c1k = index.constant 1024 : offset
+  %ldsb = buffer.alloca<workgroup> align(16) %c1k : buffer
+  %ldsk = buffer.view %ldsb[%zero] : buffer -> view<4x32x4xf8E4M3>
+  %ldsv = buffer.view %ldsb[%c512] : buffer -> view<4x32x4xf8E4M3>
+  %hd_base = index.mul %kh, %cG : index
+  %hd_v = index.add %hd_base, %wave : index
+  %hd = index.assume %hd_v [range(%hd_v, 0, 23)] : index
+  %is_l0 = index.cmp eq, %lane, %c0 : index
+  %active, %length, %start32, %row, %first = func.call @g_gdn_span(%metadata, %spans, %span) : (buffer, index, index) -> (i1, index, i32, index, index)
+  scf.if %active {
+    %start_b = scalar.assume %start32 [range(%start32, 0, 1048575)] : i32
+    %start = index.cast %start_b : i32 to index
+    %k_plane = index.mul %layer, %c2 : index
+    %pos_bytes = index.constant 1024 : offset
+    %plane_stride = index.scale %pool, %pos_bytes : index, offset -> offset
+    %qv = buffer.view %q_in[%zero] : buffer -> view<[%tokens]x24x32x4xf32>
+    %rv = buffer.view %r_in[%zero] : buffer -> view<[%tokens]x24x16xf32>
+    %rbv = buffer.view %rel_bias[%zero] : buffer -> view<1024x16xf32>
+    %pm_v = buffer.view %pm[%zero] : buffer -> view<[%tokens]x24x64xf32>
+    %pl_v = buffer.view %pl[%zero] : buffer -> view<[%tokens]x24x64xf32>
+    %po_v = buffer.view %po[%zero] : buffer -> view<[%tokens]x24x64x32x4xf32>
+    %tok_0_v = index.add %first, %c0 : index
+    %tok_0 = index.assume %tok_0_v [range(%tok_0_v, 0, 8191), lt(%tok_0_v, %tokens)] : index
+    %pos_0_v = index.add %start, %c0 : index
+    %pos_0 = index.assume %pos_0_v [range(%pos_0_v, 0, 1048575)] : index
+    %qr_0 = vector.load %qv[%tok_0, %hd, %lane, %c0] : view<[%tokens]x24x32x4xf32> -> vector<4xf32>
+    %q4_0 = vector.mulf %qr_0, %scale4 : vector<4xf32>
+    %r16_0 = vector.load %rv[%tok_0, %hd, %c0] : view<[%tokens]x24x16xf32> -> vector<16xf32>
+    %n_keys_raw = index.add %pos_0, %c1 : index
+    %n_keys = index.assume %n_keys_raw [range(%n_keys_raw, 1, 1048576)] : index
+    %nk_min_raw = index.add %pos_0, %c1 : index
+    %nk_min = index.assume %nk_min_raw [range(%nk_min_raw, 1, 1048576)] : index
+    %nk7 = index.add %nk_min, %c7 : index
+    %nk7_b = index.assume %nk7 [range(%nk7, 8, 1048583)] : index
+    %s_need = index.div %nk7_b, %c8 : index
+    %s_eff0 = index.min %s_need, %cS : index
+    %s_eff = index.assume %s_eff0 [range(%s_eff0, 1, 64)] : index
+    %sp_active = index.cmp ult, %sp, %s_eff : index
+    scf.if %sp_active {
+      %ch0 = index.add %n_keys, %s_eff : index
+      %ch1_r = index.sub %ch0, %c1 : index
+      %ch1 = index.assume %ch1_r [range(%ch1_r, 1, 1048640)] : index
+      %chunk = index.div %ch1, %s_eff : index
+      %st0 = index.mul %sp, %chunk : index
+      %st_pos = index.min %st0, %n_keys : index
+      %en0 = index.add %st_pos, %chunk : index
+      %en_pos = index.min %en0, %n_keys : index
+      %has_keys = index.cmp ult, %st_pos, %en_pos : index
+      %mf0, %lf0, %af0 = scf.if %has_keys -> (f32, f32, vector<4xf32>) {
+        %st_b = index.assume %st_pos [range(%st_pos, 0, 1048575)] : index
+        %pg0 = index.div %st_b, %c16 : index
+        %en_m1_v = index.sub %en_pos, %c1 : index
+        %en_m1 = index.assume %en_m1_v [range(%en_m1_v, 0, 1048575)] : index
+        %pg1_0 = index.div %en_m1, %c16 : index
+        %pg1 = index.add %pg1_0, %c1 : index
+        %pmf0, %plf0, %paf0 = scf.for %pg = [%pg0 to %pg1 step %c1](%m0 = %neg_inf : f32, %l0 = %zero_f : f32, %a0 = %zero4 : vector<4xf32>) -> (f32, f32, vector<4xf32>) {
+          %p_base = index.mul %pg, %c16 : index
+          %lo_pos = index.max %p_base, %st_pos : index
+          %p_next = index.add %p_base, %c16 : index
+          %hi_pos = index.min %p_next, %en_pos : index
+          %n_in_pg = index.sub %hi_pos, %lo_pos : index
+          %ko_base = func.call @g_kv_offset8(%origins, %row, %lo_pos, %blocks, %k_plane, %pool) : (buffer, index, index, index, index, index) -> (offset)
+          %hi_m1 = index.sub %hi_pos, %c1 : index
+          %pg_past_p0 = index.cmp ugt, %hi_m1, %pos_0 : index
+          %p0_safe = index.max %pos_0, %hi_m1 : index
+          %min_dist = index.sub %p0_safe, %hi_m1 : index
+          %close_pg = index.cmp ult, %min_dist, %cEXT : index
+          %near_pg = scalar.ori %pg_past_p0, %close_pg : i1
+          %act0 = index.cmp ult, %c0, %n_in_pg : index
+          %m1, %l1, %a1 = scf.if %act0 -> (f32, f32, vector<4xf32>) {
+            %g0 = index.constant 0 : index
+            %g_n_raw = index.sub %n_in_pg, %g0 : index
+            %g_n = index.min %g_n_raw, %c4 : index
+            %g_full = index.cmp eq, %g_n, %c4 : index
+            %gstag = index.mul %g_n, %c64 : index
+            %sw = index.mul %wave, %c32 : index
+            %lid = index.add %sw, %lane : index
+            scf.for %se = [%c0 to %gstag step %c96] {
+              %p = index.add %se, %lid : index
+              %p_ok = index.cmp ult, %p, %gstag : index
+              scf.if %p_ok {
+                %s64 = index.rem %p, %c64 : index
+                %splane = index.cmp uge, %s64, %c32 : index
+                %sslot = index.rem %s64, %c32 : index
+                %skey = index.div %p, %c64 : index
+                %skey_b = index.min %skey, %c3 : index
+                %sgkey = index.add %g0, %skey : index
+                %skey_off = index.scale %sgkey, %pos_bytes : index, offset -> offset
+                %sko = index.add %ko_base, %skey_off : offset
+                %sko_v = scf.if %splane -> (offset) {
+                  %skov = index.add %sko, %plane_stride : offset
+                  scf.yield %skov : offset
+                } else {
+                  scf.yield %sko : offset
+                }
+                %skc = buffer.view %arena[%sko_v] : buffer -> view<8x32x4xf8E4M3>
+                %skh8 = vector.load %skc[%kh, %sslot, %c0] : view<8x32x4xf8E4M3> -> vector<4xf8E4M3>
+                scf.if %splane {
+                  vector.store %skh8, %ldsv[%skey_b, %sslot, %c0] : vector<4xf8E4M3>, view<4x32x4xf8E4M3>
+                } else {
+                  vector.store %skh8, %ldsk[%skey_b, %sslot, %c0] : vector<4xf8E4M3>, view<4x32x4xf8E4M3>
+                }
+              }
+            }
+            kernel.barrier<workgroup> scope(workgroup) ordering(acq_rel)
+            %gnm, %gnl, %gna = scf.if %near_pg -> (f32, f32, vector<4xf32>) {
+              %rm0, %rl0, %ra0 = scf.for %j = [%c0 to %g_n step %c1](%mi_0 = %m0 : f32, %li_0 = %l0 : f32, %ai_0 = %a0 : vector<4xf32>) -> (f32, f32, vector<4xf32>) {
+                %kg = index.add %g0, %j : index
+                %kp = index.add %lo_pos, %kg : index
+                %jb = index.min %j, %c3 : index
+                %kh8 = vector.load %ldsk[%jb, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %k4 = vector.extf %kh8 : vector<4xf8E4M3> to vector<4xf32>
+                %vh8 = vector.load %ldsv[%jb, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %v4 = vector.extf %vh8 : vector<4xf8E4M3> to vector<4xf32>
+                %val_0 = index.cmp ule, %kp, %pos_0 : index
+                %nm_0, %nl_0, %na_0 = scf.if %val_0 -> (f32, f32, vector<4xf32>) {
+                  %p4_0 = vector.dotf<reassoc|contract> %q4_0, %k4, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                  %sqk_0 = kernel.subgroup.reduce<addf> %p4_0 : f32
+                  %dist_0 = index.sub %pos_0, %kp : index
+                  %in_ext_0 = index.cmp ult, %dist_0, %cEXT : index
+                  %rb_0 = scf.if %in_ext_0 -> (f32) {
+                    %db_0 = index.assume %dist_0 [range(%dist_0, 0, 1023)] : index
+                    %bv_0 = vector.load %rbv[%db_0, %c0] : view<1024x16xf32> -> vector<16xf32>
+                    %rd_0 = vector.dotf<reassoc|contract> %r16_0, %bv_0, %zero_f : vector<16xf32>, vector<16xf32>, f32
+                    scf.yield %rd_0 : f32
+                  } else {
+                    scf.yield %zero_f : f32
+                  }
+                  %sc_0 = scalar.addf %sqk_0, %rb_0 : f32
+                  %m_n_0 = scalar.maxnumf %mi_0, %sc_0 : f32
+                  %dm_0 = scalar.subf %mi_0, %m_n_0 : f32
+                  %al_0 = scalar.expf<afn> %dm_0 : f32
+                  %ds_0 = scalar.subf %sc_0, %m_n_0 : f32
+                  %bw_0 = scalar.expf<afn> %ds_0 : f32
+                  %la_0 = scalar.mulf %li_0, %al_0 : f32
+                  %l_n_0 = scalar.addf %la_0, %bw_0 : f32
+                  %al4_0 = vector.splat %al_0 : vector<4xf32>
+                  %bw4_0 = vector.splat %bw_0 : vector<4xf32>
+                  %as_0 = vector.mulf %ai_0, %al4_0 : vector<4xf32>
+                  %a_n_0 = vector.fmaf %v4, %bw4_0, %as_0 : vector<4xf32>
+                  scf.yield %m_n_0, %l_n_0, %a_n_0 : f32, f32, vector<4xf32>
+                } else {
+                  scf.yield %mi_0, %li_0, %ai_0 : f32, f32, vector<4xf32>
+                }
+                scf.yield %nm_0, %nl_0, %na_0 : f32, f32, vector<4xf32>
+              }
+              scf.yield %rm0, %rl0, %ra0 : f32, f32, vector<4xf32>
+            } else {
+              %gr0, %gr1, %gr2 = scf.if %g_full -> (f32, f32, vector<4xf32>) {
+                %j1 = index.add %g0, %c1 : index
+                %j2 = index.add %g0, %c2 : index
+                %j3 = index.add %g0, %c3 : index
+                %kh8_0 = vector.load %ldsk[%c0, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %kh8_1 = vector.load %ldsk[%c1, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %kh8_2 = vector.load %ldsk[%c2, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %kh8_3 = vector.load %ldsk[%c3, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %vh8_0 = vector.load %ldsv[%c0, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %vh8_1 = vector.load %ldsv[%c1, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %vh8_2 = vector.load %ldsv[%c2, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %vh8_3 = vector.load %ldsv[%c3, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %k4_0 = vector.extf %kh8_0 : vector<4xf8E4M3> to vector<4xf32>
+                %k4_1 = vector.extf %kh8_1 : vector<4xf8E4M3> to vector<4xf32>
+                %k4_2 = vector.extf %kh8_2 : vector<4xf8E4M3> to vector<4xf32>
+                %k4_3 = vector.extf %kh8_3 : vector<4xf8E4M3> to vector<4xf32>
+                %v4_0 = vector.extf %vh8_0 : vector<4xf8E4M3> to vector<4xf32>
+                %v4_1 = vector.extf %vh8_1 : vector<4xf8E4M3> to vector<4xf32>
+                %v4_2 = vector.extf %vh8_2 : vector<4xf8E4M3> to vector<4xf32>
+                %v4_3 = vector.extf %vh8_3 : vector<4xf8E4M3> to vector<4xf32>
+                %kp0 = index.add %lo_pos, %g0 : index
+                %p4_0 = vector.dotf<reassoc|contract> %q4_0, %k4_0, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                %sc_0 = kernel.subgroup.reduce<addf> %p4_0 : f32
+                %nm_0 = scalar.maxnumf %m0, %sc_0 : f32
+                %dm_0 = scalar.subf %m0, %nm_0 : f32
+                %al_0 = scalar.expf<afn> %dm_0 : f32
+                %ds_0 = scalar.subf %sc_0, %nm_0 : f32
+                %bw_0 = scalar.expf<afn> %ds_0 : f32
+                %la_0 = scalar.mulf %l0, %al_0 : f32
+                %ln_0 = scalar.addf %la_0, %bw_0 : f32
+                %al4_0 = vector.splat %al_0 : vector<4xf32>
+                %bw4_0 = vector.splat %bw_0 : vector<4xf32>
+                %as_0 = vector.mulf %a0, %al4_0 : vector<4xf32>
+                %an_0 = vector.fmaf %v4_0, %bw4_0, %as_0 : vector<4xf32>
+                %kp1 = index.add %lo_pos, %j1 : index
+                %p4_1 = vector.dotf<reassoc|contract> %q4_0, %k4_1, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                %sc_1 = kernel.subgroup.reduce<addf> %p4_1 : f32
+                %nm_1 = scalar.maxnumf %nm_0, %sc_1 : f32
+                %dm_1 = scalar.subf %nm_0, %nm_1 : f32
+                %al_1 = scalar.expf<afn> %dm_1 : f32
+                %ds_1 = scalar.subf %sc_1, %nm_1 : f32
+                %bw_1 = scalar.expf<afn> %ds_1 : f32
+                %la_1 = scalar.mulf %ln_0, %al_1 : f32
+                %ln_1 = scalar.addf %la_1, %bw_1 : f32
+                %al4_1 = vector.splat %al_1 : vector<4xf32>
+                %bw4_1 = vector.splat %bw_1 : vector<4xf32>
+                %as_1 = vector.mulf %an_0, %al4_1 : vector<4xf32>
+                %an_1 = vector.fmaf %v4_1, %bw4_1, %as_1 : vector<4xf32>
+                %kp2 = index.add %lo_pos, %j2 : index
+                %p4_2 = vector.dotf<reassoc|contract> %q4_0, %k4_2, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                %sc_2 = kernel.subgroup.reduce<addf> %p4_2 : f32
+                %nm_2 = scalar.maxnumf %nm_1, %sc_2 : f32
+                %dm_2 = scalar.subf %nm_1, %nm_2 : f32
+                %al_2 = scalar.expf<afn> %dm_2 : f32
+                %ds_2 = scalar.subf %sc_2, %nm_2 : f32
+                %bw_2 = scalar.expf<afn> %ds_2 : f32
+                %la_2 = scalar.mulf %ln_1, %al_2 : f32
+                %ln_2 = scalar.addf %la_2, %bw_2 : f32
+                %al4_2 = vector.splat %al_2 : vector<4xf32>
+                %bw4_2 = vector.splat %bw_2 : vector<4xf32>
+                %as_2 = vector.mulf %an_1, %al4_2 : vector<4xf32>
+                %an_2 = vector.fmaf %v4_2, %bw4_2, %as_2 : vector<4xf32>
+                %kp3 = index.add %lo_pos, %j3 : index
+                %p4_3 = vector.dotf<reassoc|contract> %q4_0, %k4_3, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                %sc_3 = kernel.subgroup.reduce<addf> %p4_3 : f32
+                %nm_3 = scalar.maxnumf %nm_2, %sc_3 : f32
+                %dm_3 = scalar.subf %nm_2, %nm_3 : f32
+                %al_3 = scalar.expf<afn> %dm_3 : f32
+                %ds_3 = scalar.subf %sc_3, %nm_3 : f32
+                %bw_3 = scalar.expf<afn> %ds_3 : f32
+                %la_3 = scalar.mulf %ln_2, %al_3 : f32
+                %ln_3 = scalar.addf %la_3, %bw_3 : f32
+                %al4_3 = vector.splat %al_3 : vector<4xf32>
+                %bw4_3 = vector.splat %bw_3 : vector<4xf32>
+                %as_3 = vector.mulf %an_2, %al4_3 : vector<4xf32>
+                %an_3 = vector.fmaf %v4_3, %bw4_3, %as_3 : vector<4xf32>
+                scf.yield %nm_3, %ln_3, %an_3 : f32, f32, vector<4xf32>
+              } else {
+                %fm0, %fl0, %fa0 = scf.for %j = [%c0 to %g_n step %c1](%mi_0 = %m0 : f32, %li_0 = %l0 : f32, %ai_0 = %a0 : vector<4xf32>) -> (f32, f32, vector<4xf32>) {
+                  %kg = index.add %g0, %j : index
+                  %kp = index.add %lo_pos, %kg : index
+                  %jb = index.min %j, %c3 : index
+                  %kh8 = vector.load %ldsk[%jb, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                  %k4 = vector.extf %kh8 : vector<4xf8E4M3> to vector<4xf32>
+                  %vh8 = vector.load %ldsv[%jb, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                  %v4 = vector.extf %vh8 : vector<4xf8E4M3> to vector<4xf32>
+                  %p4_0 = vector.dotf<reassoc|contract> %q4_0, %k4, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                  %sc_0 = kernel.subgroup.reduce<addf> %p4_0 : f32
+                  %nm_0 = scalar.maxnumf %mi_0, %sc_0 : f32
+                  %dm_0 = scalar.subf %mi_0, %nm_0 : f32
+                  %al_0 = scalar.expf<afn> %dm_0 : f32
+                  %ds_0 = scalar.subf %sc_0, %nm_0 : f32
+                  %bw_0 = scalar.expf<afn> %ds_0 : f32
+                  %la_0 = scalar.mulf %li_0, %al_0 : f32
+                  %nl_0 = scalar.addf %la_0, %bw_0 : f32
+                  %al4_0 = vector.splat %al_0 : vector<4xf32>
+                  %bw4_0 = vector.splat %bw_0 : vector<4xf32>
+                  %as_0 = vector.mulf %ai_0, %al4_0 : vector<4xf32>
+                  %na_0 = vector.fmaf %v4, %bw4_0, %as_0 : vector<4xf32>
+                  scf.yield %nm_0, %nl_0, %na_0 : f32, f32, vector<4xf32>
+                }
+                scf.yield %fm0, %fl0, %fa0 : f32, f32, vector<4xf32>
+              }
+              scf.yield %gr0, %gr1, %gr2 : f32, f32, vector<4xf32>
+            }
+            kernel.barrier<workgroup> scope(workgroup) ordering(acq_rel)
+            scf.yield %gnm, %gnl, %gna : f32, f32, vector<4xf32>
+          } else {
+            scf.yield %m0, %l0, %a0 : f32, f32, vector<4xf32>
+          }
+          %act1 = index.cmp ult, %c4, %n_in_pg : index
+          %m2, %l2, %a2 = scf.if %act1 -> (f32, f32, vector<4xf32>) {
+            %g0 = index.constant 4 : index
+            %g_n_raw = index.sub %n_in_pg, %g0 : index
+            %g_n = index.min %g_n_raw, %c4 : index
+            %g_full = index.cmp eq, %g_n, %c4 : index
+            %gstag = index.mul %g_n, %c64 : index
+            %sw = index.mul %wave, %c32 : index
+            %lid = index.add %sw, %lane : index
+            scf.for %se = [%c0 to %gstag step %c96] {
+              %p = index.add %se, %lid : index
+              %p_ok = index.cmp ult, %p, %gstag : index
+              scf.if %p_ok {
+                %s64 = index.rem %p, %c64 : index
+                %splane = index.cmp uge, %s64, %c32 : index
+                %sslot = index.rem %s64, %c32 : index
+                %skey = index.div %p, %c64 : index
+                %skey_b = index.min %skey, %c3 : index
+                %sgkey = index.add %g0, %skey : index
+                %skey_off = index.scale %sgkey, %pos_bytes : index, offset -> offset
+                %sko = index.add %ko_base, %skey_off : offset
+                %sko_v = scf.if %splane -> (offset) {
+                  %skov = index.add %sko, %plane_stride : offset
+                  scf.yield %skov : offset
+                } else {
+                  scf.yield %sko : offset
+                }
+                %skc = buffer.view %arena[%sko_v] : buffer -> view<8x32x4xf8E4M3>
+                %skh8 = vector.load %skc[%kh, %sslot, %c0] : view<8x32x4xf8E4M3> -> vector<4xf8E4M3>
+                scf.if %splane {
+                  vector.store %skh8, %ldsv[%skey_b, %sslot, %c0] : vector<4xf8E4M3>, view<4x32x4xf8E4M3>
+                } else {
+                  vector.store %skh8, %ldsk[%skey_b, %sslot, %c0] : vector<4xf8E4M3>, view<4x32x4xf8E4M3>
+                }
+              }
+            }
+            kernel.barrier<workgroup> scope(workgroup) ordering(acq_rel)
+            %gnm, %gnl, %gna = scf.if %near_pg -> (f32, f32, vector<4xf32>) {
+              %rm0, %rl0, %ra0 = scf.for %j = [%c0 to %g_n step %c1](%mi_0 = %m1 : f32, %li_0 = %l1 : f32, %ai_0 = %a1 : vector<4xf32>) -> (f32, f32, vector<4xf32>) {
+                %kg = index.add %g0, %j : index
+                %kp = index.add %lo_pos, %kg : index
+                %jb = index.min %j, %c3 : index
+                %kh8 = vector.load %ldsk[%jb, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %k4 = vector.extf %kh8 : vector<4xf8E4M3> to vector<4xf32>
+                %vh8 = vector.load %ldsv[%jb, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %v4 = vector.extf %vh8 : vector<4xf8E4M3> to vector<4xf32>
+                %val_0 = index.cmp ule, %kp, %pos_0 : index
+                %nm_0, %nl_0, %na_0 = scf.if %val_0 -> (f32, f32, vector<4xf32>) {
+                  %p4_0 = vector.dotf<reassoc|contract> %q4_0, %k4, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                  %sqk_0 = kernel.subgroup.reduce<addf> %p4_0 : f32
+                  %dist_0 = index.sub %pos_0, %kp : index
+                  %in_ext_0 = index.cmp ult, %dist_0, %cEXT : index
+                  %rb_0 = scf.if %in_ext_0 -> (f32) {
+                    %db_0 = index.assume %dist_0 [range(%dist_0, 0, 1023)] : index
+                    %bv_0 = vector.load %rbv[%db_0, %c0] : view<1024x16xf32> -> vector<16xf32>
+                    %rd_0 = vector.dotf<reassoc|contract> %r16_0, %bv_0, %zero_f : vector<16xf32>, vector<16xf32>, f32
+                    scf.yield %rd_0 : f32
+                  } else {
+                    scf.yield %zero_f : f32
+                  }
+                  %sc_0 = scalar.addf %sqk_0, %rb_0 : f32
+                  %m_n_0 = scalar.maxnumf %mi_0, %sc_0 : f32
+                  %dm_0 = scalar.subf %mi_0, %m_n_0 : f32
+                  %al_0 = scalar.expf<afn> %dm_0 : f32
+                  %ds_0 = scalar.subf %sc_0, %m_n_0 : f32
+                  %bw_0 = scalar.expf<afn> %ds_0 : f32
+                  %la_0 = scalar.mulf %li_0, %al_0 : f32
+                  %l_n_0 = scalar.addf %la_0, %bw_0 : f32
+                  %al4_0 = vector.splat %al_0 : vector<4xf32>
+                  %bw4_0 = vector.splat %bw_0 : vector<4xf32>
+                  %as_0 = vector.mulf %ai_0, %al4_0 : vector<4xf32>
+                  %a_n_0 = vector.fmaf %v4, %bw4_0, %as_0 : vector<4xf32>
+                  scf.yield %m_n_0, %l_n_0, %a_n_0 : f32, f32, vector<4xf32>
+                } else {
+                  scf.yield %mi_0, %li_0, %ai_0 : f32, f32, vector<4xf32>
+                }
+                scf.yield %nm_0, %nl_0, %na_0 : f32, f32, vector<4xf32>
+              }
+              scf.yield %rm0, %rl0, %ra0 : f32, f32, vector<4xf32>
+            } else {
+              %gr0, %gr1, %gr2 = scf.if %g_full -> (f32, f32, vector<4xf32>) {
+                %j1 = index.add %g0, %c1 : index
+                %j2 = index.add %g0, %c2 : index
+                %j3 = index.add %g0, %c3 : index
+                %kh8_0 = vector.load %ldsk[%c0, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %kh8_1 = vector.load %ldsk[%c1, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %kh8_2 = vector.load %ldsk[%c2, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %kh8_3 = vector.load %ldsk[%c3, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %vh8_0 = vector.load %ldsv[%c0, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %vh8_1 = vector.load %ldsv[%c1, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %vh8_2 = vector.load %ldsv[%c2, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %vh8_3 = vector.load %ldsv[%c3, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %k4_0 = vector.extf %kh8_0 : vector<4xf8E4M3> to vector<4xf32>
+                %k4_1 = vector.extf %kh8_1 : vector<4xf8E4M3> to vector<4xf32>
+                %k4_2 = vector.extf %kh8_2 : vector<4xf8E4M3> to vector<4xf32>
+                %k4_3 = vector.extf %kh8_3 : vector<4xf8E4M3> to vector<4xf32>
+                %v4_0 = vector.extf %vh8_0 : vector<4xf8E4M3> to vector<4xf32>
+                %v4_1 = vector.extf %vh8_1 : vector<4xf8E4M3> to vector<4xf32>
+                %v4_2 = vector.extf %vh8_2 : vector<4xf8E4M3> to vector<4xf32>
+                %v4_3 = vector.extf %vh8_3 : vector<4xf8E4M3> to vector<4xf32>
+                %kp0 = index.add %lo_pos, %g0 : index
+                %p4_0 = vector.dotf<reassoc|contract> %q4_0, %k4_0, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                %sc_0 = kernel.subgroup.reduce<addf> %p4_0 : f32
+                %nm_0 = scalar.maxnumf %m1, %sc_0 : f32
+                %dm_0 = scalar.subf %m1, %nm_0 : f32
+                %al_0 = scalar.expf<afn> %dm_0 : f32
+                %ds_0 = scalar.subf %sc_0, %nm_0 : f32
+                %bw_0 = scalar.expf<afn> %ds_0 : f32
+                %la_0 = scalar.mulf %l1, %al_0 : f32
+                %ln_0 = scalar.addf %la_0, %bw_0 : f32
+                %al4_0 = vector.splat %al_0 : vector<4xf32>
+                %bw4_0 = vector.splat %bw_0 : vector<4xf32>
+                %as_0 = vector.mulf %a1, %al4_0 : vector<4xf32>
+                %an_0 = vector.fmaf %v4_0, %bw4_0, %as_0 : vector<4xf32>
+                %kp1 = index.add %lo_pos, %j1 : index
+                %p4_1 = vector.dotf<reassoc|contract> %q4_0, %k4_1, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                %sc_1 = kernel.subgroup.reduce<addf> %p4_1 : f32
+                %nm_1 = scalar.maxnumf %nm_0, %sc_1 : f32
+                %dm_1 = scalar.subf %nm_0, %nm_1 : f32
+                %al_1 = scalar.expf<afn> %dm_1 : f32
+                %ds_1 = scalar.subf %sc_1, %nm_1 : f32
+                %bw_1 = scalar.expf<afn> %ds_1 : f32
+                %la_1 = scalar.mulf %ln_0, %al_1 : f32
+                %ln_1 = scalar.addf %la_1, %bw_1 : f32
+                %al4_1 = vector.splat %al_1 : vector<4xf32>
+                %bw4_1 = vector.splat %bw_1 : vector<4xf32>
+                %as_1 = vector.mulf %an_0, %al4_1 : vector<4xf32>
+                %an_1 = vector.fmaf %v4_1, %bw4_1, %as_1 : vector<4xf32>
+                %kp2 = index.add %lo_pos, %j2 : index
+                %p4_2 = vector.dotf<reassoc|contract> %q4_0, %k4_2, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                %sc_2 = kernel.subgroup.reduce<addf> %p4_2 : f32
+                %nm_2 = scalar.maxnumf %nm_1, %sc_2 : f32
+                %dm_2 = scalar.subf %nm_1, %nm_2 : f32
+                %al_2 = scalar.expf<afn> %dm_2 : f32
+                %ds_2 = scalar.subf %sc_2, %nm_2 : f32
+                %bw_2 = scalar.expf<afn> %ds_2 : f32
+                %la_2 = scalar.mulf %ln_1, %al_2 : f32
+                %ln_2 = scalar.addf %la_2, %bw_2 : f32
+                %al4_2 = vector.splat %al_2 : vector<4xf32>
+                %bw4_2 = vector.splat %bw_2 : vector<4xf32>
+                %as_2 = vector.mulf %an_1, %al4_2 : vector<4xf32>
+                %an_2 = vector.fmaf %v4_2, %bw4_2, %as_2 : vector<4xf32>
+                %kp3 = index.add %lo_pos, %j3 : index
+                %p4_3 = vector.dotf<reassoc|contract> %q4_0, %k4_3, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                %sc_3 = kernel.subgroup.reduce<addf> %p4_3 : f32
+                %nm_3 = scalar.maxnumf %nm_2, %sc_3 : f32
+                %dm_3 = scalar.subf %nm_2, %nm_3 : f32
+                %al_3 = scalar.expf<afn> %dm_3 : f32
+                %ds_3 = scalar.subf %sc_3, %nm_3 : f32
+                %bw_3 = scalar.expf<afn> %ds_3 : f32
+                %la_3 = scalar.mulf %ln_2, %al_3 : f32
+                %ln_3 = scalar.addf %la_3, %bw_3 : f32
+                %al4_3 = vector.splat %al_3 : vector<4xf32>
+                %bw4_3 = vector.splat %bw_3 : vector<4xf32>
+                %as_3 = vector.mulf %an_2, %al4_3 : vector<4xf32>
+                %an_3 = vector.fmaf %v4_3, %bw4_3, %as_3 : vector<4xf32>
+                scf.yield %nm_3, %ln_3, %an_3 : f32, f32, vector<4xf32>
+              } else {
+                %fm0, %fl0, %fa0 = scf.for %j = [%c0 to %g_n step %c1](%mi_0 = %m1 : f32, %li_0 = %l1 : f32, %ai_0 = %a1 : vector<4xf32>) -> (f32, f32, vector<4xf32>) {
+                  %kg = index.add %g0, %j : index
+                  %kp = index.add %lo_pos, %kg : index
+                  %jb = index.min %j, %c3 : index
+                  %kh8 = vector.load %ldsk[%jb, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                  %k4 = vector.extf %kh8 : vector<4xf8E4M3> to vector<4xf32>
+                  %vh8 = vector.load %ldsv[%jb, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                  %v4 = vector.extf %vh8 : vector<4xf8E4M3> to vector<4xf32>
+                  %p4_0 = vector.dotf<reassoc|contract> %q4_0, %k4, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                  %sc_0 = kernel.subgroup.reduce<addf> %p4_0 : f32
+                  %nm_0 = scalar.maxnumf %mi_0, %sc_0 : f32
+                  %dm_0 = scalar.subf %mi_0, %nm_0 : f32
+                  %al_0 = scalar.expf<afn> %dm_0 : f32
+                  %ds_0 = scalar.subf %sc_0, %nm_0 : f32
+                  %bw_0 = scalar.expf<afn> %ds_0 : f32
+                  %la_0 = scalar.mulf %li_0, %al_0 : f32
+                  %nl_0 = scalar.addf %la_0, %bw_0 : f32
+                  %al4_0 = vector.splat %al_0 : vector<4xf32>
+                  %bw4_0 = vector.splat %bw_0 : vector<4xf32>
+                  %as_0 = vector.mulf %ai_0, %al4_0 : vector<4xf32>
+                  %na_0 = vector.fmaf %v4, %bw4_0, %as_0 : vector<4xf32>
+                  scf.yield %nm_0, %nl_0, %na_0 : f32, f32, vector<4xf32>
+                }
+                scf.yield %fm0, %fl0, %fa0 : f32, f32, vector<4xf32>
+              }
+              scf.yield %gr0, %gr1, %gr2 : f32, f32, vector<4xf32>
+            }
+            kernel.barrier<workgroup> scope(workgroup) ordering(acq_rel)
+            scf.yield %gnm, %gnl, %gna : f32, f32, vector<4xf32>
+          } else {
+            scf.yield %m1, %l1, %a1 : f32, f32, vector<4xf32>
+          }
+          %act2 = index.cmp ult, %c8, %n_in_pg : index
+          %m3, %l3, %a3 = scf.if %act2 -> (f32, f32, vector<4xf32>) {
+            %g0 = index.constant 8 : index
+            %g_n_raw = index.sub %n_in_pg, %g0 : index
+            %g_n = index.min %g_n_raw, %c4 : index
+            %g_full = index.cmp eq, %g_n, %c4 : index
+            %gstag = index.mul %g_n, %c64 : index
+            %sw = index.mul %wave, %c32 : index
+            %lid = index.add %sw, %lane : index
+            scf.for %se = [%c0 to %gstag step %c96] {
+              %p = index.add %se, %lid : index
+              %p_ok = index.cmp ult, %p, %gstag : index
+              scf.if %p_ok {
+                %s64 = index.rem %p, %c64 : index
+                %splane = index.cmp uge, %s64, %c32 : index
+                %sslot = index.rem %s64, %c32 : index
+                %skey = index.div %p, %c64 : index
+                %skey_b = index.min %skey, %c3 : index
+                %sgkey = index.add %g0, %skey : index
+                %skey_off = index.scale %sgkey, %pos_bytes : index, offset -> offset
+                %sko = index.add %ko_base, %skey_off : offset
+                %sko_v = scf.if %splane -> (offset) {
+                  %skov = index.add %sko, %plane_stride : offset
+                  scf.yield %skov : offset
+                } else {
+                  scf.yield %sko : offset
+                }
+                %skc = buffer.view %arena[%sko_v] : buffer -> view<8x32x4xf8E4M3>
+                %skh8 = vector.load %skc[%kh, %sslot, %c0] : view<8x32x4xf8E4M3> -> vector<4xf8E4M3>
+                scf.if %splane {
+                  vector.store %skh8, %ldsv[%skey_b, %sslot, %c0] : vector<4xf8E4M3>, view<4x32x4xf8E4M3>
+                } else {
+                  vector.store %skh8, %ldsk[%skey_b, %sslot, %c0] : vector<4xf8E4M3>, view<4x32x4xf8E4M3>
+                }
+              }
+            }
+            kernel.barrier<workgroup> scope(workgroup) ordering(acq_rel)
+            %gnm, %gnl, %gna = scf.if %near_pg -> (f32, f32, vector<4xf32>) {
+              %rm0, %rl0, %ra0 = scf.for %j = [%c0 to %g_n step %c1](%mi_0 = %m2 : f32, %li_0 = %l2 : f32, %ai_0 = %a2 : vector<4xf32>) -> (f32, f32, vector<4xf32>) {
+                %kg = index.add %g0, %j : index
+                %kp = index.add %lo_pos, %kg : index
+                %jb = index.min %j, %c3 : index
+                %kh8 = vector.load %ldsk[%jb, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %k4 = vector.extf %kh8 : vector<4xf8E4M3> to vector<4xf32>
+                %vh8 = vector.load %ldsv[%jb, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %v4 = vector.extf %vh8 : vector<4xf8E4M3> to vector<4xf32>
+                %val_0 = index.cmp ule, %kp, %pos_0 : index
+                %nm_0, %nl_0, %na_0 = scf.if %val_0 -> (f32, f32, vector<4xf32>) {
+                  %p4_0 = vector.dotf<reassoc|contract> %q4_0, %k4, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                  %sqk_0 = kernel.subgroup.reduce<addf> %p4_0 : f32
+                  %dist_0 = index.sub %pos_0, %kp : index
+                  %in_ext_0 = index.cmp ult, %dist_0, %cEXT : index
+                  %rb_0 = scf.if %in_ext_0 -> (f32) {
+                    %db_0 = index.assume %dist_0 [range(%dist_0, 0, 1023)] : index
+                    %bv_0 = vector.load %rbv[%db_0, %c0] : view<1024x16xf32> -> vector<16xf32>
+                    %rd_0 = vector.dotf<reassoc|contract> %r16_0, %bv_0, %zero_f : vector<16xf32>, vector<16xf32>, f32
+                    scf.yield %rd_0 : f32
+                  } else {
+                    scf.yield %zero_f : f32
+                  }
+                  %sc_0 = scalar.addf %sqk_0, %rb_0 : f32
+                  %m_n_0 = scalar.maxnumf %mi_0, %sc_0 : f32
+                  %dm_0 = scalar.subf %mi_0, %m_n_0 : f32
+                  %al_0 = scalar.expf<afn> %dm_0 : f32
+                  %ds_0 = scalar.subf %sc_0, %m_n_0 : f32
+                  %bw_0 = scalar.expf<afn> %ds_0 : f32
+                  %la_0 = scalar.mulf %li_0, %al_0 : f32
+                  %l_n_0 = scalar.addf %la_0, %bw_0 : f32
+                  %al4_0 = vector.splat %al_0 : vector<4xf32>
+                  %bw4_0 = vector.splat %bw_0 : vector<4xf32>
+                  %as_0 = vector.mulf %ai_0, %al4_0 : vector<4xf32>
+                  %a_n_0 = vector.fmaf %v4, %bw4_0, %as_0 : vector<4xf32>
+                  scf.yield %m_n_0, %l_n_0, %a_n_0 : f32, f32, vector<4xf32>
+                } else {
+                  scf.yield %mi_0, %li_0, %ai_0 : f32, f32, vector<4xf32>
+                }
+                scf.yield %nm_0, %nl_0, %na_0 : f32, f32, vector<4xf32>
+              }
+              scf.yield %rm0, %rl0, %ra0 : f32, f32, vector<4xf32>
+            } else {
+              %gr0, %gr1, %gr2 = scf.if %g_full -> (f32, f32, vector<4xf32>) {
+                %j1 = index.add %g0, %c1 : index
+                %j2 = index.add %g0, %c2 : index
+                %j3 = index.add %g0, %c3 : index
+                %kh8_0 = vector.load %ldsk[%c0, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %kh8_1 = vector.load %ldsk[%c1, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %kh8_2 = vector.load %ldsk[%c2, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %kh8_3 = vector.load %ldsk[%c3, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %vh8_0 = vector.load %ldsv[%c0, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %vh8_1 = vector.load %ldsv[%c1, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %vh8_2 = vector.load %ldsv[%c2, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %vh8_3 = vector.load %ldsv[%c3, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %k4_0 = vector.extf %kh8_0 : vector<4xf8E4M3> to vector<4xf32>
+                %k4_1 = vector.extf %kh8_1 : vector<4xf8E4M3> to vector<4xf32>
+                %k4_2 = vector.extf %kh8_2 : vector<4xf8E4M3> to vector<4xf32>
+                %k4_3 = vector.extf %kh8_3 : vector<4xf8E4M3> to vector<4xf32>
+                %v4_0 = vector.extf %vh8_0 : vector<4xf8E4M3> to vector<4xf32>
+                %v4_1 = vector.extf %vh8_1 : vector<4xf8E4M3> to vector<4xf32>
+                %v4_2 = vector.extf %vh8_2 : vector<4xf8E4M3> to vector<4xf32>
+                %v4_3 = vector.extf %vh8_3 : vector<4xf8E4M3> to vector<4xf32>
+                %kp0 = index.add %lo_pos, %g0 : index
+                %p4_0 = vector.dotf<reassoc|contract> %q4_0, %k4_0, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                %sc_0 = kernel.subgroup.reduce<addf> %p4_0 : f32
+                %nm_0 = scalar.maxnumf %m2, %sc_0 : f32
+                %dm_0 = scalar.subf %m2, %nm_0 : f32
+                %al_0 = scalar.expf<afn> %dm_0 : f32
+                %ds_0 = scalar.subf %sc_0, %nm_0 : f32
+                %bw_0 = scalar.expf<afn> %ds_0 : f32
+                %la_0 = scalar.mulf %l2, %al_0 : f32
+                %ln_0 = scalar.addf %la_0, %bw_0 : f32
+                %al4_0 = vector.splat %al_0 : vector<4xf32>
+                %bw4_0 = vector.splat %bw_0 : vector<4xf32>
+                %as_0 = vector.mulf %a2, %al4_0 : vector<4xf32>
+                %an_0 = vector.fmaf %v4_0, %bw4_0, %as_0 : vector<4xf32>
+                %kp1 = index.add %lo_pos, %j1 : index
+                %p4_1 = vector.dotf<reassoc|contract> %q4_0, %k4_1, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                %sc_1 = kernel.subgroup.reduce<addf> %p4_1 : f32
+                %nm_1 = scalar.maxnumf %nm_0, %sc_1 : f32
+                %dm_1 = scalar.subf %nm_0, %nm_1 : f32
+                %al_1 = scalar.expf<afn> %dm_1 : f32
+                %ds_1 = scalar.subf %sc_1, %nm_1 : f32
+                %bw_1 = scalar.expf<afn> %ds_1 : f32
+                %la_1 = scalar.mulf %ln_0, %al_1 : f32
+                %ln_1 = scalar.addf %la_1, %bw_1 : f32
+                %al4_1 = vector.splat %al_1 : vector<4xf32>
+                %bw4_1 = vector.splat %bw_1 : vector<4xf32>
+                %as_1 = vector.mulf %an_0, %al4_1 : vector<4xf32>
+                %an_1 = vector.fmaf %v4_1, %bw4_1, %as_1 : vector<4xf32>
+                %kp2 = index.add %lo_pos, %j2 : index
+                %p4_2 = vector.dotf<reassoc|contract> %q4_0, %k4_2, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                %sc_2 = kernel.subgroup.reduce<addf> %p4_2 : f32
+                %nm_2 = scalar.maxnumf %nm_1, %sc_2 : f32
+                %dm_2 = scalar.subf %nm_1, %nm_2 : f32
+                %al_2 = scalar.expf<afn> %dm_2 : f32
+                %ds_2 = scalar.subf %sc_2, %nm_2 : f32
+                %bw_2 = scalar.expf<afn> %ds_2 : f32
+                %la_2 = scalar.mulf %ln_1, %al_2 : f32
+                %ln_2 = scalar.addf %la_2, %bw_2 : f32
+                %al4_2 = vector.splat %al_2 : vector<4xf32>
+                %bw4_2 = vector.splat %bw_2 : vector<4xf32>
+                %as_2 = vector.mulf %an_1, %al4_2 : vector<4xf32>
+                %an_2 = vector.fmaf %v4_2, %bw4_2, %as_2 : vector<4xf32>
+                %kp3 = index.add %lo_pos, %j3 : index
+                %p4_3 = vector.dotf<reassoc|contract> %q4_0, %k4_3, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                %sc_3 = kernel.subgroup.reduce<addf> %p4_3 : f32
+                %nm_3 = scalar.maxnumf %nm_2, %sc_3 : f32
+                %dm_3 = scalar.subf %nm_2, %nm_3 : f32
+                %al_3 = scalar.expf<afn> %dm_3 : f32
+                %ds_3 = scalar.subf %sc_3, %nm_3 : f32
+                %bw_3 = scalar.expf<afn> %ds_3 : f32
+                %la_3 = scalar.mulf %ln_2, %al_3 : f32
+                %ln_3 = scalar.addf %la_3, %bw_3 : f32
+                %al4_3 = vector.splat %al_3 : vector<4xf32>
+                %bw4_3 = vector.splat %bw_3 : vector<4xf32>
+                %as_3 = vector.mulf %an_2, %al4_3 : vector<4xf32>
+                %an_3 = vector.fmaf %v4_3, %bw4_3, %as_3 : vector<4xf32>
+                scf.yield %nm_3, %ln_3, %an_3 : f32, f32, vector<4xf32>
+              } else {
+                %fm0, %fl0, %fa0 = scf.for %j = [%c0 to %g_n step %c1](%mi_0 = %m2 : f32, %li_0 = %l2 : f32, %ai_0 = %a2 : vector<4xf32>) -> (f32, f32, vector<4xf32>) {
+                  %kg = index.add %g0, %j : index
+                  %kp = index.add %lo_pos, %kg : index
+                  %jb = index.min %j, %c3 : index
+                  %kh8 = vector.load %ldsk[%jb, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                  %k4 = vector.extf %kh8 : vector<4xf8E4M3> to vector<4xf32>
+                  %vh8 = vector.load %ldsv[%jb, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                  %v4 = vector.extf %vh8 : vector<4xf8E4M3> to vector<4xf32>
+                  %p4_0 = vector.dotf<reassoc|contract> %q4_0, %k4, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                  %sc_0 = kernel.subgroup.reduce<addf> %p4_0 : f32
+                  %nm_0 = scalar.maxnumf %mi_0, %sc_0 : f32
+                  %dm_0 = scalar.subf %mi_0, %nm_0 : f32
+                  %al_0 = scalar.expf<afn> %dm_0 : f32
+                  %ds_0 = scalar.subf %sc_0, %nm_0 : f32
+                  %bw_0 = scalar.expf<afn> %ds_0 : f32
+                  %la_0 = scalar.mulf %li_0, %al_0 : f32
+                  %nl_0 = scalar.addf %la_0, %bw_0 : f32
+                  %al4_0 = vector.splat %al_0 : vector<4xf32>
+                  %bw4_0 = vector.splat %bw_0 : vector<4xf32>
+                  %as_0 = vector.mulf %ai_0, %al4_0 : vector<4xf32>
+                  %na_0 = vector.fmaf %v4, %bw4_0, %as_0 : vector<4xf32>
+                  scf.yield %nm_0, %nl_0, %na_0 : f32, f32, vector<4xf32>
+                }
+                scf.yield %fm0, %fl0, %fa0 : f32, f32, vector<4xf32>
+              }
+              scf.yield %gr0, %gr1, %gr2 : f32, f32, vector<4xf32>
+            }
+            kernel.barrier<workgroup> scope(workgroup) ordering(acq_rel)
+            scf.yield %gnm, %gnl, %gna : f32, f32, vector<4xf32>
+          } else {
+            scf.yield %m2, %l2, %a2 : f32, f32, vector<4xf32>
+          }
+          %act3 = index.cmp ult, %c12, %n_in_pg : index
+          %m4, %l4, %a4 = scf.if %act3 -> (f32, f32, vector<4xf32>) {
+            %g0 = index.constant 12 : index
+            %g_n_raw = index.sub %n_in_pg, %g0 : index
+            %g_n = index.min %g_n_raw, %c4 : index
+            %g_full = index.cmp eq, %g_n, %c4 : index
+            %gstag = index.mul %g_n, %c64 : index
+            %sw = index.mul %wave, %c32 : index
+            %lid = index.add %sw, %lane : index
+            scf.for %se = [%c0 to %gstag step %c96] {
+              %p = index.add %se, %lid : index
+              %p_ok = index.cmp ult, %p, %gstag : index
+              scf.if %p_ok {
+                %s64 = index.rem %p, %c64 : index
+                %splane = index.cmp uge, %s64, %c32 : index
+                %sslot = index.rem %s64, %c32 : index
+                %skey = index.div %p, %c64 : index
+                %skey_b = index.min %skey, %c3 : index
+                %sgkey = index.add %g0, %skey : index
+                %skey_off = index.scale %sgkey, %pos_bytes : index, offset -> offset
+                %sko = index.add %ko_base, %skey_off : offset
+                %sko_v = scf.if %splane -> (offset) {
+                  %skov = index.add %sko, %plane_stride : offset
+                  scf.yield %skov : offset
+                } else {
+                  scf.yield %sko : offset
+                }
+                %skc = buffer.view %arena[%sko_v] : buffer -> view<8x32x4xf8E4M3>
+                %skh8 = vector.load %skc[%kh, %sslot, %c0] : view<8x32x4xf8E4M3> -> vector<4xf8E4M3>
+                scf.if %splane {
+                  vector.store %skh8, %ldsv[%skey_b, %sslot, %c0] : vector<4xf8E4M3>, view<4x32x4xf8E4M3>
+                } else {
+                  vector.store %skh8, %ldsk[%skey_b, %sslot, %c0] : vector<4xf8E4M3>, view<4x32x4xf8E4M3>
+                }
+              }
+            }
+            kernel.barrier<workgroup> scope(workgroup) ordering(acq_rel)
+            %gnm, %gnl, %gna = scf.if %near_pg -> (f32, f32, vector<4xf32>) {
+              %rm0, %rl0, %ra0 = scf.for %j = [%c0 to %g_n step %c1](%mi_0 = %m3 : f32, %li_0 = %l3 : f32, %ai_0 = %a3 : vector<4xf32>) -> (f32, f32, vector<4xf32>) {
+                %kg = index.add %g0, %j : index
+                %kp = index.add %lo_pos, %kg : index
+                %jb = index.min %j, %c3 : index
+                %kh8 = vector.load %ldsk[%jb, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %k4 = vector.extf %kh8 : vector<4xf8E4M3> to vector<4xf32>
+                %vh8 = vector.load %ldsv[%jb, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %v4 = vector.extf %vh8 : vector<4xf8E4M3> to vector<4xf32>
+                %val_0 = index.cmp ule, %kp, %pos_0 : index
+                %nm_0, %nl_0, %na_0 = scf.if %val_0 -> (f32, f32, vector<4xf32>) {
+                  %p4_0 = vector.dotf<reassoc|contract> %q4_0, %k4, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                  %sqk_0 = kernel.subgroup.reduce<addf> %p4_0 : f32
+                  %dist_0 = index.sub %pos_0, %kp : index
+                  %in_ext_0 = index.cmp ult, %dist_0, %cEXT : index
+                  %rb_0 = scf.if %in_ext_0 -> (f32) {
+                    %db_0 = index.assume %dist_0 [range(%dist_0, 0, 1023)] : index
+                    %bv_0 = vector.load %rbv[%db_0, %c0] : view<1024x16xf32> -> vector<16xf32>
+                    %rd_0 = vector.dotf<reassoc|contract> %r16_0, %bv_0, %zero_f : vector<16xf32>, vector<16xf32>, f32
+                    scf.yield %rd_0 : f32
+                  } else {
+                    scf.yield %zero_f : f32
+                  }
+                  %sc_0 = scalar.addf %sqk_0, %rb_0 : f32
+                  %m_n_0 = scalar.maxnumf %mi_0, %sc_0 : f32
+                  %dm_0 = scalar.subf %mi_0, %m_n_0 : f32
+                  %al_0 = scalar.expf<afn> %dm_0 : f32
+                  %ds_0 = scalar.subf %sc_0, %m_n_0 : f32
+                  %bw_0 = scalar.expf<afn> %ds_0 : f32
+                  %la_0 = scalar.mulf %li_0, %al_0 : f32
+                  %l_n_0 = scalar.addf %la_0, %bw_0 : f32
+                  %al4_0 = vector.splat %al_0 : vector<4xf32>
+                  %bw4_0 = vector.splat %bw_0 : vector<4xf32>
+                  %as_0 = vector.mulf %ai_0, %al4_0 : vector<4xf32>
+                  %a_n_0 = vector.fmaf %v4, %bw4_0, %as_0 : vector<4xf32>
+                  scf.yield %m_n_0, %l_n_0, %a_n_0 : f32, f32, vector<4xf32>
+                } else {
+                  scf.yield %mi_0, %li_0, %ai_0 : f32, f32, vector<4xf32>
+                }
+                scf.yield %nm_0, %nl_0, %na_0 : f32, f32, vector<4xf32>
+              }
+              scf.yield %rm0, %rl0, %ra0 : f32, f32, vector<4xf32>
+            } else {
+              %gr0, %gr1, %gr2 = scf.if %g_full -> (f32, f32, vector<4xf32>) {
+                %j1 = index.add %g0, %c1 : index
+                %j2 = index.add %g0, %c2 : index
+                %j3 = index.add %g0, %c3 : index
+                %kh8_0 = vector.load %ldsk[%c0, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %kh8_1 = vector.load %ldsk[%c1, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %kh8_2 = vector.load %ldsk[%c2, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %kh8_3 = vector.load %ldsk[%c3, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %vh8_0 = vector.load %ldsv[%c0, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %vh8_1 = vector.load %ldsv[%c1, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %vh8_2 = vector.load %ldsv[%c2, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %vh8_3 = vector.load %ldsv[%c3, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                %k4_0 = vector.extf %kh8_0 : vector<4xf8E4M3> to vector<4xf32>
+                %k4_1 = vector.extf %kh8_1 : vector<4xf8E4M3> to vector<4xf32>
+                %k4_2 = vector.extf %kh8_2 : vector<4xf8E4M3> to vector<4xf32>
+                %k4_3 = vector.extf %kh8_3 : vector<4xf8E4M3> to vector<4xf32>
+                %v4_0 = vector.extf %vh8_0 : vector<4xf8E4M3> to vector<4xf32>
+                %v4_1 = vector.extf %vh8_1 : vector<4xf8E4M3> to vector<4xf32>
+                %v4_2 = vector.extf %vh8_2 : vector<4xf8E4M3> to vector<4xf32>
+                %v4_3 = vector.extf %vh8_3 : vector<4xf8E4M3> to vector<4xf32>
+                %kp0 = index.add %lo_pos, %g0 : index
+                %p4_0 = vector.dotf<reassoc|contract> %q4_0, %k4_0, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                %sc_0 = kernel.subgroup.reduce<addf> %p4_0 : f32
+                %nm_0 = scalar.maxnumf %m3, %sc_0 : f32
+                %dm_0 = scalar.subf %m3, %nm_0 : f32
+                %al_0 = scalar.expf<afn> %dm_0 : f32
+                %ds_0 = scalar.subf %sc_0, %nm_0 : f32
+                %bw_0 = scalar.expf<afn> %ds_0 : f32
+                %la_0 = scalar.mulf %l3, %al_0 : f32
+                %ln_0 = scalar.addf %la_0, %bw_0 : f32
+                %al4_0 = vector.splat %al_0 : vector<4xf32>
+                %bw4_0 = vector.splat %bw_0 : vector<4xf32>
+                %as_0 = vector.mulf %a3, %al4_0 : vector<4xf32>
+                %an_0 = vector.fmaf %v4_0, %bw4_0, %as_0 : vector<4xf32>
+                %kp1 = index.add %lo_pos, %j1 : index
+                %p4_1 = vector.dotf<reassoc|contract> %q4_0, %k4_1, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                %sc_1 = kernel.subgroup.reduce<addf> %p4_1 : f32
+                %nm_1 = scalar.maxnumf %nm_0, %sc_1 : f32
+                %dm_1 = scalar.subf %nm_0, %nm_1 : f32
+                %al_1 = scalar.expf<afn> %dm_1 : f32
+                %ds_1 = scalar.subf %sc_1, %nm_1 : f32
+                %bw_1 = scalar.expf<afn> %ds_1 : f32
+                %la_1 = scalar.mulf %ln_0, %al_1 : f32
+                %ln_1 = scalar.addf %la_1, %bw_1 : f32
+                %al4_1 = vector.splat %al_1 : vector<4xf32>
+                %bw4_1 = vector.splat %bw_1 : vector<4xf32>
+                %as_1 = vector.mulf %an_0, %al4_1 : vector<4xf32>
+                %an_1 = vector.fmaf %v4_1, %bw4_1, %as_1 : vector<4xf32>
+                %kp2 = index.add %lo_pos, %j2 : index
+                %p4_2 = vector.dotf<reassoc|contract> %q4_0, %k4_2, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                %sc_2 = kernel.subgroup.reduce<addf> %p4_2 : f32
+                %nm_2 = scalar.maxnumf %nm_1, %sc_2 : f32
+                %dm_2 = scalar.subf %nm_1, %nm_2 : f32
+                %al_2 = scalar.expf<afn> %dm_2 : f32
+                %ds_2 = scalar.subf %sc_2, %nm_2 : f32
+                %bw_2 = scalar.expf<afn> %ds_2 : f32
+                %la_2 = scalar.mulf %ln_1, %al_2 : f32
+                %ln_2 = scalar.addf %la_2, %bw_2 : f32
+                %al4_2 = vector.splat %al_2 : vector<4xf32>
+                %bw4_2 = vector.splat %bw_2 : vector<4xf32>
+                %as_2 = vector.mulf %an_1, %al4_2 : vector<4xf32>
+                %an_2 = vector.fmaf %v4_2, %bw4_2, %as_2 : vector<4xf32>
+                %kp3 = index.add %lo_pos, %j3 : index
+                %p4_3 = vector.dotf<reassoc|contract> %q4_0, %k4_3, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                %sc_3 = kernel.subgroup.reduce<addf> %p4_3 : f32
+                %nm_3 = scalar.maxnumf %nm_2, %sc_3 : f32
+                %dm_3 = scalar.subf %nm_2, %nm_3 : f32
+                %al_3 = scalar.expf<afn> %dm_3 : f32
+                %ds_3 = scalar.subf %sc_3, %nm_3 : f32
+                %bw_3 = scalar.expf<afn> %ds_3 : f32
+                %la_3 = scalar.mulf %ln_2, %al_3 : f32
+                %ln_3 = scalar.addf %la_3, %bw_3 : f32
+                %al4_3 = vector.splat %al_3 : vector<4xf32>
+                %bw4_3 = vector.splat %bw_3 : vector<4xf32>
+                %as_3 = vector.mulf %an_2, %al4_3 : vector<4xf32>
+                %an_3 = vector.fmaf %v4_3, %bw4_3, %as_3 : vector<4xf32>
+                scf.yield %nm_3, %ln_3, %an_3 : f32, f32, vector<4xf32>
+              } else {
+                %fm0, %fl0, %fa0 = scf.for %j = [%c0 to %g_n step %c1](%mi_0 = %m3 : f32, %li_0 = %l3 : f32, %ai_0 = %a3 : vector<4xf32>) -> (f32, f32, vector<4xf32>) {
+                  %kg = index.add %g0, %j : index
+                  %kp = index.add %lo_pos, %kg : index
+                  %jb = index.min %j, %c3 : index
+                  %kh8 = vector.load %ldsk[%jb, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                  %k4 = vector.extf %kh8 : vector<4xf8E4M3> to vector<4xf32>
+                  %vh8 = vector.load %ldsv[%jb, %lane, %c0] : view<4x32x4xf8E4M3> -> vector<4xf8E4M3>
+                  %v4 = vector.extf %vh8 : vector<4xf8E4M3> to vector<4xf32>
+                  %p4_0 = vector.dotf<reassoc|contract> %q4_0, %k4, %zero_f : vector<4xf32>, vector<4xf32>, f32
+                  %sc_0 = kernel.subgroup.reduce<addf> %p4_0 : f32
+                  %nm_0 = scalar.maxnumf %mi_0, %sc_0 : f32
+                  %dm_0 = scalar.subf %mi_0, %nm_0 : f32
+                  %al_0 = scalar.expf<afn> %dm_0 : f32
+                  %ds_0 = scalar.subf %sc_0, %nm_0 : f32
+                  %bw_0 = scalar.expf<afn> %ds_0 : f32
+                  %la_0 = scalar.mulf %li_0, %al_0 : f32
+                  %nl_0 = scalar.addf %la_0, %bw_0 : f32
+                  %al4_0 = vector.splat %al_0 : vector<4xf32>
+                  %bw4_0 = vector.splat %bw_0 : vector<4xf32>
+                  %as_0 = vector.mulf %ai_0, %al4_0 : vector<4xf32>
+                  %na_0 = vector.fmaf %v4, %bw4_0, %as_0 : vector<4xf32>
+                  scf.yield %nm_0, %nl_0, %na_0 : f32, f32, vector<4xf32>
+                }
+                scf.yield %fm0, %fl0, %fa0 : f32, f32, vector<4xf32>
+              }
+              scf.yield %gr0, %gr1, %gr2 : f32, f32, vector<4xf32>
+            }
+            kernel.barrier<workgroup> scope(workgroup) ordering(acq_rel)
+            scf.yield %gnm, %gnl, %gna : f32, f32, vector<4xf32>
+          } else {
+            scf.yield %m3, %l3, %a3 : f32, f32, vector<4xf32>
+          }
+          scf.yield %m4, %l4, %a4 : f32, f32, vector<4xf32>
+        }
+        scf.yield %pmf0, %plf0, %paf0 : f32, f32, vector<4xf32>
+      } else {
+        scf.yield %neg_inf, %zero_f, %zero4 : f32, f32, vector<4xf32>
+      }
+      scf.if %is_l0 {
+        view.store %mf0, %pm_v[%tok_0, %hd, %sp] : f32, view<[%tokens]x24x64xf32>
+        view.store %lf0, %pl_v[%tok_0, %hd, %sp] : f32, view<[%tokens]x24x64xf32>
+      }
+      vector.store %af0, %po_v[%tok_0, %hd, %sp, %lane, %c0] : vector<4xf32>, view<[%tokens]x24x64x32x4xf32>
+    } else {
+      scf.if %is_l0 {
+        view.store %neg_inf, %pm_v[%tok_0, %hd, %sp] : f32, view<[%tokens]x24x64xf32>
+        view.store %zero_f, %pl_v[%tok_0, %hd, %sp] : f32, view<[%tokens]x24x64xf32>
+      }
+      vector.store %zero4, %po_v[%tok_0, %hd, %sp, %lane, %c0] : vector<4xf32>, view<[%tokens]x24x64x32x4xf32>
+    }
+  }
+  kernel.return
+}

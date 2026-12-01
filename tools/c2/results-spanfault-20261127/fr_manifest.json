@@ -1,0 +1,9 @@
+{
+  "patcher": "make_fileread.py",
+  "input": "../results-fulladv-t4-20261127/fulladv.module.loom",
+  "input_sha256": "ab83e0cea3429a7479ac6d29f9a366d64c2be9695e11d49609e221aa4d4397fe",
+  "output": "./spanfault_fr.module.loom",
+  "output_sha256": "9599241c132e6ed29eb4d58647c90fe5ad73e6c7c76b66d8f8f1196985efc859",
+  "substitutions": 1,
+  "change": "cfa_g_ink_attn_split_span_l1 arena: check.generate.fill -> check.file.read.npy fixtures/arena_zeros.npy (9,286,844,416 B of zeros; forces host-read + full-byte upload)"
+}

@@ -1,0 +1,13 @@
+{
+ "label": "p0-retest2",
+ "window": "2026-12-01T00:29:18Z",
+ "effective_program": "[deploy-root]/program/llm.loom",
+ "effective_sha": "MISSING",
+ "expected_sha": "113c95b7adade76d30b68366caa995cc6cb3f1c80c0caeb0553ffc9cc4238224",
+ "hash_ok": false,
+ "production_bundle_sha": "113c95b7adade76d30b68366caa995cc6cb3f1c80c0caeb0553ffc9cc4238224",
+ "production_bundle_untouched": true,
+ "completion_http_ok": true,
+ "completion_text": "The user asks: \"Reply with the single word: ok (spangard-p0-retest2-1796084952-121",
+ "completion_ok": true
+}

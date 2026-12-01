@@ -1,0 +1,49 @@
+[l1f] fixtures: [user-home]/c2/scratch/fixtures-l2
+[l1f] build checks + module
+wrote [user-home]/c2/results/l1final-20261123-084547/c25_checks.loom: 39 cases, 39 benchmarks
+[l1f]   module 388076 bytes -> [user-home]/c2/results/l1final-20261123-084547/module.loom
+[l1f] correctness: 12 span/swa cases
+[l1f] loom-test @c25_span8192
+[l1f]   {"format":"loom.test.v0","case_count":1,"scenario_count":0,"sample_count":1,"failed_sample_count":0,"trial_count":0,"failed_trial_count":0,"skipped_case_count":0,"skipped_scenario_count":0,"planning_issue_count":0,"xfail_count":0,"xpass_count":0,"xfail_mismatch_count":0,"samples":[{"case":"c25_span8192","sample_ordinal":0,"passed":true,"expectations":{"expectation_count":3,"passed_count":3,"failure_count":0,"failures":[]}}],"trials":[],"skipped_cases":[],"skipped_scenarios":[],"planning_issues":[],"xfails":[]}
+[l1f] loom-test @c25_span184000
+[l1f]   {"format":"loom.test.v0","case_count":1,"scenario_count":0,"sample_count":1,"failed_sample_count":0,"trial_count":0,"failed_trial_count":0,"skipped_case_count":0,"skipped_scenario_count":0,"planning_issue_count":0,"xfail_count":0,"xpass_count":0,"xfail_mismatch_count":0,"samples":[{"case":"c25_span184000","sample_ordinal":0,"passed":true,"expectations":{"expectation_count":3,"passed_count":3,"failure_count":0,"failures":[]}}],"trials":[],"skipped_cases":[],"skipped_scenarios":[],"planning_issues":[],"xfails":[]}
+[l1f] loom-test @c25_swa8192
+[l1f]   {"format":"loom.test.v0","case_count":1,"scenario_count":0,"sample_count":1,"failed_sample_count":0,"trial_count":0,"failed_trial_count":0,"skipped_case_count":0,"skipped_scenario_count":0,"planning_issue_count":0,"xfail_count":0,"xpass_count":0,"xfail_mismatch_count":0,"samples":[{"case":"c25_swa8192","sample_ordinal":0,"passed":true,"expectations":{"expectation_count":3,"passed_count":3,"failure_count":0,"failures":[]}}],"trials":[],"skipped_cases":[],"skipped_scenarios":[],"planning_issues":[],"xfails":[]}
+[l1f] loom-test @c25_swa184000
+[l1f]   {"format":"loom.test.v0","case_count":1,"scenario_count":0,"sample_count":1,"failed_sample_count":0,"trial_count":0,"failed_trial_count":0,"skipped_case_count":0,"skipped_scenario_count":0,"planning_issue_count":0,"xfail_count":0,"xpass_count":0,"xfail_mismatch_count":0,"samples":[{"case":"c25_swa184000","sample_ordinal":0,"passed":true,"expectations":{"expectation_count":3,"passed_count":3,"failure_count":0,"failures":[]}}],"trials":[],"skipped_cases":[],"skipped_scenarios":[],"planning_issues":[],"xfails":[]}
+[l1f] loom-test @c25_span8192_l1
+[l1f]   {"format":"loom.test.v0","case_count":1,"scenario_count":0,"sample_count":1,"failed_sample_count":0,"trial_count":0,"failed_trial_count":0,"skipped_case_count":0,"skipped_scenario_count":0,"planning_issue_count":0,"xfail_count":0,"xpass_count":0,"xfail_mismatch_count":0,"samples":[{"case":"c25_span8192_l1","sample_ordinal":0,"passed":true,"expectations":{"expectation_count":3,"passed_count":3,"failure_count":0,"failures":[]}}],"trials":[],"skipped_cases":[],"skipped_scenarios":[],"planning_issues":[],"xfails":[]}
+[l1f] loom-test @c25_span8192_l2
+[l1f]   {"format":"loom.test.v0","case_count":1,"scenario_count":0,"sample_count":1,"failed_sample_count":0,"trial_count":0,"failed_trial_count":0,"skipped_case_count":0,"skipped_scenario_count":0,"planning_issue_count":0,"xfail_count":0,"xpass_count":0,"xfail_mismatch_count":0,"samples":[{"case":"c25_span8192_l2","sample_ordinal":0,"passed":true,"expectations":{"expectation_count":3,"passed_count":3,"failure_count":0,"failures":[]}}],"trials":[],"skipped_cases":[],"skipped_scenarios":[],"planning_issues":[],"xfails":[]}
+[l1f] loom-test @c25_span8192_l4
+[l1f]   {"format":"loom.test.v0","case_count":1,"scenario_count":0,"sample_count":1,"failed_sample_count":0,"trial_count":0,"failed_trial_count":0,"skipped_case_count":0,"skipped_scenario_count":0,"planning_issue_count":0,"xfail_count":0,"xpass_count":0,"xfail_mismatch_count":0,"samples":[{"case":"c25_span8192_l4","sample_ordinal":0,"passed":true,"expectations":{"expectation_count":3,"passed_count":3,"failure_count":0,"failures":[]}}],"trials":[],"skipped_cases":[],"skipped_scenarios":[],"planning_issues":[],"xfails":[]}
+[l1f] loom-test @c25_span8192_l8
+[l1f]   {"format":"loom.test.v0","case_count":1,"scenario_count":0,"sample_count":1,"failed_sample_count":0,"trial_count":0,"failed_trial_count":0,"skipped_case_count":0,"skipped_scenario_count":0,"planning_issue_count":0,"xfail_count":0,"xpass_count":0,"xfail_mismatch_count":0,"samples":[{"case":"c25_span8192_l8","sample_ordinal":0,"passed":true,"expectations":{"expectation_count":3,"passed_count":3,"failure_count":0,"failures":[]}}],"trials":[],"skipped_cases":[],"skipped_scenarios":[],"planning_issues":[],"xfails":[]}
+[l1f] loom-test @c25_span184000_l1
+[l1f]   {"format":"loom.test.v0","case_count":1,"scenario_count":0,"sample_count":1,"failed_sample_count":0,"trial_count":0,"failed_trial_count":0,"skipped_case_count":0,"skipped_scenario_count":0,"planning_issue_count":0,"xfail_count":0,"xpass_count":0,"xfail_mismatch_count":0,"samples":[{"case":"c25_span184000_l1","sample_ordinal":0,"passed":true,"expectations":{"expectation_count":3,"passed_count":3,"failure_count":0,"failures":[]}}],"trials":[],"skipped_cases":[],"skipped_scenarios":[],"planning_issues":[],"xfails":[]}
+[l1f] loom-test @c25_span184000_l2
+[l1f]   {"format":"loom.test.v0","case_count":1,"scenario_count":0,"sample_count":1,"failed_sample_count":0,"trial_count":0,"failed_trial_count":0,"skipped_case_count":0,"skipped_scenario_count":0,"planning_issue_count":0,"xfail_count":0,"xpass_count":0,"xfail_mismatch_count":0,"samples":[{"case":"c25_span184000_l2","sample_ordinal":0,"passed":true,"expectations":{"expectation_count":3,"passed_count":3,"failure_count":0,"failures":[]}}],"trials":[],"skipped_cases":[],"skipped_scenarios":[],"planning_issues":[],"xfails":[]}
+[l1f] loom-test @c25_span184000_l4
+[l1f]   {"format":"loom.test.v0","case_count":1,"scenario_count":0,"sample_count":1,"failed_sample_count":0,"trial_count":0,"failed_trial_count":0,"skipped_case_count":0,"skipped_scenario_count":0,"planning_issue_count":0,"xfail_count":0,"xpass_count":0,"xfail_mismatch_count":0,"samples":[{"case":"c25_span184000_l4","sample_ordinal":0,"passed":true,"expectations":{"expectation_count":3,"passed_count":3,"failure_count":0,"failures":[]}}],"trials":[],"skipped_cases":[],"skipped_scenarios":[],"planning_issues":[],"xfails":[]}
+[l1f] loom-test @c25_span184000_l8
+[l1f]   {"format":"loom.test.v0","case_count":1,"scenario_count":0,"sample_count":1,"failed_sample_count":0,"trial_count":0,"failed_trial_count":0,"skipped_case_count":0,"skipped_scenario_count":0,"planning_issue_count":0,"xfail_count":0,"xpass_count":0,"xfail_mismatch_count":0,"samples":[{"case":"c25_span184000_l8","sample_ordinal":0,"passed":true,"expectations":{"expectation_count":3,"passed_count":3,"failure_count":0,"failures":[]}}],"trials":[],"skipped_cases":[],"skipped_scenarios":[],"planning_issues":[],"xfails":[]}
+[l1f] all 12 span/swa correctness cases passed
+[l1f] draining inkling-fp8-4x192k
+[l1f] stopping loom-serve-gfx12
+[l1f] loom-benchmark @c25bm_span184000_l1
+[l1f] loom-benchmark @c25bm_span184000_l2
+[l1f] loom-benchmark @c25bm_span184000_l4
+[l1f] loom-benchmark @c25bm_span184000_l8
+[l1f] loom-benchmark @c25bm_span184000
+
+  case                check        host_p50_ns      device_p50_ns     dev_ms
+  span184000_l1        pass            3143263            2571080     2.5711   bench=ok
+  span184000_l2        pass            3566707            2992840     2.9928   bench=ok
+  span184000_l4        pass            4878055            4339640     4.3396   bench=ok
+  span184000_l8        pass            9047171            8565440     8.5654   bench=ok
+  span184000           pass           17656039           16415720    16.4157   bench=ok
+
+[l1f] RESTORE: starting loom-serve-gfx12
+[l1f] RESTORE: loom-serve-gfx12 healthy (HTTP 200)
+[l1f] RESTORE: completion probe HTTP 200
+[l1f] done; results in [user-home]/c2/results/l1final-20261123-084547

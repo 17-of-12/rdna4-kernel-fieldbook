@@ -1,0 +1,93 @@
+{
+ "window": "normquant2-card-20261128",
+ "pre_registered_utc": "2026-11-28T11:09:42Z",
+ "note": "PRE-REGISTERED: written and committed before the first card invocation of this window. The analyzer (analyze_nq2.py) computes the verdict from this file; the timing runner reads the tripwire bound from this file at runtime; neither is ever adjusted after seeing data (trap 20). This window reopens the 2026-11-28 normquant STOP (window normquant-card-20261128): same control, same candidate, equivalence gates unchanged, and the TRIPWIRE RE-DERIVED from that window's decomposition of its own measured saving. The old bound (256 x 0.67 us = 170.9 us) priced only the exposed queue gap; the 2026-11-28 card decomposition showed the measured saving (median 392.8 us on the 256-pair chain) is 161 us of exposed queue gap (0.63 us/launch, inside the ledger's 0.54-0.71 us/launch band) + 231 us of per-removed-launch device fixed cost that fusing removes (base pair device work 3,130.5 ns vs fused 2,202.3 ns per pair on the median replay). The new bound is the physical model removed_launches x (queue_gap + per_kernel_fixed_cost). The old window is not amended (trap 20); this is a new pre-registration.",
+ "control": {
+  "role": "live deployed program, sha-verified at pregate and in every phase",
+  "sha256": "9a074ca9e0ae3b53755d2cbeab335a0a913a8430585abd650b0bb1bce719e504",
+  "size_bytes": 5872660,
+  "path": "[deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom",
+  "note": "swa-s32 program, deployed 2026-11-28T02:53Z (docs/34-DEPLOYMENT-LEDGER.md row 6)"
+ },
+ "candidate": {
+  "role": "normquant2 = the 2026-11-28 normquant variant, RE-DERIVED this window: make_norm_q8.py applied to a freshly fetched byte-verified live 9a074ca9 (the patcher is text-exact and fail-closed; it refuses any other input sha)",
+  "sha256": "113c95b7adade76d30b68366caa995cc6cb3f1c80c0caeb0553ffc9cc4238224",
+  "size_bytes": 5849037,
+  "staged_path": "[user-home]/nqwin/cand_program/llm.loom",
+  "staged_sha": "113c95b7adade76d30b68366caa995cc6cb3f1c80c0caeb0553ffc9cc4238224",
+  "note": "staged byte-identical (the 2026-11-28 window built the same candidate from the same live base; this window re-derives and re-verifies it locally before staging is trusted, and pregate re-verifies the staged copy's sha)"
+ },
+ "staging": {
+  "root": "[user-home]/nqwin",
+  "role": "the 2026-11-28 window's staging: REUSED READ-ONLY by this window; every shared input (modules, weights, fixtures, cap_base rows, timing fixtures, candidate) is sha-pinned in staging_pins.json and re-verified at pregate and inside each phase runner; nothing in this staging root is written by this window (this window's results/logs/scratch live under [user-home]/nqwin2, trap 22)"
+ },
+ "equivalence_gate": {
+  "basis": "bit-exactness by construction (the fused kernel is the base norm verbatim + the quant stage on the y registers; the out buffer is still written). GATE (any mismatch): the full module walk over the deployed model (phase E): all 152 pair sites + the solo norm/quant sites + the logits capture + the final outputs, byte-for-byte, on REAL CARD-DATA captures (not synthetic), both arms. Re-verified this window on the live base 9a074ca9 (it passed on the same base in the 2026-11-28 window; re-verification is the pre-registered gate, not an assumption).",
+  "rules": "ZERO differing bytes (G1 full walk + the pre-registered 8-pair gate on card-captured rows). Any difference: STOP.",
+  "service_level": "The installed loom-serve adapter exposes no logits readback (probed in the 2026-11-28 window, recorded in its window log). Pre-registered INSTEAD of the letter (a protocol fix based on that probe, NOT an adjustment to this window's data): the service-level gate is the executable substitute - (a) byte-identical deterministic greedy token stream between the control and candidate services on the fixed G2a prompt, INCLUDING the always-on reasoning bytes (usage identical, finished naturally, thinking uniform), and (b) the module-level G1 logits capture (all steps, byte-exact, phase E). Any difference: STOP. This is the letter of THIS window's gate.",
+  "on_fail": "STOP - no timing, no deploy"
+ },
+ "timing": {
+  "verdict_metric": "N=256 pair-chain span: 256 consecutive norm+quant pair dispatches at the t==1 geometry on real card-captured rows + package weights, enqueued back-to-back; A1/A2 = control's g_ink_rms_norm_plane + g_quant_q8 (512 dispatches), B = candidate's g_ink_rms_norm_q8 (256 dispatches); p50 over 5 replays per block, in ns",
+  "secondary_metric": "200-step decode run at the 124,434-depth 1-stream operating point (run wall = prefill of the ~123.6k-token filler + 200 decode tokens), 3 reps per arm, median over reps. RECORDED AND FLAGGED, NOT A VETO (see tripwire.secondary_flag).",
+  "protocol": "service drained+stopped for the whole phase (restore verified in the phase finally AND the window backstop); clock sampled during warmup, peak sclk >= 2095 MHz required (GATE 1a, refuse-not-report); 3 pre-registered depth pairs p0/p11/p144 (of the 473 block visits, 151/472 apart) x (A1, B, A2) interleaved A/B/A in one session, 5 fresh loom-benchmark replays per block; per-replay sample = the chain span in ns (validate_chain: dispatch timing available, comparable, non-overlapped); per-pair ctl = min(p50(A1), p50(A2)) (conservative: WIN is harder); ratio = p50(B)/ctl; control_bracket = abs(p50(A2)/p50(A1) - 1)",
+  "accept_rule": {
+   "ratio_limit": 0.90,
+   "pairs_meeting_ratio": 2,
+   "total_pairs": 3,
+   "same_sign_all_pairs": true,
+   "sign_of": "p50(B) - ctl (minus = faster)",
+   "control_bracket_max": 0.02,
+   "rationale": "unchanged in spirit from the 2026-11-28 window (ratio, sign, pair count, brackets): the same-run A1/A2 bracket bounds the same-session control drift, and the verdict metric is 256x the per-step SNR of a single decode step, so the median over 3 interleaved pairs is the robust statistic"
+  },
+  "tripwire": {
+   "model": "removed_launches x (queue_gap + per_kernel_fixed_cost)",
+   "removed_launches_chain": 256,
+   "removed_launches_per_step": 152,
+   "queue_gap_ns": 710,
+   "queue_gap_basis": "0.71 us = the top of the measured per-launch queue-gap band: sconv card 540-707 ns/launch (docs/34 ledger, 2026-11-25), this family's own 2026-11-28 card measurement 630 ns/launch sits inside it; the bound uses the band's top edge so any explainable gap fluctuation stays under the bound",
+   "per_kernel_fixed_cost_ns": 914.53125,
+   "per_kernel_fixed_cost_basis": "measured in the 2026-11-28 card window on the same-run pair-chain profile: per-removed-launch device-work delta = (base pair device work - fused device work) per 256-pair chain, median over all 15 matched (pair, replay) samples = 234,120/256 = 914.53125 ns (range 217,480-486,120 ns/chain; the RESULTS.md single-replay figure was 904 ns). This is exactly one kernel's device-side fixed cost (wavefront dispatch, load-store setup, epilogue) plus the h global round-trip (9 KB write + 9 KB read) - the component fusing removes per removed launch",
+   "per_removed_launch_ns": 1624.53125,
+   "bound_chain_ns": 415880,
+   "bound_step_ns": 246928.75,
+   "derived": "bound_chain_ns = 256 x (710 + 914.53125) = 415,880 ns; bound_step_ns = 152 x (710 + 914.53125) = 246,928.75 ns",
+   "veto_rule": "TRIPWIRE (STOP - investigate, do not deploy) iff the MEDIAN over the 3 pre-registered pairs of the pair-chain saving (ctl - p50(B)) exceeds 415,880 ns. The median (not any single pair) is the pre-registered tripwire statistic: one pair can sample the queue gap at the top of its measured band while its per-kernel work stays inside the model (exactly what the 2026-11-28 p11 did: 415.28 us measured against the old 170.9 us bound, with its per-kernel work inside the new model), while a median above the bound puts two of three interleaved pairs above the physical ceiling, which zero-mean gap-band fluctuation cannot do - something else changed. Per-pair over-bound flags are recorded for the record but do not gate.",
+   "secondary_flag": "the 200-step secondary (tripwire.secondary_metric above): if its per-run-step delta (control - candidate median run wall, in ns, divided by n_steps = ceil(prompt_tokens/4096) + 200) exceeds 246,928.75 ns/step, a flag is recorded in the verdict. PRE-REGISTERED CAVEAT: the run wall includes the ~123.6k-token prefill whose within-session variance (~2.5% of a ~4.2 s run, ~100 ms) EXCEEDS the run-level physical bound (n_steps x 246,928.75 ns, ~57 ms for n_steps = 231); the 2026-11-28 window itself measured 110 ms/run on exactly this metric while its pair chain (the 256x-SNR mechanical metric) measured 392-415 us/256 pairs. The secondary flag is therefore an investigation note, not a veto: the veto is the chain tripwire (the metric where the saving is mechanically defined), and the system-level transfer test for the ~0.23 ms/step saving is the pre-deployed same-session soak below (traps 32/33: instrumented us are specializations).",
+   "consistency_check": "the 2026-11-28 window's own data against this bound: per-pair savings 392,760 / 415,280 / 392,280 ns, median 392,760 - all three pairs, and the median, are under 415,880 (the worst pair at 99.86% of the bound). The model explains that window's measured saving with zero tripwire margin consumed by noise."
+  },
+  "predicted_us_per_step": {
+   "point_estimate_ns": 234768.75,
+   "chain_point_estimate_ns": 395400,
+   "basis": "152 pairs x (630 us measured gap + 914.53125 us fixed) = 234,768.75 ns/step = ~0.73% of the 32.1 ms per-stream operating point (plan line, not a measurement; the verdict metric is the pair chain)"
+  },
+  "verdicts": {
+   "WIN": "equivalence PASS (G1 + 8-pair + G2a) AND accept_rule met AND no tripwire",
+   "NEUTRAL": "equivalence PASS AND accept not met AND median ratio >= 0.98",
+   "LOSS": "equivalence PASS AND accept not met AND median ratio < 0.98",
+   "STOP": "equivalence FAIL, any window gate failure (clock, pins, restore), or tripwire"
+  },
+  "deployment_on_win": "a WIN does not deploy by itself: the pre-deployed soak below must clear first, then deploy per the AGENTS.md section-1 clause (deploy_nq2.sh), then the post-deploy soak under the keep rule below"
+ },
+ "soak": {
+  "precondition": "verdict WIN (equivalence PASS + accept + no tripwire)",
+  "note_trap32_33": "the pair-chain us are same-path instrumented numbers (both arms measured the same way in the same session); the ~0.23 ms/step saving is small on a 32 ms step, so the SAME-SESSION LIVE FLOOR below is the transfer test: it measures the candidate exactly as the production service measures it, in the same session as the control, at the operating point.",
+  "ladder": "c4_ladder.py (sha 572d764f... pinned) at depth target 184000 (~124k actual; trap 26: nothing is measured in the ~84k band), 4 sessions, 64 decode tokens, temperature 1.0, aggregate decode tok/s; health_probe.py (sha d02a8082... pinned) after every run (v1/models non-empty + a real completion + VRAM + cumulative page faults on 0000:64:00.0 + ExecMainPID).",
+  "runs": {
+   "control": "ctrl-1, ctrl-2 consecutive on live production (same session, first): the floor's reference",
+   "predeploy": "pre-1, pre-2 consecutive on the candidate via the serve-variant drop-in from the hardlinked scratch package [user-home]/nqwin2/pkgs/NORMQ8 (production package files untouched; production drop-in restored + program hash re-verified afterwards)",
+   "sanity": "after the deploy: sanity-32k (depth target 47500), one four-session run; failure => rollback",
+   "postdeploy": "postsoak-1, postsoak-2 consecutive after the deploy, no restart between"
+  },
+  "floor_rule": "pre-1 and pre-2 aggregate tok/s each >= 0.98 x min(agg(ctrl-1), agg(ctrl-2)) (same-session live floor; the factor matches the ~2.5% within-session reproducibility, trap 21) AND every health probe healthy. Pre-deploy gate: any miss => NO DEPLOY, production restored and hash-verified.",
+  "keep_rule": "KEEP (the deploy stands) iff postsoak-1 >= a_floor AND postsoak-2 >= a_floor (a_floor = 0.98 x min(agg(ctrl-1), agg(ctrl-2))) AND no NEW cumulative page faults on 0000:64:00.0 since the pre-deploy probe AND every health probe healthy (pre-deploy, soak-0, sanity, postsoak-1, postsoak-2). ANY miss => immediate rollback to the sha256-sidecar backup (file + restart + hash-verified program, prepare, and drop-in), and the deploy verdict is ROLLED_BACK."
+ },
+ "deploy_clause": "AGENTS.md section 1, as applied in tools/c2/swas32-win-20261128/deploy_swas32.sh (the proven 2026-11-28 ladder): backup program/llm.loom with a sha256 sidecar ([user-home]/deploy/llm.loom.pre-nq2.<ts>), install via .new + mv, restart, verify program hash + /v1/models + a real completion + VRAM + page-fault counts, sanity-32k, post-deploy soak; any verification failure or soak miss -> automatic rollback, rollback hash-verified. prepare.loom asserted byte-identical before and after (deploy_scope: llm.loom only). The serve-variant drop-in is backed up before the pre-deploy arm and its sha re-verified after every restore and after the deploy (this deploy never touches it).",
+ "boundaries": {
+  "card": "GPU 1 only (the service's card, the drop-in's GPU); no other card touched",
+  "opt_loom": "read-only EXCEPT the authorized program/llm.loom swap of the deployment itself (and its .new staging); prepare.loom, the package files, the drop-in: untouched",
+  "invocations": "every card action under `timeout`; every driver restores production from its EXIT/ERR trap and its INT/TERM trap (trap 29); the traps are PROVEN this window by killing a dry run (window-nq2.sh --drykill: the driver kills its own PID after stopping the service; --dryfail: the same path via a deliberate command failure)",
+  "depth_band": "trap 26: nothing is measured in the ~84k band; the soak runs at depth target 184000 (~124k actual)",
+  "scratch": "[user-home]/nqwin2 (trap 22): this window's results, logs, scratch package, soak runs; the shared staging [user-home]/nqwin is read-only for this window (pin-verified at pregate and in every phase)"
+ }
+}

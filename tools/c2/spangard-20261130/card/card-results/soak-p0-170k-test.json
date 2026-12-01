@@ -1,0 +1,51 @@
+{
+ "arm": "p0",
+ "label": "170k-test",
+ "mode": "round",
+ "depth": "170000",
+ "max_new": 64,
+ "sessions_ok": 4,
+ "sessions": 4,
+ "refusal": false,
+ "cached_tokens": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "aggregate_decode_tok_s": 130.08,
+ "per_session": [
+  {
+   "tok_s": 30.02,
+   "ttft": 79.897,
+   "tokens": 64,
+   "prompt_tokens": 114951,
+   "cached": 0
+  },
+  {
+   "tok_s": 30.02,
+   "ttft": 79.895,
+   "tokens": 64,
+   "prompt_tokens": 114951,
+   "cached": 0
+  },
+  {
+   "tok_s": 35.02,
+   "ttft": 155.785,
+   "tokens": 64,
+   "prompt_tokens": 114951,
+   "cached": 0
+  },
+  {
+   "tok_s": 35.02,
+   "ttft": 155.783,
+   "tokens": 64,
+   "prompt_tokens": 114951,
+   "cached": 0
+  }
+ ],
+ "registration_final": null,
+ "heal": "",
+ "salt": "a4684dacda004912",
+ "wall_s": 157.6
+}

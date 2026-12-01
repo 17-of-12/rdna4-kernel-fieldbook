@@ -1,0 +1,281 @@
+{
+  "variant": "combl1_A0",
+  "diagnostic": false,
+  "span_kernel": "g_ink_attn_split_span",
+  "program": {
+    "program_path": "[deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom",
+    "program_sha256": "9bcdfe186111f89a68fa7e1a3755c7cdf0b08e0f4d1bbab1292a0c729d7672fb",
+    "program_dtype": "fp8",
+    "e4m3_refs_program": 186,
+    "e4m3_refs_module": 12,
+    "extracted_kernel_hashes": [
+      "035b877c51965ab426f03c8a3b94438f5eb7d0587878e7c676779c20f6d45e97",
+      "40f8bb56bc13a2d3664f85815ba90c44c4f80b3c6b1bf4f3d3d0d13e8c91a3c3",
+      "410cae851248ae47dca4c045d4419709c37a497022da832527ff2fcd91925d5b",
+      "5745d89a65c81377516c29cad7dbd361c3f39583a899e7d68384126961a1c593",
+      "709f156b8ac33b8402c187f5dc950ab9951c862d0e49c8b36b727e7078e847f4",
+      "900f327f43865be8090d6369b74d0bd4424fe8bcfe2d6dc578acf19a354b4c1d",
+      "a6f2c87aa563a620dd9586f0b383f1d8872c8df4063de0d59e2cf8a3a6233470",
+      "aa8386569531f66de402f2a35c1ff5a6aee4c1208754c197ca6fcd72703fce1e",
+      "ad827ee6fc2c6c5d4a506f226124cc4c7898476d1b37698b2d6d08e38c22101a",
+      "ba1db4791df317fdb2061414ba020cfac63808666fb16a6758b231eae8bcfed9",
+      "ca8c732ae7ebb9a6df142cf94f8a7b3ce394f16d92404ccb8d40a21d58d3f59b",
+      "cf16c551990cdcbc965dd02700814e0dbdbf1da68b93141753e80c695a6091fd",
+      "e236f134d4985430d6da6877669cb18958ff16819bf80dd0318b11b58f5d0b2d",
+      "fcae2b3f1af302f1b9a0fc6d64a91a204c6df47178fbec0e296a98209ad03129"
+    ],
+    "gpu_unique_id": "0xdf296ae94fa9916a",
+    "driver": "n/a",
+    "variant": "combl1_A0",
+    "diagnostic": false,
+    "span_kernel": "g_ink_attn_split_span",
+    "no_expect": false,
+    "timestamp": "2026-11-26T22:36:28"
+  },
+  "replays": 1,
+  "depths": [
+    8192,
+    184000
+  ],
+  "lengths": [
+    1,
+    16
+  ],
+  "p3": false,
+  "cases_run": [
+    "cmb",
+    "cmb_swa",
+    "cmb4live",
+    "cmb4swalive"
+  ],
+  "cases": {
+    "cmb": {
+      "replays": [
+        {
+          "replay": 1,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 114154,
+          "diagnostic": false,
+          "entry": "g_ink_attn_combine",
+          "compile_entry": "g_ink_attn_combine",
+          "profile_entries": [
+            "g_ink_attn_combine"
+          ],
+          "expectation_count": 2,
+          "passed_count": 2
+        }
+      ],
+      "device_p50_ns": [
+        56880
+      ],
+      "device_median_ns": 56880,
+      "device_min_ns": 56880,
+      "device_max_ns": 56880,
+      "correctness": "passed",
+      "require_entry": null,
+      "forbid_entry": null,
+      "compile": {
+        "vgpr": 23,
+        "sgpr": 22,
+        "vgpr_peak_live": 23,
+        "residency_subgroups_per_simd": 16,
+        "occupancy_percent_modelled": 100,
+        "limiting_resource": "max_waves",
+        "spill_count": 0,
+        "static_instruction_mix": {
+          "scalar_alu_count": 67,
+          "vector_alu_count": 190,
+          "wmma_count": 0,
+          "mfma_count": 0,
+          "dot_count": 1,
+          "global_load_count": 4,
+          "global_store_count": 2,
+          "local_memory_count": 0,
+          "scalar_memory_count": 7,
+          "branch_count": 6,
+          "control_count": 11,
+          "conversion_count": 7,
+          "register_move_count": 13,
+          "descriptor_count": 270,
+          "global_load_byte_count": 40
+        },
+        "entry": "g_ink_attn_combine",
+        "state": "ok"
+      },
+      "kv_bytes_unique": null
+    },
+    "cmb_swa": {
+      "replays": [
+        {
+          "replay": 1,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 84628,
+          "diagnostic": false,
+          "entry": "g_ink_attn_combine",
+          "compile_entry": "g_ink_attn_combine",
+          "profile_entries": [
+            "g_ink_attn_combine"
+          ],
+          "expectation_count": 2,
+          "passed_count": 2
+        }
+      ],
+      "device_p50_ns": [
+        32840
+      ],
+      "device_median_ns": 32840,
+      "device_min_ns": 32840,
+      "device_max_ns": 32840,
+      "correctness": "passed",
+      "require_entry": null,
+      "forbid_entry": null,
+      "compile": {
+        "vgpr": 23,
+        "sgpr": 22,
+        "vgpr_peak_live": 23,
+        "residency_subgroups_per_simd": 16,
+        "occupancy_percent_modelled": 100,
+        "limiting_resource": "max_waves",
+        "spill_count": 0,
+        "static_instruction_mix": {
+          "scalar_alu_count": 67,
+          "vector_alu_count": 190,
+          "wmma_count": 0,
+          "mfma_count": 0,
+          "dot_count": 1,
+          "global_load_count": 4,
+          "global_store_count": 2,
+          "local_memory_count": 0,
+          "scalar_memory_count": 7,
+          "branch_count": 6,
+          "control_count": 11,
+          "conversion_count": 7,
+          "register_move_count": 13,
+          "descriptor_count": 270,
+          "global_load_byte_count": 40
+        },
+        "entry": "g_ink_attn_combine",
+        "state": "ok"
+      },
+      "kv_bytes_unique": null
+    },
+    "cmb4live": {
+      "replays": [
+        {
+          "replay": 1,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 103845,
+          "diagnostic": false,
+          "entry": "g_ink_attn_combine",
+          "compile_entry": "g_ink_attn_combine",
+          "profile_entries": [
+            "g_ink_attn_combine"
+          ],
+          "expectation_count": 2,
+          "passed_count": 2
+        }
+      ],
+      "device_p50_ns": [
+        54040
+      ],
+      "device_median_ns": 54040,
+      "device_min_ns": 54040,
+      "device_max_ns": 54040,
+      "correctness": "passed",
+      "require_entry": null,
+      "forbid_entry": null,
+      "compile": {
+        "vgpr": 23,
+        "sgpr": 22,
+        "vgpr_peak_live": 23,
+        "residency_subgroups_per_simd": 16,
+        "occupancy_percent_modelled": 100,
+        "limiting_resource": "max_waves",
+        "spill_count": 0,
+        "static_instruction_mix": {
+          "scalar_alu_count": 67,
+          "vector_alu_count": 190,
+          "wmma_count": 0,
+          "mfma_count": 0,
+          "dot_count": 1,
+          "global_load_count": 4,
+          "global_store_count": 2,
+          "local_memory_count": 0,
+          "scalar_memory_count": 7,
+          "branch_count": 6,
+          "control_count": 11,
+          "conversion_count": 7,
+          "register_move_count": 13,
+          "descriptor_count": 270,
+          "global_load_byte_count": 40
+        },
+        "entry": "g_ink_attn_combine",
+        "state": "ok"
+      },
+      "kv_bytes_unique": null
+    },
+    "cmb4swalive": {
+      "replays": [
+        {
+          "replay": 1,
+          "sample_passed": true,
+          "correctness_state": "passed",
+          "benchmark_state": "ok",
+          "host_p50_ns": 81994,
+          "diagnostic": false,
+          "entry": "g_ink_attn_combine",
+          "compile_entry": "g_ink_attn_combine",
+          "profile_entries": [
+            "g_ink_attn_combine"
+          ],
+          "expectation_count": 2,
+          "passed_count": 2
+        }
+      ],
+      "device_p50_ns": [
+        29840
+      ],
+      "device_median_ns": 29840,
+      "device_min_ns": 29840,
+      "device_max_ns": 29840,
+      "correctness": "passed",
+      "require_entry": null,
+      "forbid_entry": null,
+      "compile": {
+        "vgpr": 23,
+        "sgpr": 22,
+        "vgpr_peak_live": 23,
+        "residency_subgroups_per_simd": 16,
+        "occupancy_percent_modelled": 100,
+        "limiting_resource": "max_waves",
+        "spill_count": 0,
+        "static_instruction_mix": {
+          "scalar_alu_count": 67,
+          "vector_alu_count": 190,
+          "wmma_count": 0,
+          "mfma_count": 0,
+          "dot_count": 1,
+          "global_load_count": 4,
+          "global_store_count": 2,
+          "local_memory_count": 0,
+          "scalar_memory_count": 7,
+          "branch_count": 6,
+          "control_count": 11,
+          "conversion_count": 7,
+          "register_move_count": 13,
+          "descriptor_count": 270,
+          "global_load_byte_count": 40
+        },
+        "entry": "g_ink_attn_combine",
+        "state": "ok"
+      },
+      "kv_bytes_unique": null
+    }
+  }
+}

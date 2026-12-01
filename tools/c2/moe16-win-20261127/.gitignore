@@ -1,0 +1,8 @@
+# big generated artifacts (not committed; regenerate with
+# convert_fixtures.py from [user-home]/moe16/run + [user-home]/moepad/fixtures)
+fixtures/
+# card-side run outputs (per-run JSONL + dump npy, GB-scale)
+runs/
+dry/
+__pycache__/
+*.out

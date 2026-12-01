@@ -1,0 +1,39 @@
+{
+  "gate": "c25_cmb-class (reassociation): max_distance<=1, meta atol 2.0 / rtol 2e-3",
+  "shape": "s_eff128",
+  "codes": {
+    "n_bytes": 49152,
+    "max_distance": 1,
+    "n_diff_bytes": 1,
+    "n_diff_frac": 2.0345052083333332e-05,
+    "worst": {
+      "token": 2,
+      "head": 18,
+      "lane": 31,
+      "base": 24,
+      "variant": 25
+    },
+    "base_range": [
+      -127,
+      127
+    ],
+    "variant_range": [
+      -127,
+      127
+    ]
+  },
+  "meta": {
+    "atol": 2.0,
+    "rtol": 0.002,
+    "max_abs_diff": 1.0,
+    "d16_max_abs_diff": 4.76837158203125e-07,
+    "qsf_max_abs_diff": 1.0,
+    "allclose": true
+  },
+  "dequantized_max_abs_diff": 0.0012044906616210938,
+  "verdict": {
+    "codes_pass": true,
+    "meta_allclose": true,
+    "pass": true
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "name": "inkling-c2-bundle",
+  "created": "2026-11-30",
+  "purpose": "Composite deployment candidate: the five campaign changes composed in order through their existing fail-closed patchers, each step's output hash pinned as the next step's input (PIN_SHA). Measured end to end, then gated for deployment.",
+  "generator": "tools/c2/reproduce_program.sh <outdir> bundle",
+  "reproduce": "cd [project-home]/projects/inkling && ./tools/c2/reproduce_program.sh tmp/reproduce bundle\n# -> tmp/reproduce/bundle/llm.bundle.loom (final), plus the intermediates llm.bundle1..4.loom and the staged variants",
+  "base": {
+    "file": "<outdir>/guarded.loom",
+    "sha256": "d9e1ddecb89815b6aa9b0fb169a823721ea945e7bc6025c6fc376f87aae7b2fb",
+    "bytes": 6054850
+  },
+  "steps": [
+    {
+      "n": 1,
+      "change": "%cS 256 -> 128 in g_ink_attn_split_swa_span AND g_ink_attn_split_swa (SWA z-extent; dead z-workgroups sp >= 128 never own a key: 1024-key window baked in, s_eff <= 128, Lark.SwaSpanPartition)",
+      "patcher": "tools/c2/ablation/make_swa_zext.py (targets: span t1)",
+      "input_sha256": "d9e1ddecb89815b6aa9b0fb169a823721ea945e7bc6025c6fc376f87aae7b2fb",
+      "output_file": "llm.bundle1.loom",
+      "standalone": "20ed7d1105aa0e1c3bd66fa99849ca9c326ad7efaa2db9a6e5006bf73b3d4ba7 (swa-z128-both, from base - step 1 applies to the base itself)",
+      "evidence": "kernel-autotune/RESULTS.md \u00a729: span half MEASURED on the card, mean paired delta -2.98% (WIN under pre-registered rule); t1 half emulator-only (-3.5% wave instructions, dead path early-exits, stores nothing). tools/c2/ablation/swa_z128/NOTES.md",
+      "output": {
+        "sha256": "20ed7d1105aa0e1c3bd66fa99849ca9c326ad7efaa2db9a6e5006bf73b3d4ba7",
+        "bytes": 6054850
+      }
+    },
+    {
+      "n": 2,
+      "change": "g_ink_attn_combine: two traversals over the s_eff partials -> one online merge (pm/pl/po read once instead of twice; reassociation, not bit-exact at f32, gate atol/rtol 0.005)",
+      "patcher": "tools/c2/ablation/make_cmb_merge.py (PIN_SHA = step 1 output)",
+      "input_sha256": "20ed7d1105aa0e1c3bd66fa99849ca9c326ad7efaa2db9a6e5006bf73b3d4ba7",
+      "output_file": "llm.bundle2.loom",
+      "standalone": "780a03eaa832a91748d8c44f5a7764fcecb006ac2f08d76eb6438f860aabd50e (cmb-merge, from base)",
+      "evidence": "kernel-autotune/RESULTS.md \u00a730: MEASURED 1.1993x per launch (mean of six paired ratios) - NEUTRAL under the 1.30 gate, not deployed standalone; shipped 8-bit output bit-exact at s_eff=256. tools/c2/ablation/cmb_merge/NOTES.md",
+      "output": {
+        "sha256": "20a9dd4a0436c6e03fdb8ad9a192bbb3875d56a7411d8204db2dec1d089805fc",
+        "bytes": 6054857
+      }
+    },
+    {
+      "n": 3,
+      "change": "llm_advance SWA sconv path (40 per-layer visits, t in [2,63]): 5-launch chain (stat k, commit k, stat v, commit v, ring store) -> 2-launch fused pair (g_ink_sconvt_swa_kv_prep_store, g_ink_sconv_commit_kv_c1024)",
+      "patcher": "tools/c2/ablation/make_sconvt_fuse.py (PIN_SHA = step 2 output)",
+      "input_sha256": "20a9dd4a0436c6e03fdb8ad9a192bbb3875d56a7411d8204db2dec1d089805fc",
+      "output_file": "llm.bundle3.loom",
+      "standalone": "5c1f0535b7bae7bf31ab38076e1481ae61c9304983f8b207a53a0619d571622f (sconvtfuse, from base; build record in tools/c2/ablation/sconvt16/NOTES.md)",
+      "evidence": "kernel-autotune/RESULTS.md \u00a731: MEASURED -59.6% chain span (fresh) / -59.7% (pop), byte-exact arena on the card oracle; emulator arenas byte-identical. tools/c2/ablation/sconvt16/NOTES.md",
+      "output": {
+        "sha256": "181886dc4eb4bcd839aca143a90747dbe4b32510a99869d5501fab4f0f3c3bf1",
+        "bytes": 6057819
+      }
+    },
+    {
+      "n": 4,
+      "change": "g_quant_q8 workgroup 64 -> 32 lanes, wgs = ceil(groups/32) (one wavefront per workgroup; same stores, per-byte single-writer ownership - xq byte-identical)",
+      "patcher": "tools/c2/ablation/make_quant_dead.py quant (PIN_SHA = step 3 output)",
+      "input_sha256": "181886dc4eb4bcd839aca143a90747dbe4b32510a99869d5501fab4f0f3c3bf1",
+      "output_file": "llm.bundle4.loom",
+      "standalone": "49688c33defe4f4e1b665581c61daaf9e41c541c30417fc1a92d43d65b5f293c (qgrid32, from base)",
+      "evidence": "tools/c2/ablation/quant_dead/NOTES.md (kernel-queue candidate 4): xq byte-identical to base across 4 shapes on the emulator bridge; no time claim (emulator has no latency model)",
+      "output": {
+        "sha256": "1659f2c17efbcd6edad3d07440d5c9a599bf63aa82d41bae8e96a016dd5248b1",
+        "bytes": 6057749
+      }
+    },
+    {
+      "n": 5,
+      "change": "dead code: 96 unreachable `scf.if %gemm` blocks (nested in the else of the same predicate) flattened to their one-line t4_r1 launch, and 19 zero-launch kernel defs removed (orphan g_mv_f32_k2304_t4 included)",
+      "patcher": "tools/c2/ablation/make_quant_dead.py dead (PIN_SHA = step 4 output)",
+      "input_sha256": "1659f2c17efbcd6edad3d07440d5c9a599bf63aa82d41bae8e96a016dd5248b1",
+      "output_file": "llm.bundle.loom",
+      "standalone": "1d6b73dae9cdbc1f49fab62b03caf0fcfa38c5c938b08131b47fde02c76ccfee (deadcode, from base)",
+      "evidence": "tools/c2/ablation/quant_dead/NOTES.md (kernel-queue candidates 6/7): HSACOs byte-identical for every surviving launched kernel; launched set differs by exactly {g_mv_f32_k2304_t4}",
+      "output": {
+        "sha256": "59fe5c6b609295a4e4ac9d2f46ddcdcbddd4f3cd41c7ba05b9f62affcede2d4c",
+        "bytes": 5812011
+      }
+    }
+  ],
+  "final": {
+    "file": "llm.bundle.loom",
+    "sha256": "59fe5c6b609295a4e4ac9d2f46ddcdcbddd4f3cd41c7ba05b9f62affcede2d4c",
+    "bytes": 5812011
+  },
+  "staging": {
+    "t1only": {
+      "file": "llm.bundle-t1only.loom",
+      "note": "change 1 without the measured span half (t==1 sibling only; the unmeasured half, staged for attribution)",
+      "sha256": "5f16368887834988e88f995a00eb7cbeb800fa89e5f837626f84c4ae88281bcc",
+      "bytes": 6054850
+    },
+    "bundle-nocmb": {
+      "file": "llm.bundle-nocmb.loom",
+      "note": "changes 1,3,4,5 without the NEUTRAL combine merge (step 2) - end-to-end attribution variant",
+      "sha256": "3ec4dada6e4367dc7ab4387c511a3a33c77ada6bbf63cdaccb6bf13ac0b9bc4d",
+      "bytes": 5812004
+    }
+  },
+  "composition_checks": {
+    "pinning": "Each patcher pins the sha256 of its input. Steps 2-5 run with PIN_SHA=<previous step's output sha256>; the patchers' shape probes (exactly-N substitution sites, golden counts, invariance of untouched regions) still run against the composed input, so a disturbed input aborts.",
+    "per_step_bytes": "0 (zext) / +7 (combine) / +2962 (sconvt) / -70 (quant) / -245738 (dead); each equals the standalone variant's delta, and they sum: 6054850 -> 5812011.",
+    "diff_regions": "guarded -> bundle touches exactly: the two SWA kernel %cS config lines (22388, 24583), the combine body (23637-23657), the two new sconv kernels inserted before line 22385 + the 40 llm_advance launch blocks, g_quant_q8 (711-736), and the 96 dead blocks + 19 dead defs."
+  },
+  "post_composition_reverify": {
+    "command": "QUAL=[user-home]/rocjitsu-[ci-host] bash tools/c2/ablation/bundle/reverify.sh [<outdir>/bundle/llm.bundle.loom]",
+    "gates": "1) sconv pair: base 5-launch chain vs fused 2-launch chain, compiled FROM THE BUNDLE, arenas byte-identical (pop/fresh/t1). 2) combine: 8-bit output bit-exact at s_eff=256 vs the base kernel, same inputs (s_eff=128 recorded). 3) quant: xq byte-identical to base across 4 shapes. 4) each changed kernel/command text in the bundle byte-identical to the matching single-change variant (evidence carries over; llm_advance compared at the step-3 intermediate since the dead step also rewrites it); launched set == base minus {g_mv_f32_k2304_t4} plus the two fused sconv kernels; 19 dead names unreferenced.",
+    "record": "tools/c2/ablation/bundle/reverify.json"
+  },
+  "what_only_the_card_can_check": "Per-kernel timing INTERACTIONS: whether the composed savings (-2.98% SWA split x40 visits, -59.6% sconv chain x40 visits, +0% combine NEUTRAL, ~0 quant) add up in a real four-session step, and the end-to-end model-output equivalence of the composed program. The emulator counts instructions, it has no latency model. The bundle's end-to-end gate is the campaign's throughput ladder + oracle on the card (A = deployed 3037bff8..., B = this bundle, B' = bundle-nocmb)."
+}

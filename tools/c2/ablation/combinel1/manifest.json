@@ -1,0 +1,72 @@
+{
+  "name": "inkling-c2-comb-l1",
+  "created": "2026-11-30",
+  "purpose": "Next deployment composite: the fullc2304 program (102d4f7c\u2026, bundle + moe_pad + FULL c1024 5->2 + c2304 3->2; deployed 2026-11-27 as 9bcdfe18\u2026, regenerated 2026-11-30) plus the T1 level-1 tiled combine, regenerated end to end from the pinned base through every step's fail-closed patcher; each step's output hash is pinned (WANT_*) and serves as the next step's PIN_SHA. The combinel1 card window BLESSed the chain at both production shapes (20.72 us at s_eff=256 vs the 54.04 same-run base, 13.48 us at 128 vs 29.80) with the c25_cmb oracle inside class (bit-exact at 256, 1 code byte at distance 1 at 128).",
+  "generator": "tools/c2/reproduce_program.sh <outdir> comb-l1",
+  "reproduce": "cd [project-home]/projects/inkling && ./tools/c2/reproduce_program.sh tmp/reproduce comb-l1\n# -> <outdir>/comb_l1/llm.comb_l1.loom (final) on the full pinned chain guarded -> bundle -> moe_pad -> fullc2304 -> comb_l1; every intermediate hash re-verified",
+  "chain": [
+    {
+      "step": "pinned base",
+      "file": "dist/pkg/inkling-kernel-handoff/programs/llm.fp8.loom",
+      "note": "the committed FP8 handoff program (WANT_BASE)",
+      "sha256": "d30ae3eba6cc097e6c12c28e840888232251ca181b41a8237b897751e7402877",
+      "bytes": 6029450
+    },
+    {
+      "step": "guarded (rollback #2)",
+      "file": "<outdir>/guarded.loom",
+      "note": "body splice + C=256 splits + span retarget + guard (WANT_FINAL); regenerated 2026-11-30 (predecessor 3037bff8... is the rollback file in tmp/reproduce/)",
+      "sha256": "d9e1ddecb89815b6aa9b0fb169a823721ea945e7bc6025c6fc376f87aae7b2fb",
+      "bytes": 6054850
+    },
+    {
+      "step": "bundle (five campaign changes)",
+      "file": "<outdir>/bundle/llm.bundle.loom",
+      "note": "WANT_BUNDLE; SHIP, deployed 2026-11-26 (RESULTS \u00a732/\u00a735); manifest tools/c2/ablation/bundle/manifest.json",
+      "sha256": "59fe5c6b609295a4e4ac9d2f46ddcdcbddd4f3cd41c7ba05b9f62affcede2d4c",
+      "bytes": 5812011
+    },
+    {
+      "step": "moe_pad (deployed 2026-11-26)",
+      "file": "<outdir>/moe_pad/llm.moe_pad.loom",
+      "note": "WANT_MOEPAD; WIN+UNDERPOWERED, deployed + soak-passed (RESULTS \u00a737/\u00a738); tools/c2/ablation/moe_pad/NOTES.md",
+      "sha256": "f5a9251c6d5e64a8afb5d1cb96d0cfb080b19cf9d8b95f699b5759a19b694129",
+      "bytes": 5812454
+    },
+    {
+      "step": "fullc2304 (deployed 2026-11-27 as 9bcdfe18...; regenerated 2026-11-30)",
+      "file": "<outdir>/fullc2304/llm.fullc2304.loom",
+      "note": "WANT_FULLC2304 = moe_pad + FULL c1024 tail 5->2 (8e1b6ad5\u2026, RESULTS \u00a739) + c2304 tail 3->2 (RESULTS \u00a740); full gate PASS -> DEPLOYED (RESULTS \u00a741); manifest tools/c2/ablation/fullc2304/manifest.json",
+      "sha256": "102d4f7caeff8ff98796ca66784fd906d806d2fb0588edd5fb9281b46eb8dafe",
+      "bytes": 5844674
+    }
+  ],
+  "base": {
+    "file": "<outdir>/fullc2304/llm.fullc2304.loom",
+    "sha256": "102d4f7caeff8ff98796ca66784fd906d806d2fb0588edd5fb9281b46eb8dafe",
+    "bytes": 5844674,
+    "note": "fullc2304 regenerated 2026-11-30 (the predecessor 9bcdfe18\u2026 was the [gpu-host]-verified deployed program, [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom"
+  },
+  "steps": [
+    {
+      "n": 1,
+      "change": "T1 level-1 tiled combine: the serial online-merge loop of g_ink_attn_combine is split 4 ways over the split axis. All 96 combine launch sites (48 llm_advance + 48 llm_verify) are rewired to the two-launch chain g_ink_attn_combine_l1 (grid (tokens,24,4), 32 lanes, gs = ceil(s_eff/4) - balanced at both production shapes) -> g_ink_attn_combine_l1_merge (grid (tokens,24,1), the base's byte-identical epilogue + Q8 quantization). Per-launch scratch next to %pm/%pl/%po, sized by %t_dec: cmb_a = tokens x 24 x 4 x 512 B (49,152 B/token) + cmb_ml = tokens x 24 x 4 x 8 B (768 B/token). Reassociation, NOT bit-identical (same function, different rounding order). The C=16 listed twin and the dflash command are untouched (patcher probes + post-patch byte-invariance).",
+      "patcher": "tools/c2/ablation/combinel1/make_comb_l1.py (PIN_SHA = fullc2304 sha 102d4f7c\u2026; fail-closed; --selftest green)",
+      "input_sha256": "102d4f7caeff8ff98796ca66784fd906d806d2fb0588edd5fb9281b46eb8dafe",
+      "output_file": "llm.comb_l1.loom",
+      "evidence": "tools/c2/ablation/combinel1/NOTES.md \u00a78 (card window 2026-11-26, gfx1201 card): chain-span medians 20.72 us (s_eff=256) vs 54.04 same-run base-in-B and 13.48 us (s_eff=128) vs 29.80 - BLESS on both pre-registered lines (<=24 / <=15). Correctness: c25_cmb oracle on the card - codes 0 differing bytes at s_eff=256 (bit-exact), 1 byte at distance 1 at s_eff=128 (pre-registered <= 1), meta max_abs_diff 1.0 allclose; base-in-B byte-identical to the live base at both shapes. Emulator bridge: NOTES \u00a74 census + \u00a75 correctness (eq_s{0,1}.json); step scaling plan line 8 x 33.32 + 40 x 16.32 = 919.36 us/step."
+    }
+  ],
+  "final": {
+    "file": "llm.comb_l1.loom",
+    "sha256": "2efaedcd54b1abe1a758eb6bbc1ee7bbc8d92447c75330ba321d3d55f065934a",
+    "bytes": 5872118
+  },
+  "composition_checks": {
+    "pinning": "make_comb_l1.py pins the sha256 of its input (the fullc2304 102d4f7c\u2026; a different pinned input is accepted only via an explicit 64-hex PIN_SHA) and runs every shape probe against the composed input: golden global counts, combine-section probes, exactly 96 textually-identical launch sites split 48/48 across llm_advance/llm_verify, exactly 3 %po allocas (advance/verify/dflash), and post-patch byte-invariance (kernel area differs only by the two inserted defs; the command area reconstructs the input exactly by un-rewiring the 96 launch pairs and removing the two scratch blocks). A missed probe aborts before anything is written.",
+    "per_step_bytes": "5,844,674 (fullc2304) -> +27,444 = 5,872,118 final",
+    "diff_regions": "deployed -> composite touches exactly: the two new kernel defs inserted between g_ink_attn_combine and g_ink_attn_split_span, the two scratch blocks after each in-scope %po alloca (llm_advance + llm_verify), and the 96 combine launch lines (each replaced by the l1 + merge pair). Nothing else changes.",
+    "scratch_declaration": "The composite's %cmb_a declaration is tokens x 49,152 B (24 heads x 4 groups x 512 B) = the kernel's 4-group index space (((t*24+hd)*4+gz)*512): 786,432 B at t=16, i.e. 4 x 196,608 B - NOT the quarter-sized 196,608 B declaration that caused the 2026-11-26 6h22m card hang (AGENTS.md trap 30). Verified by tools/c2/ablation/combinel1/check_scratch_span.py (program text + harness CMB_A_SIZE cross-check); the card harness gen_checks25.py asserts CMB_A_SIZE == 786,432 with a named refusal on drift."
+  },
+  "what_only_the_card_can_check": "Per-kernel timing INTERACTIONS in a real four-session step and the end-to-end decode throughput of the composed program. The emulator counts instructions, it has no latency model; the bridge eq records are the kernel-level oracle, and the card window (oracle + soak) is the service-level one."
+}

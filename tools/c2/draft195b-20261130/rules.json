@@ -1,0 +1,331 @@
+{
+ "window": "draft195b-20261130",
+ "status": "pre-registered",
+ "date": "2026-11-30",
+ "package": "[deploy-root]/Inkling-2-Mini-fp8kv",
+ "production_doc": "[deploy-root]/deploy-fp8-4x192k-big.json",
+ "config_only": true,
+ "card": {
+  "host": "[gpu-host] (192.168.4.15)",
+  "gpu_unique_id": "0xdf296ae94fa9916a",
+  "gpu_bdf": "0000:64:00.0",
+  "unit": "loom-serve-gfx12",
+  "listen": "0.0.0.0:8402",
+  "pool": "--pool_backing=elastic --memory_bytes=28gib",
+  "co_tenant": "loom-serve-qwen35 on GPU 0 (unique id 0x4797dac4c488b2e2) \u2014 a different physical GPU (verified 2026-11-29; trap 43: rocm-smi --showpids numbering misleads, identify by unique id); never touched"
+ },
+ "shape": {
+  "sessions": 2,
+  "tokens_per_session": 196608,
+  "decode_tokens": 64,
+  "temperature": 1.0,
+  "seed": 7,
+  "prompt_salt": "per-run unique salt (c4_ladder.make_salt); every run's prompts new to the prefix cache",
+  "cached_tokens": "recorded per session via usage.prompt_tokens_details; ANY non-zero value REFUSES the run (PREFIX_CACHE_REFUSED, c4_ladder named error) \u2014 a cached prefill is a prefix-cache confound, not a measurement (BENCHMARK-METHOD.md \u00a70)"
+ },
+ "fixed": {
+  "definition.continuation_epochs": 1,
+  "excluded": {
+   "draft_depth 4": "measured regression (FP8-RESULTS.md:633-641): 29.4/31.1 tok/s vs 30.6/36.6 baseline; verify cost grows with the MoE expert union, no amortisation",
+   "continuation_epochs > 1": "silent server crash past 60K depth (FP8-RESULTS.md:624-625); this window's run is entirely past 60K (196,608 per session)"
+  }
+ },
+ "arms": {
+  "A": {
+   "draft_depth": 0,
+   "role": "baseline",
+   "doc": "the production doc itself (sha pinned below) \u2014 no drop-in change"
+  },
+  "B": {
+   "draft_depth": 1,
+   "doc": "arm-docs/deploy-fp8-4x192k-big.draft1.json"
+  },
+  "C": {
+   "draft_depth": 2,
+   "doc": "arm-docs/deploy-fp8-4x192k-big.draft2.json"
+  }
+ },
+ "config_delta": {
+  "mechanism": "arm docs are byte copies of the production doc with ONLY definition.draft_depth changed (0->1 / 0->2); the driver asserts the diff is exactly that one field (deep diff + byte-revert check) and that continuation_epochs stays 1",
+  "assert": "driver.py arm-docs refuses any mismatch (ARM_DOC_MISMATCH / ARM_DOC_SHA_MISMATCH)"
+ },
+ "expectations_not_results": {
+  "source": "kernel-autotune/FP8-RESULTS.md:622-646 (prior session, <=60K depth, 4 rows, epochs=1, predecessor config)",
+  "acceptance": {
+   "B": 0.53,
+   "C": 0.83
+  },
+  "decode_gain_pct": {
+   "B": 5.0,
+   "C": 3.6,
+   "note": "measured at 124k depth; this window runs 196,608 \u2014 expectation only, never a gate"
+  },
+  "depth4": "regression",
+  "epochs2": "crash past 60K",
+  "note_added": "run 10 (this window's prior, pinned): B median 1.2839 / C median 1.4627 at 2x196,608 with G1/G2/G3/G4 all passing \u2014 EXPECTATION ONLY for the new ladder; the decision is made on THIS window's paired ratios vs THIS window's gate"
+ },
+ "budget": {
+  "source": "lean-kernel docs/34-DEPLOYMENT-LEDGER.md '4x configuration budget' (2026-11-29, measured, /v1/status)",
+  "units": "GiB = 2^30 B; ledger GiB values converted at 2^30",
+  "weights_gib": 16.19,
+  "storage_gib": 0.14,
+  "drafter_weights_gib": 0.375,
+  "row_slab_model": {
+   "form": "slab(N sessions, depth) = N*base + charge*sum(depths); base 0.4269 GiB/session, charge 6,304.6 B/token",
+   "fit": "solved exactly through the ledger's two measured 4-session points: 4 x 124,430 -> 4.63 GiB and 4 x 190,000 -> 6.17 GiB (124,430 = 190,000 - 65,570, the ledger's own incremental-formula denominator)",
+   "note": "the charge (6,305 B/tok) exceeds the 4,096 B/token incremental committed charge because the ledger's row-slab attribution carries workspace pairing ambiguity (4.63 GiB pairs with workspace 4.61 at 124k, 6.17 with 4.07 at 190k); the per-session slab is the measured quantity, the incremental figure is the committed-total slope \u2014 the task's 'row slabs larger than the incremental figure'",
+   "validation": "model at 4 x 196,608 gives 26.73-27.27 GiB committed (workspace 4.07-4.61), reproducing the ledger's own '~27.0 GiB committed' for that shape at the workspace midpoint",
+   "extrapolation": "196,608 is +6,608 tokens beyond the 190,000 fit point \u2014 a mild extrapolation, recorded"
+  },
+  "row_charge_2x196608_gib": 3.16,
+  "workspace_2_rows": {
+   "expected_gib": [
+    2.04,
+    2.31
+   ],
+   "conservative_bound_gib": 4.61,
+   "derivation": "no 2-row measurement exists. Expected: per-row linearity on the 4-row range [4.07, 4.61] -> [2.04, 2.31]. Conservative bound for the fit decision: the measured 4-row maximum 4.61 (a 2-row workspace cannot need more scratch than 4 rows' if it is per-row, and equals it if pre-allocated; the bound covers both)"
+  },
+  "draft_region": {
+   "bytes": 1610612736,
+   "gib": 1.5,
+   "form": "2 planes x 2,048 B/position x 393,216 positions (2 sessions x 196,608) + own page-table copy (24,576 pages x 8 B ~= 0.19 MiB, subsumed in the 0.95-1.15 tolerance band)",
+   "arms": [
+    "B",
+    "C"
+   ]
+  },
+  "pool_limit_gib": 28,
+  "totals_gib": {
+   "A": {
+    "expected": 21.8,
+    "conservative": 24.1
+   },
+   "B_C": {
+    "expected": 23.68,
+    "conservative": 25.98
+   }
+  },
+  "spare_gib": {
+   "A": {
+    "expected": 6.2,
+    "conservative": 3.9
+   },
+   "B_C": {
+    "expected": 4.32,
+    "conservative": 2.02
+   }
+  },
+  "fit": "every total (expected AND conservative) leaves >= 0.5 GiB spare at the 28 GiB pool \u2014 the G1 floor \u2014 so NO pool growth is pre-registered; if G1's measured numbers show an arm does not fit, growing the pool or the draft region is an OPERATOR DECISION and the window stops there (no self-widening, unlike drafting-on's auto-30gib rule, which is deliberately not carried into this window)"
+ },
+ "gates": {
+  "G0_static_preflight": {
+   "when": "CPU, before any card contact; per arm doc; re-run by serve-variant.sh before every systemd step",
+   "cmd": "python3 bin/drafter_preflight.py --storage <pkg>/program/storage.loom --control <pkg>/program/control.loom --program <pkg>/program/llm.loom --config <arm-doc>",
+   "pass": "exit 0: A -> PASS (advisory); B, C -> PASS with region-vs-binding agreement printed",
+   "preregistered_verdict": "taken 2026-11-29 on the pinned local artifacts: A PASS (advisory), B PASS, C PASS (see README)",
+   "on_fail": "STOP, no card contact for that arm"
+  },
+  "G1_materialisation_budget": {
+   "when": "card, per arm, at registration + admission",
+   "quiescence": "both probes at active_requests == 0 with >= 60 s quiet (matches --parameter_idle_ms=15000 weight release, so both sides are measured in the same phase state)",
+   "checks": [
+    "/v1/status: model id inkling-fp8-4x192k, loom.registration 'ready', loom.status.phase 'idle', loom.status.admission 'open'",
+    "B/C: loom.incarnation exactly +1 vs the previous arm (A is the baseline itself; a stuck incarnation = registration failure)",
+    "B/C: the draft charge \u2014 delta of sum(parameters.*.committed_bytes) OR sum(parameters.*.reserved_bytes) vs the production baseline \u2014 in [0.95 x 1.50, 1.15 x 1.875] GiB = [1.425, 2.156] GiB (draft region 1.50 GiB \u00b15%, up to +0.375 drafter weights committed at registration; the rule is on the measured number, not the mechanism); the OTHER channel must not also be large (sum of both deltas > 2 x band-high => G1_DELTA_MISMATCH); the primary component's delta < 0.05 GiB ('no other delta' \u2014 the target region's charge is unchanged by a config-only change)",
+    "2/2 sessions admitted at the shape (a 1/2 or 0/2 admission is G1_ADMISSION \u2014 a run failure)",
+    "after admission: committed_total <= 27.5 GiB (spare >= 0.5 GiB at the 28 GiB pool); else G1_SPARE_BELOW_FLOOR \u2014 ABORT (stop, restore, record)",
+    "/metrics: draft_accepted_inputs and draft_proposed_tokens present; flat on A, incrementing on B/C"
+   ],
+   "on_fail": "STOP, restore production, record REJECTED (spare below floor) or the named code"
+  },
+  "G2_quality_mechanistic": {
+   "instrument": "L2 logit capture (bin/kl-arm.py patch + tools/kl-depth2.py \u2014 the headp40-proven pinned tooling), pinned 184k corpus /tmp/kl-entropy.txt, single-session sequence service on the capture package",
+   "capture_build": "kl-arm.py patch with A = B = the deployed program (113c95b7) \u2014 a config-only window: the program is identical across arms, only the deploy doc's draft_depth differs; the identity manifest is asserted (byte-identical instrument regions)",
+   "arms": [
+    "A'",
+    "A''",
+    "B'",
+    "C'"
+   ],
+   "floor": "A' vs A'' bit-identical: rec['metrics']['kl_mean'] == 0.0 EXACTLY (fresh this window); otherwise the instrument/restore is contaminated and no arm may be judged",
+   "pass": "A' vs B' AND A' vs C' bit-identical (kl_mean == 0.0 exactly, per the kl-arm.py score schema: metrics live under rec['metrics'])",
+   "rationale": "deterministic pipeline + full-attention read of every target-pool slot within the 184k sequence => any drafter write landing in the target region (aliased table, wrong allocation, materialisation stride slip) changes later logits; the pool-region byte audit in executable form (no pool-dump instrument exists on the card, verified 2026-11-29)",
+   "on_fail": "REJECT, STOP, investigation (runtime aliasing hazard materialised or verify bug)",
+   "protocol": {
+    "form": "headp40 (2026-11-28) proven protocol, parameterized in kl_window.sh: a SECOND drop-in (10-draft195kl.conf) runs the capture package on port 8405 with --memory_bytes=26gib while the production drop-in (10-variant.conf, pinned d000fe82...) is removed for the arm and restored byte-identical (sha-verified) after every capture; the production service is never killed by a second path",
+    "capture_doc": "single-session sequence doc on the capture package (context_capacity 200704, prefill_capacity 1024, max_sessions 1, rows 1), identical to headp40's proven doc",
+    "draft_depth_field": "AMBIGUITY (pre-registered): the capture doc carries the arm's draft_depth (B: 1, C: 2) so A' vs B'/C' tests the drafter actually materialised; if the sequence preset REJECTS the field, the driver retries ONCE without it (named degradation G2_CAPTURE_DOC_DEGRADED, recorded in RESULTS.md) and G2 becomes the restore-determinism audit \u2014 aliasing screening then rests on G1's measured materialisation + page-fault audit + G3 + G5",
+    "captures": "A', restore, B', restore, C', restore, A'' (floor), restore; 360-row check per capture (184000/512)",
+    "scoring": "kl-arm.py score (CPU) on the card: floor A' vs A'', then A' vs B' and A' vs C'; metrics under rec['metrics']",
+    "restore_on_failure": "any G2 step failure -> best-effort kl_window.sh restore; if that ALSO fails the window is REJECTED-VOID-RESTORE and the operator restores by hand from [user-home][user-home]/draft195/backup/10-variant.conf"
+   }
+  },
+  "G3_quality_end_to_end": {
+   "set": "holdout.json (32 problems, pinned; identical set to drafting-on's, sha 72ff28b4\u2026; the 16 arithmetic answers machine-verified by driver.py holdout-verify, the 16 logic answers pinned as hand-verified ground truth)",
+   "shape": "2 concurrent sessions x 16 problems each (the window's 2-session shape; drafting-on ran 4x8), temperature 0, seed 7, greedy \u2014 the documented exception to BENCHMARK-METHOD \u00a70: a quality gate needs byte-deterministic repeats (A1 == A2), not a throughput number",
+   "runs": [
+    "A1",
+    "A2",
+    "B",
+    "C"
+   ],
+   "scoring": "exact match after trim/casefold; numeric answers compared numerically",
+   "floor": "A1 == A2 on all 32 (otherwise floor contaminated, no arm may be judged)",
+   "pass_per_arm": "score >= 30/32 AND score >= A1_score - 2 (one problem of tie/edge tolerance; a corruption of the kind G2 screens for would drop many, not one)",
+   "miscalibration": "A1 < 30/32 => STOP, recalibrate the set before judging any arm",
+   "rationale": "multi-session draft-region coverage + user-visible quality on the production build; G2 (single session, one fixed text) cannot see cross-session draft-slot interaction"
+  },
+  "G4_acceptance": {
+   "measurement": "/metrics deltas per G5 ladder run: draft_accepted_inputs / draft_proposed_tokens (recorded per run, per arm, alongside the health probe)",
+   "expectation": {
+    "B": 0.53,
+    "C": 0.83
+   },
+   "role": "recorded; measured value outside [expectation/2, 2 x expectation] => file an investigation (protocol drift or engine change); does not by itself pass/fail the window"
+  },
+  "G5_throughput_decision": {
+   "protocol": "UNCHANGED from draft195: driver.py card-run (reuses tools/c2/c4_ladder.py unmodified \u2014 pinned sha; --nsess 2): 2 concurrent sessions, depth target 196,608, 64 decode tokens, temperature 1.0, per-run salt, cached_tokens recorded (non-zero refuses), aggregate decode tok/s per run + per-session tok/s/TTFT + 503/refusal record",
+   "order": "A1 B1 C1 A2 B2 C2 A3 B3 C3 A4 (one card session; arm switches via serve-variant.sh deploy/restore, production restored + hash-verified between B/C and A; every switch re-runs G0 inside serve-variant AND the package-state watcher re-shas the five program files before the switch proceeds)",
+   "health_probe": "UNCHANGED: pinned health_probe.py (deployfail-20261127 form, sha pinned): /v1/models 200 + model id, a real completion, VRAM, cumulative page faults for 0000:64:00.0, ExecMainPID \u2014 after every run",
+   "card_state": "UNCHANGED: every arm registration AND every health probe records rocm-smi --showuniqueid --showmeminfo vram (both GPUs, parsed by unique id \u2014 trap 43) plus loom-serve-qwen35 state",
+   "pairing": {
+    "B": [
+     "B1/A1",
+     "B2/A2",
+     "B3/A3"
+    ],
+    "C": [
+     "C1/A1",
+     "C2/A2",
+     "C3/A3"
+    ],
+    "floor_anchor": "A4"
+   },
+   "statistic": "PER ARM: median of that arm's three paired ratios, R_arm = median_i(X_i/A_i), X in {B, C}. DIMENSIONLESS (a rate divided by a rate).",
+   "resolution": {
+    "formula": "MDE_arm = 2 * IQR(R_arm,1..3) / 1.349, type-7 quartiles over THAT arm's own three paired ratios. RELATIVE: the IQR is taken on the dimensionless ratio distribution, so the MDE is dimensionless (the normquant3 discipline: MDE = 2*SE with SE = IQR/1.349, computed on the ratio distribution \u2014 normquant3's own gate was 1 + 0.0162, relative)",
+    "why_not_A_spread": "draft195 computed IQR on the four ABSOLUTE A runs (tok/s) and added the result to 1 \u2014 incommensurable units (0.5856 tok/s into a dimensionless gate). The A-runs still serve their purpose: they are the pairing anchor (every ratio divides by its own A_i), and A4 is the floor anchor; the A-spread is recorded in RESULTS but plays no role in the gate",
+    "unit_check": "driver selftest (CPU): (a) SCALE INVARIANCE \u2014 multiplying every tok/s in the ladder by 10 must leave every ratio, MDE, gate and the adopt decision bitwise identical (an absolute-tok/s term would break this); (b) DEFECT REGRESSION \u2014 feeding run 10's exact ladder (A 67.81/68.18/67.69/66.96, B 87.01/92.66/86.91, C 97.77/99.73/103.75) must give gates in (1.0, 1.1), where the old absolute construction gave 1.5856; (c) >= boundary (zero-spread arm at median == gate is adopted)"
+   },
+   "gate": "gate_arm = 1 + MDE_arm (dimensionless: 1 + a ratio-scale quantity). Adopt an arm iff R_arm >= gate_arm, evaluated independently for B and C.",
+   "decision_rule": "both arms clear => adopt the HIGHER median (the pre-registered cost argument below resolves ties in C's favour only if it fired \u2014 it does not); one clears => adopt it; neither => REJECTED, nothing deployed (recorded, not amended).",
+   "cost_argument_both_clear": "PRE-REGISTERED NOW (the task's 'name the cost argument now'): the only nameable per-arm cost difference between B (depth 1) and C (depth 2) is draft ACCEPTANCE \u2014 run 10 measured C lower (0.6161/0.6161/0.6792) than B (0.75/0.8235/0.7222). MEMORY is identical by construction and cannot argue for B: both arms pay the same 2-plane 1.50 GiB draft region (2 planes x 2,048 B/position x 393,216 positions \u2014 sized by the 2 sessions x 196,608 TARGET shape, not by draft_depth) and the same 0.375 GiB drafter weights (budget table, unchanged). The named cost argument is therefore: 'C's lower acceptance (fewer verified draft tokens per proposed token) should argue for B when both clear, IF the acceptance gap is large enough that per-step verify cost erodes C's measured throughput lead.' PRE-REGISTERED ANSWER: it does not fire, for two stated reasons \u2014 (1) the G5 statistic is the END-TO-END measured aggregate tok/s ratio: C's verify cost is already inside its 97.77-103.75 tok/s, and run 10 shows C's lead over B (~1.14x) SURVIVES the acceptance gap (lower acceptance = more tokens verified per accepted step's worth of work, at this drafter's per-step cost); (2) G4 (acceptance) is pre-registered as recorded-only (outside-band => investigation) and does not enter the decision \u2014 promoting it to a decision input here, post-hoc-adjacent and uncalibrated, is exactly the kind of amendment this window's discipline forbids. Hence: BOTH CLEAR => C. If the NEW run's G4 acceptance for C lands OUTSIDE [0.415, 1.66] (the band around the 0.83 expectation), that is a pre-registered INVESTIGATION (recorded in RESULTS), still not a decision input.",
+   "expectation_only": {
+    "source": "run 10 (tools/c2[user-home]/draft195-20261129/RESULTS.json, pinned sha below) \u2014 PRIOR, never the data the decision is made on",
+    "paired_ratios": {
+     "B": [
+      1.2831440790443889,
+      1.359049574655324,
+      1.2839414980056139
+     ],
+     "C": [
+      1.4418227400088481,
+      1.4627456732179525,
+      1.532722706455902
+     ]
+    },
+    "medians": {
+     "B": 1.2839414980056139,
+     "C": 1.4627456732179525
+    },
+    "gates_run10_spread": {
+     "B": 1.0563,
+     "C": 1.0674,
+     "note": "the value the pre-registered formula takes if the new run reproduces run 10's ratio spreads: IQR_B 0.03795 -> MDE 0.05627; IQR_C 0.04545 -> MDE 0.06742. Stated as the run-time expectation of the formula's output, NOT as a copied threshold \u2014 the gate is computed from THIS run's ratios."
+    },
+    "acceptance": {
+     "B": [
+      0.75,
+      0.8235,
+      0.7222
+     ],
+     "C": [
+      0.6161,
+      0.6161,
+      0.6792
+     ]
+    }
+   },
+   "run_fail": "UNCHANGED: any run not admitting 2/2 sessions or not completing 64 tokens (or a PREFIX_CACHE_REFUSED) voids the ladder",
+   "crash_stop": "UNCHANGED: any server death during the window \u2014 any arm, any run, silent or logged \u2014 stops everything immediately: restore production, verify it, record as a DEFECT (not a flake) and file an investigation, ladder void, dead arm not retried (a death past 60K depth at epochs=1 is new territory and is a defect of the window, not a retryable flake)",
+   "page_faults": "UNCHANGED: the FIRST B run compiles the g_dsp_* family (the production service has never run them at draft_depth 0): its cumulative fault count is the compilation baseline; no new cumulative faults on any subsequent run",
+   "post_deploy": "UNCHANGED: two same-session runs at the operating shape >= 0.98 * min(A1..A4 aggregate), 2/2 admission, no new faults; any failure => automatic restore"
+  }
+ },
+ "decision": {
+  "deploy_iff": "G0..G4 all pass AND exactly one arm adopted by G5",
+  "deploy": "the adopted arm's drop-in via serve-variant.sh deploy (config-only: the arm doc; the program bundle is the already-deployed, L1/L2-passed 113c95b7 \u2014 a config-only window ships no new bundle); no pool growth \u2014 if budget fails, operator decision",
+  "else": "window REJECTED, recorded not amended, draft_depth stays 0",
+  "always": "production restored via serve-variant.sh restore (saved byte-identical drop-in, sha-verified), hash-verified (program sha + /v1/models + a real completion + /v1/status back to baseline), and the window dir gets a RESULTS.md (numbers, verdict, rollback state). A failed restore voids the window (REJECTED-VOID-RESTORE). serve-variant.sh is the ONLY deploy/restore path \u2014 no second path is invented"
+ },
+ "pins": {
+  "llm.loom": "113c95b7adade76d30b68366caa995cc6cb3f1c80c0caeb0553ffc9cc4238224",
+  "control.loom": "ebe653e0ea884177987fd98058b2b06d8adfd22580d4d88effd8f0091b01a633",
+  "storage.loom": "5133094f7abd220a5daab1f4a352942af1086791ba7e51dea578b151e1fd173f",
+  "production_deploy_doc": "50b7453cb4e59af4a7ce0de30616a3fc03b88d9ab8e6884e4d2fe06ac0891516",
+  "production_dropin": "d000fe82c9a55a21da2bee29307aaaf2774c4ee6aef437c3316b30c9796245c0",
+  "arm_doc_B_draft1": "8e215041b4206065407fd009a98543de80122d7e557a897c266bce6164931e6a",
+  "arm_doc_C_draft2": "061b6f95468ff5f2bc62fd3ac11f53f2d541c8af36ee2f776b8cfa57754c1a2d",
+  "serve_variant_sh": "0e9c219ae57e5c9b578f1bc97aca3f1d52a18e986b030ea343ed18fa1f681bb8",
+  "drafter_preflight_py": "bc5a2f6c2a3b4e53773cb2f8be7d6e943df67cc57f67dd8d1654b0231a27a41b",
+  "c4_ladder_py": "572d764fbaced4dc852cb1edf0823af4ed6ce503756797f987ba8fa32b9607ac",
+  "health_probe_py": "d02a8082e2636b93c3dc7a03ba1be9d59cb0642b4e1a3942d321f6390bc565a6",
+  "holdout_json": "72ff28b48c857e6ff2680888574895f62fac496b986cd4459705a09afa6a1c2a",
+  "kl_corpus": "030644e77e5e5a2d1358c72e05f019897b2ee0dc3856f565e4df174081cbc4c3",
+  "kl_corpus_note": "pinned by the drafting-on window (verified there); re-checked on the card at window start \u2014 if /tmp/kl-entropy.txt is gone, G2 stops (no corpus re-synthesis is pre-registered)",
+  "tokenizer": "a45fdc4e7e66a035de236d2694742fed5645327051caace5f8312013a879f9b1",
+  "prepare_loom": "3a111c8a5efd8251e3546dd8dddf53d927873cef95058952f89bd7c6502e4d54",
+  "service_loom": "a390abcfc00a5cd0a2969751194f79bf064f8174d1ed045e985006a2cfd8832b",
+  "kl_arm_py": "5a8fe5f81193ef8825b566d626a0251b7d8030ed322d69a1d0f79606661739c7",
+  "kl_arm_py_note": "supersedes the headp40 pin (63451361...) \u2014 kl-arm.py was fixed after that window (scorer schema, per its docstring); kl-patch-seq.py and kl-depth2.py are unchanged from the headp40 pins",
+  "kl_patch_seq_py": "0057f48b3f1b3fa31d05e4231d3067d465b51a73ac3082153663c84fe7d552d4",
+  "kl_depth2_py": "4a12e557c03c4178a40016884803f03cebc3ab3765b3c121b6baaa9c98ba99c9",
+  "kl_window_sh": "ca027fe07678e1314f0314cf3145e293b58d2097e60b41c60011bca44f96511b",
+  "prepare_loom_card_ref": "3a111c8a5efd8251e3546dd8dddf53d927873cef95058952f89bd7c6502e4d54",
+  "service_loom_card_ref": "a390abcfc00a5cd0a2969751194f79bf064f8174d1ed045e985006a2cfd8832b",
+  "card_refs_note": "prepare.loom.card and service.loom.card in this window dir: read-only provenance copies of the live card prepare.loom (UNCHANGED 3a111c8a\u2026 \u2014 same file as draft195's) and service.loom (NEW a390abcfc00a5cd0\u2026, the 14-arg fix) fetched 2026-11-30 at pre-registration; control.loom is verified through the local preflight cache (tmp/drafter-preflight-cache/Inkling-2-Mini-fp8kv/program/control.loom, re-fetched 2026-11-30, sha == the card's). The L2 instrument's hunks were re-verified against ALL FIVE files on 2026-11-30 (llm.loom reproduce output, storage/cache, the new control.loom, prepare.loom.card, service.loom.card) \u2014 every hunk exactly once (5 control + 1 service hunks re-checked against the 14-arg fix's output).",
+  "control_loom_card_ref": "ebe653e0ea884177987fd98058b2b06d8adfd22580d4d88effd8f0091b01a633",
+  "prior_results_json": "736768481fe4b9b07a2c87d53b374ea9e16a8c40cdf3aac7e480f8cf2ebc6eb3",
+  "prior_results_note": "tools/c2[user-home]/draft195-20261129/RESULTS.json (run 10) \u2014 the prior record, carried forward as EXPECTATION ONLY (medians, ratio spreads, acceptance); never the data the decision is made on"
+ },
+ "boundaries": {
+  "card": "the Inkling card only (unique id 0xdf296ae94fa9916a); GPU 0 (loom-serve-qwen35) and [gpu-host]-gpu-api never touched",
+  "writable": "[deploy-root] read-only for the whole window (the package-state watcher enforces this: any of the five program files changing Voids the window); the only writes are the systemd drop-in via the staged serve-variant.sh and the window scratch dir [user-home][user-home]/draft195/ (MUST match kl_window.sh's hardcoded ROOT; the run-1-era contents were archived to [user-home][user-home]/draft195-20261129-evidence before this window \u2014 deviation G2_SCRATCH_ROOT_CONSTRUCTION, no measurement taken in the voided firing 1)",
+  "timeouts": "every ssh/card action bounded by timeout (trap 29); the driver's card path wraps the window in restore-on-exit (Python finally, trap 29 form) and verifies it",
+  "restore": "serve-variant.sh restore installs the saved production drop-in byte-identical \u2014 it never deletes the variant drop-in (deleting would run the unit's own f16 ExecStart, trap 17)",
+  "clock": "power_dpm_force_performance_level on our card read and printed by every card-state record; all G5 runs are same-session against same-session A (never a stored number; trap 13)"
+ },
+ "supersedes": {
+  "window": "draft195-20261129 (run 10: G1/G2/G3/G4 all pass, G5 REJECTED by construction)",
+  "defect": "draft195 G5 added an ABSOLUTE MDE (2*IQR(A1..A4)/1.349 = 0.5856 tok/s) to the dimensionless 1, giving a gate of 1.5856 against a ratio statistic. The cited normquant3 precedent is RELATIVE (IQR of the ratio distribution -> 1.62% -> gate 1.0162). The agent correctly refused to amend post-data; this new window is the normquant2->3 precedent applied: a new pre-registration, not an amendment.",
+  "changed_in_this_window": [
+   "G5 resolution is now dimensionless: MDE per arm = 2*IQR(that arm's paired ratios)/1.349; gate = 1 + MDE; the driver selftest asserts unit invariance (a regression test for the exact defect)",
+   "a package-state watcher (sha256 of the five program files at window start, re-checked between every arm switch and before the decision) Voids the window on ANY change \u2014 this would have caught the run-9 collision (concurrent 14-arg fix deploy mid-capture) at the first between-arm check instead of post-mortem"
+  ],
+  "unchanged": "G0/G1/G2/G3/G4 gates, the ladder protocol, arm docs, shape, budget, restore discipline, driver machinery (driver.py carries the same code paths; the four named run-10 deviations remain in force as measured facts), every pin except the two package files that moved (control.loom, service.loom \u2014 the 14-arg @publish_epoch proposal-counts fix, deployed 2026-11-30 02:46-02:53)"
+ },
+ "package_state": {
+  "recorded": "2026-11-30 (pre-registration, read from the card 192.168.4.15 at [deploy-root]/Inkling-2-Mini-fp8kv/program/)",
+  "files": {
+   "control.loom": "ebe653e0ea884177987fd98058b2b06d8adfd22580d4d88effd8f0091b01a633",
+   "service.loom": "a390abcfc00a5cd0a2969751194f79bf064f8174d1ed045e985006a2cfd8832b",
+   "storage.loom": "5133094f7abd220a5daab1f4a352942af1086791ba7e51dea578b151e1fd173f",
+   "prepare.loom": "3a111c8a5efd8251e3546dd8dddf53d927873cef95058952f89bd7c6502e4d54",
+   "llm.loom": "113c95b7adade76d30b68366caa995cc6cb3f1c80c0caeb0553ffc9cc4238224"
+  },
+  "provenance": {
+   "control.loom": "14-arg @publish_epoch proposal-counts fix (the G4_METRICS_SCHEMA2 root-cause fix), deployed by the concurrent fix agent 2026-11-30 02:46 (mtime) \u2014 supersedes draft195's pin fb363c74\u2026; provenance [user-home][user-home]/draft195/fix-proposal-counts/README.md (smoke-validated on 8406 with draft_depth 1; lint + compile clean; backup .bak-proposalcounts)",
+   "service.loom": "same fix (func.decl + wrappers extended to 14 args), deployed 2026-11-30 02:53 (mtime) \u2014 supersedes draft195's pin 5dcd083b\u2026",
+   "llm.loom": "UNCHANGED from draft195 (the fix is control/service only)",
+   "storage.loom": "UNCHANGED from draft195",
+   "prepare.loom": "UNCHANGED from draft195"
+  },
+  "watcher": {
+   "what": "driver.py package_state(tag): sha256sum of the five files above, on the card, compared against these pins",
+   "when": "window start (after stage, before any card action that judges anything); before EVERY arm deploy and before EVERY production restore (i.e. between all arms); and again before the decision and before the shipped-arm re-deploy",
+   "on_mismatch": "WINDOW VOID, code PACKAGE_STATE_CHANGED, restore production + verify, record \u2014 a concurrent package change invalidates every arm already run (the run-9 collision mode: their control deploy dropped the seq-package @prepare_request definition and voided the C-seq capture). This check would have caught run 9 at the first between-arm sha, not at post-mortem."
+  }
+ },
+ "stage": "[user-home][user-home]/draft195"
+}

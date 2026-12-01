@@ -1,0 +1,33 @@
+# Build artifacts and scratch (regenerable; see REPRODUCE.md for how)
+work/
+tmp/
+*.npz
+*.logits
+*.pkl
+*.loombc
+__pycache__/
+*.pyc
+
+# Vendored third-party trees (provenance and commit hashes are in REPRODUCE.md)
+reference/hrx-system/
+reference/inkling-package/
+
+# Backups
+*.bak-*
+*.bak.*
+
+# Generated programs and large capture fixtures (regenerable; see the window READMEs)
+tools/c2/moepad-win-20261127/fixtures/
+tools/c2/moepad-win-20261127/programs_*.loom
+logs-run-variant-*.out
+tools/c2/moepad2-win-20261126/programs/
+tools/c2/results-spanfault-20261127/*.module.loom
+
+# Derived artifacts: reproducible, pinned by hash in CERTIFICATION.md and the deploy ledger.
+dist/
+*.stdout
+*.tar.gz
+*.bak-*
+*.loom.bak*
+tmp/
+.playwright-mcp/

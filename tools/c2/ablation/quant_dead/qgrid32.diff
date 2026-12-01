@@ -1,0 +1,37 @@
+--- a/tmp/reproduce/guarded.loom
++++ b/llm.qgrid32.loom
+@@ -708,19 +708,17 @@
+ kernel.def export("g_quant_q8") @g_quant_q8(%rows: index, %width: index) {
+   %c1 = index.constant 1 : index
+   %c32 = index.constant 32 : index
+-  %c63 = index.constant 63 : index
+-  %c64 = index.constant 64 : index
++  %c31 = index.constant 31 : index
+   %groups = index.div %width, %c32 : index
+-  %gp = index.add %groups, %c63 : index
+-  %wgs = index.div %gp, %c64 : index
+-  kernel.launch.config workgroups(%wgs, %rows, %c1) workgroup_size(%c64, %c1, %c1) : index
++  %gp = index.add %groups, %c31 : index
++  %wgs = index.div %gp, %c32 : index
++  kernel.launch.config workgroups(%wgs, %rows, %c1) workgroup_size(%c32, %c1, %c1) : index
+ } launch(%rows_arg: index, %width_arg: index, %x: buffer, %xq: buffer) {
+   %rows = index.assume %rows_arg [range(%rows_arg, 1, 8192)] : index
+   %width = index.assume %width_arg [range(%width_arg, 32, 262144), multiple_of(%width_arg, 32)] : index
+   %zero = index.constant 0 : offset
+   %c0 = index.constant 0 : index
+   %c32 = index.constant 32 : index
+-  %c64 = index.constant 64 : index
+   %zero_f = scalar.constant 0.0 : f32
+   %c127 = scalar.constant 127.0 : f32
+   %zero_i = scalar.constant 0 : i32
+@@ -732,8 +730,8 @@
+   %row_id = kernel.workgroup.id<y> : index
+   %row = index.assume %row_id [lt(%row_id, %rows)] : index
+   %lane_id = kernel.workitem.id<x> : index
+-  %lane = index.assume %lane_id [range(%lane_id, 0, 63)] : index
+-  %gbase = index.mul %wg, %c64 : index
++  %lane = index.assume %lane_id [range(%lane_id, 0, 31)] : index
++  %gbase = index.mul %wg, %c32 : index
+   %gi = index.add %gbase, %lane : index
+   %ok = index.cmp ult, %gi, %groups : index
+   scf.if %ok {

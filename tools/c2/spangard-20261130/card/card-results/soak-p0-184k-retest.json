@@ -1,0 +1,14 @@
+{
+ "arm": "p0",
+ "label": "184k-retest",
+ "mode": "probe",
+ "depth": "184000",
+ "max_new": 64,
+ "sessions_ok": 0,
+ "sessions": 4,
+ "refusal": true,
+ "refusal_reason": "ladder summary missing: [user-home]/spangard/window/soak-p0-184k-retest/ladder.json",
+ "registration_final": "ready",
+ "heal": "restart",
+ "aggregate_decode_tok_s": null
+}

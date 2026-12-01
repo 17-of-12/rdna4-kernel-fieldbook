@@ -1,0 +1,10 @@
+P0     p3_184000_s4deepx_gen        p50_us=   8625.5 | per-replay p50_us: r1.jsonl:8660 r2.jsonl:8626 r3.jsonl:8628 r4.jsonl:8583 r5.jsonl:8561 | min=7909 max=8864 us
+P0     p3_184000_s4deepx_l1         p50_us=   6261.0 | per-replay p50_us: r1.jsonl:5716 r2.jsonl:6169 r3.jsonl:6261 r4.jsonl:6294 r5.jsonl:6342 | min=5660 max=6798 us
+P0     p3_196608_s4deepx_gen        p50_us=   8997.2 | per-replay p50_us: r1.jsonl:8993 r2.jsonl:9015 r3.jsonl:8997 r4.jsonl:8976 r5.jsonl:9134 | min=8916 max=9807 us
+P0     p3_196608_s4deepx_l1         p50_us=   6662.5 | per-replay p50_us: r1.jsonl:6702 r2.jsonl:6663 r3.jsonl:6671 r4.jsonl:6626 r5.jsonl:6506 | min=6324 max=6987 us
+P1     p3_184000_s4deepx_l1         p50_us=   4651.8 | per-replay p50_us: r1.jsonl:4652 r2.jsonl:4188 r3.jsonl:4668 r4.jsonl:4651 r5.jsonl:4684 | min=4109 max=4998 us
+P1     p3_196608_s4deepx_l1         p50_us=   4987.6 | per-replay p50_us: r1.jsonl:4993 r2.jsonl:4988 r3.jsonl:4741 r4.jsonl:5020 r5.jsonl:4947 | min=4500 max=5259 us
+P0b    p3_184000_s4deepx_gen        p50_us=   8586.9 | per-replay p50_us: r1.jsonl:8599 r2.jsonl:8590 r3.jsonl:8587 r4.jsonl:8574 r5.jsonl:8561 | min=8196 max=8835 us
+P0b    p3_184000_s4deepx_l1         p50_us=   6272.7 | per-replay p50_us: r1.jsonl:6281 r2.jsonl:6247 r3.jsonl:6188 r4.jsonl:6325 r5.jsonl:6273 | min=5708 max=6610 us
+P0b    p3_196608_s4deepx_gen        p50_us=   9033.3 | per-replay p50_us: r1.jsonl:9008 r2.jsonl:8987 r3.jsonl:9066 r4.jsonl:9055 r5.jsonl:9033 | min=8728 max=9254 us
+P0b    p3_196608_s4deepx_l1         p50_us=   6566.5 | per-replay p50_us: r1.jsonl:6089 r2.jsonl:6586 r3.jsonl:6567 r4.jsonl:6563 r5.jsonl:6731 | min=6028 max=6910 us

@@ -1,0 +1,50 @@
+// kfd_trace2.bt - KFD buffer-management trace via the kernel-side ioctl
+// handlers (kernel pointers, so bpftrace derefs work; the user-space
+// deref of kprobe:kfd_ioctl args reads kernel space and returns zeros).
+//
+// Captures, per loom-benchmark run:
+//   ALLOC / ALLOC_DONE: KFD memory allocation - requested VA/size, and the
+//     kernel-assigned gpu_address (out-param, read at return).
+//   MAP:                the GPU VA assigned to each buffer handle.
+//   CREATE_QUEUE:       ring base/size/doorbell + wptr (hang forensics).
+//   FREE:               buffer handle freed.
+// Run: sudo bpftrace -q kfd_trace2.bt   (stdout -> file)
+
+// The kernel-side handlers take (filep, process, data) in this kernel
+// (verified: arg1 is a constant per-process pointer; arg2 is the per-call
+// struct on the caller's stack). So the struct is arg2.
+
+kprobe:kfd_ioctl_alloc_memory_of_gpu
+{
+    @a[tid] = (uint64) arg2;
+    printf("ALLOC      pid=%d ts=%lu a0=0x%lx a1=0x%lx a2=0x%lx req_va=0x%lx req_size=%lu\n",
+           pid, nsecs / 1000000, arg0, arg1, arg2, *(uint64 *)arg2, *(uint64 *)(arg2 + 8));
+}
+
+kretprobe:kfd_ioctl_alloc_memory_of_gpu
+/@a[tid]/
+{
+    printf("ALLOC_DONE pid=%d ts=%lu gpu_address=0x%lx\n",
+           pid, nsecs / 1000000, *(uint64 *)(@a[tid] + 24));
+    delete(@a[tid]);
+}
+
+kprobe:kfd_ioctl_map_memory_to_gpu
+{
+    printf("MAP        pid=%d ts=%lu a2=0x%lx gpu_va=0x%lx size=%lu handle=0x%x offset=0x%x\n",
+           pid, nsecs / 1000000, arg2, *(uint64 *)arg2, *(uint64 *)(arg2 + 8),
+           *(uint32 *)(arg2 + 16), *(uint32 *)(arg2 + 20));
+}
+
+kprobe:kfd_ioctl_create_queue
+{
+    printf("CREATE_Q   pid=%d ts=%lu a2=0x%lx f0=0x%lx f8=0x%lx f16=0x%lx f24=0x%lx\n",
+           pid, nsecs / 1000000, arg2, *(uint64 *)arg2, *(uint64 *)(arg2 + 8),
+           *(uint64 *)(arg2 + 16), *(uint64 *)(arg2 + 24));
+}
+
+kprobe:kfd_ioctl_free_memory_of_gpu
+{
+    printf("FREE       pid=%d ts=%lu a2=0x%lx f0=0x%x\n",
+           pid, nsecs / 1000000, arg2, *(uint32 *)arg2);
+}

@@ -1,0 +1,2 @@
+{"id":"loom-3","object":"chat.completion","created":1795819709,"model":"inkling-fp8-4x192k","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning_content":"The user asks me to reply with OK. This is a simple instruction"},"finish_reason":"length","logprobs":null}],"usage":{"prompt_tokens":19,"completion_tokens":16,"total_tokens":35,"prompt_tokens_details":{"cached_tokens":0}}}
+HTTP:200

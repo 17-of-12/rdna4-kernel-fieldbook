@@ -1,0 +1,33 @@
+{
+  "bytes": {
+    "t1": 490557624,
+    "t4": 493004464,
+    "t1p40": 260090808,
+    "t4p40": 262537648
+  },
+  "peak_bps": 640000000000.0,
+  "gbps_floor": 512.0,
+  "R1": {
+    "H1_SHARED": "R1 <= 1.25",
+    "H2_PAID_4X": "R1 >= 3.0",
+    "MIXED": "otherwise"
+  },
+  "lever": {
+    "H1": "R = median_r(t4p40/t4); arm=t4p40",
+    "H2": "R = median_r(t1p40/t1); arm=t1p40",
+    "MIXED": "report both, no GO",
+    "GO": "0.4 <= R <= 0.62 and GBps(arm) >= 512",
+    "NOGO_HIGH": "R > 0.62",
+    "SUSPECT_LOW": "R < 0.4"
+  },
+  "byte_ratios": {
+    "t4p40/t4": 0.5325259042684855,
+    "t1p40/t1": 0.5301942020169276
+  },
+  "roofline_us": {
+    "t1": 766.4962875,
+    "t4": 770.319475,
+    "t1p40": 406.3918875,
+    "t4p40": 410.215075
+  }
+}

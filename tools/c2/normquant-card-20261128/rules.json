@@ -1,0 +1,54 @@
+{
+  "window": "normquant-card-20261128",
+  "pre_registered_utc": "2026-11-28T14:30:00Z",
+  "note": "PRE-REGISTERED: written before any card invocation of this window. The analyzer computes the verdict from this file; it is not adjusted after seeing data (trap 20). The equivalence claim is BIT-EXACTNESS by construction (no arithmetic reassociation anywhere - unlike swas32's 5-ulp class), so the gate allows ZERO differing bytes, and a mismatch is a STOP, not a tolerance question.",
+  "control": {
+    "name": "live 9a074ca9 (swa-s32, deployed 2026-11-28T02:53Z)",
+    "sha256": "9a074ca9e0ae3b53755d2cbeab335a0a913a8430585abd650b0bb1bce719e504",
+    "bytes": 5872660
+  },
+  "candidate": {
+    "name": "normquant 113c95b7",
+    "sha256": "113c95b7adade76d30b68366caa995cc6cb3f1c80c0caeb0553ffc9cc4238224",
+    "bytes": 5849037,
+    "deploy_scope": "program/llm.loom only (prepare.loom unchanged; no signature/stage changes - the fused kernel reuses the existing launch-parameter shape)",
+    "change": "304 consecutive g_ink_rms_norm_plane -> g_quant_q8 pairs (152 llm_advance + 152 llm_verify; quant's x = norm's out buffer h/hk/hv) fused into g_ink_rms_norm_q8: the norm's geometry (workgroups (tokens,1,1), 256 lanes) with the Q8 stage appended to the norm's second pass; 8-lane subgroup shuffles for the group max + code-sum (the deployed attention kernel's direct-Q8 pattern); no LDS/barrier. The norm's out buffer is STILL written (next block's g_ink_bf16_proj + the f32 routing GEMM consume it). The 1 unpaired rms_norm_plane and 49 unpaired g_quant_q8 (MoE act quants) per def are untouched; llm_dflash_* byte-identical.",
+    "generator": "tools/c2/reproduce_program.sh <outdir> normquant (base chain guarded -> ... -> swa_s32, then tools/c2/ablation/make_norm_q8.py, PIN_SHA = swa_s32 sha; WANT_NORMQ8 pin)"
+  },
+  "equivalence_gate": {
+    "basis": "Emulator (rocjitsu gfx1201) ALREADY PROVED the gate at the t==1 geometry before this window opened: on identical inputs, fused out and xq are BYTE-IDENTICAL to the base pair's out (after norm) and xq (after quant), including an all-zero 32-elem group (the nz=0 path). Record: tools/c2/normquant-card-20261128/normquant-census.json. The card gate re-verifies the same claim on REAL card data (real h rows carry the production scale/outlier structure; the emulator used synthetic rows).",
+    "inputs": "card-captured: for each of 8 sample (block, plane) pairs, the actual 2304-f32 h-row bytes as they exist at the pair site, plus the block's norm weight (2304 f32) from the package",
+    "rules": {
+      "out_bytes_flips_allowed": 0,
+      "xq_code_bytes_flips_allowed": 0,
+      "xq_meta_bytes_flips_allowed": 0
+    },
+    "service_level": "decode a fixed prompt to completion on the deployed service (control) and the staged service (candidate): final logits byte-identical (0 flips). Stronger than swas32's <=5 ulp class because NO arithmetic order changed anywhere: every downstream kernel receives identical input bytes.",
+    "on_fail": "STOP: no timing, no deploy ('if it moves on hardware, stop')"
+  },
+  "timing": {
+    "verdict_metric": "pair-chain span: N=256 consecutive norm+quant pair dispatches at the t==1 geometry (base: 512 dispatches; candidate: 256), real card-captured rows + weights, enqueued back-to-back by the card harness from each program's own compiled kernels (A1 = control program's g_ink_rms_norm_plane+g_quant_q8; B = candidate's g_ink_rms_norm_q8; A2 = control re-run). The verdict is the p50 of the chain span - the metric the saving is mechanically defined on (removed launch gaps), with 256x the SNR of a single step.",
+    "secondary_metric": "end-to-end decode: 200-step median step time at the operating point (124,434-depth, 1 stream), reported, not a verdict input",
+    "protocol": "service drained+stopped for the whole window (restore in EXIT trap, verified, as swas32); clock sampled during warmup, peak sclk >= 2095 MHz required (GATE 1a); 3 pairs x (A1, B, A2) interleaved A/B/A in one session; per-pair ctl = min(p50(A1), p50(A2)) - conservative (WIN is harder, not easier); control bracket = abs(p50(A2)/p50(A1) - 1)",
+    "accept_rule": {
+      "ratio_limit": 0.90,
+      "pairs_meeting_ratio": 2,
+      "total_pairs": 3,
+      "same_sign_all_pairs": true,
+      "sign_of": "p50(B) - ctl_per_pair",
+      "control_bracket_max": 0.02,
+      "rationale": "base chain span = 512 launches x exposed-gap + work; candidate = 256 launches + ~2.6% more wave work (emulator: 5248 -> 5384 wave-instr). If the t==1 stream is launch-bound the span roughly halves; 0.90 pre-registers a CONSERVATIVE 10% line so the window can also report NEUTRAL honestly if most of the gap is hidden by overlap with the neighbouring GEMM dispatches."
+    },
+    "verdicts": {
+      "WIN": "equivalence PASS AND accept_rule met on the pair-chain span",
+      "NEUTRAL": "equivalence PASS AND accept not met AND median over pairs of p50(B)/ctl >= 0.98",
+      "LOSS": "equivalence PASS AND accept not met AND median over pairs of p50(B)/ctl < 0.98",
+      "STOP": "equivalence FAIL, any window gate failure, or TRIPWIRE"
+    },
+    "tripwire": "A measured saving LARGER than the removed launches' cost is impossible: 152 launches/step x 0.67 us/launch (the ledger's per-launch cost; the sconv card measured 540-707 ns/launch on the card) = 101.8 us/step. Any window evidence implying a step saving > 101.8 us (or the pair-chain span improving by more than 256 x 0.67 us = 170.9 us on the chain) means something else changed - STOP and investigate; do not deploy.",
+    "predicted_us_per_step": {
+      "estimate": "152 pairs x (0.54-0.67 us exposed gap - ~0.1 us added fused work) = 67-87 us/step; point ~75 us/step = 0.23% of the 32.1 ms per-stream operating point (31.1 tok/s/stream -> ~+0.07 tok/s/stream, ~+0.3 tok/s aggregate over 4 streams)",
+      "note": "plan line, not a measurement (RESULTS.md convention). The pair-chain span is the verdict metric; the step figure exists to size the end-to-end guard."
+    }
+  }
+}

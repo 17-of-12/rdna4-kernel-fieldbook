@@ -1,0 +1,8 @@
+fixtures_FC/
+logs/
+pkgs/
+docs/
+programs/*.loom
+runs/
+sv-backup/
+work/

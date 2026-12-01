@@ -1,0 +1,86 @@
+--- tmp/reproduce/bundle/llm.bundle.loom	2026-11-26 03:38:51.309097891 -0500
++++ tmp/reproduce/moe_pad/llm.moe_pad.loom	2026-11-26 04:25:04.918327455 -0500
+@@ -41995,7 +41995,13 @@
+   %rt_expert = view.load %rt_view[%rt_tile, 0] : view<[%rt_tiles]x2xi32> -> i32
+   %rt_none = scalar.constant 0 : i32
+   %rt_used = scalar.cmpi sge, %rt_expert, %rt_none : i32
++  %rt_live32 = view.load %rt_view[%rt_tile, 1] : view<[%rt_tiles]x2xi32> -> i32
++  %rt_live_b = scalar.assume %rt_live32 [range(%rt_live32, 0, 64)] : i32
++  %rt_live = index.cast %rt_live_b : i32 to index
++  %rt_rowoff = index.rem %row, %rt_c64 : index
++  %rt_row_live = index.cmp ult, %rt_rowoff, %rt_live : index
+   scf.if %rt_used {
++  scf.if %rt_row_live {
+   %lane = kernel.workitem.id<x> : index
+   %zero = index.constant 0 : offset
+   %c0 = index.constant 0 : index
+@@ -42050,6 +42056,7 @@
+     view.store %inverse, %s_view[%row, %c1] : f32, view<[%rows]x2xf32>
+   }
+   }
++  }
+   kernel.return
+ }
+ 
+@@ -42731,12 +42738,14 @@
+     vector.store %inverse16, %inv_view[%bw, %c0] : vector<16xf32>, view<64x16xf32>
+   }
+   kernel.barrier<workgroup> scope(workgroup) ordering(acq_rel)
++  scf.if %wave_live {
+   %inv_frag = vector.fragment.load<result> %inv_view[%wave_row, %c0] shape [%c16, %c16] : view<64x16xf32> -> vector<8xf32>
+   %a0 = vector.mulf %a0_raw, %inv_frag : vector<8xf32>
+   %a1 = vector.mulf %a1_raw, %inv_frag : vector<8xf32>
+   vector.fragment.store<result> %a0, %y_view[%bounded_wave_row, %bounded_wave_out] shape [%c16, %c16] : vector<8xf32>, view<64x64xf32, %y_layout>
+   vector.fragment.store<result> %a1, %y_view[%bounded_wave_row, %wave_out1] shape [%c16, %c16] : vector<8xf32>, view<64x64xf32, %y_layout>
+   }
++  }
+   kernel.return
+ }
+ 
+@@ -43295,12 +43304,14 @@
+     vector.store %inverse16, %inv_view[%bw, %c0] : vector<16xf32>, view<64x16xf32>
+   }
+   kernel.barrier<workgroup> scope(workgroup) ordering(acq_rel)
++  scf.if %wave_live {
+   %inv_frag = vector.fragment.load<result> %inv_view[%wave_row, %c0] shape [%c16, %c16] : view<64x16xf32> -> vector<8xf32>
+   %a0 = vector.mulf %a0_raw, %inv_frag : vector<8xf32>
+   %a1 = vector.mulf %a1_raw, %inv_frag : vector<8xf32>
+   vector.fragment.store<result> %a0, %y_view[%bounded_wave_row, %bounded_wave_out] shape [%c16, %c16] : vector<8xf32>, view<64x64xf32, %y_layout>
+   vector.fragment.store<result> %a1, %y_view[%bounded_wave_row, %wave_out1] shape [%c16, %c16] : vector<8xf32>, view<64x64xf32, %y_layout>
+   }
++  }
+   kernel.return
+ }
+ 
+@@ -44129,6 +44140,7 @@
+     vector.store %inverse16, %inv_view[%bw, %c0] : vector<16xf32>, view<64x16xf32>
+   }
+   kernel.barrier<workgroup> scope(workgroup) ordering(acq_rel)
++  scf.if %wave_live {
+   %inv_frag = vector.fragment.load<result> %inv_view[%wave_row, %c0] shape [%c16, %c16] : view<64x16xf32> -> vector<8xf32>
+   %g0 = vector.mulf %g0_raw, %inv_frag : vector<8xf32>
+   %g1 = vector.mulf %g1_raw, %inv_frag : vector<8xf32>
+@@ -44182,6 +44194,7 @@
+   vector.fragment.store<result> %act0, %y_view[%bounded_wave_row, %bounded_wave_out] shape [%c16, %c16] : vector<8xf32>, view<64x64xf32, %y_layout>
+   vector.fragment.store<result> %act1, %y_view[%bounded_wave_row, %wave_out1] shape [%c16, %c16] : vector<8xf32>, view<64x64xf32, %y_layout>
+   }
++  }
+   kernel.return
+ }
+ 
+@@ -45024,6 +45037,7 @@
+     vector.store %inverse16, %inv_view[%bw, %c0] : vector<16xf32>, view<64x16xf32>
+   }
+   kernel.barrier<workgroup> scope(workgroup) ordering(acq_rel)
++  scf.if %wave_live {
+   %inv_frag = vector.fragment.load<result> %inv_view[%wave_row, %c0] shape [%c16, %c16] : view<64x16xf32> -> vector<8xf32>
+   %g0 = vector.mulf %g0_raw, %inv_frag : vector<8xf32>
+   %g1 = vector.mulf %g1_raw, %inv_frag : vector<8xf32>
+@@ -45070,6 +45084,7 @@
+   vector.fragment.store<result> %act0, %y_view[%bounded_wave_row, %bounded_wave_out] shape [%c16, %c16] : vector<8xf32>, view<64x64xf32, %y_layout>
+   vector.fragment.store<result> %act1, %y_view[%bounded_wave_row, %wave_out1] shape [%c16, %c16] : vector<8xf32>, view<64x64xf32, %y_layout>
+   }
++  }
+   kernel.return
+ }
+ 

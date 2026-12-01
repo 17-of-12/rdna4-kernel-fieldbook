@@ -1,0 +1,89 @@
+{
+ "t": 512,
+ "a": "runs/A4_t512",
+ "b": "runs/B4_t512",
+ "checks": {
+  "bucket_tile_info": {
+   "shape": [
+    1536
+   ],
+   "dtype": "int8",
+   "bit_exact": true,
+   "diff_elems": 0
+  },
+  "bucket_rowmap": {
+   "shape": [
+    12288
+   ],
+   "dtype": "int32",
+   "bit_exact": true,
+   "diff_elems": 0
+  },
+  "bucket_pos": {
+   "shape": [
+    4096
+   ],
+   "dtype": "int32",
+   "bit_exact": true,
+   "diff_elems": 0
+  },
+  "rs_s_rows": {
+   "shape": [
+    12288,
+    2
+   ],
+   "dtype": "float32",
+   "bit_exact": true,
+   "diff_elems": 0
+  },
+  "rs_act16": {
+   "shape": [
+    12288,
+    1152
+   ],
+   "dtype": "float16",
+   "bit_exact": true,
+   "diff_elems": 0
+  },
+  "cmb_y_final": {
+   "shape": [
+    512,
+    2304
+   ],
+   "dtype": "float32",
+   "bit_exact": true,
+   "diff_elems": 0
+  },
+  "gu_act_sorted": {
+   "shape": [
+    12288,
+    1152
+   ],
+   "dtype": "float32",
+   "live_rows": 8192,
+   "live_bit_exact": true,
+   "live_diff_elems": 0,
+   "dead_rows": 4096,
+   "dead_diff_rows": 0,
+   "dead_A_nonfill_rows": 0
+  },
+  "dn_ys_sorted": {
+   "shape": [
+    12288,
+    2304
+   ],
+   "dtype": "float32",
+   "live_rows": 8192,
+   "live_bit_exact": true,
+   "live_diff_elems": 0,
+   "dead_rows": 4096,
+   "dead_diff_rows": 0,
+   "dead_A_nonfill_rows": 0
+  }
+ },
+ "a_vs_[ci-host]_ref": {
+  "shape_match": true,
+  "bit_exact": true,
+  "diff_elems": 0
+ }
+}

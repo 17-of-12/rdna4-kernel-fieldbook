@@ -1,0 +1,133 @@
+{
+ "window": "normquant2-card-20261128",
+ "rules": "[user-home]/nqwin2/window/rules.json (pre-registered; pre_registered_utc=2026-11-28T11:09:42Z)",
+ "rules_sha256": "7abb857df3a7acd8aadbaa781f6c4c3afb47a48d7ed0ab45ccacfc4eb1fd3e81",
+ "gates": {
+  "g1_full_walk_bitexact": {
+   "ok": true,
+   "evidence": "eq-results/0 differing bytes across 5,325,568 B of captured state (all 152 pair sites + solo captures)"
+  },
+  "gate8_pairs_zero_flips": {
+   "ok": true,
+   "evidence": "eq-results/8 sample pairs x (h 9216 B + xq 4608 B) bit-exact, 0 differing bytes"
+  },
+  "g2a_service_token_stream": {
+   "ok": true,
+   "evidence": {
+    "stream_byte_identical": true,
+    "usage_identical": true,
+    "finished_naturally": true,
+    "thinking_uniform": true
+   },
+   "note": "pre-registered substitute (rules.json equivalence_gate.service_level): adapter exposes no logits readback (probed in the 2026-11-28 window); byte-identity evidenced at module level by G1 (logits capture, all steps) + service level by the deterministic greedy stream"
+  }
+ },
+ "secondary_metric_200step": {
+  "control_median_wall_s": 4.1,
+  "candidate_median_wall_s": 4.17,
+  "control_walls_s": [
+   42.8,
+   4.1,
+   4.1
+  ],
+  "candidate_walls_s": [
+   43.11,
+   4.16,
+   4.17
+  ],
+  "op_depth_prompt_tokens": 123629,
+  "n_steps_estimate": 231,
+  "note": "run wall = prefill (123.6k-token filler) + 200 decode tokens, 3 reps, median; RECORDED AND FLAGGED, NOT A VETO (rules.json tripwire.secondary_flag)",
+  "delta_ns_run": -70000.0,
+  "per_step_ns": -303.03,
+  "bound_step_ns": 246928.75,
+  "run_bound_ns": 57040541.25,
+  "over_bound_flag": false,
+  "flag_note": "within the physical bound"
+ },
+ "timing": {
+  "clock": {
+   "source": "sampled-during-warmup",
+   "gpu_idx": 1,
+   "peak_sclk_mhz_during_warmup": 3291,
+   "samples_sclk_mhz": [
+    3289,
+    3291
+   ],
+   "sclk_idle_mhz": 0,
+   "mclk_idle_mhz": 96,
+   "power_level": "high",
+   "power_source": "/sys/class/drm/card3/device/power_dpm_force_performance_level"
+  },
+  "per_pair": {
+   "p0": {
+    "p50_A1_ns": 1129080.0,
+    "p50_B_ns": 728240.0,
+    "p50_A2_ns": 1110040.0,
+    "ctl_ns": 1110040.0,
+    "ratio_B_over_ctl": 0.656048,
+    "saving_ns": 381800.0,
+    "control_bracket": 0.016863,
+    "meets_ratio": true,
+    "sign": "minus",
+    "over_bound_record": false
+   },
+   "p11": {
+    "p50_A1_ns": 1125040.0,
+    "p50_B_ns": 742160.0,
+    "p50_A2_ns": 1136400.0,
+    "ctl_ns": 1125040.0,
+    "ratio_B_over_ctl": 0.659674,
+    "saving_ns": 382880.0,
+    "control_bracket": 0.010097,
+    "meets_ratio": true,
+    "sign": "minus",
+    "over_bound_record": false
+   },
+   "p144": {
+    "p50_A1_ns": 1109560.0,
+    "p50_B_ns": 729640.0,
+    "p50_A2_ns": 1109400.0,
+    "ctl_ns": 1109400.0,
+    "ratio_B_over_ctl": 0.657689,
+    "saving_ns": 379760.0,
+    "control_bracket": 0.000144,
+    "meets_ratio": true,
+    "sign": "minus",
+    "over_bound_record": false
+   }
+  },
+  "median_ratio": 0.657689,
+  "median_saving_ns": 381800.0,
+  "accept": {
+   "met": true,
+   "pairs_meeting_ratio": 3,
+   "same_sign_all_pairs": true,
+   "control_bracket_ok": true,
+   "rule": {
+    "ratio_limit": 0.9,
+    "pairs_meeting_ratio": 2,
+    "total_pairs": 3,
+    "same_sign_all_pairs": true,
+    "sign_of": "p50(B) - ctl (minus = faster)",
+    "control_bracket_max": 0.02,
+    "rationale": "unchanged in spirit from the 2026-11-28 window (ratio, sign, pair count, brackets): the same-run A1/A2 bracket bounds the same-session control drift, and the verdict metric is 256x the per-step SNR of a single decode step, so the median over 3 interleaved pairs is the robust statistic"
+   }
+  },
+  "tripwire": {
+   "exceeded": false,
+   "statistic": "median over the 3 pre-registered pairs of (ctl - p50(B))",
+   "median_saving_ns": 381800.0,
+   "bound_chain_ns": 415880,
+   "model": "removed_launches x (queue_gap + per_kernel_fixed_cost)",
+   "per_pair_over_bound": {
+    "p0": false,
+    "p11": false,
+    "p144": false
+   }
+  }
+ },
+ "verdict": "WIN",
+ "why": "equivalence PASS + accept_rule met on the pair-chain span",
+ "deploy": "NO - this analyzer never deploys. A WIN is a recommendation; deployment is the separate explicit step under AGENTS.md s1 (pre-deployed soak first, rules.json soak section)"
+}

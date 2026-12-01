@@ -1,0 +1,199 @@
+check.case public @moe256_bucket {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(256) : index
+  %max_tiles = check.literal value(160) : index
+  %max_rows = check.literal value(10240) : index
+  %nH = check.literal value(2304) : index
+  %nFE = check.literal value(1152) : index
+  %c1 = check.literal value(1) : index
+  %info = check.file.read.npy path("fixtures/moe256_info.npy") : tensor<256x4xi32>
+  %ids = check.file.read.npy path("fixtures/moe256_ids.npy") : tensor<2048xi32>
+  %ti_o = check.generate.fill value(0) : tensor<1280xi8>
+  %rm_o = check.generate.fill value(0) : tensor<10240xi32>
+  %pos_o = check.generate.fill value(0) : tensor<2048xi32>
+  check.file.write.npy value(%ti_o) path("out/moe256_bucket_tile_info.npy") mode(always) : tensor<1280xi8>
+  check.file.write.npy value(%rm_o) path("out/moe256_bucket_rowmap.npy") mode(always) : tensor<10240xi32>
+  check.file.write.npy value(%pos_o) path("out/moe256_bucket_pos.npy") mode(always) : tensor<2048xi32>
+  kernel.launch @g_moe_bucket[%c1](%t, %max_tiles, %info, %ids, %ti_o, %rm_o, %pos_o) : [index](index, index, tensor<256x4xi32>, tensor<2048xi32>, tensor<1280xi8>, tensor<10240xi32>, tensor<2048xi32>)
+  check.return
+}
+
+check.case public @moe256_gu {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(256) : index
+  %max_tiles = check.literal value(160) : index
+  %max_rows = check.literal value(10240) : index
+  %nH = check.literal value(2304) : index
+  %nFE = check.literal value(1152) : index
+  %c1 = check.literal value(1) : index
+  %ti = check.file.read.npy path("fixtures/moe256_tile_info.npy") : tensor<1280xi8>
+  %rm = check.file.read.npy path("fixtures/moe256_rowmap.npy") : tensor<10240xi32>
+  %h16 = check.file.read.npy path("fixtures/moe256_h16.npy") : tensor<256x2304xf16>
+  %sh = check.file.read.npy path("fixtures/moe256_sh.npy") : tensor<256x2xf32>
+  %gw = check.file.read.npy path("fixtures/moe_gu_w.npy") : tensor<382205952xi8>
+  %gus = check.file.read.npy path("fixtures/moe_gus.npy") : tensor<128xf32>
+  %as_o = check.generate.fill value(0.0) : tensor<10240x1152xf32>
+  check.file.write.npy value(%as_o) path("out/moe256_gu_act_sorted.npy") mode(always) : tensor<10240x1152xf32>
+  kernel.launch @g_moe_ggu_nvfp4_fused_sc_k2304_rdna4[%max_rows, %nFE](%max_rows, %nH, %nFE, %t, %ti, %rm, %h16, %sh, %gw, %gw, %gus, %as_o) : [index, index](index, index, index, index, tensor<1280xi8>, tensor<10240xi32>, tensor<256x2304xf16>, tensor<256x2xf32>, tensor<382205952xi8>, tensor<382205952xi8>, tensor<128xf32>, tensor<10240x1152xf32>)
+  check.return
+}
+
+check.case public @moe256_rs {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(256) : index
+  %max_tiles = check.literal value(160) : index
+  %max_rows = check.literal value(10240) : index
+  %nH = check.literal value(2304) : index
+  %nFE = check.literal value(1152) : index
+  %c1 = check.literal value(1) : index
+  %as = check.file.read.npy path("fixtures/moe256_act_sorted.npy") : tensor<10240x1152xf32>
+  %ti = check.file.read.npy path("fixtures/moe256_tile_info.npy") : tensor<1280xi8>
+  %sr_o = check.generate.fill value(1.0) : tensor<10240x2xf32>
+  %a16_o = check.generate.fill value(0.0) : tensor<10240x1152xf16>
+  check.file.write.npy value(%sr_o) path("out/moe256_rs_s_rows.npy") mode(always) : tensor<10240x2xf32>
+  check.file.write.npy value(%a16_o) path("out/moe256_rs_act16.npy") mode(always) : tensor<10240x1152xf16>
+  kernel.launch @g_row_scale_f16_tiles[%max_rows](%max_rows, %nFE, %as, %sr_o, %a16_o, %ti) : [index](index, index, tensor<10240x1152xf32>, tensor<10240x2xf32>, tensor<10240x1152xf16>, tensor<1280xi8>)
+  check.return
+}
+
+check.case public @moe256_dn {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(256) : index
+  %max_tiles = check.literal value(160) : index
+  %max_rows = check.literal value(10240) : index
+  %nH = check.literal value(2304) : index
+  %nFE = check.literal value(1152) : index
+  %c1 = check.literal value(1) : index
+  %a16 = check.file.read.npy path("fixtures/moe256_act16.npy") : tensor<10240x1152xf16>
+  %sr = check.file.read.npy path("fixtures/moe256_s_rows.npy") : tensor<10240x2xf32>
+  %ti = check.file.read.npy path("fixtures/moe256_tile_info.npy") : tensor<1280xi8>
+  %rm = check.file.read.npy path("fixtures/moe256_rowmap.npy") : tensor<10240xi32>
+  %dw = check.file.read.npy path("fixtures/moe_dn_w.npy") : tensor<191102976xi8>
+  %ys_o = check.generate.fill value(0.0) : tensor<10240x2304xf32>
+  check.file.write.npy value(%ys_o) path("out/moe256_dn_ys_sorted.npy") mode(always) : tensor<10240x2304xf32>
+  kernel.launch @g_moe_gdn_nvfp4_k1152_rdna4[%max_rows, %nH](%max_rows, %nFE, %nH, %max_rows, %ti, %rm, %a16, %sr, %dw, %ys_o) : [index, index](index, index, index, index, tensor<1280xi8>, tensor<10240xi32>, tensor<10240x1152xf16>, tensor<10240x2xf32>, tensor<191102976xi8>, tensor<10240x2304xf32>)
+  check.return
+}
+
+check.case public @moe256_cmb {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(256) : index
+  %max_tiles = check.literal value(160) : index
+  %max_rows = check.literal value(10240) : index
+  %nH = check.literal value(2304) : index
+  %nFE = check.literal value(1152) : index
+  %c1 = check.literal value(1) : index
+  %ys = check.file.read.npy path("fixtures/moe256_ys_sorted.npy") : tensor<10240x2304xf32>
+  %pos = check.file.read.npy path("fixtures/moe256_pos.npy") : tensor<2048xi32>
+  %wts = check.file.read.npy path("fixtures/moe256_wts.npy") : tensor<2048xf32>
+  %info = check.file.read.npy path("fixtures/moe256_info.npy") : tensor<256x4xi32>
+  %y_o = check.generate.fill value(0.0) : tensor<256x2304xf32>
+  check.file.write.npy value(%y_o) path("out/moe256_cmb_y_final.npy") mode(always) : tensor<256x2304xf32>
+  kernel.launch @g_moe_combine_sorted_lv[%t](%t, %max_rows, %ys, %pos, %wts, %y_o, %info) : [index](index, index, tensor<10240x2304xf32>, tensor<2048xi32>, tensor<2048xf32>, tensor<256x2304xf32>, tensor<256x4xi32>)
+  check.return
+}
+
+check.case public @moe512_bucket {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(512) : index
+  %max_tiles = check.literal value(192) : index
+  %max_rows = check.literal value(12288) : index
+  %nH = check.literal value(2304) : index
+  %nFE = check.literal value(1152) : index
+  %c1 = check.literal value(1) : index
+  %info = check.file.read.npy path("fixtures/moe512_info.npy") : tensor<512x4xi32>
+  %ids = check.file.read.npy path("fixtures/moe512_ids.npy") : tensor<4096xi32>
+  %ti_o = check.generate.fill value(0) : tensor<1536xi8>
+  %rm_o = check.generate.fill value(0) : tensor<12288xi32>
+  %pos_o = check.generate.fill value(0) : tensor<4096xi32>
+  check.file.write.npy value(%ti_o) path("out/moe512_bucket_tile_info.npy") mode(always) : tensor<1536xi8>
+  check.file.write.npy value(%rm_o) path("out/moe512_bucket_rowmap.npy") mode(always) : tensor<12288xi32>
+  check.file.write.npy value(%pos_o) path("out/moe512_bucket_pos.npy") mode(always) : tensor<4096xi32>
+  kernel.launch @g_moe_bucket[%c1](%t, %max_tiles, %info, %ids, %ti_o, %rm_o, %pos_o) : [index](index, index, tensor<512x4xi32>, tensor<4096xi32>, tensor<1536xi8>, tensor<12288xi32>, tensor<4096xi32>)
+  check.return
+}
+
+check.case public @moe512_gu {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(512) : index
+  %max_tiles = check.literal value(192) : index
+  %max_rows = check.literal value(12288) : index
+  %nH = check.literal value(2304) : index
+  %nFE = check.literal value(1152) : index
+  %c1 = check.literal value(1) : index
+  %ti = check.file.read.npy path("fixtures/moe512_tile_info.npy") : tensor<1536xi8>
+  %rm = check.file.read.npy path("fixtures/moe512_rowmap.npy") : tensor<12288xi32>
+  %h16 = check.file.read.npy path("fixtures/moe512_h16.npy") : tensor<512x2304xf16>
+  %sh = check.file.read.npy path("fixtures/moe512_sh.npy") : tensor<512x2xf32>
+  %gw = check.file.read.npy path("fixtures/moe_gu_w.npy") : tensor<382205952xi8>
+  %gus = check.file.read.npy path("fixtures/moe_gus.npy") : tensor<128xf32>
+  %as_o = check.generate.fill value(0.0) : tensor<12288x1152xf32>
+  check.file.write.npy value(%as_o) path("out/moe512_gu_act_sorted.npy") mode(always) : tensor<12288x1152xf32>
+  kernel.launch @g_moe_ggu_nvfp4_fused_sc_k2304_rdna4[%max_rows, %nFE](%max_rows, %nH, %nFE, %t, %ti, %rm, %h16, %sh, %gw, %gw, %gus, %as_o) : [index, index](index, index, index, index, tensor<1536xi8>, tensor<12288xi32>, tensor<512x2304xf16>, tensor<512x2xf32>, tensor<382205952xi8>, tensor<382205952xi8>, tensor<128xf32>, tensor<12288x1152xf32>)
+  check.return
+}
+
+check.case public @moe512_rs {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(512) : index
+  %max_tiles = check.literal value(192) : index
+  %max_rows = check.literal value(12288) : index
+  %nH = check.literal value(2304) : index
+  %nFE = check.literal value(1152) : index
+  %c1 = check.literal value(1) : index
+  %as = check.file.read.npy path("fixtures/moe512_act_sorted.npy") : tensor<12288x1152xf32>
+  %ti = check.file.read.npy path("fixtures/moe512_tile_info.npy") : tensor<1536xi8>
+  %sr_o = check.generate.fill value(1.0) : tensor<12288x2xf32>
+  %a16_o = check.generate.fill value(0.0) : tensor<12288x1152xf16>
+  check.file.write.npy value(%sr_o) path("out/moe512_rs_s_rows.npy") mode(always) : tensor<12288x2xf32>
+  check.file.write.npy value(%a16_o) path("out/moe512_rs_act16.npy") mode(always) : tensor<12288x1152xf16>
+  kernel.launch @g_row_scale_f16_tiles[%max_rows](%max_rows, %nFE, %as, %sr_o, %a16_o, %ti) : [index](index, index, tensor<12288x1152xf32>, tensor<12288x2xf32>, tensor<12288x1152xf16>, tensor<1536xi8>)
+  check.return
+}
+
+check.case public @moe512_dn {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(512) : index
+  %max_tiles = check.literal value(192) : index
+  %max_rows = check.literal value(12288) : index
+  %nH = check.literal value(2304) : index
+  %nFE = check.literal value(1152) : index
+  %c1 = check.literal value(1) : index
+  %a16 = check.file.read.npy path("fixtures/moe512_act16.npy") : tensor<12288x1152xf16>
+  %sr = check.file.read.npy path("fixtures/moe512_s_rows.npy") : tensor<12288x2xf32>
+  %ti = check.file.read.npy path("fixtures/moe512_tile_info.npy") : tensor<1536xi8>
+  %rm = check.file.read.npy path("fixtures/moe512_rowmap.npy") : tensor<12288xi32>
+  %dw = check.file.read.npy path("fixtures/moe_dn_w.npy") : tensor<191102976xi8>
+  %ys_o = check.generate.fill value(0.0) : tensor<12288x2304xf32>
+  check.file.write.npy value(%ys_o) path("out/moe512_dn_ys_sorted.npy") mode(always) : tensor<12288x2304xf32>
+  kernel.launch @g_moe_gdn_nvfp4_k1152_rdna4[%max_rows, %nH](%max_rows, %nFE, %nH, %max_rows, %ti, %rm, %a16, %sr, %dw, %ys_o) : [index, index](index, index, index, index, tensor<1536xi8>, tensor<12288xi32>, tensor<12288x1152xf16>, tensor<12288x2xf32>, tensor<191102976xi8>, tensor<12288x2304xf32>)
+  check.return
+}
+
+check.case public @moe512_cmb {
+  check.requires<hal.amdgpu.target> {targets = ["gfx12-generic"]}
+  %t = check.literal value(512) : index
+  %max_tiles = check.literal value(192) : index
+  %max_rows = check.literal value(12288) : index
+  %nH = check.literal value(2304) : index
+  %nFE = check.literal value(1152) : index
+  %c1 = check.literal value(1) : index
+  %ys = check.file.read.npy path("fixtures/moe512_ys_sorted.npy") : tensor<12288x2304xf32>
+  %pos = check.file.read.npy path("fixtures/moe512_pos.npy") : tensor<4096xi32>
+  %wts = check.file.read.npy path("fixtures/moe512_wts.npy") : tensor<4096xf32>
+  %info = check.file.read.npy path("fixtures/moe512_info.npy") : tensor<512x4xi32>
+  %y_o = check.generate.fill value(0.0) : tensor<512x2304xf32>
+  check.file.write.npy value(%y_o) path("out/moe512_cmb_y_final.npy") mode(always) : tensor<512x2304xf32>
+  kernel.launch @g_moe_combine_sorted_lv[%t](%t, %max_rows, %ys, %pos, %wts, %y_o, %info) : [index](index, index, tensor<12288x2304xf32>, tensor<4096xi32>, tensor<4096xf32>, tensor<512x2304xf32>, tensor<512x4xi32>)
+  check.return
+}
+check.benchmark<@moe256_bucket> @c25bm_moe256_bucket
+check.benchmark<@moe256_gu> @c25bm_moe256_gu
+check.benchmark<@moe256_rs> @c25bm_moe256_rs
+check.benchmark<@moe256_dn> @c25bm_moe256_dn
+check.benchmark<@moe256_cmb> @c25bm_moe256_cmb
+check.benchmark<@moe512_bucket> @c25bm_moe512_bucket
+check.benchmark<@moe512_gu> @c25bm_moe512_gu
+check.benchmark<@moe512_rs> @c25bm_moe512_rs
+check.benchmark<@moe512_dn> @c25bm_moe512_dn
+check.benchmark<@moe512_cmb> @c25bm_moe512_cmb

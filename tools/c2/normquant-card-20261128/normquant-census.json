@@ -1,0 +1,233 @@
+{
+  "shape": "tokens=1 planes=1 idx=0 width=2304 (t==1 decode geometry)",
+  "measurement_note": "base/fused HSACOs compiled from measurement copies where %pi = workgroup.id<y> (grid y=1, i.e. %pi = 0) instead of the 3rd kernel argument; proof-only, arithmetic and memory ops unchanged",
+  "base": {
+    "g_ink_rms_norm_plane": {
+      "wave_instructions": 1660,
+      "workgroups": 1,
+      "families": {
+        "scalar": 304,
+        "vector": 622,
+        "matrix": 0,
+        "lds": 24,
+        "global": 88,
+        "control": 622,
+        "other": 0
+      },
+      "global_instructions": 88,
+      "scalar_instructions": 304,
+      "vector_instructions": 622,
+      "unique_mnemonics": 44,
+      "sgprs": 128,
+      "vgprs": 16
+    },
+    "g_quant_q8": {
+      "wave_instructions": 3588,
+      "workgroups": 3,
+      "families": {
+        "scalar": 105,
+        "vector": 2298,
+        "matrix": 0,
+        "lds": 0,
+        "global": 39,
+        "control": 1146,
+        "other": 0
+      },
+      "global_instructions": 39,
+      "scalar_instructions": 105,
+      "vector_instructions": 2298,
+      "unique_mnemonics": 51,
+      "sgprs": 128,
+      "vgprs": 112
+    }
+  },
+  "fused": {
+    "g_ink_rms_norm_q8": {
+      "wave_instructions": 5384,
+      "workgroups": 1,
+      "families": {
+        "scalar": 538,
+        "vector": 2860,
+        "matrix": 0,
+        "lds": 24,
+        "global": 124,
+        "control": 1838,
+        "other": 0
+      },
+      "global_instructions": 124,
+      "scalar_instructions": 538,
+      "vector_instructions": 2860,
+      "unique_mnemonics": 61,
+      "sgprs": 128,
+      "vgprs": 32
+    }
+  },
+  "tick_span": {
+    "norm": [
+      {
+        "schema": "lean-kernel.tick-span.v1.wg",
+        "dispatch_id": 6,
+        "kernel_name": "g_ink_rms_norm_plane",
+        "wg_id": 0,
+        "begin_tick": 3,
+        "end_tick": 4,
+        "ticks": 1
+      },
+      {
+        "schema": "lean-kernel.tick-span.v1",
+        "dispatch_id": 6,
+        "kernel_name": "g_ink_rms_norm_plane",
+        "grid": [
+          256,
+          1,
+          1
+        ],
+        "workgroup": [
+          256,
+          1,
+          1
+        ],
+        "workgroups": 1,
+        "waves_per_workgroup": 8,
+        "begin_tick": 3,
+        "begin_source": "dispatch_begin",
+        "end_tick": 4,
+        "simulated_ticks": 1,
+        "workgroups_dispatched": 1,
+        "workgroups_completed": 1,
+        "first_wg_begin_tick": 3,
+        "last_wg_end_tick": 4,
+        "wg_span_min": 1,
+        "wg_span_max": 1,
+        "wg_span_mean": 1,
+        "waves_dispatched": 8,
+        "waves_halted": 8,
+        "waves_cancelled": 0,
+        "wave_span_min": 1,
+        "wave_span_max": 1,
+        "wave_span_mean": 1,
+        "complete": true
+      }
+    ],
+    "quant": [
+      {
+        "schema": "lean-kernel.tick-span.v1.wg",
+        "dispatch_id": 5,
+        "kernel_name": "g_quant_q8",
+        "wg_id": 0,
+        "begin_tick": 2,
+        "end_tick": 1027,
+        "ticks": 1025
+      },
+      {
+        "schema": "lean-kernel.tick-span.v1.wg",
+        "dispatch_id": 5,
+        "kernel_name": "g_quant_q8",
+        "wg_id": 1,
+        "begin_tick": 2,
+        "end_tick": 1027,
+        "ticks": 1025
+      },
+      {
+        "schema": "lean-kernel.tick-span.v1.wg",
+        "dispatch_id": 5,
+        "kernel_name": "g_quant_q8",
+        "wg_id": 2,
+        "begin_tick": 2,
+        "end_tick": 1027,
+        "ticks": 1025
+      },
+      {
+        "schema": "lean-kernel.tick-span.v1",
+        "dispatch_id": 5,
+        "kernel_name": "g_quant_q8",
+        "grid": [
+          96,
+          1,
+          1
+        ],
+        "workgroup": [
+          32,
+          1,
+          1
+        ],
+        "workgroups": 3,
+        "waves_per_workgroup": 1,
+        "begin_tick": 2,
+        "begin_source": "dispatch_begin",
+        "end_tick": 1027,
+        "simulated_ticks": 1025,
+        "workgroups_dispatched": 3,
+        "workgroups_completed": 3,
+        "first_wg_begin_tick": 2,
+        "last_wg_end_tick": 1027,
+        "wg_span_min": 1025,
+        "wg_span_max": 1025,
+        "wg_span_mean": 1025,
+        "waves_dispatched": 3,
+        "waves_halted": 3,
+        "waves_cancelled": 0,
+        "wave_span_min": 1025,
+        "wave_span_max": 1025,
+        "wave_span_mean": 1025,
+        "complete": true
+      }
+    ],
+    "fused": [
+      {
+        "schema": "lean-kernel.tick-span.v1.wg",
+        "dispatch_id": 7,
+        "kernel_name": "g_ink_rms_norm_q8",
+        "wg_id": 0,
+        "begin_tick": 4,
+        "end_tick": 5,
+        "ticks": 1
+      },
+      {
+        "schema": "lean-kernel.tick-span.v1",
+        "dispatch_id": 7,
+        "kernel_name": "g_ink_rms_norm_q8",
+        "grid": [
+          256,
+          1,
+          1
+        ],
+        "workgroup": [
+          256,
+          1,
+          1
+        ],
+        "workgroups": 1,
+        "waves_per_workgroup": 8,
+        "begin_tick": 4,
+        "begin_source": "dispatch_begin",
+        "end_tick": 5,
+        "simulated_ticks": 1,
+        "workgroups_dispatched": 1,
+        "workgroups_completed": 1,
+        "first_wg_begin_tick": 4,
+        "last_wg_end_tick": 5,
+        "wg_span_min": 1,
+        "wg_span_max": 1,
+        "wg_span_mean": 1,
+        "waves_dispatched": 8,
+        "waves_halted": 8,
+        "waves_cancelled": 0,
+        "wave_span_min": 1,
+        "wave_span_max": 1,
+        "wave_span_mean": 1,
+        "complete": true
+      }
+    ]
+  },
+  "gate": {
+    "out_byte_identical": true,
+    "xq_byte_identical": true
+  },
+  "delta": {
+    "dispatches_removed": 1,
+    "wave_instructions_pair": 5248,
+    "wave_instructions_fused": 5384,
+    "wave_instructions_saved": -136
+  }
+}

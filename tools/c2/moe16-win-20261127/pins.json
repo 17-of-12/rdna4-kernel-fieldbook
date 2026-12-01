@@ -1,0 +1,17 @@
+{
+  "base": {
+    "path": "tmp/reproduce/comb_l1/llm.comb_l1.loom",
+    "sha256": "13762314b8c0693dc5ee09068a180e6a808c9515a5972096dc2211fccfeaa3e6",
+    "bytes": 5872118
+  },
+  "variant": {
+    "path": "tmp/reproduce/moe16/llm.moe16.loom",
+    "sha256": "cf58e1a1093d69a05416e1755785d80119f39bcd2cc8da683d7ca9c0c6096f2a",
+    "bytes": 6101177
+  },
+  "patcher": {
+    "path": "tools/c2/ablation/make_moe16.py",
+    "sha256": "5f9d420f19b5786579433806bef0d73bd2cd573909cb346a408377826819d884",
+    "commit": "af0dff9"
+  }
+}

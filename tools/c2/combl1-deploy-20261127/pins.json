@@ -1,0 +1,39 @@
+{
+ "window": "combl1-deploy-20261127",
+ "live_program": {
+  "path": "[deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom",
+  "sha256": "9bcdfe186111f89a68fa7e1a3755c7cdf0b08e0f4d1bbab1292a0c729d7672fb"
+ },
+ "composite": {
+  "path": "[user-home]/c2/combl1deploy/programs/llm.comb_l1.loom",
+  "sha256": "13762314b8c0693dc5ee09068a180e6a808c9515a5972096dc2211fccfeaa3e6"
+ },
+ "scratch_package_program": "13762314b8c0693dc5ee09068a180e6a808c9515a5972096dc2211fccfeaa3e6",
+ "docs": {
+  "COMB-deploy.json": "885762990d39ab3ce98bc480ff3d15d3f72b4651627708cf5e2455de86aa8d1a",
+  "COMB-deploy-t16.json": "cf9513c55f6b8b8079d532a2d71651397be3693e52ec8df694a755164c86c5de",
+  "COMB-t16-prod.json": "943fe1b1c8cbbfe1971e4dbc3db6844268d4d486c9c3ea62d8e07cd63cf6c4ae"
+ },
+ "tools": {
+  "measure_span.py": "914ed297b1f72a44db6295c675a8863e9aeb5584606653787b019debafdfd1ae",
+  "gen_checks25.py": "182f49dd76ba068e53071aba1db05d46066a56540b6cacdb010f187cf044f74d",
+  "build_module25.py": "ee8d59f45c7cc6b230ed7475c2cdb0b060507b784f57cae4bb47d4413072068e",
+  "fixture_program.py": "5cab213c40492cd901689edbf87036d8c224ae253d44a8dd8eee130871744730",
+  "make_refs.py": "e1077fd662492ced9ea512d1cb8049a33886a573fd0ae006e42cc9d082b438b9",
+  "eq_card.py": "eabc2192da82a2fe37537f7971e995013553b377514c642b87e4a7b89952975d",
+  "c4_ladder.py": "572d764fbaced4dc852cb1edf0823af4ed6ce503756797f987ba8fa32b9607ac",
+  "health_probe.py": "d02a8082e2636b93c3dc7a03ba1be9d59cb0642b4e1a3942d321f6390bc565a6",
+  "check_scratch_span.py": "384dfe2868ab1894d21c9bf02e4ae2f454d90f61fb13785a5be0ec0d7815b14d"
+ },
+ "serve_variant": "3ea27f298e16a5bdd8758e9325d4f17232ff8c2adc3379c56a5f86041b7d8631",
+ "fixtures_A": {
+  "dir": "[user-home]/c2/combwin-20261127/fixtures/A",
+  "stamp": "9bcdfe186111f89a68fa7e1a3755c7cdf0b08e0f4d1bbab1292a0c729d7672fb",
+  "npy_aggregate": "4fa9e19b860533bd8c2eaa8c535d0ee37164af94dc033dbae3a72a268a3f1869"
+ },
+ "fixtures_B": {
+  "dir": "[user-home]/c2/combl1deploy/fixtures/B",
+  "stamp": "13762314b8c0693dc5ee09068a180e6a808c9515a5972096dc2211fccfeaa3e6",
+  "npy_aggregate": "97b5e6479aff7296c046acb7a473a00e8f6387df203dc8c383cba8b2d5f14dcb"
+ }
+}

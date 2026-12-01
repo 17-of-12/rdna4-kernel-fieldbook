@@ -1,0 +1,78 @@
+{
+ "label": "B8",
+ "arm": "B",
+ "arm_program_path": "[user-home]/c2/pairwin3-20261127/pkgs/B/program/llm.loom",
+ "arm_program_sha": "8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478",
+ "deploy_doc_path": "[user-home]/c2/pairwin3-20261127/docs/B-deploy.json",
+ "deploy_doc_sha": "138af09f264f0b24d2af9accf06993fb6259db0e86837d6592119cc531867fb1",
+ "t0_epoch": 1795681102,
+ "t1_epoch": 1795681299,
+ "rc": 0,
+ "gpu_before": {
+  "mclk": "mclk clock level: 5: (1258Mhz)\n?",
+  "temp_junction_C": "junction) (C): 57\n?",
+  "vram_used_b": "Used Memory (B): 18238758912",
+  "gpu_page_faults_cum": 50,
+  "ExecMainPID": 3190147
+ },
+ "gpu_after": {
+  "mclk": "mclk clock level: 5: (1258Mhz)",
+  "temp_junction_C": "junction) (C): 64\n?",
+  "vram_used_b": "Used Memory (B): 25956712448\n?",
+  "gpu_page_faults_cum": 50,
+  "ExecMainPID": 3190147
+ },
+ "page_fault_delta": 0,
+ "summary": "[user-home]/c2/pairwin3-20261127/runs/B8.json",
+ "salt": "1fe27a6a736940dc",
+ "aggregate_tok_s": 104.4,
+ "wall_s": 197.4,
+ "prompt_shas": {
+  "s0": "f05de24135b5ae568ef18eea0d56482925729b5cfee124223129169a74eb626b",
+  "s1": "8f43485b6b85c3d00728ef7925387267228619d44dd827a738b188c5e1481c06",
+  "s2": "7c84d7a0e7f2db4270ece8084ec33d3668226c71ec11dfe63cba92bcea477127",
+  "s3": "1b69359ecf76e729928333a4c1b6d00daca47b9c3eac684b017b9350e5b26ac1"
+ },
+ "prompt_tokens": [
+  124434,
+  124434,
+  124434,
+  124434
+ ],
+ "cached_tokens": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "tok_s_per_session": [
+  24.32,
+  24.32,
+  27.88,
+  27.88
+ ],
+ "ttft_s_per_session": [
+  96.474,
+  96.472,
+  195.133,
+  195.131
+ ],
+ "decode_s_per_session": [
+  2.59,
+  2.59,
+  2.26,
+  2.26
+ ],
+ "tokens_per_session": [
+  64,
+  64,
+  64,
+  64
+ ],
+ "text_per_session": [
+  "",
+  "",
+  "",
+  ""
+ ]
+}

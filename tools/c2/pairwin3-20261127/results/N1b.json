@@ -1,0 +1,68 @@
+{
+ "label": "N1b",
+ "depth_target": 184000,
+ "max_new": 64,
+ "aggregate_tok_s": 96.84,
+ "wall_s": 203.9,
+ "sampler": {
+  "temperature": 1.0,
+  "seed": 7,
+  "note": "top_p/top_k/min_p are server defaults; see BENCHMARK-METHOD.md \u00a70"
+ },
+ "salt": "03ebfbd4e5774c9c",
+ "cached_tokens_all_zero": true,
+ "rows": [
+  {
+   "session": 0,
+   "ttft": 102.569,
+   "decode_s": 2.767,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user asks: \"Session 0, run salt 03ebfbd4e5774c9c. The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" Repeated many times. Then: \"In one word, what was",
+   "prompt_tokens": 124435,
+   "full_s": 105.336,
+   "tok_s": 22.77,
+   "all_tok_s": 0.61
+  },
+  {
+   "session": 1,
+   "ttft": 201.456,
+   "decode_s": 2.456,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user asks: \"Session 1, run salt 03ebfbd4e5774c9c. The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank. ... In one word, what was inspected?\"\n\nThe text repeated",
+   "prompt_tokens": 124435,
+   "full_s": 203.912,
+   "tok_s": 25.65,
+   "all_tok_s": 0.31
+  },
+  {
+   "session": 2,
+   "ttft": 102.565,
+   "decode_s": 2.767,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user asks: \"In one word, what was inspected?\" The text repeats: \"The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" So what was inspected? The phrase \"what was inspected\" could be",
+   "prompt_tokens": 124435,
+   "full_s": 105.331,
+   "tok_s": 22.77,
+   "all_tok_s": 0.61
+  },
+  {
+   "session": 3,
+   "ttft": 201.451,
+   "decode_s": 2.456,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user asks: \"In one word, what was inspected?\" The text repeats: \"The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" So what was inspected? Could be \"cooling loop\" but also pump duty",
+   "prompt_tokens": 124435,
+   "full_s": 203.907,
+   "tok_s": 25.65,
+   "all_tok_s": 0.31
+  }
+ ]
+}

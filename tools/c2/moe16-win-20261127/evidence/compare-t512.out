@@ -1,0 +1,28 @@
+[1.base] tile_info: 128 live tiles (want 128; experts in consecutive-tile order: True, per-tile counts: True, reserve (-1,0): True)
+[1.base] rowmap: live=4096 (want 4096), rowmap[pos[a]]==a for all ids: True; max_rows=12288
+[1.variant] tile_info: 256 live tiles (want 256; experts in consecutive-tile order: True, per-tile counts: True, reserve (-1,0): True)
+[1.variant] rowmap: live=4096 (want 4096), rowmap[pos[a]]==a for all ids: True; max_rows=6144
+[2] y_final (512 x 2304 f32): bit-exact
+[3] act_sorted.bin live rows (per id): bit-exact
+[3] s_rows.bin live rows (per id): bit-exact
+[3] act16.bin live rows (per id): bit-exact
+[3] ys_sorted.bin live rows (per id): bit-exact
+[4] act_sorted: write set == expected (4096 rows)
+[4] act_sorted_v: write set == expected (4096 rows)
+[4] s_rows: write set == expected (4096 rows)
+[4] s_rows_v: write set == expected (4096 rows)
+[4] act16: write set == expected (4096 rows)
+[4] act16_v: write set == expected (4096 rows)
+[4] ys_sorted: write set == expected (4096 rows)
+[4] ys_sorted_v: write set == expected (4096 rows)
+[4] act_sorted.bin dead rows (expert k in [32, 32)): bit-exact
+[4] ys_sorted.bin dead rows (expert k in [32, 32)): bit-exact
+[4] s_rows/act16 dead rows unwritten in both arms: ok
+[5] census t=512 (wave insts / global loads / global stores / workgroups):
+    bucket     base:       12,010     536/    396 wg=     1 | variant:       10,820     536/    280 wg=     1 | wave x0.90
+    gu         base:  169,353,216 4,257,792/147,456 wg= 3,456 | variant:  245,067,264 2,820,096/147,456 wg= 6,912 | wave x1.45
+    row_scale  base:    6,815,744 466,944/ 45,056 wg=12,288 | variant:    5,980,160 270,336/ 45,056 wg= 6,144 | wave x0.88
+    dn         base:  107,993,088 3,068,928/294,912 wg= 6,912 | variant:  129,752,064 1,889,280/294,912 wg=13,824 | wave x1.20
+    combine    base:    7,684,096 897,024/ 36,864 wg=   512 | variant:    7,684,096 897,024/ 36,864 wg=   512 | wave x1.00
+    chain      wave x1.331 (291,858,154 -> 388,494,404)
+PASS

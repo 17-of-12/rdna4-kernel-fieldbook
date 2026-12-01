@@ -1,0 +1,422 @@
+{
+ "filled_slots": 6,
+ "negative_slots": 6,
+ "mean_rel_delta_pct": -2.0103146989744327,
+ "sign_gate": true,
+ "sign_gate_required": 4,
+ "all_controls_ok": false,
+ "verdict": "NEUTRAL",
+ "attribution_mean_delta_ns": {
+  "bucket": -1840.0,
+  "gu": -820.0,
+  "rs": -2600.0,
+  "dn": -17666.666666666668
+ },
+ "attribution_order": [
+  "dn",
+  "rs",
+  "bucket",
+  "gu"
+ ],
+ "emulator_predicted_order": [
+  "dn",
+  "gu",
+  "rs"
+ ],
+ "slots": [
+  {
+   "slot": "p1 t64",
+   "t": 64,
+   "sumA_ns": 1126480,
+   "sumB_ns": 1105520,
+   "rel_delta_pct": -1.8606633051629857,
+   "per_kernel": {
+    "bucket": {
+     "A": 8480,
+     "B": 5960,
+     "delta_ns": -2520,
+     "delta_pct": -29.71698113207547
+    },
+    "gu": {
+     "A": 709960,
+     "B": 712320,
+     "delta_ns": 2360,
+     "delta_pct": 0.33241309369541944
+    },
+    "rs": {
+     "A": 11360,
+     "B": 7320,
+     "delta_ns": -4040,
+     "delta_pct": -35.563380281690144
+    },
+    "dn": {
+     "A": 396680,
+     "B": 379920,
+     "delta_ns": -16760,
+     "delta_pct": -4.225068064938994
+    },
+    "cmb": {
+     "A": 10960,
+     "B": 9560,
+     "delta_ns": -1400,
+     "delta_pct": -12.773722627737227
+    }
+   },
+   "controls": {
+    "bucket": {
+     "delta_pct": -29.71698113207547,
+     "tol_pct": 54.580752539412025,
+     "sigma_replay_ns": 1366.3381719032811,
+     "median_ns": 7510.0,
+     "ok": true
+    },
+    "cmb": {
+     "delta_pct": -12.773722627737227,
+     "tol_pct": 5.698847419128896,
+     "sigma_replay_ns": 197.1801207018598,
+     "median_ns": 10380.0,
+     "ok": false
+    }
+   },
+   "controls_ok": false
+  },
+  {
+   "slot": "p2 t64",
+   "t": 64,
+   "sumA_ns": 1137000,
+   "sumB_ns": 1109480,
+   "rel_delta_pct": -2.420404573438874,
+   "per_kernel": {
+    "bucket": {
+     "A": 8480,
+     "B": 5960,
+     "delta_ns": -2520,
+     "delta_pct": -29.71698113207547
+    },
+    "gu": {
+     "A": 719840,
+     "B": 716640,
+     "delta_ns": -3200,
+     "delta_pct": -0.44454323182929534
+    },
+    "rs": {
+     "A": 11440,
+     "B": 7280,
+     "delta_ns": -4160,
+     "delta_pct": -36.36363636363637
+    },
+    "dn": {
+     "A": 397240,
+     "B": 379600,
+     "delta_ns": -17640,
+     "delta_pct": -4.440640418890343
+    },
+    "cmb": {
+     "A": 11040,
+     "B": 9640,
+     "delta_ns": -1400,
+     "delta_pct": -12.681159420289855
+    }
+   },
+   "controls": {
+    "bucket": {
+     "delta_pct": -29.71698113207547,
+     "tol_pct": 62.47679630950681,
+     "sigma_replay_ns": 1584.8280663844896,
+     "median_ns": 7610.0,
+     "ok": true
+    },
+    "cmb": {
+     "delta_pct": -12.681159420289855,
+     "tol_pct": 7.282862064139447,
+     "sigma_replay_ns": 253.92912396966204,
+     "median_ns": 10460.0,
+     "ok": false
+    }
+   },
+   "controls_ok": false
+  },
+  {
+   "slot": "p3 t64",
+   "t": 64,
+   "sumA_ns": 1128880,
+   "sumB_ns": 1112280,
+   "rel_delta_pct": -1.470484019559209,
+   "per_kernel": {
+    "bucket": {
+     "A": 7840,
+     "B": 5920,
+     "delta_ns": -1920,
+     "delta_pct": -24.489795918367346
+    },
+    "gu": {
+     "A": 712520,
+     "B": 718960,
+     "delta_ns": 6440,
+     "delta_pct": 0.9038342783360467
+    },
+    "rs": {
+     "A": 11400,
+     "B": 7360,
+     "delta_ns": -4040,
+     "delta_pct": -35.43859649122807
+    },
+    "dn": {
+     "A": 397120,
+     "B": 380040,
+     "delta_ns": -17080,
+     "delta_pct": -4.300966962127316
+    },
+    "cmb": {
+     "A": 10960,
+     "B": 9560,
+     "delta_ns": -1400,
+     "delta_pct": -12.773722627737227
+    }
+   },
+   "controls": {
+    "bucket": {
+     "delta_pct": -24.489795918367346,
+     "tol_pct": 52.89630013499846,
+     "sigma_replay_ns": 1288.9065132894627,
+     "median_ns": 7310.0,
+     "ok": true
+    },
+    "cmb": {
+     "delta_pct": -12.773722627737227,
+     "tol_pct": 7.047009125159233,
+     "sigma_replay_ns": 242.65201420964962,
+     "median_ns": 10330.0,
+     "ok": false
+    }
+   },
+   "controls_ok": false
+  },
+  {
+   "slot": "p4 t256",
+   "t": 256,
+   "sumA_ns": 1149320,
+   "sumB_ns": 1127920,
+   "rel_delta_pct": -1.8619705565029756,
+   "per_kernel": {
+    "bucket": {
+     "A": 9800,
+     "B": 8440,
+     "delta_ns": -1360,
+     "delta_pct": -13.877551020408163
+    },
+    "gu": {
+     "A": 726240,
+     "B": 725640,
+     "delta_ns": -600,
+     "delta_pct": -0.08261731658955718
+    },
+    "rs": {
+     "A": 15960,
+     "B": 14760,
+     "delta_ns": -1200,
+     "delta_pct": -7.518796992481203
+    },
+    "dn": {
+     "A": 397320,
+     "B": 379080,
+     "delta_ns": -18240,
+     "delta_pct": -4.590758079130172
+    },
+    "cmb": {
+     "A": 30200,
+     "B": 30240,
+     "delta_ns": 40,
+     "delta_pct": 0.13245033112582782
+    }
+   },
+   "controls": {
+    "bucket": {
+     "delta_pct": -13.877551020408163,
+     "tol_pct": 52.83668987957216,
+     "sigma_replay_ns": 1664.3557312065232,
+     "median_ns": 9450.0,
+     "ok": true
+    },
+    "cmb": {
+     "delta_pct": 0.13245033112582782,
+     "tol_pct": 2.0,
+     "sigma_replay_ns": 103.53743284435828,
+     "median_ns": 30240.0,
+     "ok": true
+    }
+   },
+   "controls_ok": true
+  },
+  {
+   "slot": "p5 t256",
+   "t": 256,
+   "sumA_ns": 1147360,
+   "sumB_ns": 1123200,
+   "rel_delta_pct": -2.105703528099289,
+   "per_kernel": {
+    "bucket": {
+     "A": 9840,
+     "B": 8480,
+     "delta_ns": -1360,
+     "delta_pct": -13.821138211382115
+    },
+    "gu": {
+     "A": 724360,
+     "B": 719520,
+     "delta_ns": -4840,
+     "delta_pct": -0.6681760450604671
+    },
+    "rs": {
+     "A": 15880,
+     "B": 14800,
+     "delta_ns": -1080,
+     "delta_pct": -6.801007556675064
+    },
+    "dn": {
+     "A": 397280,
+     "B": 380400,
+     "delta_ns": -16880,
+     "delta_pct": -4.248892468787757
+    },
+    "cmb": {
+     "A": 30280,
+     "B": 30280,
+     "delta_ns": 0,
+     "delta_pct": 0.0
+    }
+   },
+   "controls": {
+    "bucket": {
+     "delta_pct": -13.821138211382115,
+     "tol_pct": 46.270974102388564,
+     "sigma_replay_ns": 1462.1627816354785,
+     "median_ns": 9480.0,
+     "ok": true
+    },
+    "cmb": {
+     "delta_pct": 0.0,
+     "tol_pct": 2.0,
+     "sigma_replay_ns": 71.55417527999327,
+     "median_ns": 30280.0,
+     "ok": true
+    }
+   },
+   "controls_ok": true
+  },
+  {
+   "slot": "p6 t256",
+   "t": 256,
+   "sumA_ns": 1149120,
+   "sumB_ns": 1122200,
+   "rel_delta_pct": -2.3426622110832636,
+   "per_kernel": {
+    "bucket": {
+     "A": 9880,
+     "B": 8520,
+     "delta_ns": -1360,
+     "delta_pct": -13.765182186234817
+    },
+    "gu": {
+     "A": 725160,
+     "B": 720080,
+     "delta_ns": -5080,
+     "delta_pct": -0.7005350543328369
+    },
+    "rs": {
+     "A": 15840,
+     "B": 14760,
+     "delta_ns": -1080,
+     "delta_pct": -6.8181818181818175
+    },
+    "dn": {
+     "A": 398240,
+     "B": 378840,
+     "delta_ns": -19400,
+     "delta_pct": -4.871434310968261
+    },
+    "cmb": {
+     "A": 30200,
+     "B": 30280,
+     "delta_ns": 80,
+     "delta_pct": 0.26490066225165565
+    }
+   },
+   "controls": {
+    "bucket": {
+     "delta_pct": -13.765182186234817,
+     "tol_pct": 45.14442198727432,
+     "sigma_replay_ns": 1429.5733629303534,
+     "median_ns": 9500.0,
+     "ok": true
+    },
+    "cmb": {
+     "delta_pct": 0.26490066225165565,
+     "tol_pct": 2.0,
+     "sigma_replay_ns": 108.07404868885037,
+     "median_ns": 30230.0,
+     "ok": true
+    }
+   },
+   "controls_ok": true
+  }
+ ],
+ "diagnostic_t512": {
+  "slot": "p7 t512 (DIAGNOSTIC, out of gate)",
+  "t": 512,
+  "sumA_ns": 1236000,
+  "sumB_ns": 1626280,
+  "rel_delta_pct": 31.576051779935277,
+  "per_kernel": {
+   "bucket": {
+    "A": 12160,
+    "B": 10760,
+    "delta_ns": -1400,
+    "delta_pct": -11.513157894736842
+   },
+   "gu": {
+    "A": 773000,
+    "B": 1076200,
+    "delta_ns": 303200,
+    "delta_pct": 39.223803363518755
+   },
+   "rs": {
+    "A": 24520,
+    "B": 21560,
+    "delta_ns": -2960,
+    "delta_pct": -12.071778140293638
+   },
+   "dn": {
+    "A": 426320,
+    "B": 517760,
+    "delta_ns": 91440,
+    "delta_pct": 21.44867705010321
+   },
+   "cmb": {
+    "A": 34720,
+    "B": 48240,
+    "delta_ns": 13520,
+    "delta_pct": 38.94009216589861
+   }
+  },
+  "controls": {
+   "bucket": {
+    "delta_pct": -11.513157894736842,
+    "tol_pct": 35.37797979384392,
+    "sigma_replay_ns": 1433.987447643807,
+    "median_ns": 12160.0,
+    "ok": true
+   },
+   "cmb": {
+    "delta_pct": 38.94009216589861,
+    "tol_pct": 54.797409323128356,
+    "sigma_replay_ns": 8124.629222309163,
+    "median_ns": 44480.0,
+    "ok": true
+   }
+  },
+  "controls_ok": true,
+  "chain_factor_B_over_A": 1.3157605177993528,
+  "emulator_predicted_chain_factor": 1.331
+ }
+}

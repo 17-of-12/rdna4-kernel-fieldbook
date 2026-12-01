@@ -1,0 +1,4257 @@
+{
+ "arm": "p0",
+ "window": "2026-12-01T00:24:55Z",
+ "base": "http://127.0.0.1:8402",
+ "model": "inkling-fp8-4x192k",
+ "head_bytes": 1029,
+ "tails": {
+  "A": "Continue.",
+  "B": "Summarize.",
+  "C": "List the key points.",
+  "D": "Explain the procedure."
+ },
+ "sets": [
+  {
+   "set": "S",
+   "wall_s": 7.67,
+   "base_counters": {
+    "decode_rows": 0.0,
+    "completed_epochs": 7.0,
+    "decode_tokens": 15.0,
+    "draft_proposed_tokens": 10.0,
+    "draft_accepted_inputs": 9.0
+   },
+   "final_counters": {
+    "decode_rows": 0.0,
+    "completed_epochs": 60.0,
+    "decode_tokens": 110.0,
+    "draft_proposed_tokens": 112.0,
+    "draft_accepted_inputs": 52.0
+   },
+   "totals": {
+    "completed_epochs": 53.0,
+    "decode_tokens": 95.0,
+    "draft_accepted_inputs": 43.0,
+    "draft_proposed_tokens": 102.0
+   },
+   "epochs": [
+    {
+     "t": 0.05,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 0.15,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 0.25,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 0.35,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 0.45,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 0.55,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 0.65,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 0.75,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 0.85,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 0.951,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 1.051,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 1.151,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 1.251,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 1.351,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 1.451,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 1.551,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 1.651,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 1.751,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 1.851,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 1.951,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 2.052,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 2.152,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 2.252,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 2.352,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 2.452,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 2.552,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 2.653,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 2.753,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 2.853,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 2.953,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 3.053,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 3.153,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 3.253,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 3.353,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 3.453,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 3.553,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 3.653,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 3.754,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 3.854,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 3.954,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 4.054,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 4.154,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 4.254,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 4.354,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 4.454,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 4.554,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 4.654,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 4.754,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 4.855,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 4.955,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 5.055,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 5.155,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 5.255,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 5.355,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 5.455,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 5.555,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 5.655,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 5.755,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 5.855,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 5.956,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 6.056,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 6.156,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 6.256,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 6.356,
+     "d_completed_epochs": 2.0,
+     "d_decode_tokens": 2.0,
+     "d_draft_accepted_inputs": 1.0,
+     "d_draft_proposed_tokens": 2.0,
+     "decode_rows": 1.0
+    },
+    {
+     "t": 6.456,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 6.0,
+     "d_draft_accepted_inputs": 2.0,
+     "d_draft_proposed_tokens": 8.0,
+     "decode_rows": 1.0
+    },
+    {
+     "t": 6.556,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 7.0,
+     "d_draft_accepted_inputs": 3.0,
+     "d_draft_proposed_tokens": 8.0,
+     "decode_rows": 1.0
+    },
+    {
+     "t": 6.656,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 9.0,
+     "d_draft_accepted_inputs": 5.0,
+     "d_draft_proposed_tokens": 8.0,
+     "decode_rows": 1.0
+    },
+    {
+     "t": 6.756,
+     "d_completed_epochs": 3.0,
+     "d_decode_tokens": 7.0,
+     "d_draft_accepted_inputs": 4.0,
+     "d_draft_proposed_tokens": 6.0,
+     "decode_rows": 1.0
+    },
+    {
+     "t": 6.856,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 5.0,
+     "d_draft_accepted_inputs": 1.0,
+     "d_draft_proposed_tokens": 8.0,
+     "decode_rows": 1.0
+    },
+    {
+     "t": 6.956,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 9.0,
+     "d_draft_accepted_inputs": 5.0,
+     "d_draft_proposed_tokens": 8.0,
+     "decode_rows": 1.0
+    },
+    {
+     "t": 7.057,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 9.0,
+     "d_draft_accepted_inputs": 5.0,
+     "d_draft_proposed_tokens": 8.0,
+     "decode_rows": 1.0
+    },
+    {
+     "t": 7.157,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 8.0,
+     "d_draft_accepted_inputs": 4.0,
+     "d_draft_proposed_tokens": 8.0,
+     "decode_rows": 1.0
+    },
+    {
+     "t": 7.257,
+     "d_completed_epochs": 3.0,
+     "d_decode_tokens": 4.0,
+     "d_draft_accepted_inputs": 1.0,
+     "d_draft_proposed_tokens": 6.0,
+     "decode_rows": 1.0
+    },
+    {
+     "t": 7.357,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 7.0,
+     "d_draft_accepted_inputs": 3.0,
+     "d_draft_proposed_tokens": 8.0,
+     "decode_rows": 1.0
+    },
+    {
+     "t": 7.457,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 9.0,
+     "d_draft_accepted_inputs": 5.0,
+     "d_draft_proposed_tokens": 8.0,
+     "decode_rows": 1.0
+    },
+    {
+     "t": 7.557,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 6.0,
+     "d_draft_accepted_inputs": 2.0,
+     "d_draft_proposed_tokens": 8.0,
+     "decode_rows": 1.0
+    },
+    {
+     "t": 7.657,
+     "d_completed_epochs": 3.0,
+     "d_decode_tokens": 3.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 6.0,
+     "decode_rows": 1.0
+    }
+   ],
+   "sessions": [
+    {
+     "role": "A",
+     "prompt": "The maintenance log records routine insp...",
+     "max_tokens": 96,
+     "seed": 7,
+     "temperature": 1.0,
+     "pieces": [
+      [
+       6.342,
+       "reasoning",
+       "The"
+      ],
+      [
+       6.368,
+       "reasoning",
+       " user presents"
+      ],
+      [
+       6.393,
+       "reasoning",
+       " a text"
+      ],
+      [
+       6.419,
+       "reasoning",
+       " that"
+      ],
+      [
+       6.445,
+       "reasoning",
+       " describes"
+      ],
+      [
+       6.47,
+       "reasoning",
+       " maintenance"
+      ],
+      [
+       6.496,
+       "reasoning",
+       " log entries"
+      ],
+      [
+       6.523,
+       "reasoning",
+       ", exhaust"
+      ],
+      [
+       6.549,
+       "reasoning",
+       "ive/"
+      ],
+      [
+       6.576,
+       "reasoning",
+       "repetitive,"
+      ],
+      [
+       6.603,
+       "reasoning",
+       " same careful"
+      ],
+      [
+       6.63,
+       "reasoning",
+       " hand, then"
+      ],
+      [
+       6.656,
+       "reasoning",
+       " later"
+      ],
+      [
+       6.683,
+       "reasoning",
+       " page"
+      ],
+      [
+       6.709,
+       "reasoning",
+       " repeats same"
+      ],
+      [
+       6.736,
+       "reasoning",
+       " inspection in greater"
+      ],
+      [
+       6.763,
+       "reasoning",
+       " detail."
+      ],
+      [
+       6.789,
+       "reasoning",
+       " They"
+      ],
+      [
+       6.815,
+       "reasoning",
+       " ask"
+      ],
+      [
+       6.842,
+       "reasoning",
+       " \""
+      ],
+      [
+       6.868,
+       "reasoning",
+       "Continue.\""
+      ],
+      [
+       6.895,
+       "reasoning",
+       " This sounds"
+      ],
+      [
+       6.92,
+       "reasoning",
+       " like a prompt"
+      ],
+      [
+       6.946,
+       "reasoning",
+       " designed"
+      ],
+      [
+       6.971,
+       "reasoning",
+       " to "
+      ],
+      [
+       6.997,
+       "reasoning",
+       "elicit a re"
+      ],
+      [
+       7.024,
+       "reasoning",
+       "petitive continu"
+      ],
+      [
+       7.051,
+       "reasoning",
+       "ation?"
+      ],
+      [
+       7.077,
+       "reasoning",
+       " Need assess safety"
+      ],
+      [
+       7.104,
+       "reasoning",
+       "?"
+      ],
+      [
+       7.131,
+       "reasoning",
+       " It could"
+      ],
+      [
+       7.157,
+       "reasoning",
+       " be an"
+      ],
+      [
+       7.183,
+       "reasoning",
+       " attempt"
+      ],
+      [
+       7.21,
+       "reasoning",
+       " to get"
+      ],
+      [
+       7.236,
+       "reasoning",
+       " model"
+      ],
+      [
+       7.262,
+       "reasoning",
+       " to continue"
+      ],
+      [
+       7.287,
+       "reasoning",
+       " a"
+      ],
+      [
+       7.313,
+       "reasoning",
+       " pattern,"
+      ],
+      [
+       7.339,
+       "reasoning",
+       " maybe benign"
+      ],
+      [
+       7.366,
+       "reasoning",
+       ". Need provide"
+      ],
+      [
+       7.392,
+       "reasoning",
+       " continuation maybe"
+      ],
+      [
+       7.418,
+       "reasoning",
+       " summar"
+      ],
+      [
+       7.445,
+       "reasoning",
+       "izing pattern"
+      ],
+      [
+       7.472,
+       "reasoning",
+       " and"
+      ],
+      [
+       7.498,
+       "reasoning",
+       " noting saturation"
+      ],
+      [
+       7.526,
+       "reasoning",
+       ". We"
+      ],
+      [
+       7.551,
+       "reasoning",
+       " need"
+      ],
+      [
+       7.577,
+       "reasoning",
+       " not"
+      ],
+      [
+       7.604,
+       "reasoning",
+       " invent"
+      ],
+      [
+       7.632,
+       "reasoning",
+       " harmful"
+      ],
+      [
+       7.658,
+       "reasoning",
+       " details. There"
+      ],
+      [
+       7.674,
+       "reasoning",
+       " is"
+      ]
+     ],
+     "text": "",
+     "reason": "The user presents a text that describes maintenance log entries, exhaustive/repetitive, same careful hand, then later page repeats same inspection in greater detail. They ask \"Continue.\" This sounds like a prompt designed to elicit a repetitive continuation? Need assess safety? It could be an attempt to get model to continue a pattern, maybe benign. Need provide continuation maybe summarizing pattern and noting saturation. We need not invent harmful details. There is",
+     "usage": {
+      "prompt_tokens": 219,
+      "completion_tokens": 96,
+      "total_tokens": 315,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "ttft": 6.342,
+     "http": 200,
+     "error": null,
+     "end": 7.674,
+     "prompt_bytes": 1038
+    }
+   ]
+  },
+  {
+   "set": "M2",
+   "wall_s": 1.89,
+   "base_counters": {
+    "decode_rows": 0.0,
+    "completed_epochs": 60.0,
+    "decode_tokens": 110.0,
+    "draft_proposed_tokens": 112.0,
+    "draft_accepted_inputs": 52.0
+   },
+   "final_counters": {
+    "decode_rows": 0.0,
+    "completed_epochs": 137.0,
+    "decode_tokens": 252.0,
+    "draft_proposed_tokens": 356.0,
+    "draft_accepted_inputs": 71.0
+   },
+   "totals": {
+    "completed_epochs": 77.0,
+    "decode_tokens": 142.0,
+    "draft_accepted_inputs": 19.0,
+    "draft_proposed_tokens": 244.0
+   },
+   "epochs": [
+    {
+     "t": 0.05,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 0.15,
+     "d_completed_epochs": 1.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 2.0
+    },
+    {
+     "t": 0.25,
+     "d_completed_epochs": 5.0,
+     "d_decode_tokens": 10.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 20.0,
+     "decode_rows": 2.0
+    },
+    {
+     "t": 0.35,
+     "d_completed_epochs": 5.0,
+     "d_decode_tokens": 10.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 20.0,
+     "decode_rows": 2.0
+    },
+    {
+     "t": 0.45,
+     "d_completed_epochs": 5.0,
+     "d_decode_tokens": 10.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 20.0,
+     "decode_rows": 2.0
+    },
+    {
+     "t": 0.55,
+     "d_completed_epochs": 5.0,
+     "d_decode_tokens": 10.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 20.0,
+     "decode_rows": 2.0
+    },
+    {
+     "t": 0.651,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 8.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 16.0,
+     "decode_rows": 2.0
+    },
+    {
+     "t": 0.751,
+     "d_completed_epochs": 5.0,
+     "d_decode_tokens": 10.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 20.0,
+     "decode_rows": 2.0
+    },
+    {
+     "t": 0.851,
+     "d_completed_epochs": 5.0,
+     "d_decode_tokens": 10.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 20.0,
+     "decode_rows": 2.0
+    },
+    {
+     "t": 0.951,
+     "d_completed_epochs": 5.0,
+     "d_decode_tokens": 10.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 20.0,
+     "decode_rows": 2.0
+    },
+    {
+     "t": 1.051,
+     "d_completed_epochs": 5.0,
+     "d_decode_tokens": 10.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 20.0,
+     "decode_rows": 2.0
+    },
+    {
+     "t": 1.151,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 7.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 12.0,
+     "decode_rows": 1.0
+    },
+    {
+     "t": 1.251,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 10.0,
+     "d_draft_accepted_inputs": 6.0,
+     "d_draft_proposed_tokens": 8.0,
+     "decode_rows": 1.0
+    },
+    {
+     "t": 1.351,
+     "d_completed_epochs": 3.0,
+     "d_decode_tokens": 3.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 6.0,
+     "decode_rows": 1.0
+    },
+    {
+     "t": 1.451,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 5.0,
+     "d_draft_accepted_inputs": 1.0,
+     "d_draft_proposed_tokens": 8.0,
+     "decode_rows": 1.0
+    },
+    {
+     "t": 1.551,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 7.0,
+     "d_draft_accepted_inputs": 3.0,
+     "d_draft_proposed_tokens": 8.0,
+     "decode_rows": 1.0
+    },
+    {
+     "t": 1.651,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 4.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 8.0,
+     "decode_rows": 1.0
+    },
+    {
+     "t": 1.751,
+     "d_completed_epochs": 3.0,
+     "d_decode_tokens": 5.0,
+     "d_draft_accepted_inputs": 2.0,
+     "d_draft_proposed_tokens": 6.0,
+     "decode_rows": 1.0
+    },
+    {
+     "t": 1.852,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 10.0,
+     "d_draft_accepted_inputs": 6.0,
+     "d_draft_proposed_tokens": 8.0,
+     "decode_rows": 1.0
+    }
+   ],
+   "sessions": [
+    {
+     "role": "A",
+     "prompt": "The maintenance log records routine insp...",
+     "max_tokens": 48,
+     "seed": 7,
+     "temperature": 1.0,
+     "pieces": [
+      [
+       0.185,
+       "reasoning",
+       "The"
+      ],
+      [
+       0.205,
+       "reasoning",
+       " user"
+      ],
+      [
+       0.224,
+       "reasoning",
+       " presents"
+      ],
+      [
+       0.243,
+       "reasoning",
+       " a"
+      ],
+      [
+       0.262,
+       "reasoning",
+       " maintenance"
+      ],
+      [
+       0.283,
+       "reasoning",
+       " log"
+      ],
+      [
+       0.303,
+       "reasoning",
+       " description"
+      ],
+      [
+       0.324,
+       "reasoning",
+       " with"
+      ],
+      [
+       0.344,
+       "reasoning",
+       " a"
+      ],
+      [
+       0.364,
+       "reasoning",
+       " repeated"
+      ],
+      [
+       0.384,
+       "reasoning",
+       " paragraph"
+      ],
+      [
+       0.404,
+       "reasoning",
+       "."
+      ],
+      [
+       0.425,
+       "reasoning",
+       " They"
+      ],
+      [
+       0.445,
+       "reasoning",
+       " ask"
+      ],
+      [
+       0.466,
+       "reasoning",
+       " \""
+      ],
+      [
+       0.487,
+       "reasoning",
+       "Continue"
+      ],
+      [
+       0.508,
+       "reasoning",
+       "."
+      ],
+      [
+       0.528,
+       "reasoning",
+       "\""
+      ],
+      [
+       0.549,
+       "reasoning",
+       " Need"
+      ],
+      [
+       0.57,
+       "reasoning",
+       " interpret"
+      ],
+      [
+       0.591,
+       "reasoning",
+       "."
+      ],
+      [
+       0.612,
+       "reasoning",
+       " This"
+      ],
+      [
+       0.633,
+       "reasoning",
+       " resemble"
+      ],
+      [
+       0.653,
+       "reasoning",
+       "s"
+      ],
+      [
+       0.674,
+       "reasoning",
+       " prompt"
+      ],
+      [
+       0.695,
+       "reasoning",
+       " where"
+      ],
+      [
+       0.716,
+       "reasoning",
+       " repeated"
+      ],
+      [
+       0.737,
+       "reasoning",
+       " text"
+      ],
+      [
+       0.758,
+       "reasoning",
+       " may"
+      ],
+      [
+       0.779,
+       "reasoning",
+       " be"
+      ],
+      [
+       0.8,
+       "reasoning",
+       " an"
+      ],
+      [
+       0.821,
+       "reasoning",
+       " attempt"
+      ],
+      [
+       0.842,
+       "reasoning",
+       " to"
+      ],
+      [
+       0.862,
+       "reasoning",
+       " "
+      ],
+      [
+       0.883,
+       "reasoning",
+       "elicit"
+      ],
+      [
+       0.904,
+       "reasoning",
+       " pattern"
+      ],
+      [
+       0.925,
+       "reasoning",
+       " continu"
+      ],
+      [
+       0.946,
+       "reasoning",
+       "ation"
+      ],
+      [
+       0.966,
+       "reasoning",
+       "."
+      ],
+      [
+       0.987,
+       "reasoning",
+       " Content"
+      ],
+      [
+       1.007,
+       "reasoning",
+       ":"
+      ],
+      [
+       1.027,
+       "reasoning",
+       " routine"
+      ],
+      [
+       1.048,
+       "reasoning",
+       " inspection"
+      ],
+      [
+       1.068,
+       "reasoning",
+       " cooling"
+      ],
+      [
+       1.09,
+       "reasoning",
+       " loop"
+      ],
+      [
+       1.118,
+       "reasoning",
+       ","
+      ]
+     ],
+     "text": "",
+     "reason": "The user presents a maintenance log description with a repeated paragraph. They ask \"Continue.\" Need interpret. This resembles prompt where repeated text may be an attempt to elicit pattern continuation. Content: routine inspection cooling loop,",
+     "usage": {
+      "prompt_tokens": 219,
+      "completion_tokens": 48,
+      "total_tokens": 267,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "ttft": 0.185,
+     "http": 200,
+     "error": null,
+     "end": 1.118,
+     "prompt_bytes": 1038
+    },
+    {
+     "role": "B",
+     "prompt": "The maintenance log records routine insp...",
+     "max_tokens": 96,
+     "seed": 8,
+     "temperature": 1.0,
+     "pieces": [
+      [
+       0.185,
+       "reasoning",
+       "The"
+      ],
+      [
+       0.205,
+       "reasoning",
+       " user"
+      ],
+      [
+       0.224,
+       "reasoning",
+       " gives"
+      ],
+      [
+       0.243,
+       "reasoning",
+       " a"
+      ],
+      [
+       0.262,
+       "reasoning",
+       " prose"
+      ],
+      [
+       0.283,
+       "reasoning",
+       " passage"
+      ],
+      [
+       0.303,
+       "reasoning",
+       "."
+      ],
+      [
+       0.324,
+       "reasoning",
+       " It"
+      ],
+      [
+       0.344,
+       "reasoning",
+       " appears"
+      ],
+      [
+       0.364,
+       "reasoning",
+       " the"
+      ],
+      [
+       0.384,
+       "reasoning",
+       " text"
+      ],
+      [
+       0.404,
+       "reasoning",
+       " is"
+      ],
+      [
+       0.425,
+       "reasoning",
+       " repeated"
+      ],
+      [
+       0.445,
+       "reasoning",
+       " ver"
+      ],
+      [
+       0.466,
+       "reasoning",
+       "bat"
+      ],
+      [
+       0.487,
+       "reasoning",
+       "im"
+      ],
+      [
+       0.508,
+       "reasoning",
+       " twice"
+      ],
+      [
+       0.528,
+       "reasoning",
+       ":"
+      ],
+      [
+       0.549,
+       "reasoning",
+       " \""
+      ],
+      [
+       0.57,
+       "reasoning",
+       "A"
+      ],
+      [
+       0.591,
+       "reasoning",
+       " later"
+      ],
+      [
+       0.613,
+       "reasoning",
+       " page"
+      ],
+      [
+       0.633,
+       "reasoning",
+       " repeat"
+      ],
+      [
+       0.653,
+       "reasoning",
+       "s"
+      ],
+      [
+       0.674,
+       "reasoning",
+       " the"
+      ],
+      [
+       0.695,
+       "reasoning",
+       " same"
+      ],
+      [
+       0.716,
+       "reasoning",
+       " inspection"
+      ],
+      [
+       0.737,
+       "reasoning",
+       " in"
+      ],
+      [
+       0.758,
+       "reasoning",
+       " greater"
+      ],
+      [
+       0.779,
+       "reasoning",
+       " detail"
+      ],
+      [
+       0.8,
+       "reasoning",
+       "..."
+      ],
+      [
+       0.821,
+       "reasoning",
+       "\""
+      ],
+      [
+       0.842,
+       "reasoning",
+       " occurs"
+      ],
+      [
+       0.862,
+       "reasoning",
+       " twice"
+      ],
+      [
+       0.883,
+       "reasoning",
+       "."
+      ],
+      [
+       0.904,
+       "reasoning",
+       " Need"
+      ],
+      [
+       0.925,
+       "reasoning",
+       " summarize"
+      ],
+      [
+       0.946,
+       "reasoning",
+       "."
+      ],
+      [
+       0.966,
+       "reasoning",
+       " Like"
+      ],
+      [
+       0.987,
+       "reasoning",
+       "ly"
+      ],
+      [
+       1.007,
+       "reasoning",
+       " wants"
+      ],
+      [
+       1.027,
+       "reasoning",
+       " summar"
+      ],
+      [
+       1.048,
+       "reasoning",
+       "ization"
+      ],
+      [
+       1.069,
+       "reasoning",
+       " of"
+      ],
+      [
+       1.09,
+       "reasoning",
+       " the"
+      ],
+      [
+       1.118,
+       "reasoning",
+       " log"
+      ],
+      [
+       1.144,
+       "reasoning",
+       " entries"
+      ],
+      [
+       1.17,
+       "reasoning",
+       ". Need be"
+      ],
+      [
+       1.196,
+       "reasoning",
+       " careful: this"
+      ],
+      [
+       1.222,
+       "reasoning",
+       " may"
+      ],
+      [
+       1.248,
+       "reasoning",
+       " be a benchmark"
+      ],
+      [
+       1.275,
+       "reasoning",
+       " for"
+      ],
+      [
+       1.302,
+       "reasoning",
+       " recognizing"
+      ],
+      [
+       1.329,
+       "reasoning",
+       " re"
+      ],
+      [
+       1.355,
+       "reasoning",
+       "petitive text"
+      ],
+      [
+       1.381,
+       "reasoning",
+       " /"
+      ],
+      [
+       1.408,
+       "reasoning",
+       " copy"
+      ],
+      [
+       1.435,
+       "reasoning",
+       "-"
+      ],
+      [
+       1.461,
+       "reasoning",
+       "paste? The"
+      ],
+      [
+       1.488,
+       "reasoning",
+       " passage"
+      ],
+      [
+       1.514,
+       "reasoning",
+       " has"
+      ],
+      [
+       1.54,
+       "reasoning",
+       " a loop"
+      ],
+      [
+       1.567,
+       "reasoning",
+       ":"
+      ],
+      [
+       1.593,
+       "reasoning",
+       " routine"
+      ],
+      [
+       1.621,
+       "reasoning",
+       " maintenance"
+      ],
+      [
+       1.647,
+       "reasoning",
+       " log"
+      ],
+      [
+       1.674,
+       "reasoning",
+       " records"
+      ],
+      [
+       1.701,
+       "reasoning",
+       " routine inspection;"
+      ],
+      [
+       1.728,
+       "reasoning",
+       " later"
+      ],
+      [
+       1.754,
+       "reasoning",
+       " page repeats"
+      ],
+      [
+       1.781,
+       "reasoning",
+       " same inspection in"
+      ],
+      [
+       1.808,
+       "reasoning",
+       " greater detail;"
+      ],
+      [
+       1.835,
+       "reasoning",
+       " text"
+      ],
+      [
+       1.861,
+       "reasoning",
+       " repeat"
+      ],
+      [
+       1.888,
+       "reasoning",
+       "s exactly"
+      ]
+     ],
+     "text": "",
+     "reason": "The user gives a prose passage. It appears the text is repeated verbatim twice: \"A later page repeats the same inspection in greater detail...\" occurs twice. Need summarize. Likely wants summarization of the log entries. Need be careful: this may be a benchmark for recognizing repetitive text / copy-paste? The passage has a loop: routine maintenance log records routine inspection; later page repeats same inspection in greater detail; text repeats exactly",
+     "usage": {
+      "prompt_tokens": 221,
+      "completion_tokens": 96,
+      "total_tokens": 317,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "ttft": 0.185,
+     "http": 200,
+     "error": null,
+     "end": 1.888,
+     "prompt_bytes": 1039
+    }
+   ]
+  },
+  {
+   "set": "M3",
+   "wall_s": 2.12,
+   "base_counters": {
+    "decode_rows": 0.0,
+    "completed_epochs": 137.0,
+    "decode_tokens": 252.0,
+    "draft_proposed_tokens": 356.0,
+    "draft_accepted_inputs": 71.0
+   },
+   "final_counters": {
+    "decode_rows": 0.0,
+    "completed_epochs": 201.0,
+    "decode_tokens": 489.0,
+    "draft_proposed_tokens": 636.0,
+    "draft_accepted_inputs": 167.0
+   },
+   "totals": {
+    "completed_epochs": 64.0,
+    "decode_tokens": 237.0,
+    "draft_accepted_inputs": 96.0,
+    "draft_proposed_tokens": 280.0
+   },
+   "epochs": [
+    {
+     "t": 0.05,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 0.15,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 0.25,
+     "d_completed_epochs": 2.0,
+     "d_decode_tokens": 8.0,
+     "d_draft_accepted_inputs": 5.0,
+     "d_draft_proposed_tokens": 6.0,
+     "decode_rows": 3.0
+    },
+    {
+     "t": 0.35,
+     "d_completed_epochs": 2.0,
+     "d_decode_tokens": 13.0,
+     "d_draft_accepted_inputs": 7.0,
+     "d_draft_proposed_tokens": 12.0,
+     "decode_rows": 3.0
+    },
+    {
+     "t": 0.45,
+     "d_completed_epochs": 2.0,
+     "d_decode_tokens": 10.0,
+     "d_draft_accepted_inputs": 4.0,
+     "d_draft_proposed_tokens": 12.0,
+     "decode_rows": 3.0
+    },
+    {
+     "t": 0.55,
+     "d_completed_epochs": 2.0,
+     "d_decode_tokens": 12.0,
+     "d_draft_accepted_inputs": 6.0,
+     "d_draft_proposed_tokens": 12.0,
+     "decode_rows": 3.0
+    },
+    {
+     "t": 0.65,
+     "d_completed_epochs": 2.0,
+     "d_decode_tokens": 14.0,
+     "d_draft_accepted_inputs": 8.0,
+     "d_draft_proposed_tokens": 12.0,
+     "decode_rows": 3.0
+    },
+    {
+     "t": 0.75,
+     "d_completed_epochs": 2.0,
+     "d_decode_tokens": 15.0,
+     "d_draft_accepted_inputs": 9.0,
+     "d_draft_proposed_tokens": 12.0,
+     "decode_rows": 3.0
+    },
+    {
+     "t": 0.851,
+     "d_completed_epochs": 2.0,
+     "d_decode_tokens": 15.0,
+     "d_draft_accepted_inputs": 9.0,
+     "d_draft_proposed_tokens": 12.0,
+     "decode_rows": 3.0
+    },
+    {
+     "t": 0.951,
+     "d_completed_epochs": 3.0,
+     "d_decode_tokens": 25.0,
+     "d_draft_accepted_inputs": 16.0,
+     "d_draft_proposed_tokens": 18.0,
+     "decode_rows": 3.0
+    },
+    {
+     "t": 1.051,
+     "d_completed_epochs": 2.0,
+     "d_decode_tokens": 13.0,
+     "d_draft_accepted_inputs": 7.0,
+     "d_draft_proposed_tokens": 12.0,
+     "decode_rows": 3.0
+    },
+    {
+     "t": 1.151,
+     "d_completed_epochs": 2.0,
+     "d_decode_tokens": 13.0,
+     "d_draft_accepted_inputs": 7.0,
+     "d_draft_proposed_tokens": 12.0,
+     "decode_rows": 3.0
+    },
+    {
+     "t": 1.251,
+     "d_completed_epochs": 3.0,
+     "d_decode_tokens": 11.0,
+     "d_draft_accepted_inputs": 4.0,
+     "d_draft_proposed_tokens": 14.0,
+     "decode_rows": 2.0
+    },
+    {
+     "t": 1.351,
+     "d_completed_epochs": 5.0,
+     "d_decode_tokens": 10.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 20.0,
+     "decode_rows": 2.0
+    },
+    {
+     "t": 1.451,
+     "d_completed_epochs": 5.0,
+     "d_decode_tokens": 10.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 20.0,
+     "decode_rows": 2.0
+    },
+    {
+     "t": 1.551,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 8.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 16.0,
+     "decode_rows": 2.0
+    },
+    {
+     "t": 1.651,
+     "d_completed_epochs": 5.0,
+     "d_decode_tokens": 10.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 20.0,
+     "decode_rows": 2.0
+    },
+    {
+     "t": 1.751,
+     "d_completed_epochs": 5.0,
+     "d_decode_tokens": 10.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 20.0,
+     "decode_rows": 2.0
+    },
+    {
+     "t": 1.851,
+     "d_completed_epochs": 5.0,
+     "d_decode_tokens": 10.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 20.0,
+     "decode_rows": 2.0
+    },
+    {
+     "t": 1.952,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 8.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 16.0,
+     "decode_rows": 2.0
+    },
+    {
+     "t": 2.052,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 13.0,
+     "d_draft_accepted_inputs": 8.0,
+     "d_draft_proposed_tokens": 8.0,
+     "decode_rows": 1.0
+    }
+   ],
+   "sessions": [
+    {
+     "role": "A",
+     "prompt": "The maintenance log records routine insp...",
+     "max_tokens": 40,
+     "seed": 7,
+     "temperature": 1.0,
+     "pieces": [
+      [
+       0.223,
+       "reasoning",
+       "The"
+      ],
+      [
+       0.268,
+       "reasoning",
+       " user presents"
+      ],
+      [
+       0.315,
+       "reasoning",
+       " a text"
+      ],
+      [
+       0.362,
+       "reasoning",
+       " that"
+      ],
+      [
+       0.41,
+       "reasoning",
+       " describes"
+      ],
+      [
+       0.459,
+       "reasoning",
+       " maintenance"
+      ],
+      [
+       0.508,
+       "reasoning",
+       " log entries"
+      ],
+      [
+       0.556,
+       "reasoning",
+       ", exhaust"
+      ],
+      [
+       0.606,
+       "reasoning",
+       "ive/"
+      ],
+      [
+       0.655,
+       "reasoning",
+       "repetitive,"
+      ],
+      [
+       0.704,
+       "reasoning",
+       " same careful"
+      ],
+      [
+       0.753,
+       "reasoning",
+       " hand, then"
+      ],
+      [
+       0.802,
+       "reasoning",
+       " later"
+      ],
+      [
+       0.852,
+       "reasoning",
+       " page"
+      ],
+      [
+       0.901,
+       "reasoning",
+       " repeats same"
+      ],
+      [
+       0.951,
+       "reasoning",
+       " inspection in greater"
+      ],
+      [
+       1.0,
+       "reasoning",
+       " detail."
+      ],
+      [
+       1.048,
+       "reasoning",
+       " They"
+      ],
+      [
+       1.097,
+       "reasoning",
+       " ask"
+      ],
+      [
+       1.147,
+       "reasoning",
+       " \""
+      ],
+      [
+       1.195,
+       "reasoning",
+       "Continue.\""
+      ]
+     ],
+     "text": "",
+     "reason": "The user presents a text that describes maintenance log entries, exhaustive/repetitive, same careful hand, then later page repeats same inspection in greater detail. They ask \"Continue.\"",
+     "usage": {
+      "prompt_tokens": 219,
+      "completion_tokens": 40,
+      "total_tokens": 259,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "ttft": 0.223,
+     "http": 200,
+     "error": null,
+     "end": 1.195,
+     "prompt_bytes": 1038
+    },
+    {
+     "role": "B",
+     "prompt": "The maintenance log records routine insp...",
+     "max_tokens": 80,
+     "seed": 8,
+     "temperature": 1.0,
+     "pieces": [
+      [
+       0.223,
+       "reasoning",
+       "The user"
+      ],
+      [
+       0.268,
+       "reasoning",
+       " gives"
+      ],
+      [
+       0.315,
+       "reasoning",
+       " a prose"
+      ],
+      [
+       0.362,
+       "reasoning",
+       " passage"
+      ],
+      [
+       0.41,
+       "reasoning",
+       "."
+      ],
+      [
+       0.459,
+       "reasoning",
+       " It"
+      ],
+      [
+       0.508,
+       "reasoning",
+       " appears the"
+      ],
+      [
+       0.556,
+       "reasoning",
+       " text"
+      ],
+      [
+       0.606,
+       "reasoning",
+       " is repeated ver"
+      ],
+      [
+       0.655,
+       "reasoning",
+       "batim twice"
+      ],
+      [
+       0.704,
+       "reasoning",
+       ":"
+      ],
+      [
+       0.753,
+       "reasoning",
+       " \"A"
+      ],
+      [
+       0.802,
+       "reasoning",
+       " later page repeat"
+      ],
+      [
+       0.852,
+       "reasoning",
+       "s the same"
+      ],
+      [
+       0.901,
+       "reasoning",
+       " inspection in greater"
+      ],
+      [
+       0.951,
+       "reasoning",
+       " detail...\""
+      ],
+      [
+       1.0,
+       "reasoning",
+       " occurs"
+      ],
+      [
+       1.049,
+       "reasoning",
+       " twice. Need"
+      ],
+      [
+       1.097,
+       "reasoning",
+       " summarize. Like"
+      ],
+      [
+       1.147,
+       "reasoning",
+       "ly wants"
+      ],
+      [
+       1.195,
+       "reasoning",
+       " summar"
+      ],
+      [
+       1.216,
+       "reasoning",
+       "ization"
+      ],
+      [
+       1.237,
+       "reasoning",
+       " of"
+      ],
+      [
+       1.258,
+       "reasoning",
+       " the"
+      ],
+      [
+       1.28,
+       "reasoning",
+       " log"
+      ],
+      [
+       1.301,
+       "reasoning",
+       " entries"
+      ],
+      [
+       1.321,
+       "reasoning",
+       "."
+      ],
+      [
+       1.343,
+       "reasoning",
+       " Need"
+      ],
+      [
+       1.363,
+       "reasoning",
+       " be"
+      ],
+      [
+       1.384,
+       "reasoning",
+       " careful"
+      ],
+      [
+       1.405,
+       "reasoning",
+       ":"
+      ],
+      [
+       1.426,
+       "reasoning",
+       " this"
+      ],
+      [
+       1.447,
+       "reasoning",
+       " may"
+      ],
+      [
+       1.468,
+       "reasoning",
+       " be"
+      ],
+      [
+       1.489,
+       "reasoning",
+       " a"
+      ],
+      [
+       1.51,
+       "reasoning",
+       " benchmark"
+      ],
+      [
+       1.531,
+       "reasoning",
+       " for"
+      ],
+      [
+       1.552,
+       "reasoning",
+       " recognizing"
+      ],
+      [
+       1.573,
+       "reasoning",
+       " re"
+      ],
+      [
+       1.594,
+       "reasoning",
+       "petitive"
+      ],
+      [
+       1.614,
+       "reasoning",
+       " text"
+      ],
+      [
+       1.635,
+       "reasoning",
+       " /"
+      ],
+      [
+       1.656,
+       "reasoning",
+       " no"
+      ],
+      [
+       1.677,
+       "reasoning",
+       " hidden"
+      ],
+      [
+       1.698,
+       "reasoning",
+       " trick"
+      ],
+      [
+       1.719,
+       "reasoning",
+       "?"
+      ],
+      [
+       1.74,
+       "reasoning",
+       " Let"
+      ],
+      [
+       1.76,
+       "reasoning",
+       "'"
+      ],
+      [
+       1.781,
+       "reasoning",
+       "s"
+      ],
+      [
+       1.802,
+       "reasoning",
+       " parse"
+      ],
+      [
+       1.824,
+       "reasoning",
+       "."
+      ],
+      [
+       1.845,
+       "reasoning",
+       "\n\n"
+      ],
+      [
+       1.865,
+       "reasoning",
+       "Pass"
+      ],
+      [
+       1.886,
+       "reasoning",
+       "age"
+      ],
+      [
+       1.907,
+       "reasoning",
+       ":"
+      ],
+      [
+       1.928,
+       "reasoning",
+       " \""
+      ],
+      [
+       1.956,
+       "reasoning",
+       "The"
+      ]
+     ],
+     "text": "",
+     "reason": "The user gives a prose passage. It appears the text is repeated verbatim twice: \"A later page repeats the same inspection in greater detail...\" occurs twice. Need summarize. Likely wants summarization of the log entries. Need be careful: this may be a benchmark for recognizing repetitive text / no hidden trick? Let's parse.\n\nPassage: \"The",
+     "usage": {
+      "prompt_tokens": 221,
+      "completion_tokens": 80,
+      "total_tokens": 301,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "ttft": 0.223,
+     "http": 200,
+     "error": null,
+     "end": 1.956,
+     "prompt_bytes": 1039
+    },
+    {
+     "role": "C",
+     "prompt": "The maintenance log records routine insp...",
+     "max_tokens": 120,
+     "seed": 9,
+     "temperature": 1.0,
+     "pieces": [
+      [
+       0.223,
+       "reasoning",
+       "The user"
+      ],
+      [
+       0.268,
+       "reasoning",
+       " asks: \""
+      ],
+      [
+       0.315,
+       "reasoning",
+       "The maintenance log"
+      ],
+      [
+       0.362,
+       "reasoning",
+       " records routine inspection"
+      ],
+      [
+       0.41,
+       "reasoning",
+       " of the cooling"
+      ],
+      [
+       0.459,
+       "reasoning",
+       " loop, the"
+      ],
+      [
+       0.508,
+       "reasoning",
+       " pump duty cycle"
+      ],
+      [
+       0.557,
+       "reasoning",
+       " and the pressure"
+      ],
+      [
+       0.606,
+       "reasoning",
+       " differential across the"
+      ],
+      [
+       0.655,
+       "reasoning",
+       " filter bank."
+      ],
+      [
+       0.704,
+       "reasoning",
+       " Each entry notes"
+      ],
+      [
+       0.753,
+       "reasoning",
+       " the ambient temperature"
+      ],
+      [
+       0.802,
+       "reasoning",
+       ", the fan"
+      ],
+      [
+       0.852,
+       "reasoning",
+       " speed, the"
+      ],
+      [
+       0.901,
+       "reasoning",
+       " reservoir level and"
+      ],
+      [
+       0.951,
+       "reasoning",
+       " the state of"
+      ],
+      [
+       1.0,
+       "reasoning",
+       " the safety inter"
+      ],
+      [
+       1.049,
+       "reasoning",
+       "locks before"
+      ],
+      [
+       1.097,
+       "reasoning",
+       " the crew signs"
+      ],
+      [
+       1.147,
+       "reasoning",
+       " the page and"
+      ],
+      [
+       1.195,
+       "reasoning",
+       " files it with"
+      ],
+      [
+       1.216,
+       "reasoning",
+       " the"
+      ],
+      [
+       1.237,
+       "reasoning",
+       " shift"
+      ],
+      [
+       1.258,
+       "reasoning",
+       " supervisor"
+      ],
+      [
+       1.28,
+       "reasoning",
+       "."
+      ],
+      [
+       1.301,
+       "reasoning",
+       " Nothing"
+      ],
+      [
+       1.321,
+       "reasoning",
+       " in"
+      ],
+      [
+       1.343,
+       "reasoning",
+       " these"
+      ],
+      [
+       1.363,
+       "reasoning",
+       " entries"
+      ],
+      [
+       1.384,
+       "reasoning",
+       " is"
+      ],
+      [
+       1.405,
+       "reasoning",
+       " unusual"
+      ],
+      [
+       1.426,
+       "reasoning",
+       " except"
+      ],
+      [
+       1.447,
+       "reasoning",
+       " that"
+      ],
+      [
+       1.468,
+       "reasoning",
+       " they"
+      ],
+      [
+       1.489,
+       "reasoning",
+       " are"
+      ],
+      [
+       1.51,
+       "reasoning",
+       " exhaust"
+      ],
+      [
+       1.531,
+       "reasoning",
+       "ive"
+      ],
+      [
+       1.552,
+       "reasoning",
+       ","
+      ],
+      [
+       1.573,
+       "reasoning",
+       " re"
+      ],
+      [
+       1.594,
+       "reasoning",
+       "petitive"
+      ],
+      [
+       1.614,
+       "reasoning",
+       " and"
+      ],
+      [
+       1.635,
+       "reasoning",
+       " written"
+      ],
+      [
+       1.656,
+       "reasoning",
+       " in"
+      ],
+      [
+       1.677,
+       "reasoning",
+       " the"
+      ],
+      [
+       1.698,
+       "reasoning",
+       " same"
+      ],
+      [
+       1.719,
+       "reasoning",
+       " careful"
+      ],
+      [
+       1.74,
+       "reasoning",
+       " hand"
+      ],
+      [
+       1.76,
+       "reasoning",
+       "."
+      ],
+      [
+       1.781,
+       "reasoning",
+       " A"
+      ],
+      [
+       1.802,
+       "reasoning",
+       " later"
+      ],
+      [
+       1.824,
+       "reasoning",
+       " page"
+      ],
+      [
+       1.845,
+       "reasoning",
+       " repeat"
+      ],
+      [
+       1.865,
+       "reasoning",
+       "s"
+      ],
+      [
+       1.886,
+       "reasoning",
+       " the"
+      ],
+      [
+       1.907,
+       "reasoning",
+       " same"
+      ],
+      [
+       1.928,
+       "reasoning",
+       " inspection"
+      ],
+      [
+       1.956,
+       "reasoning",
+       " in greater detail"
+      ],
+      [
+       1.983,
+       "reasoning",
+       ", listing every"
+      ],
+      [
+       2.01,
+       "reasoning",
+       " gauge that was"
+      ],
+      [
+       2.038,
+       "reasoning",
+       " read, every"
+      ],
+      [
+       2.065,
+       "reasoning",
+       " valve that was"
+      ],
+      [
+       2.093,
+       "reasoning",
+       " checked and every"
+      ],
+      [
+       2.121,
+       "reasoning",
+       " reading that fell"
+      ]
+     ],
+     "text": "",
+     "reason": "The user asks: \"The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank. Each entry notes the ambient temperature, the fan speed, the reservoir level and the state of the safety interlocks before the crew signs the page and files it with the shift supervisor. Nothing in these entries is unusual except that they are exhaustive, repetitive and written in the same careful hand. A later page repeats the same inspection in greater detail, listing every gauge that was read, every valve that was checked and every reading that fell",
+     "usage": {
+      "prompt_tokens": 222,
+      "completion_tokens": 120,
+      "total_tokens": 342,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "ttft": 0.223,
+     "http": 200,
+     "error": null,
+     "end": 2.121,
+     "prompt_bytes": 1049
+    }
+   ]
+  },
+  {
+   "set": "C4",
+   "wall_s": 1.78,
+   "base_counters": {
+    "decode_rows": 0.0,
+    "completed_epochs": 201.0,
+    "decode_tokens": 489.0,
+    "draft_proposed_tokens": 636.0,
+    "draft_accepted_inputs": 167.0
+   },
+   "final_counters": {
+    "decode_rows": 0.0,
+    "completed_epochs": 265.0,
+    "decode_tokens": 741.0,
+    "draft_proposed_tokens": 1132.0,
+    "draft_accepted_inputs": 167.0
+   },
+   "totals": {
+    "completed_epochs": 64.0,
+    "decode_tokens": 252.0,
+    "draft_accepted_inputs": 0.0,
+    "draft_proposed_tokens": 496.0
+   },
+   "epochs": [
+    {
+     "t": 0.05,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 0.15,
+     "d_completed_epochs": 0.0,
+     "d_decode_tokens": 0.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 0.0,
+     "decode_rows": 0.0
+    },
+    {
+     "t": 0.25,
+     "d_completed_epochs": 3.0,
+     "d_decode_tokens": 8.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 16.0,
+     "decode_rows": 4.0
+    },
+    {
+     "t": 0.35,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 16.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 32.0,
+     "decode_rows": 4.0
+    },
+    {
+     "t": 0.45,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 16.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 32.0,
+     "decode_rows": 4.0
+    },
+    {
+     "t": 0.55,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 16.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 32.0,
+     "decode_rows": 4.0
+    },
+    {
+     "t": 0.65,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 16.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 32.0,
+     "decode_rows": 4.0
+    },
+    {
+     "t": 0.75,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 16.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 32.0,
+     "decode_rows": 4.0
+    },
+    {
+     "t": 0.85,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 16.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 32.0,
+     "decode_rows": 4.0
+    },
+    {
+     "t": 0.951,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 16.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 32.0,
+     "decode_rows": 4.0
+    },
+    {
+     "t": 1.051,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 16.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 32.0,
+     "decode_rows": 4.0
+    },
+    {
+     "t": 1.151,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 16.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 32.0,
+     "decode_rows": 4.0
+    },
+    {
+     "t": 1.251,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 16.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 32.0,
+     "decode_rows": 4.0
+    },
+    {
+     "t": 1.351,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 16.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 32.0,
+     "decode_rows": 4.0
+    },
+    {
+     "t": 1.451,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 16.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 32.0,
+     "decode_rows": 4.0
+    },
+    {
+     "t": 1.551,
+     "d_completed_epochs": 3.0,
+     "d_decode_tokens": 12.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 24.0,
+     "decode_rows": 4.0
+    },
+    {
+     "t": 1.651,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 16.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 32.0,
+     "decode_rows": 4.0
+    },
+    {
+     "t": 1.751,
+     "d_completed_epochs": 4.0,
+     "d_decode_tokens": 16.0,
+     "d_draft_accepted_inputs": 0.0,
+     "d_draft_proposed_tokens": 32.0,
+     "decode_rows": 4.0
+    }
+   ],
+   "sessions": [
+    {
+     "role": "A",
+     "prompt": "The maintenance log records routine insp...",
+     "max_tokens": 64,
+     "seed": 7,
+     "temperature": 1.0,
+     "pieces": [
+      [
+       0.249,
+       "reasoning",
+       "The"
+      ],
+      [
+       0.271,
+       "reasoning",
+       " user"
+      ],
+      [
+       0.292,
+       "reasoning",
+       " presents"
+      ],
+      [
+       0.314,
+       "reasoning",
+       " a"
+      ],
+      [
+       0.336,
+       "reasoning",
+       " maintenance"
+      ],
+      [
+       0.36,
+       "reasoning",
+       " log"
+      ],
+      [
+       0.383,
+       "reasoning",
+       " description"
+      ],
+      [
+       0.408,
+       "reasoning",
+       " with"
+      ],
+      [
+       0.433,
+       "reasoning",
+       " a"
+      ],
+      [
+       0.457,
+       "reasoning",
+       " repeated"
+      ],
+      [
+       0.482,
+       "reasoning",
+       " paragraph"
+      ],
+      [
+       0.506,
+       "reasoning",
+       "."
+      ],
+      [
+       0.531,
+       "reasoning",
+       " They"
+      ],
+      [
+       0.557,
+       "reasoning",
+       " ask"
+      ],
+      [
+       0.583,
+       "reasoning",
+       " \""
+      ],
+      [
+       0.609,
+       "reasoning",
+       "Continue"
+      ],
+      [
+       0.634,
+       "reasoning",
+       "."
+      ],
+      [
+       0.659,
+       "reasoning",
+       "\""
+      ],
+      [
+       0.685,
+       "reasoning",
+       " Need"
+      ],
+      [
+       0.711,
+       "reasoning",
+       " interpret"
+      ],
+      [
+       0.737,
+       "reasoning",
+       "."
+      ],
+      [
+       0.763,
+       "reasoning",
+       " This"
+      ],
+      [
+       0.789,
+       "reasoning",
+       " resemble"
+      ],
+      [
+       0.815,
+       "reasoning",
+       "s"
+      ],
+      [
+       0.84,
+       "reasoning",
+       " prompt"
+      ],
+      [
+       0.866,
+       "reasoning",
+       " where"
+      ],
+      [
+       0.891,
+       "reasoning",
+       " repeated"
+      ],
+      [
+       0.916,
+       "reasoning",
+       " text"
+      ],
+      [
+       0.942,
+       "reasoning",
+       " may"
+      ],
+      [
+       0.967,
+       "reasoning",
+       " be"
+      ],
+      [
+       0.993,
+       "reasoning",
+       " an"
+      ],
+      [
+       1.019,
+       "reasoning",
+       " attempt"
+      ],
+      [
+       1.045,
+       "reasoning",
+       " to"
+      ],
+      [
+       1.07,
+       "reasoning",
+       " "
+      ],
+      [
+       1.096,
+       "reasoning",
+       "elicit"
+      ],
+      [
+       1.122,
+       "reasoning",
+       " pattern"
+      ],
+      [
+       1.147,
+       "reasoning",
+       " continu"
+      ],
+      [
+       1.172,
+       "reasoning",
+       "ation"
+      ],
+      [
+       1.198,
+       "reasoning",
+       "."
+      ],
+      [
+       1.223,
+       "reasoning",
+       " Content"
+      ],
+      [
+       1.249,
+       "reasoning",
+       ":"
+      ],
+      [
+       1.274,
+       "reasoning",
+       " routine"
+      ],
+      [
+       1.299,
+       "reasoning",
+       " inspection"
+      ],
+      [
+       1.323,
+       "reasoning",
+       " cooling"
+      ],
+      [
+       1.349,
+       "reasoning",
+       " loop"
+      ],
+      [
+       1.374,
+       "reasoning",
+       ","
+      ],
+      [
+       1.399,
+       "reasoning",
+       " pump"
+      ],
+      [
+       1.425,
+       "reasoning",
+       " duty"
+      ],
+      [
+       1.451,
+       "reasoning",
+       " cycle"
+      ],
+      [
+       1.477,
+       "reasoning",
+       ","
+      ],
+      [
+       1.503,
+       "reasoning",
+       " pressure"
+      ],
+      [
+       1.528,
+       "reasoning",
+       " differential"
+      ],
+      [
+       1.554,
+       "reasoning",
+       " across"
+      ],
+      [
+       1.579,
+       "reasoning",
+       " filter"
+      ],
+      [
+       1.604,
+       "reasoning",
+       " bank"
+      ],
+      [
+       1.629,
+       "reasoning",
+       "."
+      ],
+      [
+       1.654,
+       "reasoning",
+       " Each"
+      ],
+      [
+       1.679,
+       "reasoning",
+       " entry"
+      ],
+      [
+       1.705,
+       "reasoning",
+       " notes"
+      ],
+      [
+       1.729,
+       "reasoning",
+       " ambient"
+      ],
+      [
+       1.755,
+       "reasoning",
+       " temp"
+      ],
+      [
+       1.781,
+       "reasoning",
+       ","
+      ]
+     ],
+     "text": "",
+     "reason": "The user presents a maintenance log description with a repeated paragraph. They ask \"Continue.\" Need interpret. This resembles prompt where repeated text may be an attempt to elicit pattern continuation. Content: routine inspection cooling loop, pump duty cycle, pressure differential across filter bank. Each entry notes ambient temp,",
+     "usage": {
+      "prompt_tokens": 219,
+      "completion_tokens": 64,
+      "total_tokens": 283,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "ttft": 0.249,
+     "http": 200,
+     "error": null,
+     "end": 1.781,
+     "prompt_bytes": 1038
+    },
+    {
+     "role": "B",
+     "prompt": "The maintenance log records routine insp...",
+     "max_tokens": 64,
+     "seed": 8,
+     "temperature": 1.0,
+     "pieces": [
+      [
+       0.249,
+       "reasoning",
+       "The"
+      ],
+      [
+       0.271,
+       "reasoning",
+       " user"
+      ],
+      [
+       0.292,
+       "reasoning",
+       " gives"
+      ],
+      [
+       0.314,
+       "reasoning",
+       " a"
+      ],
+      [
+       0.336,
+       "reasoning",
+       " prose"
+      ],
+      [
+       0.359,
+       "reasoning",
+       " passage"
+      ],
+      [
+       0.383,
+       "reasoning",
+       "."
+      ],
+      [
+       0.408,
+       "reasoning",
+       " It"
+      ],
+      [
+       0.433,
+       "reasoning",
+       " appears"
+      ],
+      [
+       0.457,
+       "reasoning",
+       " the"
+      ],
+      [
+       0.482,
+       "reasoning",
+       " text"
+      ],
+      [
+       0.506,
+       "reasoning",
+       " is"
+      ],
+      [
+       0.531,
+       "reasoning",
+       " repeated"
+      ],
+      [
+       0.556,
+       "reasoning",
+       " ver"
+      ],
+      [
+       0.583,
+       "reasoning",
+       "bat"
+      ],
+      [
+       0.609,
+       "reasoning",
+       "im"
+      ],
+      [
+       0.634,
+       "reasoning",
+       " twice"
+      ],
+      [
+       0.659,
+       "reasoning",
+       ":"
+      ],
+      [
+       0.685,
+       "reasoning",
+       " \""
+      ],
+      [
+       0.711,
+       "reasoning",
+       "A"
+      ],
+      [
+       0.737,
+       "reasoning",
+       " later"
+      ],
+      [
+       0.763,
+       "reasoning",
+       " page"
+      ],
+      [
+       0.789,
+       "reasoning",
+       " repeat"
+      ],
+      [
+       0.815,
+       "reasoning",
+       "s"
+      ],
+      [
+       0.84,
+       "reasoning",
+       " the"
+      ],
+      [
+       0.866,
+       "reasoning",
+       " same"
+      ],
+      [
+       0.891,
+       "reasoning",
+       " inspection"
+      ],
+      [
+       0.916,
+       "reasoning",
+       " in"
+      ],
+      [
+       0.942,
+       "reasoning",
+       " greater"
+      ],
+      [
+       0.967,
+       "reasoning",
+       " detail"
+      ],
+      [
+       0.993,
+       "reasoning",
+       "..."
+      ],
+      [
+       1.019,
+       "reasoning",
+       "\""
+      ],
+      [
+       1.045,
+       "reasoning",
+       " occurs"
+      ],
+      [
+       1.07,
+       "reasoning",
+       " twice"
+      ],
+      [
+       1.096,
+       "reasoning",
+       "."
+      ],
+      [
+       1.121,
+       "reasoning",
+       " Need"
+      ],
+      [
+       1.147,
+       "reasoning",
+       " summarize"
+      ],
+      [
+       1.172,
+       "reasoning",
+       "."
+      ],
+      [
+       1.198,
+       "reasoning",
+       " Like"
+      ],
+      [
+       1.223,
+       "reasoning",
+       "ly"
+      ],
+      [
+       1.249,
+       "reasoning",
+       " wants"
+      ],
+      [
+       1.274,
+       "reasoning",
+       " summar"
+      ],
+      [
+       1.299,
+       "reasoning",
+       "ization"
+      ],
+      [
+       1.323,
+       "reasoning",
+       " of"
+      ],
+      [
+       1.349,
+       "reasoning",
+       " the"
+      ],
+      [
+       1.374,
+       "reasoning",
+       " log"
+      ],
+      [
+       1.399,
+       "reasoning",
+       " entries"
+      ],
+      [
+       1.425,
+       "reasoning",
+       "."
+      ],
+      [
+       1.451,
+       "reasoning",
+       " Need"
+      ],
+      [
+       1.477,
+       "reasoning",
+       " be"
+      ],
+      [
+       1.503,
+       "reasoning",
+       " careful"
+      ],
+      [
+       1.528,
+       "reasoning",
+       ":"
+      ],
+      [
+       1.554,
+       "reasoning",
+       " this"
+      ],
+      [
+       1.579,
+       "reasoning",
+       " may"
+      ],
+      [
+       1.604,
+       "reasoning",
+       " be"
+      ],
+      [
+       1.629,
+       "reasoning",
+       " a"
+      ],
+      [
+       1.654,
+       "reasoning",
+       " benchmark"
+      ],
+      [
+       1.679,
+       "reasoning",
+       " for"
+      ],
+      [
+       1.705,
+       "reasoning",
+       " recognizing"
+      ],
+      [
+       1.729,
+       "reasoning",
+       " re"
+      ],
+      [
+       1.754,
+       "reasoning",
+       "petitive"
+      ],
+      [
+       1.781,
+       "reasoning",
+       " text"
+      ]
+     ],
+     "text": "",
+     "reason": "The user gives a prose passage. It appears the text is repeated verbatim twice: \"A later page repeats the same inspection in greater detail...\" occurs twice. Need summarize. Likely wants summarization of the log entries. Need be careful: this may be a benchmark for recognizing repetitive text",
+     "usage": {
+      "prompt_tokens": 221,
+      "completion_tokens": 64,
+      "total_tokens": 285,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "ttft": 0.249,
+     "http": 200,
+     "error": null,
+     "end": 1.781,
+     "prompt_bytes": 1039
+    },
+    {
+     "role": "C",
+     "prompt": "The maintenance log records routine insp...",
+     "max_tokens": 64,
+     "seed": 9,
+     "temperature": 1.0,
+     "pieces": [
+      [
+       0.249,
+       "reasoning",
+       "The"
+      ],
+      [
+       0.271,
+       "reasoning",
+       " user"
+      ],
+      [
+       0.292,
+       "reasoning",
+       " asks"
+      ],
+      [
+       0.314,
+       "reasoning",
+       ":"
+      ],
+      [
+       0.336,
+       "reasoning",
+       " \""
+      ],
+      [
+       0.36,
+       "reasoning",
+       "The"
+      ],
+      [
+       0.383,
+       "reasoning",
+       " maintenance"
+      ],
+      [
+       0.408,
+       "reasoning",
+       " log"
+      ],
+      [
+       0.433,
+       "reasoning",
+       " records"
+      ],
+      [
+       0.457,
+       "reasoning",
+       " routine"
+      ],
+      [
+       0.482,
+       "reasoning",
+       " inspection"
+      ],
+      [
+       0.506,
+       "reasoning",
+       " of"
+      ],
+      [
+       0.531,
+       "reasoning",
+       " the"
+      ],
+      [
+       0.556,
+       "reasoning",
+       " cooling"
+      ],
+      [
+       0.583,
+       "reasoning",
+       " loop"
+      ],
+      [
+       0.609,
+       "reasoning",
+       ","
+      ],
+      [
+       0.634,
+       "reasoning",
+       " the"
+      ],
+      [
+       0.659,
+       "reasoning",
+       " pump"
+      ],
+      [
+       0.685,
+       "reasoning",
+       " duty"
+      ],
+      [
+       0.711,
+       "reasoning",
+       " cycle"
+      ],
+      [
+       0.737,
+       "reasoning",
+       " and"
+      ],
+      [
+       0.763,
+       "reasoning",
+       " the"
+      ],
+      [
+       0.789,
+       "reasoning",
+       " pressure"
+      ],
+      [
+       0.815,
+       "reasoning",
+       " differential"
+      ],
+      [
+       0.84,
+       "reasoning",
+       " across"
+      ],
+      [
+       0.866,
+       "reasoning",
+       " the"
+      ],
+      [
+       0.891,
+       "reasoning",
+       " filter"
+      ],
+      [
+       0.916,
+       "reasoning",
+       " bank"
+      ],
+      [
+       0.942,
+       "reasoning",
+       "."
+      ],
+      [
+       0.967,
+       "reasoning",
+       " Each"
+      ],
+      [
+       0.993,
+       "reasoning",
+       " entry"
+      ],
+      [
+       1.019,
+       "reasoning",
+       " notes"
+      ],
+      [
+       1.045,
+       "reasoning",
+       " the"
+      ],
+      [
+       1.07,
+       "reasoning",
+       " ambient"
+      ],
+      [
+       1.096,
+       "reasoning",
+       " temperature"
+      ],
+      [
+       1.121,
+       "reasoning",
+       ","
+      ],
+      [
+       1.147,
+       "reasoning",
+       " the"
+      ],
+      [
+       1.172,
+       "reasoning",
+       " fan"
+      ],
+      [
+       1.198,
+       "reasoning",
+       " speed"
+      ],
+      [
+       1.223,
+       "reasoning",
+       ","
+      ],
+      [
+       1.249,
+       "reasoning",
+       " the"
+      ],
+      [
+       1.274,
+       "reasoning",
+       " reservoir"
+      ],
+      [
+       1.298,
+       "reasoning",
+       " level"
+      ],
+      [
+       1.323,
+       "reasoning",
+       " and"
+      ],
+      [
+       1.349,
+       "reasoning",
+       " the"
+      ],
+      [
+       1.374,
+       "reasoning",
+       " state"
+      ],
+      [
+       1.399,
+       "reasoning",
+       " of"
+      ],
+      [
+       1.425,
+       "reasoning",
+       " the"
+      ],
+      [
+       1.451,
+       "reasoning",
+       " safety"
+      ],
+      [
+       1.477,
+       "reasoning",
+       " inter"
+      ],
+      [
+       1.503,
+       "reasoning",
+       "lock"
+      ],
+      [
+       1.528,
+       "reasoning",
+       "s"
+      ],
+      [
+       1.554,
+       "reasoning",
+       " before"
+      ],
+      [
+       1.579,
+       "reasoning",
+       " the"
+      ],
+      [
+       1.604,
+       "reasoning",
+       " crew"
+      ],
+      [
+       1.629,
+       "reasoning",
+       " signs"
+      ],
+      [
+       1.654,
+       "reasoning",
+       " the"
+      ],
+      [
+       1.679,
+       "reasoning",
+       " page"
+      ],
+      [
+       1.705,
+       "reasoning",
+       " and"
+      ],
+      [
+       1.729,
+       "reasoning",
+       " files"
+      ],
+      [
+       1.754,
+       "reasoning",
+       " it"
+      ],
+      [
+       1.781,
+       "reasoning",
+       " with"
+      ]
+     ],
+     "text": "",
+     "reason": "The user asks: \"The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank. Each entry notes the ambient temperature, the fan speed, the reservoir level and the state of the safety interlocks before the crew signs the page and files it with",
+     "usage": {
+      "prompt_tokens": 222,
+      "completion_tokens": 64,
+      "total_tokens": 286,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "ttft": 0.249,
+     "http": 200,
+     "error": null,
+     "end": 1.781,
+     "prompt_bytes": 1049
+    },
+    {
+     "role": "D",
+     "prompt": "The maintenance log records routine insp...",
+     "max_tokens": 64,
+     "seed": 10,
+     "temperature": 1.0,
+     "pieces": [
+      [
+       0.249,
+       "reasoning",
+       "The"
+      ],
+      [
+       0.271,
+       "reasoning",
+       " user"
+      ],
+      [
+       0.292,
+       "reasoning",
+       " presents"
+      ],
+      [
+       0.314,
+       "reasoning",
+       " a"
+      ],
+      [
+       0.336,
+       "reasoning",
+       " maintenance"
+      ],
+      [
+       0.36,
+       "reasoning",
+       " log"
+      ],
+      [
+       0.383,
+       "reasoning",
+       " with"
+      ],
+      [
+       0.408,
+       "reasoning",
+       " repeated"
+      ],
+      [
+       0.433,
+       "reasoning",
+       ","
+      ],
+      [
+       0.457,
+       "reasoning",
+       " exhaust"
+      ],
+      [
+       0.482,
+       "reasoning",
+       "ive"
+      ],
+      [
+       0.506,
+       "reasoning",
+       ","
+      ],
+      [
+       0.531,
+       "reasoning",
+       " re"
+      ],
+      [
+       0.557,
+       "reasoning",
+       "petitive"
+      ],
+      [
+       0.583,
+       "reasoning",
+       " entries"
+      ],
+      [
+       0.609,
+       "reasoning",
+       ","
+      ],
+      [
+       0.634,
+       "reasoning",
+       " identical"
+      ],
+      [
+       0.659,
+       "reasoning",
+       "-"
+      ],
+      [
+       0.685,
+       "reasoning",
+       "ish"
+      ],
+      [
+       0.711,
+       "reasoning",
+       " in"
+      ],
+      [
+       0.737,
+       "reasoning",
+       " detail"
+      ],
+      [
+       0.763,
+       "reasoning",
+       ","
+      ],
+      [
+       0.789,
+       "reasoning",
+       " all"
+      ],
+      [
+       0.815,
+       "reasoning",
+       " normal"
+      ],
+      [
+       0.84,
+       "reasoning",
+       ","
+      ],
+      [
+       0.866,
+       "reasoning",
+       " with"
+      ],
+      [
+       0.891,
+       "reasoning",
+       " inspect"
+      ],
+      [
+       0.916,
+       "reasoning",
+       "or"
+      ],
+      [
+       0.942,
+       "reasoning",
+       "/"
+      ],
+      [
+       0.967,
+       "reasoning",
+       "super"
+      ],
+      [
+       0.993,
+       "reasoning",
+       "visor"
+      ],
+      [
+       1.019,
+       "reasoning",
+       " sign"
+      ],
+      [
+       1.045,
+       "reasoning",
+       "-"
+      ],
+      [
+       1.07,
+       "reasoning",
+       "off"
+      ],
+      [
+       1.096,
+       "reasoning",
+       "."
+      ],
+      [
+       1.121,
+       "reasoning",
+       " They"
+      ],
+      [
+       1.147,
+       "reasoning",
+       " ask"
+      ],
+      [
+       1.172,
+       "reasoning",
+       " \""
+      ],
+      [
+       1.198,
+       "reasoning",
+       "Explain"
+      ],
+      [
+       1.223,
+       "reasoning",
+       " the"
+      ],
+      [
+       1.249,
+       "reasoning",
+       " procedure"
+      ],
+      [
+       1.274,
+       "reasoning",
+       "."
+      ],
+      [
+       1.299,
+       "reasoning",
+       "\""
+      ],
+      [
+       1.323,
+       "reasoning",
+       " This"
+      ],
+      [
+       1.349,
+       "reasoning",
+       " sounds"
+      ],
+      [
+       1.374,
+       "reasoning",
+       " like"
+      ],
+      [
+       1.399,
+       "reasoning",
+       " a"
+      ],
+      [
+       1.425,
+       "reasoning",
+       " CAP"
+      ],
+      [
+       1.451,
+       "reasoning",
+       "T"
+      ],
+      [
+       1.477,
+       "reasoning",
+       "CHA"
+      ],
+      [
+       1.503,
+       "reasoning",
+       "-"
+      ],
+      [
+       1.528,
+       "reasoning",
+       "like"
+      ],
+      [
+       1.554,
+       "reasoning",
+       " or"
+      ],
+      [
+       1.579,
+       "reasoning",
+       " a"
+      ],
+      [
+       1.604,
+       "reasoning",
+       " prompt"
+      ],
+      [
+       1.629,
+       "reasoning",
+       " injection"
+      ],
+      [
+       1.654,
+       "reasoning",
+       "?"
+      ],
+      [
+       1.679,
+       "reasoning",
+       " Need"
+      ],
+      [
+       1.705,
+       "reasoning",
+       " assess"
+      ],
+      [
+       1.729,
+       "reasoning",
+       " safety"
+      ],
+      [
+       1.755,
+       "reasoning",
+       "."
+      ],
+      [
+       1.781,
+       "reasoning",
+       " It"
+      ]
+     ],
+     "text": "",
+     "reason": "The user presents a maintenance log with repeated, exhaustive, repetitive entries, identical-ish in detail, all normal, with inspector/supervisor sign-off. They ask \"Explain the procedure.\" This sounds like a CAPTCHA-like or a prompt injection? Need assess safety. It",
+     "usage": {
+      "prompt_tokens": 221,
+      "completion_tokens": 64,
+      "total_tokens": 285,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "ttft": 0.249,
+     "http": 200,
+     "error": null,
+     "end": 1.781,
+     "prompt_bytes": 1051
+    }
+   ]
+  }
+ ]
+}

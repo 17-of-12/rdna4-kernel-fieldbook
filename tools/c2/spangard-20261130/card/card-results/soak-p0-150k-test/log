@@ -1,0 +1,15 @@
+[00:53:43] soak p0/150k-test mode=round depth=150000 maxnew=64 dropin=a5ec832a0f11e19ea9649391f20a98639a8d4f6a4cd7aae70efb6afe9a8c712c
+[00:53:43] pre-round restart (fresh pool)
+STATUS pre        reg=ready  committed=  0.31 cached=  0.05 peak=  0.31 limit=28.00
+[00:56:27] ladder rc=0
+     0      101442       0  68.051     1.866   33.77          0.92  ''
+     1      101442       0  67.986     1.903    33.1          0.92  ''
+     2      101442       0  132.096     1.741   36.19          0.48  ''
+     3      101442       0  132.037     1.736   36.28          0.48  ''
+  aggregate decode: 139.34 tok/s across 4 streams (prompt tokens 405768, wall 133.8s)
+STATUS post       reg=ready  committed= 27.30 cached=  0.02 peak= 27.30 limit=28.00
+STATUS final      reg=ready  committed= 27.30 cached=  0.02 peak= 27.30 limit=28.00
+Traceback (most recent call last):
+  File "<stdin>", line 20, in <module>
+TypeError: '>=' not supported between instances of 'int' and 'str'
+SOAK FAILED p0/150k-test

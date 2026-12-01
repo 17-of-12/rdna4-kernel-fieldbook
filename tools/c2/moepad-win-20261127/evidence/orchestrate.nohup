@@ -1,0 +1,20 @@
+[orchestrate] 11:14:03 === orchestrate start (pairs=3, do512=auto)
+[orchestrate] 11:14:03 preflight: pinned files verified
+[orchestrate] 11:14:03 preflight: production active on 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478
+[orchestrate] 11:14:03 production drop-in backed up to [user-home]/c2/moepad-win-20261127/backup
+[orchestrate] 11:14:03 --- pair 1: arm A (deploy)
+[orchestrate] 11:14:20 --- pair 1: arm A (measure t=256, 0 min elapsed)
+[orchestrate] 11:14:38 --- pair 1: arm B (deploy)
+[orchestrate] 11:14:55 --- pair 1: arm B (measure t=256, 0 min elapsed)
+[orchestrate] 11:15:13 --- pair 2: arm A (deploy)
+[orchestrate] 11:15:29 --- pair 2: arm A (measure t=256, 1 min elapsed)
+[orchestrate] 11:15:48 --- pair 2: arm B (deploy)
+[orchestrate] 11:16:04 --- pair 2: arm B (measure t=256, 2 min elapsed)
+[orchestrate] 11:16:23 --- pair 3: arm A (deploy)
+[orchestrate] 11:16:39 --- pair 3: arm A (measure t=256, 2 min elapsed)
+[orchestrate] 11:16:58 --- pair 3: arm B (deploy)
+[orchestrate] 11:17:14 --- pair 3: arm B (measure t=256, 3 min elapsed)
+[orchestrate] 11:17:32 --- t=512 pair: arm A (deploy, 3 min elapsed)
+[orchestrate] 11:18:08 --- t=512 pair: arm B (deploy, 4 min elapsed)
+[orchestrate] 11:18:44 --- final: restore production (4 min elapsed)
+[orchestrate] 11:19:01 === window complete: production restored (8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478), total 4 min

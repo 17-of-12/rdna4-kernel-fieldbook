@@ -1,0 +1,47 @@
+// kfd_trace.bt - KFD ioctl trace for the spanfault arena-mapping analysis.
+// Captures, per loom-benchmark process:
+//   ALLOC_MEMORY_OF_GPU (nr 0x07, 64 B): requested VA/size, placement, flags
+//     + the kernel-assigned gpu_address (kretprobe reads the out-param).
+//   MAP_MEMORY_TO_GPU   (nr 0x02, 24 B): the GPU VA assigned to each buffer.
+//   EXPORT_DMABUF       (nr 0x0f): CPU-visible export events.
+//   everything else: nr + size + first 16 bytes.
+// Run: sudo bpftrace -q kfd_trace.bt   (stdout -> file)
+
+kprobe:kfd_ioctl
+{
+    $req = (uint64) arg1;
+    $nr  = $req & 0xff;
+    $sz  = ($req >> 16) & 0xfff;
+    if ($nr == 0x02 && $sz == 24) {
+        printf("MAP  pid=%d gpu_va=0x%lx size=%lu handle=0x%x offset=0x%x\n",
+               pid, *(uint64 *)arg2, *(uint64 *)(arg2 + 8),
+               *(uint32 *)(arg2 + 16), *(uint32 *)(arg2 + 20));
+    }
+    else if ($nr == 0x07 && $sz == 64) {
+        @a[tid] = (uint64) arg2;
+        printf("ALLOC pid=%d req_va=0x%lx req_size=%lu nplac=%u vmm=0x%x dmm=0x%x flags=0x%x pflag=0x%x nseg=%u\n",
+               pid, *(uint64 *)arg2, *(uint64 *)(arg2 + 8), *(uint32 *)(arg2 + 16),
+               *(uint32 *)(arg2 + 32), *(uint32 *)(arg2 + 36), *(uint32 *)(arg2 + 40),
+               *(uint32 *)(arg2 + 48), *(uint32 *)(arg2 + 52));
+    }
+    else if ($nr == 0x0f) {
+        printf("DMABUF pid=%d nr=0x%02x sz=%u a0=0x%lx a1=0x%lx\n",
+               pid, $nr, $sz, *(uint64 *)arg2, *(uint64 *)(arg2 + 8));
+    }
+    else if ($sz >= 16) {
+        printf("KFD  pid=%d nr=0x%02x sz=%u a0=0x%lx a1=0x%lx\n",
+               pid, $nr, $sz, *(uint64 *)arg2, *(uint64 *)(arg2 + 8));
+    }
+    else {
+        printf("KFD  pid=%d nr=0x%02x sz=%u\n", pid, $nr, $sz);
+    }
+}
+
+kretprobe:kfd_ioctl
+/@a[tid]/
+{
+    printf("ALLOC_DONE pid=%d gpu_address=0x%lx va_addr=0x%lx va_size=%lu\n",
+           pid, *(uint64 *)(@a[tid] + 24), *(uint64 *)@a[tid],
+           *(uint64 *)(@a[tid] + 8));
+    delete(@a[tid]);
+}

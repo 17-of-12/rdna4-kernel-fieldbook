@@ -1,0 +1,31 @@
+{
+  "program_path": "[user-home]/c2/ablation/variants/prog_L1.loom",
+  "program_sha256": "36df971c7c6a76c0c7950828989c90a6c4f6dfe043aa52445426423fb2a5eab6",
+  "program_dtype": "fp8",
+  "e4m3_refs_program": 162,
+  "e4m3_refs_module": 24,
+  "extracted_kernel_hashes": [
+    "40f8bb56bc13a2d3664f85815ba90c44c4f80b3c6b1bf4f3d3d0d13e8c91a3c3",
+    "410cae851248ae47dca4c045d4419709c37a497022da832527ff2fcd91925d5b",
+    "525ac890ee742993bc80c6a74a0d4e9af7947e69550d240c96015c19e51c7655",
+    "5745d89a65c81377516c29cad7dbd361c3f39583a899e7d68384126961a1c593",
+    "6fbfa9bed485deb3a6b78b3d2332d540f96066b47e61538136834e319c0d86b2",
+    "709f156b8ac33b8402c187f5dc950ab9951c862d0e49c8b36b727e7078e847f4",
+    "85281f9b1e66b7d688d15f43e609587f837d7608e35bf7df17b2d5b9918efc6b",
+    "a6f2c87aa563a620dd9586f0b383f1d8872c8df4063de0d59e2cf8a3a6233470",
+    "ad827ee6fc2c6c5d4a506f226124cc4c7898476d1b37698b2d6d08e38c22101a",
+    "ba1db4791df317fdb2061414ba020cfac63808666fb16a6758b231eae8bcfed9",
+    "c0f8e8dfd95feecb60dc2f601ee01a3415525782445c80306c55901914618dc5",
+    "ca8c732ae7ebb9a6df142cf94f8a7b3ce394f16d92404ccb8d40a21d58d3f59b",
+    "cf16c551990cdcbc965dd02700814e0dbdbf1da68b93141753e80c695a6091fd",
+    "fcae2b3f1af302f1b9a0fc6d64a91a204c6df47178fbec0e296a98209ad03129",
+    "fda8b7b229fc968fc7681201abb4d9bb33b7e75164f31c75f7d59044a8e2783e"
+  ],
+  "gpu_unique_id": "0xdf296ae94fa9916a",
+  "driver": "n/a",
+  "variant": "L1_p3_dry8192",
+  "diagnostic": false,
+  "span_kernel": "g_ink_attn_split_span",
+  "no_expect": false,
+  "timestamp": "2026-11-23T14:14:46"
+}

@@ -1,0 +1,68 @@
+{
+ "label": "sanity-32k",
+ "depth_target": 47500,
+ "max_new": 64,
+ "aggregate_tok_s": 106.59,
+ "wall_s": 36.7,
+ "sampler": {
+  "temperature": 1.0,
+  "seed": 7,
+  "note": "top_p/top_k/min_p are server defaults; see BENCHMARK-METHOD.md \u00a70"
+ },
+ "salt": "925f3e1638c8497e",
+ "cached_tokens_all_zero": true,
+ "rows": [
+  {
+   "session": 0,
+   "ttft": 33.786,
+   "decode_s": 2.805,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user has pasted a huge repetitive prompt: \"Session 0, run salt 925f3e1638c8497e. The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" repeated many times, ending with \"",
+   "prompt_tokens": 32155,
+   "full_s": 36.591,
+   "tok_s": 22.46,
+   "all_tok_s": 1.75
+  },
+  {
+   "session": 1,
+   "ttft": 34.407,
+   "decode_s": 2.249,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user has provided a long repeated text. They ask: \"In one word, what was inspected?\" Need answer one word. Need parse repeated sentence: \"The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" It asks what",
+   "prompt_tokens": 32155,
+   "full_s": 36.655,
+   "tok_s": 28.02,
+   "all_tok_s": 1.75
+  },
+  {
+   "session": 2,
+   "ttft": 34.369,
+   "decode_s": 2.257,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user has pasted a huge repetitive prompt: \"Session 2, run salt 925f3e1638c8497e. The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" repeated many times, ending with \"",
+   "prompt_tokens": 32155,
+   "full_s": 36.625,
+   "tok_s": 27.92,
+   "all_tok_s": 1.75
+  },
+  {
+   "session": 3,
+   "ttft": 34.442,
+   "decode_s": 2.235,
+   "tokens": 64,
+   "text": "",
+   "cached_tokens": 0,
+   "reason": "The user has pasted a huge repetitive prompt. It says: \"Session 3, run salt 925f3e1638c8497e. The maintenance log records routine inspection of the cooling loop, the pump duty cycle and the pressure differential across the filter bank.\" repeated many times.",
+   "prompt_tokens": 32155,
+   "full_s": 36.676,
+   "tok_s": 28.19,
+   "all_tok_s": 1.74
+  }
+ ]
+}

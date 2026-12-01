@@ -1,0 +1,55 @@
+{
+  "provenance": {
+    "window": "normquant-card-eq",
+    "dialect": "two-run scenario (installed testbench rejects a command-vs-command compare: 'VM scenario profile requires a semantic function subject', testbench.c:880; each arm = command + no-op function oracle, capbuf dumped, arms byte-compared on the host)",
+    "started_utc": "2026-11-28T11:16:16Z",
+    "device": "amdgpu://GPU-df296ae94fa9916a",
+    "module_eqmodule_base.loom": "c19ee719a82168c3f274e82545e7be54636361b6e5977bfcee0a2a563e89da72",
+    "module_eqmodule_cand.loom": "3c661da2533c4636df4f10a3bfd3d902c8b88cdafea90524a7c58e6e593e3926",
+    "module_eqgate_base.loom": "63b91d1a6deac22fb9448a0e85dbc540436b9b4452e6e584e4fe58a908308284",
+    "module_eqgate_cand.loom": "109f0333dce36fc4cec19eb83362e7df1b4f7b1f8e47a371d592100fd242cd96",
+    "module_timing_base.loom": "ee0840790df6f19ec9aaf578e0872863ddac05fa5484d67342140c2268ebbe18",
+    "module_timing_cand.loom": "5dc4530e8dc8aa3c89825bcaea1495e13b1d707bc94ccc9441eef38694c02385",
+    "module_headprep.loom": "7e76c68afe78e0041de8d9a40ced15e19a3a8b968bf556ac849ba9e7e0e87fca",
+    "module_walk_eq.loom": "a51dd474731e2c7205a2066f012b401b9f2a90f5e2b32bc90ea69f2bd42130dd",
+    "module_walksingle_base.loom": "bdbf88b5fb1aa53b38ae78eee95fd238d860908efa8492d35c760d1a4974030c",
+    "module_walksingle_cand.loom": "a5ea75a8cae36a3580d8627ec1e6b1f34be814a86ef64608c2c5a6046a1d0945",
+    "was_active": true,
+    "caps_manifest": "37c0c36013a909cbf0f4f4f13ae7df4aa11d5de408a82c907a3f2912e575aa72",
+    "finished_utc": "2026-11-28T11:18:32Z"
+  },
+  "results": {
+    "phases": {
+      "walk_base": {
+        "phase": "walk_base",
+        "state": "ok",
+        "dump": "scenario-swalk_base/configuration-0/trial-0-0/actual/cap_base/capbuf.npy",
+        "dump_sha256": "75b5a90501b86c5c41cdd427e21799b84f7f835c58fcc75abf9fa507aa33771e",
+        "wall_s": 62.9
+      },
+      "walk_cand": {
+        "phase": "walk_cand",
+        "state": "ok",
+        "dump": "scenario-swalk_cand/configuration-0/trial-0-0/actual/cap_cand/capbuf.npy",
+        "dump_sha256": "75b5a90501b86c5c41cdd427e21799b84f7f835c58fcc75abf9fa507aa33771e",
+        "wall_s": 49.9
+      },
+      "g1": {
+        "phase": "g1",
+        "state": "ok",
+        "last": "0 differing bytes across 5,325,568 B of captured state (all 152 pair sites + solo captures)",
+        "flips": 0
+      },
+      "recover": {
+        "phase": "recover",
+        "state": "ok",
+        "caps": 918
+      },
+      "gate8": {
+        "phase": "gate8",
+        "state": "ok",
+        "last": "8 sample pairs x (h 9216 B + xq 4608 B) bit-exact, 0 differing bytes"
+      }
+    }
+  }
+}

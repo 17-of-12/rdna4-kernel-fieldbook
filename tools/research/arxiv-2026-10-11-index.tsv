@@ -1,0 +1,681 @@
+id	published	title
+2610.01013	2026-10-01	SparSelect: Training-Free Sparse Attention for Efficient 3D Reconstruction
+2610.01153	2026-10-01	Looping Beyond Twice: A Scalable Recipe for Looped Mixture-of-Experts
+2610.01265	2026-10-01	RapidMoE: Exploiting Cross-Asymmetry via Adaptive Residual Offloading for Large-Scale MoE Inference
+2610.01296	2026-10-01	ITC-MoE: Importance-guided Token-aware Compression for MoE Diffusion Language Models
+2610.01712	2026-10-01	In-context Learning of Single-index Targets: Comparing Kernel and Feature Learners
+2610.01892	2026-10-01	Selection-Based Structured Reasoning: Toward Efficient Multimodal Search Agents
+2610.01921	2026-10-01	Cross-Lingual Alignment for Decoder-Only Models using MoE Routers
+2610.01950	2026-10-01	MoE-CORE: Coordinated Expert Offloading and Residency for Memory-Constrained MoE Inference
+2610.02123	2026-10-01	Harnessing Domain Specialists in Multimodal Mixture-of-Experts for Efficient Adaptation
+2610.02522	2026-10-01	Beaver: Elastic GPU Sharing between ML and Latency-Critical vRAN Workloads
+2610.03027	2026-10-02	Tailoring the Quantization Space for 1-Bit KV Cache Compression
+2610.03198	2026-10-02	KV$^2$: A Self-Refining KV Cache
+2610.03216	2026-10-02	Kernel Singular Value Decomposition with Extension to Multiple Data Sources
+2610.03228	2026-10-02	Recovering Parallelism under Fixed Numerical References in Quantized LLM Decoders
+2610.03286	2026-10-02	VenusRL: A Fully Disaggregated Agentic RL System with Priority Scheduling and Scalable Interaction
+2610.03394	2026-10-02	EdgeAgent: Orchestrating On-Device LLM inference for End-User Multi-Agent Systems on CPU-GPU Unified Memory Architectures
+2610.03858	2026-10-02	Retrieval-Centric Deep Learning in Growing Nonparametric Neural Networks
+2610.04313	2026-10-03	MOIRA: Mass-Oriented Indexing with Ragged Attention for Long-Context Decoding
+2610.04537	2026-10-03	PhaseGate: Phase-Aware CPU Retrieval Scheduling for On-Device LLMs on Unified Memory
+2610.04753	2026-10-03	More Value per Key: Asymmetric Sparse Attention for Faster LLM Decoding
+2610.05109	2026-10-04	LoopMoEVR: Loop-Based Degradation-Aware Mixture-of-Experts for Unified UHD Video Restoration
+2610.05123	2026-10-04	HiNa-MoE: High-Performance, Non-Intrusive MoE Inference on CPUs with Matrix Engines
+2610.05488	2026-10-04	Underscoring the Problem: Why Softpick Fails at Initialization
+2610.05685	2026-10-05	Spend Bytes on Breadth: Precision-Count Trade-offs for Decode-Time KV Compression in Long Chain-of-Thought Reasoning
+2610.05700	2026-10-05	Voltic: Distinguishing Volatility from Stochasticity in Recurrent Memory
+2610.05739	2026-10-05	HLA-WM: Hybrid Linear Attention for Long-Horizon Video World Models
+2610.05842	2026-10-05	HLA: Expressive Hybrid Linear Attention via Chunk-Wise Dynamic Mixing
+2610.05854	2026-10-05	TurboPairFormer: Fast and Stable Protein Folding Model Training with an Optimized Triangle Attention Kernel
+2610.06410	2026-10-05	Towards a GPU-Accelerated Real-Time Imaging Pipeline for SETI at the Allen Telescope Array
+2610.06686	2026-10-05	OVAL: Output-Aware Local Page Bases for KV Cache Compression
+2610.06917	2026-10-02	FluidPD: In-Place Elasticity for SLO-Aware Prefill-Decode Disaggregated LLM Serving
+2610.06996	2026-10-04	Mask-Guided KV Cache Eviction in Block Diffusion Language Models
+2610.07121	2026-10-05	SoloQ: Calibration-Free Quantization for Diffusion Language Models
+2610.07219	2026-10-05	Cascadia: Resident 975B MoE Inference on Eleven AI PCs
+2610.07443	2026-10-05	A Shape-Adaptive Architecture with Disaggregated Quantization for Efficient LLM Serving
+2610.07742	2026-10-06	Cleave: Scaling Tensor Program Optimization via Decoupled Algebraic Search and Operator Scheduling
+2610.07767	2026-10-06	TRACE: Rollout-Guided Quantization-Aware Training for FP4 Reinforcement Learning of MoE Language Models
+2610.08378	2026-10-06	Lachesis: Lifetime-Aware KV Cache Placement for Agent Serving across HBM and High-Bandwidth Flash
+2610.08527	2026-10-06	PHBA: Prefix-State Hybrid Block Attention
+2610.08772	2026-10-06	Backend-Agnostic Sparse Attention for Fast High-Resolution Visual Generation
+2610.09025	2026-10-06	SPIN: Shadow Predictive Indexer for Sparse Attention
+2610.09179	2026-10-06	LayerRoPE: Dynamic Depth-wise Magnitude &amp; Angular Superposition
+2610.09202	2026-10-06	Few Bits, One Law: Toward W2A4KV2
+2610.09335	2026-10-07	SearchWorld: Spatial Value-Grounded Imagination for UAV Object Search via World Models
+2610.09620	2026-10-07	The Identifiability and Observability of Deep Normalized Attention
+2610.09657	2026-10-07	Fast and Memory Efficient Offload Training Framework with Hybrid XPU Computation
+2610.09778	2026-10-07	Reproducible LLM Inference Benchmarking: A Sequential Isolation Protocol for Regression Testing
+2610.09827	2026-10-07	Dual-QK: Sharp Queries and Flat Keys for Prunable 2-bit KV Caches
+2610.10381	2026-10-07	ResidualQuant: KV Cache Quantization for Looped Transformers with 2-Bit Residuals
+2610.10924	2026-10-07	The Missing Fourth Term for the Emulation Tensor Memory Equilibrium (TME) Model: The Residue Deconstruction Cost
+2610.11201	2026-10-08	PageWeaver: KV-Guided Query Unions for Sparse Attention
+2610.11214	2026-10-08	Bridging KV-Cache Quantization and Linear Attention: From Theory to Pretrained Weight Migration
+2610.11245	2026-10-08	Read What Matters: Query-Adaptive Quantization for KV Caches
+2610.11302	2026-10-08	iCATS: Fast Video Generation via Interaction-Aware Sparse Attention and Timestep-Adaptive Sparsity
+2610.12156	2026-10-08	Connected Self Forcing: Beyond Local Learning in Video Autoregression
+2610.12370	2026-10-08	Bilevel optimization for data-driven learning of Koopman embeddings using kernel-based autoencoders
+2610.12514	2026-10-07	CORAL-KV: Compact Cross-Layer Prediction and Residual Coding for Autoregressive Video KV Caches
+2610.12657	2026-10-08	Kronecker Product Attention: Memory-Efficient KV Compression via Structured Factorization
+2610.13060	2026-10-09	KV-Repurpose: A Testbed for Evaluating Non-Prefix KV-Cache Reuse
+2610.13125	2026-10-09	Characterizing CPU-GPU Memory Sharing over Unified Memory Architecture
+2610.13132	2026-10-09	DP-MIND: Differentially private memory-guided Long context Inference
+2610.13179	2026-10-09	High-Throughput Generative Video Super-Resolution on a Single Consumer GPU
+2610.13202	2026-10-09	S$^3$R: Fast and Faithful RL Rollouts via Self-Sparse Speculative Decoding
+2610.13325	2026-10-09	Taking Tokenization off the Host for Agentic LLM Serving
+2610.13328	2026-10-09	DuoRate: Two-Rate Per-Expert Precision Allocation for Mixture-of-Experts Serving
+2610.13409	2026-10-09	ManeuverFlow: Maneuver Hypothesis Generation with Future Evidence for Trajectory Evaluation and Refinement in End-to-End Autonomous Driving
+2610.13674	2026-10-09	Not All Dimensions Are Equal: Outlier-Aware Attention Linearization with Grouped Quadratic Kernels
+2610.13690	2026-10-09	Transformer-based In-Context Score Operator Learning for Diffusion Models
+2610.13708	2026-10-09	Adaptive DHiSparse: Speculative Decoding over a Load-Adaptive KV Hierarchy
+2610.13735	2026-10-09	Orthros: Phase-Aware Heterogeneous Attention for Efficient Transformers
+2610.13778	2026-10-09	ReplaySSM: Cache SSM Inputs, Not State
+2610.14219	2026-10-09	Learnable Low-Rank Polynomial Sketch for Effective Linear Attention
+2610.14255	2026-10-09	Simulate Before You Scale: High-Fidelity LLM Inference Planning Without GPUs
+2610.14448	2026-10-10	KV4-RL: Unlocking Faster Asynchronous Rollouts for RLVR with INT4 KV Cache Quantization
+2610.14475	2026-10-10	EdgeLLM-Nano: Auditing Polar-Guided Key-Cache Compression and Consistency-Anchored Pruning on a 33.6 MB On-Device Language Model
+2610.14686	2026-10-10	Vesta: Queueing-Aware LLM Scheduling for Real-World Workloads
+2610.14688	2026-10-10	Accelerating Cross-Model LLM Inference via Attention Map Reuse
+2610.14727	2026-10-10	MHWA: Multi-timescale Hierarchical World-Action Model
+2610.14793	2026-10-10	Energy-Aware Agentic Orchestration for Multi-Site Service Deployment
+2610.14998	2026-10-10	Recurrent In-Context Learning for Tabular Foundation Models
+2610.15093	2026-10-10	TurnCost: Turns, Not Observations: Cache-Aware Loop Engineering for Coding Agents
+2610.15139	2026-10-10	When Dynamic Scaling Fails: A Scale-State Feedback Governs Recurrent-State Quantization in Linear-Attention and SSM LLMs
+2610.15185	2026-10-10	DeltaNet-PC: Test-Time Memory Without Backpropagation Through Time
+2610.15186	2026-10-10	SAFE-KV: Causal Suffix Repair for Behavior-Preserving Non-Prefix KV Cache Reuse in RAG
+2610.15384	2026-10-11	E8 Lattice Key Quantization for Low-Bit KV-Cache Compression
+2610.15464	2026-10-11	The NPU-ASLP System for Music Restoration in the CCF-AATC 2026 Challenge
+2610.15640	2026-10-11	Context-Aware Precision Scheduling for Small Language Models
+2610.15709	2026-10-11	Preserving Updates in Low-Bit Recurrent State Quantization
+2610.15721	2026-10-11	To Cache or Not to Cache: Understanding and Mitigating Safety Incompatibility in Cross-Model KV Cache Reuse
+2610.15755	2026-10-11	Native Dual Pools or Shared Paging? Memory Organization for Concurrent Hybrid LLM Serving
+2610.16132	2026-10-12	UniSGR-V2: Stepwise Target-Side Feature Anticipation and Crossing for Generative Recommendation
+2610.16890	2026-10-12	FORGE: Procedural Weight Generation for Sparse MoE Inference
+2610.17061	2026-10-12	In-context classification: Calibration and noise in linear attention with softmax readout
+2610.17132	2026-10-12	Masked Attention Pooling Is Invariant to Padding and Permutation: A Formal Proof in Lean
+2610.17202	2026-10-12	MLAfication: Efficiently Enabling High-Fidelity MLA for Modern LLMs
+2610.17552	2026-10-13	FlashVSR+: Efficient Video Super-Resolution via Hybrid Attention and Reward-Yield Distribution Matching
+2610.17901	2026-10-13	FlashMask-3: Efficient and Expressive Mask-Aware Distributed Attention
+2610.17966	2026-10-13	BELT : BEhavior-Aligned Low-Rank KV Cache Compression with Learned Top-k Rank Allocation
+2610.17970	2026-10-13	AlignPred: Error-Controlled KV Cache Compression via Alignment and Predictive Coding
+2610.18010	2026-10-13	Fish Audio Drama 3 Technical Report
+2610.18143	2026-10-13	RadixFlow: Filling Execution Bubbles in Prefix-Cached Hybrid LLM Serving
+2610.18382	2026-10-13	PrismStencil: Transforming Stencil Computations into Matrix Multiplications
+2610.18654	2026-10-13	Kwai Summary Attention V2 Technical Report
+2610.18658	2026-10-13	BridgeTwist: Twisting Schrödinger Bridges for Training-Free Conditional Sampling
+2610.18925	2026-10-13	CacheSmith: Accurate RAG Serving under Latency SLOs with Adaptive KV Reuse
+2610.19026	2026-10-13	Joint Subspace Sparse Attention for Efficient Long-Context Decoding
+2610.19405	2026-10-14	Scaling LLM Inference via Parallelism: Throughput-Latency Trade-off
+2610.19552	2026-10-14	Test-Time Forecasting: Recurrent Depth Enables In-Context Dynamics Prediction
+2610.19605	2026-10-14	PN-Mix: Pair-Norm Guided Mixed-Precision Key Cache Quantization for Efficient Long-Output LLM Inference
+2610.19665	2026-10-14	ESL-former: Event Sparse Linear Transformer for FPGA-Accelerated Malware Detection
+2610.19822	2026-10-14	JointServe: Serving Multi-Model Agents on Memory-Constrained GPUs
+2610.19975	2026-10-14	LatentLoop: Scaling Looped MoE Models with Asymmetric Compute Allocation
+2610.20353	2026-10-14	Beyond Expert Rankings: Contrast Calibration for Mixed-Precision MoE Quantization
+2610.20354	2026-10-14	Understanding NVIDIA Grace-Blackwell Unified Memory Through Placement-Controlled Microbenchmarks
+2610.20392	2026-10-14	FOLD: Position-Free Far Memory with Local Order for Long-Context Speculative Decoding
+2610.20585	2026-10-14	Learnable Hodge-Laplacian Driven Mixture of Experts for Steady-PDE Surrogates on Coarse Unstructured Meshes
+2610.20686	2026-10-14	RoLaQ: Joint Rotation and Range Calibration for 2-Bit KV Caches in Multi-Head Latent Attention
+2610.20962	2026-10-14	PAGE404: Breaking GPU Isolation Through Hardware-assisted Page Migration
+2610.21165	2026-10-15	From Long Context to Selective Memory:A Survey of Memory-Centric Compression for Large Language Models
+2610.21249	2026-10-15	Characterizing Predictability-Latency Trade-offs of KV-Cache SSD Offloading in LMCache for LLM Serving Systems
+2610.21378	2026-10-15	DPA-MoE: A Runtime Precision Control Framework for MoE Inference
+2610.21390	2026-10-15	PriorityFEC: Deadline-Aware Streaming FEC for KV-Cache Handoff in Edge Multi-Agent Systems
+2610.21500	2026-10-15	When the KV Cache Is Slower Than the GPU: Scaling Remote KV Tiers for Context-Parallel Prefill
+2610.22230	2026-10-15	Architecting for Hardware Diversity: Meta's End-to-End Co-Design for High-Performance AI Training on AMD GPUs
+2610.22276	2026-10-15	MJev-Spatial: System One Spatial Intelligence via Native Attention Matching
+2610.22311	2026-10-15	Velox: Spatial Memory Makes World Models Efficient
+2610.22714	2026-10-15	First Passage Attention
+2610.22716	2026-10-15	CMM-MP: A Novel Memory Pooling Architecture using Purpose-built Memory Device with CXL and Ethernet
+2610.22863	2026-10-16	Understanding KV Residency in Production-Scale Agentic LLM Workloads
+2610.22975	2026-10-16	Sink-Sparse Hybrid Attention for Efficient Inference in T2I/T2V Diffusion Transformers
+2610.23036	2026-10-16	Towards Looped Models Done Right, Part I: Topology, Input Injection, Recurrent-State Design
+2610.23796	2026-10-16	FuTransformer: FP8 prefill and INT4 decode for Llama-style inference on Hopper
+2610.23934	2026-10-07	Organizing LLM Inference for Aggregate Predictions from Behavioral Data
+2610.24026	2026-10-16	Dynamical Kernel Attention: Estimating the Present from a Record of the Past
+2610.24179	2026-10-16	KVCompass: A Discovery Plane for Internet-Scale Prefix Cache Sharing in LLM Serving
+2610.24239	2026-10-16	Encoder-Free Multimodal LLMs Learn Implicit Encoders
+2610.24441	2026-10-17	Transformers as Adaptive Kernel Learners across Tasks for In-Context Learning
+2610.24481	2026-10-17	DuoLM: Fast and Effective Personalized Recommendation with Language Models
+2610.24991	2026-10-18	Certified Sparse Attention via Perturbed Retrieval
+2610.25086	2026-10-18	Dual-Slot: From Serial Loops to Parallel Slots in Language Models
+2610.25136	2026-10-18	Visual Cache Reuse for Efficient Multimodal Inference
+2610.25219	2026-10-18	gKSM: GPU Memory Deduplication at Driver Layer for Serverless LLM Inference
+2610.26131	2026-10-19	A Hybrid GPU and Processing-Near-Memory Architecture with Shared DRAM for Efficient Prefill-Decode Disaggregation
+2610.26497	2026-10-19	Capacitated Line Aggregation with Maximum Delay
+2610.26660	2026-10-19	Tandem: Serving Hybrid Linear-Attention GUI Agents on Mobile NPUs
+2610.26991	2026-10-19	3D-MoE: Complementarity-Guided Hardware-Software Co-Design for MoE Decode on 3D-Stacked NMP
+2610.27438	2026-10-20	MLIPS: Multi-Layer Indexer Pool Sharing
+2610.27700	2026-10-20	Memory as Code: Declarative Retrieval over Codified Long-Term Memory
+2610.28223	2026-10-20	Local Inference of LLMs on Long Contexts: A Data Systems Perspective
+2610.28339	2026-10-20	HistoLoop: Coarse-to-Fine Spatial Context Integration with a Looped Transformer for Histology-Based Spatial Gene Expression Prediction
+2610.28385	2026-10-20	RACE: RoPE-Aligned Attention Compression Based on Query-Key Activation Energies
+2610.28489	2026-10-20	Asymmetric Looped Transformers: Fixed Global Representations for an Iterative Decoder
+2610.28559	2026-10-20	Large Flow Language Models
+2610.28671	2026-10-17	Accelerating CPU Speculative Decoding via Unified Graph Execution and Transactional KV Isolation
+2610.28947	2026-10-20	Is 2:4 Sparsity Still Worth It? Semi-Structured Sparsity versus Quantization in LLM Inference
+2610.28998	2026-10-20	FlashNext-RL: A System Optimization Study for Long-Horizon Agentic RL of Qwen3.8-Flash-Next
+2610.29108	2026-10-21	WaFIR: Wavelet-Fourier Mixture-of-Experts with Subband-Adaptive Routing for Blind All-in-One Image Restoration
+2610.29171	2026-10-21	TrainBridge: Agentic NPU Training Optimization Guided by GPU Compilation Evidence
+2610.29302	2026-10-21	Compressing Onboard Language Models for Space Robots under a Behavioral-Fidelity Requirement
+2610.29489	2026-10-21	Reorienting the Vector Axis: Restructuring FlashAttention for Long-Vector Processors
+2610.29545	2026-10-21	PACE: Periodic and Channel-Aligned Encoding of Four-Bit Recurrent States
+2610.29820	2026-10-21	UlaCache: Unified Logical Addressing for Sparse LLM Serving
+2610.29873	2026-10-21	HAWK: Heterogeneity-Aware KV Cache Transfer for Efficient GPU-NPU Phase-Disaggregated LLM Inference
+2610.30206	2026-10-21	MoEZip: Routing-Aware KV Cache Compression for Sparse Mixture-of-Experts LLMs
+2610.30465	2026-10-21	Flow-based Spectral Kernel Learning for Nonstationary Attention
+2610.30791	2026-10-22	Gandalf: Flash Shall Not Die! Increasing Flash Storage Lifetime for KV Cache Offloading in LLM Serving
+2610.31169	2026-10-22	SARIA: Persistence-Aware KV Caching with Coordinated DRAM--SSD Reload for LLM Agents
+2610.31479	2026-10-22	Evaluating the Applicability of LLM Inference Optimizations on Apple Silicon
+2610.31600	2026-10-22	SympFormer: Inertial Attention Blocks from Damped Hamiltonian Dynamics on Spaces of Probability Measures
+2610.31633	2026-10-22	BeNice! Closing Looping's Inference-Memory Gap via KV-Sharing
+2610.31656	2026-10-22	METTA: Memory-Enhanced Test-Time Adaptation for Meta-Reinforcement Learning
+2610.31827	2026-10-22	KVStream: Adaptive Parallel Storage Management for KV Caching in Large-Scale LLM Serving
+2610.31911	2026-10-22	LazyFlash: Forward-Dense, Backward-Sparse Attention for Accelerated Long-Context Fine-Tuning
+2610.32057	2026-10-23	HyScale: Scaling Long-Context Training for Learned Sparse Attention
+2610.32115	2026-10-23	EDWARD-NMT: Elastic Dimensions With Adaptive Routing and Dual-consistency for Neural Machine Translation
+2610.32213	2026-10-23	Head Dimension Matters in Language Models for Long-Context Retrieval
+2610.32233	2026-10-23	TileShare: Training-Free Acceleration of Overlapping Tiled ViT Decoding
+2610.32492	2026-10-23	Accordion: Elastic-Depth Inference via Fixed-Prefix Layer Looping
+2610.32638	2026-10-23	InferSlice: A Reference Architecture for SLO-driven LLM Inference over a Telco Wide-Area Network
+2610.32784	2026-10-23	Video-MemComp: Taylor-Guided Sensitivity-Aware Memory Management for Streaming Video Understanding
+2610.32951	2026-10-23	Where Rounding Happens Matters: Rounding-Location Alignment Stabilizes LLM Reinforcement Learning
+2610.33076	2026-10-21	Double KV Cache Optimization on Apple Silicon: Block-FP4, Radial Quantization, and Fused Metal Kernels
+2610.33475	2026-10-24	LLMs in Cloud: A Discussion on Architecture, Orchestration, and Inference
+2610.33501	2026-10-24	DualPace: Decoupled Scheduling and Cooperative GPU--CPU Decoding for LLM Serving
+2610.33625	2026-10-24	RAQ-MLA: Role-Aware Quantization for Multi-Head Latent Attention Caches
+2610.33719	2026-10-24	ZipFusion: Fusing Lossless KV Decompression with Attention for Efficient LLM Decoding
+2610.34056	2026-10-25	INTRA: Interleaved Non-contiguous Token spaRse Attention
+2610.34346	2026-10-25	Spatially-Aware Self-Organizing Graph Autoencoders via Localized Hebbian Learning
+2610.34440	2026-10-25	Speculative Decoding for Mixture-of-Experts Models: Expert Bytes, Kernel Bandwidth and the Best Draft Length
+2610.34582	2026-10-25	HobbyLM: A Sparse Mixture-of-Experts Model Family on a Hobby Budget
+2610.34721	2026-10-26	Prefetch-Steered Routing: Deterministic Cache-Aware Expert Selection for Offloaded Mixture-of-Experts Decoding
+2610.34731	2026-10-26	MCF: A Memory- and Communication-Aware Co-Designed Framework for Long-Context LLM Inference
+2610.34763	2026-10-26	The Physical Cost of Context: Quality-Constrained Resource Accounting for Coding Agents
+2610.34824	2026-10-26	SPARTA: A Sparse Ternary LLM Accelerator with Adaptive Attention and Unified Datapath for Long-Context Edge Inference
+2610.34907	2026-10-26	When and Why to Use TMA: A Workload-Grounded Characterization of Tensor Memory Acceleration on NVIDIA Hopper GPUs
+2610.34915	2026-10-26	End-to-End MXFP8 Reinforcement Learning on Blackwell: What Matching Buys, When It Pays Off, and How It Fails
+2610.34991	2026-10-26	Diagnosing and Mitigating Long-Session Degradation in Full-Duplex Speech Models
+2610.35023	2026-10-26	BellowsKV: One Latent for Many Layers, Expanded on Demand
+2610.35303	2026-10-26	InterQ-RL: Interaction-Aware Correction of Execution Mismatch in Quantized Agentic RL
+2610.35706	2026-10-26	TriTile: Three-Tier Attention for Video Diffusion Transformers
+2610.36138	2026-10-26	Symmetry Breaking Is the Price of Finite Capacity
+2610.36153	2026-10-26	Stratum: Repository Memory for Coding Agents Beyond the Context Window
+2610.36355	2026-10-26	WAKMan: Workload Aware KVCache Manager
+2610.36520	2026-10-27	Folding Attention Biases into Keys Makes Compacted KV Caches Run on Standard Kernels
+2610.36564	2026-10-27	DeepInfer-Mac: Running a 750B-Class MoE on a 24 GB Laptop
+2610.36848	2026-10-27	Evolving Agent Teams
+2610.37200	2026-10-27	PipeLink: Contract-Guided Linking of GPU Kernel Components
+2610.37224	2026-10-27	Spine: Compiling Subtask Trees into Structured Context for Long-Horizon Coding Agents
+2610.37307	2026-10-27	EdgePace: Deadline- and Freshness-Aware LLM Scheduling on Unified-Memory Platforms
+2610.37386	2026-10-27	Channel Selection for Mixture-of-Experts Decoding Needs No Calibration Data
+2610.37432	2026-10-27	Request-Adaptive Execution for Efficient Hybrid LLM Inference
+2610.37524	2026-10-27	GTFormer: A Syntax-Free Graph Network Alternative to Transformers for 8192$\times$ Length Extrapolation in Linear Time
+2610.37810	2026-10-27	ConfluxServe: Reconciling Resource Utilization and Parallelism Efficiency across Prefill and Decode in LLM Serving
+2610.37903	2026-10-27	Think Twice: The Metis-1.6 Technical Report
+2610.38210	2026-10-28	GAAC: Lossless KV Compression for Bandwidth-Efficient LLM Inference on Personal Devices
+2610.38331	2026-10-28	Multi-Token Prediction Done Right
+2610.38355	2026-10-28	A Flat KV Cache Storage Architecture for LLM Serving
+2610.38578	2026-10-28	Dual DeltaNet: Value-Side Memory Reorganization for Linear Attention
+2610.38809	2026-10-28	Tiered Cache Blocking and In-Kernel Task Dispatch for Long-Context Prefill Attention on CPU
+2610.38968	2026-10-28	TableTune: Measured, Self-Correcting Draft-Length Tables for Dynamic Speculative Decoding
+2610.38981	2026-10-28	Why Speculative Decoding Works Better Than Predicted on Sparse MoE Models
+2610.39029	2026-10-28	MCCL: Training Pytorch models across a fleet of Macs at Skywalker Sound
+2610.39216	2026-10-29	PDScope: Breaking the Prefill-Decode Seesaw for Memory-Bound MoE Inference
+2610.39418	2026-10-29	LinQuant: Functional Invariances for Low-Precision Linear Recurrences
+2610.39761	2026-10-29	GPU-Resident Speculative Decoding for In-Browser LLM Inference with WebGPU
+2610.39852	2026-10-29	DWISE: Denoising Workload-Informed Scheduling Engine
+2610.39853	2026-10-29	KV Cache Quantization for Diffusion Language Models
+2610.39854	2026-10-29	Attention, Dynamic Wave and Hybrid Sequence Mixers in Language Models
+2610.39931	2026-10-29	Low-Bit GDN Recurrent-State Quantization: Global Gradient-aware Allocation and Pure-Write Sliding Windows
+2610.40039	2026-10-29	How Far Are We From On-Device VLM Inference? A Measurement Study on Edge NPUs
+2610.40287	2026-10-29	Only Accepted Tokens Count: An Energy Accounting of Speculative Decoding Under Latency Targets
+2610.40293	2026-10-29	MAServeBench: Benchmarking Multi-Agent LLM Serving Systems with Hierarchical Collaboration Workloads
+2610.40305	2026-10-29	Rimuru: Unified Memory Management for Modern LLM Serving via Elastic Expert Offloading
+2610.40943	2026-10-29	Kernel-based Interpolatory Methods for Context Compression of Attention Mechanisms
+2610.41160	2026-10-30	ARK: Avoiding Routing Collisions for KV Cache Transfer in Disaggregated LLM Inference
+2610.41291	2026-10-30	In-Model Context Compression with Agentic Soft Tokens for Long-Horizon LLM Agents
+2610.41359	2026-10-30	LEAP: Efficient LLM Inference Scheduling with Generalizable Length Prediction
+2610.41408	2026-10-30	SACQ: Structure-Aware Codebook Quantization for Ultra-Low-Bit Vision-Language-Action Models
+2610.41420	2026-10-30	SparseGDN: Chunk Sparse in Linear Attention
+2610.41508	2026-10-30	HiState: Hierarchical Prefix Cache Management for Hybrid LLM Serving in Agentic Workloads
+2610.41521	2026-10-30	KITE: Retrieval as a Decision Procedure for Long-Term Conversational Memory
+2610.41825	2026-10-30	Where KV-Cache Error Lives in Looped Language Models: A Diagnostic Study of Ouro and Huginn
+2610.41994	2026-10-30	DAMI: Dual-Axis Memory Initialization for Enhanced Long-Context Retrieval in Gated Linear Attention
+2610.42147	2026-10-30	Latent Sparse Attention: Towards Subquadratic Ultra-Long Context Attention
+2611.00333	2026-10-30	C3: Speech-Guided KV Retrieval for Long-Context SpeechLLM Inference
+2611.00391	2026-10-30	Rethinking KV Cache Eviction for Agentic LLM Serving
+2611.00408	2026-10-30	TileWeave: Heterogeneous Tiling for Sparse Prefill on Mobile SoCs
+2611.00444	2026-10-30	CLiS: Plug-and-Play Attention Acceleration for Video Diffusion on TPUs via Certified Stabilization
+2611.00486	2026-10-31	Integer-Exact Microscaling: Running MXFP4 Language Models on INT8 Matrix Units
+2611.00547	2026-10-31	BitLLM: Efficient Low-Bit, Conversion-Hiding LLM Decoding on Mobile GPUs
+2611.00915	2026-10-31	Elastic Precision: Software-Hardware Co-Design of a Mixed-Precision Architecture for Long-Context LLM Inference
+2611.00968	2026-10-31	Autotuning GPU Thread Block Sizes for Large-Scale Stencil Applications Using the OPS DSL
+2611.01022	2026-10-31	Jet-QSparse: Accelerating Agentic LLM Inference with 4-Bit Sparse Attention
+2611.01045	2026-10-31	Investigating ET-SoC-1 Vector and Parallel Performance with sGEMM
+2611.01067	2026-10-31	Ripple: Deadline-Aware CPU-GPU Sharing for Embodied Inference
+2611.01152	2026-10-31	Capacity Planning for Resource-Constrained Clinical LLM Serving
+2611.01182	2026-10-31	Fast and Exact Relative-Position Attention via Structure-Aware Kernels
+2611.01320	2026-10-31	Step-dLLM: Adaptive Step-aware Sparse Attention for Efficient Diffusion LLM Inference
+2611.01426	2026-11-01	FlyWheel: Attention Kernels Built for the TPU
+2611.01617	2026-11-01	Seeing What Matters, Verifying What Pays: Load-Adaptive Speculative Decoding for Vision-Language Models
+2611.01648	2026-11-01	dKV Forcing: Separating Generation and Memory Representations through a Differentiable KV Cache
+2611.01677	2026-11-01	Xiaomi Auto World Model 2.0: Causal World Models for Real-World Driving and Embodied Intelligence
+2611.01704	2026-11-01	MatMoE: Matryoshka Mixture-of-Experts with Dynamic Mixed-Precision Quantization for Efficient Inference
+2611.01715	2026-11-01	EarlySelectKV: Anticipatory KV Selection via Cross-Layer Query Proxies
+2611.01858	2026-11-01	Learning-to-Memorize: Dynamic Context Management for Long-Horizon Autoregressive Video Generation
+2611.01864	2026-11-01	Quantizing Recurrent Language Models Is Easier Than You Think
+2611.02011	2026-11-01	MedPsy: State-of-the-Art Small Medical Language Models for Efficient Edge Deployment
+2611.02028	2026-11-01	LARK: Lean-Assisted Reasoning for LLM-Generated GPU Kernels
+2611.02082	2026-11-01	Fairway: Load-Aware KV Cache Reuse for LLM Prefill Scheduling
+2611.02297	2026-11-01	FactorSpec: Serving Exact Relational Constraints as Speculative Drafts
+2611.02543	2026-11-02	When Cache Pressure Becomes a Trap: Metastability in Agent Serving
+2611.02583	2026-11-02	BasisKV: Value Latents for Communication and Key Routing
+2611.02601	2026-11-02	Parallelism-Aligned Pruning and Round-Aware Context Reuse for On-Device Multimodal Agents
+2611.02846	2026-11-02	SpecOPD: Branch-Parallel On-Policy Distillation for Speculative Decoding
+2611.02966	2026-11-02	SHq: Learnable Grids for LLM Weight Quantization
+2611.02975	2026-11-02	Introducing Cluster Efficiency to LLM Serving: Pooling Economical Accelerators over Fast Interconnects
+2611.03101	2026-11-02	Diagonal Equivalence in State Space Models: Characterization, Retrieval Rank, and Selective Extensions
+2611.03142	2026-11-02	DepthGraft: Structural Regularization through Hierarchical Cross-Layer KV Reconstruction
+2611.03173	2026-11-02	PagedMoE: Cross-Precision Expert Caching for Token-Level Dynamic Precision in SSD-Resident MoE Inference
+2611.03200	2026-11-02	CISA: Retrofitting Dense Attention Models with Chunk-Indexed Sparse Attention
+2611.03330	2026-11-02	The SIMPLE Law for Energy Cost of LLM Inference
+2611.03344	2026-11-02	FLAMIA: FLAsh MIcroscaling Attention for Fast and Causally Safe Training on Blackwell
+2611.03526	2026-11-02	Library of Layers (LoL): Adaptively Ordering Transformer Layers at Runtime
+2611.03710	2026-10-31	te-comp: A Complete MLIR Compiler Generating Self-Contained C Inference Engines for MCUs
+2611.03768	2026-11-02	Multi-layer Indexer: Overlapping Selection and Attention in DeepSeek Sparse Attention
+2611.03992	2026-11-02	FlagRot: Selective Rotation for Low-Bit KV Caches
+2611.03998	2026-11-02	Dory1.0-4B: A Looped Normalized-GPT
+2611.04032	2026-11-02	ROCm InferaSim: Cut LLM Serving Trial Costs and Deploy the Best Configuration
+2611.04055	2026-11-02	HybridSpec: Throughput-Aware Speculative Decoding for Hybrid GDN-MoE Models
+2611.04137	2026-11-03	LoopKV: Loop-Aware KV Cache Compression for Serving Looped Transformers
+2611.04144	2026-11-03	HyPAIC: Personal AI Computer with High Bandwidth Flash for High Performance Trillion-Parameter LLM Inference
+2611.04164	2026-11-03	What Remains in Sight? Autoregressive Video Decoding as Representation-Guided Context Rewriting
+2611.04216	2026-11-03	LiSA: Linear Stochastic Attention for Long-Range Visual Modeling
+2611.04222	2026-11-03	GC-MoE: Overlapping Expert-Parallel Token Dispatch with FP8/FP4 Grouped GEMM via CUDA Green Contexts
+2611.04253	2026-11-03	UMLoad: Fast On-Demand Model Loading on Unified Memory Architecture
+2611.04313	2026-11-03	Coarse Semantic Blocks for Efficient Training-Free Sparse Attention
+2611.04382	2026-11-03	Beyond Compression Ratio: High-Throughput KV Compression for Disaggregated LLM Serving
+2611.04401	2026-11-03	LiquidCP: Decoupling Attention Tasks from Communication and Kernel Boundaries in Context Parallelism
+2611.04671	2026-11-03	LeanSparse: Memory-Efficient Serving for Native Sparse-Attention LLMs
+2611.04794	2026-11-03	Accelerating Offloading-Based MoE Inference by Interleaving Concurrent Requests
+2611.04807	2026-11-03	Asymptotic Optimality of $cμ$-Rule for LLM Inference Scheduling under Memory Constraint
+2611.05150	2026-11-03	What Sets the Serving Speed of Looped Language Models? Measurements and Optimizations Graded by Exactness
+2611.05419	2026-11-02	Unlocking Turing Tensor Cores: A Measured Throughput Account of From-Scratch Pre-training on a Single 22G RTX 2080 Ti
+2611.05611	2026-11-03	Hybrid Spark: Adaptive Speculative Decoding That Lets the Content Choose the Drafter
+2611.05642	2026-11-03	Runway Characters: Serving a 57B Video Diffusion Transformer for Real-Time Conversation
+2611.05917	2026-11-04	DecoupAttn: Decoupled Sparse Attention for Training-Free Acceleration of Video Diffusion
+2611.05927	2026-11-04	Modality-Aware Expert Pruning for MoE-Based Multimodal Large Language Models
+2611.06084	2026-11-04	Shallow Encoding Emits Deep Memories
+2611.06133	2026-11-04	Accelerating Long-Context Decoding in Large-Scale Hybrid LLMs Without Retraining
+2611.06138	2026-11-04	KVGuard: A KV Cache Safety Checker for LLM Serving Systems
+2611.06147	2026-11-04	SafeStart: Mitigating the Overlooked Safety Cost of Active Expert Reduction in MoE LLM Serving
+2611.06377	2026-11-04	NanoKV: High-Ratio KV Cache Compression for Autoregressive Video Generation
+2611.06513	2026-11-04	HELIX: HEterogeneous LLM Inference with FleXible and Fine-Grained Partitioning
+2611.06710	2026-11-04	Where Is VLA Inference Time Spent? Bottlenecks and Optimization Interactions Across GPUs
+2611.06827	2026-11-04	Rules, Traces and Routing Statistics: Training and Calibration Data for Open Models on ARC-AGI-2
+2611.06828	2026-11-04	Systolic Linear Attention: Co-Designing Tile-Grouped Gated Delta Attention for TPUs
+2611.06956	2026-11-03	Octopus: One Brain, Many Branches for Latent-KV Multi-Agent Reinforcement Learning
+2611.06976	2026-11-04	On the Opportunities and Challenges of Prefill-to-Autoregressive Cross-Model Transfer
+2611.07025	2026-11-04	LowRAM: Low-Rank Keys and Amortised Values for Composable KV Cache Compression at Test-Time
+2611.07149	2026-11-04	FastAFD: When Does Attention-FFN Disaggregation Pay on Rack-Scale NVLink?
+2611.07198	2026-11-04	Capability Gain from ISA to Shared Execution on AMD MI300A and MI250X
+2611.07211	2026-11-04	Not All Loops Cost the Same: Phase-Dependent Depth for Serving Looped Transformers
+2611.07232	2026-11-04	Recursive Sparse Attention: Million-Token Length Extrapolation at Logarithmic Cost
+2611.07256	2026-11-05	TriAttention: Unified Sparse Mixed-Precision Attention for Long-Context LLM Inference
+2611.07263	2026-11-05	HyFlash: A Prefix-Memory Prior for On-Device Speculative Decoding
+2611.07496	2026-11-05	ZYFA: Speed and Accuracy of FP8 FlashAttention on AMD CDNA4
+2611.07542	2026-11-05	FlashOffloading: Low-Latency KV Cache Offloading for Long-Context LLM Serving
+2611.07552	2026-11-05	SPARE: Fast Linear Attention Decoding with Compact Recurrent States
+2611.07593	2026-11-05	TACT-KV: Tri-Axis Cosine Transform for Compressing Volumetric KV Caches in Medical VLMs
+2611.07605	2026-11-05	The Gating Mechanism of KV Cache Eviction
+2611.08023	2026-11-05	Precision - Preserving Subtensor Inference for a 22B Joint Audio - Video Generator under a Fixed GPU Working Set
+2611.08363	2026-11-05	StrataFlux: Memory-Hierarchy-Native Low-Bit LLM Inference
+2611.08376	2026-11-05	Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout
+2611.08713	2026-11-05	ResServe: Accurate and Efficient FP4 LLM Inference with Residue Compensation
+2611.08770	2026-11-05	ReKV: Overlapping Quantized KV Transfer and Suffix Recomputation
+2611.08902	2026-11-06	Inside the Trap: A Renewal Law for Prefix-Cache Collapse in LLM Agent Serving
+2611.09008	2026-11-06	ISER-MoE: Dynamic In-Switch Replication of Hot Experts for Load Balancing in Expert-Parallel
+2611.09176	2026-11-06	TailDART: Compute-Efficient Foundation Models for Financial Time-Series Forecasting
+2611.09225	2026-11-06	Fused-Softmax for efficient quantized attention
+2611.09254	2026-11-06	TwinHash: Two-Sided Object Identity Management for Time- and Energy-Efficient Agentic Workflows
+2611.09280	2026-11-06	An Empirical Study of Issues in GPU Kernel Libraries for LLM Systems
+2611.09474	2026-11-06	Nebula: Distributed Position-Independent Caching for LLM Serving
+2611.09522	2026-11-06	Atik: A Shared-Mesh Transformer Accelerator for RISC-V
+2611.09598	2026-11-06	Transformer-FSQ: Discrete Latents for Extreme KV-Cache Compression
+2611.09715	2026-11-06	Intent-Aware Caching for Efficient LLM Serving
+2611.09722	2026-11-06	FOSCAR: Accelerating Decode Attention over 2- and 4-Bit KV Caches through Affine Folding
+2611.09825	2026-11-06	BitDecoding-FP4: Native FP4 KV Cache Decoding via Algorithm-System Co-Design
+2611.10096	2026-11-06	Coordinated Mixed-Precision KV Cache Quantization for Efficient LLM-based Multi-agent Systems
+2611.10165	2026-11-06	AutoEMatic: Runtime-Adaptive Mixed-Precision LLM Inference via Automatic Exponent-Mantissa Refinement
+2611.10178	2026-11-06	The Storage View Of KV Cache: Characterizing Cache Behavior Across LLM Workloads
+2611.10219	2026-11-06	Multi-GPU MoE Inference with Adaptive Expert Offloading
+2611.10315	2026-11-06	Repeating Work Can Lower Energy per Successful Goal in LLM Agents
+2611.10334	2026-11-07	Reproducible LoRA Inference Through Deterministic Split-K Reduction
+2611.10356	2026-11-07	SepLRM: A Foundation Model Paradigm for Recommendation
+2611.10448	2026-11-07	ESTRA: Enabling Extreme Attention Sparsity for Training-Free Video Diffusion Acceleration
+2611.10453	2026-11-07	BunshinRL: Whole-Workspace Forking for Agentic Reinforcement Learning Rollouts
+2611.10469	2026-11-07	Hibana: Fast Agentic Inference on Unified-Memory Devices
+2611.10511	2026-11-07	CALFA-KV: Joint Calibration and Fisher-Guided Anchors for 1-Bit KV Cache Compression
+2611.10611	2026-11-07	Detent: Batch-Invariant LLM Serving and RL Rollouts at Near-Stock Speed
+2611.10634	2026-11-07	Coverage-Verified Sparse Attention: Closed-Loop Quality Control for Long-Context LLM Decoding
+2611.10844	2026-11-07	What Broke &amp; Why: Practical Lessons from Reinforcement Learning Post-Training
+2611.10845	2026-11-07	Inference for Reasoning Models: Practical Lessons from Evaluation and Serving
+2611.11036	2026-11-08	When Is High-Bandwidth Flash Cost-Effective for LLM Inference?
+2611.11319	2026-11-08	Verify Before You Fetch: Reliable KV Cache Compression for LLM Inference
+2611.11402	2026-11-08	A Per-Step Load-Balancing Engine for Expert-Parallel MoE Serving
+2611.11450	2026-11-08	How Much Training-Inference Mismatch Can On-Policy Distillation Tolerate?
+2611.11452	2026-11-08	Semantically Aligned KV Cache Compression for Efficient Agentic Autoregressive Video Generation
+2611.11464	2026-11-08	Off-Policy RL with Online Inference Tuning: 1st Place Solution to the CoRL 2026 RoboEval Challenge
+2611.11533	2026-11-08	Ostinato: Low-Latency CPU-GPU MoE Inference for Local Agents
+2611.11558	2026-11-08	InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure
+2611.11696	2026-11-08	Direct GPU Energy Measurements of Batch-Level Sharing in Mixture-of-Experts and Recurrent Models
+2611.11761	2026-11-09	BridgeKV: Large-Model Prefill and Small-Model Decoding for LLM Inference via KV Cache Translation
+2611.11857	2026-11-09	OverlapAdvisor: Modeling and Adapting Computation-Communication Overlap for Distributed MoE Serving
+2611.11995	2026-11-09	Infrathon: Benchmarking Language Agents for Real-World, Long-Horizon AI Infra Optimization
+2611.12062	2026-11-09	Translating KV Caches Between Hybrid-Attention Language Models: MLA Latents, Linear-Attention States and Sparse-Attention Indexers
+2611.12240	2026-11-09	Prune, Don't Merge: Expert Compression of Mixture-of-Experts LLMs on Multilingual Production Tasks
+2611.12296	2026-11-09	RecoGEM: A Serving System for Production-Scale Generative Recommendation
+2611.12362	2026-11-09	Release Sooner, Expose Less: Offloading MoE Dispatch in NCCL-EP under Dual-Batch Overlap
+2611.12634	2026-11-09	How Far Does Second-Order Linear Response Predict Quantization Mismatch? Pre-Registered Measurements on Five Language Models
+2611.12956	2026-11-07	ADIndex: Layer-Adaptive Sparse Attention Indexing via Group-Level Distillation
+2611.13176	2026-11-09	SHADOWPREFILL: Keeping Your Next Model Warm for Per-Step Model Routing in Agentic LLM Serving
+2611.13188	2026-11-09	One-Sided Expert-Parallel All-to-All for Mixture-of-Experts Inference over NVLink
+2611.13293	2026-11-09	Decode Token Parallelism: Memory-Efficient Distributed Attention Parallelism for Scalable LLM Decoding
+2611.13378	2026-11-09	Looping Deeper Without Growing the KV Cache: Recurrent Depth for Causal Encoder-Decoders
+2611.13412	2026-11-10	Bursts That Outlast Themselves: Persistent Degradation in Prefix-Cached Agent Serving
+2611.13442	2026-11-10	ForeSpark: Joint Draft and Verification Budget Scheduling for Parallel Speculative Decoding
+2611.13545	2026-11-10	Closing the BF16-FP16 Convergence Speed Gap in RL Post-Training with Stochastic Rounding
+2611.13578	2026-11-10	POEM: Output-Relative Block-Sparse Attention for Long-Context Prefilling
+2611.13644	2026-11-10	Tri-Stack-PIM: A Heterogeneous Multi-Die 3D-Integrated Processing-in-Memory Architecture for Efficient LLM Inference
+2611.13730	2026-11-10	Deterministic, Reproducible Inference in Exact Integer Arithmetic, and Verifiable Distributed Inference as Its Consequence
+2611.14083	2026-11-10	Sable: A Small-Field Sumcheck Argument for Bit-Exact Inference of Large Language Models
+2611.14246	2026-11-10	SinkState: On-the-Fly SVD of Recurrent States for Efficient Hybrid LLM Serving
+2611.14681	2026-11-10	Together Compiler: Continual Compilation for AI Inference
+2611.14776	2026-11-10	SlipStream: Enabling HBF for GPU Systems by Mitigating the Latency and SRAM Overheads
+2611.14848	2026-11-10	Tideway: Phase-Aware Tiered Memory Management for MoE Inference on Consumer Devices
+2611.14924	2026-11-11	Edge-Native Multimodal RAG: Hardware-Aware Quantization and Architectural Optimization for Consumer GPUs
+2611.15126	2026-11-11	Recompute or Restore? Host-Tier KV for Multi-Model Agent Workflows on a Static-Graph NPU Serving Stack
+2611.15130	2026-11-11	Read Once, Answer Many: Parallel Prompting for Shared-Context LLM Inference
+2611.15238	2026-11-11	Towards Robust Vision-Language Reasoning: A Multi-Stage Optimization Pipeline with Masked Diffusion Model
+2611.15372	2026-11-11	LLMRunner: Closed Workload Model Performance Testing Framework for LLM Servings
+2611.15569	2026-11-11	TraceKV: Policy-Preserving Low-Rank KV Cache Compression for Reasoning Vision-Language Models
+2611.15842	2026-11-11	Fewer Expert Transfers Without Changing Routing: Expert Eviction for MoE Offloading
+2611.16158	2026-11-12	PolicySniff: Inferring Agent Policy States through Shared-GPU Execution
+2611.16219	2026-11-12	GC-MoE on SM120: Overlapping Expert-Parallel Token Dispatch with Warp-Level FP8xFP4 Block-Scaled MMA on Consumer Blackwell
+2611.16369	2026-11-12	Bait: Mitigating Harmful Agentic Reinforcement Learning via Probing Reward Function
+2611.16487	2026-11-12	HeMeR: Heterogeneous Memory Reconciliation for Embodied Agents via Structured KV Reuse
+2611.17097	2026-11-12	Broadcast, Don't Replicate: Eliminating Weight HBM in Datacenter LLM Serving
+2611.17331	2026-11-12	TTB: Test-time Baking for Efficient Rendering of Decoder-only View Synthesis Models
+2611.17501	2026-11-12	Advancing Quantization for R&amp;R Models with Microscaling Formats
+2611.17857	2026-11-13	Fuse-All MoE Inference Kernel with Load Balancing on TPUs
+2611.17929	2026-11-13	Evaluating Large Language Models for Scientific Paper Search: Retrieval Success and Inference Latency on Mac Studio and NVIDIA A100
+2611.17930	2026-11-13	Token2Tile: Token-Wise Sparse Attention with Tile Execution through a Low-Rank Space for Video DiTs
+2611.18392	2026-11-13	VelServe: Taming Decode Jitters in LLM Inference with Tail-Calibrated Scheduling
+2611.18482	2026-11-13	MMFlash: Faster Speculative Decoding for Vision-Language Models
+2611.18516	2026-11-13	StreamEmbed: Real-Time Indexing from Pixels for Screenshot Retrieval
+2611.18523	2026-11-13	Mutable Inference: Architecting LLM Accelerators for Inference-Time Learning
+2611.18649	2026-10-15	Algebraic Interaction: A Recipe for Neural Architecture Generation
+2611.18652	2026-10-16	MeltKV: Memory-Aligned KV Cache Compression via Variable-Bit Packed Vector Quantization for Long-Context LLMs
+2611.18761	2026-11-11	Frame First, Decode Once: Object-Centric Coordinates and Single-Pass Decoding for System-1 World Models
+2611.18859	2026-11-13	Exstill: The Most Efficient Single-Chip Processor for the Next Token
+2611.18951	2026-11-13	Coordinating Distributed AI Servers with Industrial Loads to Reduce Grid-Interconnection Needs
+2611.18963	2026-11-13	SpecRelay: Amortize or Avoid the Round Trip in Edge-Cloud Speculative Decoding
+2611.18972	2026-11-13	NVFP4-MLA: Unified FP4 KV-Cache Storage and Attention Computation for Multi-Head Latent Attention
+2611.18974	2026-11-13	Bilateral Log-Linear Attention
+2611.19061	2026-11-14	Large Language Models for AI Infrastructure
+2611.19085	2026-11-14	DynaDFlash: Dynamic Feature Projection for Block Diffusion Speculators
+2611.19253	2026-11-14	KaleidoKV: Rearranging Evidence for Efficient KV Cache Reuse in Offline RAG Inference
+2611.19261	2026-11-14	dit.xpu : Taming DiT Sparse Inference on Mobile SoCs
+2611.19279	2026-11-14	Rethinking KV Caching for LLM Decode: Free-Space Optical KV Regeneration for Reduction of Memory Traffic
+2611.19455	2026-11-14	Text Speeding Itself Up: Recency and Restraint in Session-Local Drafting
+2611.19649	2026-11-14	LoopFill: Pipelined Multi-Token Speculative Decoding for Looped Transformers
+2611.19800	2026-11-15	Multi-Branch Transformer
+2611.19823	2026-11-15	EfficientSkill: Learning Skills for Token-Efficient Multi-Turn Agents
+2611.19828	2026-11-15	PRISM: Primitive-Integrated Separable Modulation with Priority Visual Memory Queue for Compositional Zero-Shot Learning
+2611.19896	2026-11-15	LoopSkim: Lossless Multi-Depth Speculative Decoding for Looped Language Models
+2611.20070	2026-11-15	Consensus-based Economic Dispatch for Self-organized Local Energy Communities
+2611.20095	2026-11-15	High-Throughput Serving of Nemotron 3.5 Transcribe with Regime-Aware Megakernels and Kernel Fusion
+2611.20106	2026-11-15	Making Preemption Productive in Long-Output LLM Serving
+2611.20119	2026-11-15	CECAR: Cache &amp; Expert Co-Aware Routing Accelerates On-Device Inference of MoE LLMs
+2611.20246	2026-11-15	TileCache: Serving Multi-Round Diffusion Image Editing with Compressed Activation Caches
+2611.20289	2026-11-15	Benchmarking LLM Inference on Desktop-Scale NVIDIA Grace Blackwell Clusters
+2611.20291	2026-11-15	Where the Savings Go: The Limits of Hiding Cross-Tenant Cache Hits in LLM Serving
+2611.20307	2026-11-15	PoCoAttn: Position-Content Collaborative Sparse Attention for Fast and High-Fidelity Video Generation
+2611.20419	2026-11-16	Reasoning Again with a Quarter of the Experts: Retry First, Then Train
+2611.20454	2026-11-16	KVMARK: Fragile Watermarking for KV-Cache Integrity in Latent Multi-Agent Systems
+2611.20524	2026-11-16	GaugeRoPE: RoPE-Compatible Executable Latent Attention
+2611.20565	2026-11-16	Memory-Efficient Speculative Decoding with Quantized Draft KV Cache
+2611.20585	2026-11-16	Scaling a Universal Graph Neural Network Force Field to Billions of Atoms on Desk-Side GPUs
+2611.20704	2026-11-16	QASK-Edit: Adaptive Sparse Attention Across Queries and Key Sources for Efficient Video Editing
+2611.20771	2026-11-16	Nemotron 3.5 Bolt E4B 4GB: An Open and Efficient Small Language Model for Fast Conversational Agents
+2611.20893	2026-11-16	Disaggregated LLM Inference in Space: A Communication Feasibility Study
+2611.21216	2026-11-16	MiSTiQ: MicroScaling Trellis Quantization for Extreme KV Cache Compression
+2611.21258	2026-11-16	ThinkWAM: Rethinking Latent Futures for Action Refinement
+2611.21274	2026-11-16	SURMA: Efficient Fine-Grained Communication Offload for SuperPOD
+2611.21339	2026-11-16	MovieRoll: A Systematic Framework for Rolling Out Long-Form Videos
+2611.21584	2026-11-16	CertiSum: Bitwise-Identical MXFP4 Training Across Platforms and Parallelism Layouts
+2611.21677	2026-11-14	Chimera: A Configurable LLM Decode Accelerator Architecture with Compute-Memory-Floorplan Co-Design for HBM-Equipped Multi-Die FPGAs
+2611.21686	2026-11-16	Mass-conservative voxelisation of smoothed particles using cumulative kernels
+2611.21791	2026-11-16	Regularized Score Centering
+2611.21839	2026-11-16	VisHead-Spec: Head-Routed Visual Attention for Multimodal Speculative Decoding
+2611.21852	2026-11-16	The Hidden Cost of MoE Diffusion Decoding: Profiling and Fixing the Sampler
+2611.21920	2026-11-16	KVUse: Reusable-KV User Memory for Efficient LLM Recommenders
+2611.21998	2026-11-16	KV-LTM: Persistent Per-Session KV Caches as Long-Term Memory for Personal Assistants
+2611.22019	2026-11-17	Computed Permutation Trellis Coding: Near-Optimal Quantization from Two Multiplications and a 64-Byte Table
+2611.22086	2026-11-17	HyCoInfer: Cloud-Edge Collaborative Inference for Large Language Models on Heterogeneous GPU-FPGA Architectures
+2611.22115	2026-11-17	TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks
+2611.22191	2026-11-17	RISA: Recoverable Sparse Attention for Block-Diffusion Language Models
+2611.22206	2026-11-17	TAILROLL: Tail-Aware Rollout Acceleration for RL-Based LLM Post-Training
+2611.22215	2026-11-17	Communicate the Change: Efficient Expert Parallelism via Activation Compression
+2611.22238	2026-11-17	Context Has a Price: Adding and Removing Context for LLM Coding Agents under Prefix Caching
+2611.22243	2026-11-17	From Token Changes to Task Failures: Bit Flips in a Shared KV-Cache Block
+2611.22280	2026-11-17	XM-Sparse: High-Throughput Sparse-Attention LLM Serving over Scale-up Memory Pools
+2611.22296	2026-11-17	SpecSearch: Towards Hardware-Aware Efficient Speculative Decoding
+2611.22309	2026-11-17	Efficient Wide-Beam Generative Retrieval with Model-Native Trie Decoding and Shared-Context Attention
+2611.22666	2026-11-17	VSpark: Speculative Decoding for Autoregressive Vision-Language-Action Models
+2611.22746	2026-11-17	LaFlash: Capacity-Driven Acceleration for Coding Agent Workflows via QLC-HBF
+2611.23032	2026-11-17	On the $φ^4_2$ theory on $\mathbb R\times S$
+2611.23035	2026-11-17	Storing the Gemma 4 K=V Cache Once: Exact Global-KV Memory Savings in a Paged Serving Engine with Unchanged Attention Kernels
+2611.23339	2026-11-17	Optimize the Cob, Then the Kernel: Optimizing Beam Search for Generative Recommendation Inference
+2611.23346	2026-11-17	Securing and Auditing Long-Horizon LLM Agents: State-Transfer Auditing and Controls in the Agent Harness
+2611.23388	2026-11-17	QDA: Closed-Loop LLM Quantization Design with Agents
+2611.23463	2026-11-17	FACT: Fixed-Budget Allocation and Cross-Step Training for Speculative Decoding
+2611.23512	2026-11-17	DexAttention: Distributed Sparse Attention through Rapid Online Planning and Persistent GPU Execution
+2611.23558	2026-11-17	Towards Fair Resource Sharing in Agentic LLM Serving
+2611.23657	2026-11-18	Same Model, Different People: Numerical Execution Contracts and the Reproducibility of Fairness Audits
+2611.23807	2026-11-18	Sightline: Long-Window Speculative Decoding for Fast SVG Generation
+2611.23835	2026-11-18	NarrowSpec: Draft Hidden Width Need Not Match the Target in Speculative Decoding
+2611.23857	2026-11-18	Neural Memory Orchestration
+2611.23878	2026-11-18	HETEROVLM: Edge Multi-Request Vision-Language Model Serving on a Heterogeneous Versal SoC with AI Engines and Programmable Logic
+2611.23917	2026-11-18	Vanguard: Knowing When to Trust the Draft in Speculative Vision-Language Agents
+2611.24119	2026-11-18	eFAIR: Fair LLM Serving under Hourly Electricity Commitments
+2611.24160	2026-11-18	Holomorphic Feynman diagrams in four dimensions and the quantum BPS ring
+2611.24234	2026-11-18	Hardware Acceleration of Vision-Language-Action Models with Weight Precision Rising over the Flow Steps
+2611.24276	2026-11-18	When Shuffling Fails: Token Recovery from Obfuscated KV Caches
+2611.24301	2026-11-18	LoopCache: Accelerating Long-Context Self-Speculative Decoding for Looped Transformers
+2611.24309	2026-11-18	Diffusion-Score-Based Joint Topology Identification and Generative Particle Filtering
+2611.24373	2026-11-18	CanopyKV: Remember beyond the Crop for Fast Active Visual Reasoning
+2611.24479	2026-11-18	Every Query Routes Itself: Accelerating Video Diffusion Transformers with Per-Query Routed Sparse Attention
+2611.24496	2026-11-18	Harvesting Expert-Parallel Bubbles for Fine-Tuning
+2611.24636	2026-11-18	Clover-35B-A3B-Preview Technical Report
+2611.24891	2026-11-18	Cap-and-Track: Optimizing LLM Inference Request Dispatch Across Shifting Capacity
+2611.24969	2026-11-16	Global Importance Estimation for KV Cache Eviction
+2611.25078	2026-11-18	Twindex: Index Cache Offloading with Coarse-to-Fine Selection for Long-Context Sparse-Attention Serving
+2611.25091	2026-11-18	Berth: SLO-Preserving GPU Sharing Without New Preemption
+2611.25433	2026-11-19	RoCoKV: Accelerating LLM Inference Serving through Uncertainty and Redundancy Aware KV Cache Compression
+2611.25436	2026-11-19	Raptor: Rejection-aware Adaptive Tree based on Speculative Decoding
+2611.25510	2026-11-19	Life-IQA+: Boosting Blind Image Quality Assessment via GCN-enhanced Layer Interaction and Flexible Hierarchical Expert Specialization
+2611.25595	2026-11-19	LoopedWAM: Looped World Action Models for Elastic Inference
+2611.25614	2026-11-19	Don't Lose the Future: Latent-Aware 4-Bit Quantization of World Action Models
+2611.25813	2026-11-19	Efficient and Robust Drafting with Multi-Token Prediction
+2611.25905	2026-11-19	Validation-driven Deployment of LLM Inference Platforms for Agentic Workloads
+2611.25938	2026-11-19	DTS: Delta-Based Tile Scoring for Efficient Long-Context Sparse Attention
+2611.25945	2026-11-19	BlockJack: Cross-Tenant Redirection Fault Attacks on Paged KV Cache Address Translation in LLM Serving
+2611.26020	2026-11-19	FrontierReplay: Split-Free Exact Prefix Caching for Hybrid Language Models
+2611.26106	2026-11-19	AscMLA: Unlocking FP4 Efficiency for Long-Context MLA Decoding through Asymmetric Scaling
+2611.26268	2026-11-19	Accelerating Mixture of Block Attention via Dynamic Routing, KV-Centric Execution and Runtime Pipelining
+2611.26334	2026-11-19	Online Temporal Rotations for 2 Bit KV-Cache Quantization in Video Diffusion Transformers
+2611.26358	2026-11-19	Beam Model Technical Report
+2611.26363	2026-11-19	HiSA: Sparsifying the Hidden Dimension of RoPE Attention in LLMs
+2611.26435	2026-11-19	Aggron: Aggressive Compression of Agentic KV Caches during Head-of-Line Stalls in the Request Queue
+2611.26619	2026-11-19	TideCache: Efficient Hybrid LLM Serving with Transparent Cache Management and Layer-Wise Streaming
+2611.26637	2026-10-16	SDG: State-Dependent Gating at Chunk Boundaries for Linear Attention
+2611.26752	2026-11-19	Depth-Linked Residual Tokens for Multimodal Retrieval and Generation
+2611.26857	2026-11-19	CarrierKV: An Edge LLM Accelerator with Positional Carrier Decomposition for Low-Bit KV Cache
+2611.26924	2026-11-20	Joint SLA Admission and Risk Allocation for Cloud Resource Provisioning
+2611.26975	2026-11-20	Run One, Get Two: Near-Free Streaming Safety Checks for Local LLMs
+2611.26980	2026-11-20	Contexture: Runtime Context Eviction for High-Throughput Agent Serving
+2611.27013	2026-11-20	Loop-OPF: Solver-Informed Learning for Optimal Power Flow with Inference-Time Topology Adaptivity
+2611.27217	2026-11-20	CoPyro: Feeding Copy Proposals to Parallel Drafters
+2611.27233	2026-11-20	LongCat Recall Sparse Attention: Co-Designing Key Organization and Retrieval for Long-Context Inference
+2611.27323	2026-11-20	Cruella: A Unified Microscaling and Floating-Point Dot-Product Unit for LLM Inference on FPGAs
+2611.27336	2026-11-20	Zing-1.0: A Playable World System Built on Controllable Rendering
+2611.27365	2026-11-20	WePM: Hierarchical Conflict Reconciliation for Unified MLLMs
+2611.27477	2026-11-20	Cannot Wait to Verify: Parallel Drafting to Eliminate Verifier Idle Time in Speculative Decoding
+2611.27554	2026-11-20	Vega-Fafnir: Is Greedy Decoding the Same Decoding? Where Rounding Noise in Speculative Verification Comes From and What Removing It Costs
+2611.27596	2026-11-20	Isonomy: Isolating Every Request from Timing Side Channels at Nearly Full-Sharing Throughput in Multi-Instance LLM Prefill
+2611.27604	2026-11-20	IsoMoE: Placement-Invariant Hybrid CPU-GPU MoE Inference with Lossless 12-bit Experts
+2611.27701	2026-11-20	FOREST: Coordinating Tree-based HBF, RRAM, and HBM for Efficient Speculative LLM Inference
+2611.27741	2026-11-20	Can Vision-Language Models Synthesize Executable Game-Playing Programs?
+2611.27886	2026-11-20	The Science and Mythology of Sports Rankings: Evaluating the methods, assumptions, and attributes used to rank NCAA teams
+2611.27891	2026-11-20	Speculative Decoding Is Less Speculative Than You Think
+2611.27901	2026-11-20	QuantStream3D: Geometry-Aligned Low-Bit KV Cache Quantization for Streaming Visual Geometry Transformers
+2611.27951	2026-11-20	Topology Hub Optimal Transport: Eliminating Long Context Dilution at Flash Speed
+2611.27973	2026-11-20	MemOnce: A Scalable Memory Architecture for Large Language Models
+2611.28115	2026-11-18	NOVA: Normalization-Aware Output-Guided Attention Acceleration for Video Diffusion Transformers
+2611.28171	2026-11-20	RefineKV: Query-Adaptive KV Cache Compression via Attention-Error Bounds
+2611.28227	2026-11-20	Feedback Shortcut: Speculative Decoding for Latent Feedback Transformers
+2611.28256	2026-11-20	FlowPAC: Flow-Guided Visual Pruning and Action Caching for Efficient VLA Inference
+2611.28282	2026-11-20	Intelligence as a Founding Principle: The O-RAN Architecture for Artificial Intelligence and Its Reference Implementations
+2611.28285	2026-11-20	Specialized Large Language Models for Markovian Reasoning: Structural Cache Compression, Transition Pretraining, and Dual-Loop Transformers
+2611.28349	2026-11-20	Grammar-as-a-Drafter: More Tokens per Speculative Decoding Step on Grammar-Constrained Structured Outputs
+2611.28402	2026-11-20	Plan Big, Paint Small: Semantic-Aware Computation Allocation for Efficient Autoregressive Video Generation
+2611.28427	2026-11-20	Froq: Safe Speculative Execution on Live Quantum States for FTQC
+2611.28473	2026-11-21	ImCDN: An Immersive Content Delivery Network for Cooperative Tile-level 360 Video Streaming
+2611.28502	2026-11-21	Shoonya: Zero-Socket In-Process Small Language Models for Graph Databases with Schema-Epoch KV Caching, Live Catalog Logit Masking, and Verifier-Advantage Distillation
+2611.28522	2026-11-21	DisSparse: Pipelined Top-$p$ Sparse Attention for Long-Context LLM Serving
+2611.28550	2026-11-21	CCAMoE: Cache-Conditioned Adaptive Inference for Offloaded MoE
+2611.28563	2026-11-21	Selective ROM Weight Storage for Responsive LLM Control on Edge Robots
+2611.28625	2026-11-21	IndexerStage: Staging Indexer-K across Memory Tiers for Sparse-Attention LLM Serving
+2611.28702	2026-11-21	HiPerfCC-KVCache: Accelerating Confidential LLM Serving with Hierarchical KV Caching
+2611.28793	2026-11-21	STAC++: Plug-and-Play Adaptive Spatio-Temporal Aware Cache Compression for Streaming 3D Reconstruction
+2611.28943	2026-11-21	SANA-Robot: Efficient World Action Model with Hybrid Memory
+2611.29004	2026-11-21	Consumer-Time Validity in Stateful AI Runtimes: Verifying Recovered State and Deferred Authority
+2611.29006	2026-11-21	NoHairCache: Calibrate-Once KV Cache Eviction with One Power-Law Exponent
+2611.29029	2026-11-21	T2ISpec: Benchmarking Speculative Decoding for Text-to-Image Generation
+2611.29032	2026-11-21	A Calculus Gradient: Child Poverty, Mathematics Preparation, and First-Year College Performance at a Hispanic-Serving University
+2611.29092	2026-11-21	One Million Tokens in 20GB: Calibration-Free 2-Bit SRFT KV-Cache Compression for Looped MoE Inference on Apple Silicon
+2611.29104	2026-11-22	When Does Decomposition Help? Empirical Study on Workload-Architecture Affinity in LLM Inference Serving
+2611.29252	2026-11-22	Zarc: Exact Nearest Neighbors over a Billion Vectors in Seconds
+2611.29255	2026-11-22	NoeVera: Can Knowledge Guide Experiments and Experiments Refine Knowledge?
+2611.29280	2026-11-22	QASparse: Query-Adaptive Sparse Attention with Tailored Budgets and Tokens
+2611.29319	2026-11-22	Learned spatial opportunity cost admission for ride-hailing with calibrated thresholds
+2611.29460	2026-11-22	Fill in the Blanks: Non-Autoregressive Schema-Parallel Key Information Extraction with CTC Decoding
+2611.29494	2026-11-22	CoHABIT: Complementary Evaluation of Furniture Layouts through Spatial Rules and Household Routines
+2611.29497	2026-11-22	Gossamer: A Utility-Driven Architecture for Constant-Budget KV Cache Compression in Reasoning LLMs
+2611.29663	2026-11-22	Exact on Paper: Which LLM Serving Shortcuts Flip Graded Answers, Measured Against the Noise of Reordering the Same Requests
+2611.29664	2026-11-22	Position-Skipped Distillation of Sparse-Attention Indexers: Train Short, Serve Long
+2611.29915	2026-11-23	Measuring GPU Memory Traffic on the NVIDIA GB10 Without C2C Telemetry
+2611.29954	2026-11-23	Yggdrasil: Tree-Routed Recurrent Experts for State Tracking and Fast CPU Inference
+2611.29966	2026-11-23	Structure-Exploiting Hierarchical Retrieval for Long Narrative Documents: A Precision-Oriented Alternative to Learned Abstraction Trees
+2611.30027	2026-11-23	Fast 4-bit KV-Cache Decoding on Hopper GPUs: Why Existing Kernels Are Slow and How to Fix Them
+2611.30055	2026-11-23	Bi-Refine: Semantic Verification-Guided Progressive Refinement for Moment Retrieval
+2611.30178	2026-11-23	Quantizing in the Loop: Drift-Aware Ultra-Low-Bit Vision-Language-Action Models
+2611.30205	2026-11-23	PackLoop: Row-Packed Self-Speculative Decoding for Looped Language Models under Concurrency
+2611.30216	2026-11-23	EdgeALM: An Efficient and Unified Edge Accelerator for Large Audio Language Models via Full-Stack Hardware-Software Co-Design and Agent-Driven Recursive Optimization
+2611.30328	2026-11-23	Draft Forcing: Target-guided Speculative Drafting and Learned Verifier for Autoregressive Video Generation
+2611.30412	2026-11-23	DMC-5: Dual-Model Collaboration with Cache-aware Context Compression for Long-horizon Agents
+2611.30417	2026-11-23	ANOR: Scaling Sparse Attention with a GPU-PNM Computing Hierarchy
+2611.30438	2026-11-23	ROSE-Drive: Runtime Orchestration and System Evolution for Autonomous Driving
+2611.30455	2026-11-23	CGSpec: Consistency-Guided Speculative Decoding with Overlap-Aware Verification Scheduling for Edge-Cloud Inference
+2611.30475	2026-11-23	Pion scattering in finite volume within the Inverse Amplitude Method: Extension to moving frames
+2611.30542	2026-11-23	GC-MoE K3: A Green-Context Role Graph for Latent Mixture-of-Experts Decode
+2611.30554	2026-11-23	Near-Far Attention: Region-Aware Sparse Retrieval for Long-Context LLM Decoding
+2611.30613	2026-11-23	CineAct: Interaction-State Agents for Playable, Branching Film Generation
+2611.30623	2026-11-23	Does the Mixer Matter ? Paired-Seed Ablations of Tiny Bilingual Language Models
+2611.30704	2026-11-23	Speculate in the Right Order: Efficient Self-Speculative Decoding for Autoregressive Image Generation
+2611.30720	2026-11-23	Testing Quantized KV-Cache Maintenance: Encoding Layout and Historical Restoration
+2611.30728	2026-11-23	Same Seed, Different Picture? Deciding Early at Low Resolution for Seed-Faithful Few-Step Flow Sampling
+2611.30835	2026-11-23	The KL Divergence Is Never Negative, Except in PyTorch
+2611.30844	2026-11-23	DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers
+2611.30889	2026-11-23	Tabular Foundation Models Are Surprisingly Effective In-Context Robot Learners
+2611.31112	2026-11-23	Look Back, Draft Ahead: Corrective Prefix Attention for Parallel Speculative Decoding
+2611.31240	2026-11-23	Pruning Autonomous Driving VLAs: What to Preserve for Reasoning and Action
+2611.31274	2026-11-15	GeoCANO: A Geometry-Conditioned Adaptive Neural Operator for Physical-Field Prediction on Varying Domains
+2611.31427	2026-11-23	Learning What vs. Learning How: Decomposing Task and Interface Competence in Agentic Training
+2611.31449	2026-11-23	CrossCheck II: A Compiler Plugin for Certified Cost Bounds of Real-Time C and C++ Code, and its Evaluation
+2611.31481	2026-11-23	SwiftLoop: Selective Refinement for Adaptive Implicit Reasoning in Looped Transformers
+2611.31595	2026-11-23	LUCID: Statistically Grounded Self-Correction for LLM Reasoning Evaluation
+2611.31638	2026-11-23	Wavefront: Low-Rank Drafting with Parallel Causal Refinement for Speculative Decoding
+2611.31737	2026-11-24	GreenDynaMix: Thermal-Aware Dynamic Mixed-Precision MoE LLM Inference Systems
+2611.31770	2026-11-24	ET: Efficient Transfer from Softmax to Hybrid Attention
+2611.31822	2026-11-24	G0.7: Scaling Up a Fast World Action Model with Long Context
+2611.31869	2026-11-24	RankServe: Rank-Aware CPU-GPU Scheduling for Memory-Constrained MoE Serving
+2611.31924	2026-11-24	Decompose, Verify, Evolve: Physically Grounded Shape Decomposition
+2611.31937	2026-11-24	Native Block-Quantized Matrix Multiplication and Explicit K/V Residency with Dual-View Access for LLM Inference on RISC-V Vector Processors
+2611.31944	2026-11-24	DraftKV: Protecting Persistent Worlds through Hierarchical Streaming Retrieval
+2611.32035	2026-11-24	DeCo-Attention: Decompose to Compensate for Low-Precision Attention
+2611.32039	2026-11-24	FlashQLA: Efficient Context Parallelism for Gated DeltaNet
+2611.32063	2026-11-24	Integral DeltaNet: Improved Linear Attention with Adaptive Memory Integration
+2611.32083	2026-11-24	Inference-Aware Congestion Control for Distributed MoE Inference
+2611.32134	2026-11-24	EditText: Structure-Aware Generation and Selective Visual Transport for Fine-Grained Text Editing
+2611.32171	2026-11-24	Mind the Band: The Hidden Frequency Variable in Geometric RoPE
+2611.32175	2026-11-24	LoopFit: Retrofitting Pretrained Diffusion Transformers with Recurrent Refinement
+2611.32185	2026-11-24	OVOK: A Recursive Self-Improving Agentic Framework for Video-Based Articulated Robot State Estimation
+2611.32207	2026-11-24	When the Miner is the Generator: Rethinking the Separation Axiom in LLM-Driven Data Mining
+2611.32264	2026-11-24	Mayfly: Lifecycle-Aware High-Bandwidth Flash for Recursive Self-Improvement
+2611.32269	2026-11-24	Pando: Noise-Coupled Parallel Draft Trees for Efficient Edge Speculative Decoding
+2611.32295	2026-11-24	Norn: Context-Length-Aware Optimization of Weight and KV Cache Placement for Offloaded LLM Inference
+2611.32324	2026-11-24	When Exact Token Importance Is Not Enough: Limits of Top-K Selection in LLM Attention
+2611.32370	2026-11-24	AI-assisted formal proofs for static and time-dependent density functional theory on lattices
+2611.32414	2026-11-24	Admissibility of Linear Time Series Models under Cone Constraints
+2611.32423	2026-11-24	Factorized Context Attention: From Emulated to Native Grid Probing
+2611.32504	2026-11-24	InducedTFMs: A Family of Sub-Quadratic Tabular Foundation Models Using Induced Attention
+2611.32545	2026-11-24	RePrism: Joint Request and Representation Scheduling for LLM Agent Serving
+2611.32562	2026-11-24	Sol$^{3}$: Accelerating Video Diffusion for Free via Hierarchical Sparse Attention Routing
+2611.32572	2026-11-24	Breaking Routing And Inter-device Dependencies in Mixture-of-Experts
+2611.32634	2026-11-24	ModelLess: A Serverless System for Multi-Tier LLM Inference on Shared GPUs
+2611.32802	2026-11-24	Sample-Efficient In-Context Adaptation via Sleep
+2611.32855	2026-11-24	Speculative Decoding for Semantic-ID-Based Generative Recommendations
+2611.32858	2026-11-24	What Does a Skill Vocabulary Cost? A Closed-Loop Decomposition over Demonstrated Motions
+2611.32877	2026-11-24	Simultaneously Boosting Efficiency and Capability for Linear Attention via Adaptive Channel Compression and Activation Purification
+2611.32954	2026-11-24	LoomKV: Lossless KV Cache Compression from GPU Memory to SSD for LLM Serving
+2611.33004	2026-11-24	LEGOSpec: A Composable and Efficient Framework for Speculative Draft Design and Training
+2611.33080	2026-11-24	Shifter Quantization: Compact Representations for Native Integer Computation
+2611.33111	2026-11-24	Draft Calibration for Speculative Decoding: Accelerating LLM Serving by Matching Draft and Target Distributions
+2611.33268	2026-11-24	JetDiffusion: Pushing the Speed Limits of Video Generation with NVFP4 Sparse Attention
+2611.33414	2026-11-24	Beyond Random Starts: Amortized Initialization for Adversarial Attacks on Vision-Language Models
+2611.33468	2026-11-24	Learning from Recurrence: Internalizing Depth-Induced Preferences in Looped Language Models
+2611.33542	2026-11-24	RankCast: Phase-Aware Rank Balancing in MoE Serving
+2611.33636	2026-11-25	What Is Redundant at High Resolution? Efficient Attention and Feed-Forward Design for All-in-One Image Restoration
+2611.33691	2026-11-25	L2C2: Enhancing Large-scale Chiplets for Agent Long-Context LLM Inference with Sparse and Distributed Attention
+2611.33741	2026-11-25	FlashProve-Next: Verifiable Inference for Production LLM APIs
+2611.33817	2026-11-25	SentryWard: Formal Verification of Warp-Specialized GPU Kernels
+2611.33822	2026-11-25	MetaDecomp: Adaptive Task Decomposition via Meta-Learned Procedural Memory
+2611.33896	2026-11-25	Looped Models are Fast Multi-Token Predictors
+2611.33926	2026-11-25	Connecting AI Agents to Live Discrete Element Simulations via the Model Context Protocol
+2611.33951	2026-11-25	BReD: Block Replay Dithering for Stable Low-Bit EMA Optimizer States
+2611.33952	2026-11-25	DuoMI: Dual Mutual Information Regularization for Expert Reuse in Looped Transformers
+2611.33957	2026-11-25	RefMix: Expanding Endpoint Proposals for Diversity-Preserving Reward Fine-Tuning
+2611.33981	2026-11-25	MixMoMo: Accelerating Extra--Large MoE Inference with Mixed--Precision GPU--NPU Execution on Mobile Devices
+2611.33983	2026-11-25	Quaternion-Tucker ZigZag Networks: Halving Transformer Backbone Parameters and Enabling Exact 2D Zero-Loss Continual Scaling
+2611.33985	2026-11-25	MolGPAO: Molecular Generative Pre-trained Autoregressive Octree with Speculative Decoding and Sub-Millisecond Seam Healing for 3D Molecules
+2611.34010	2026-11-25	Asymmetric Speculative Decoding: Unlocking In-Context Learning in Draft Models
+2611.34084	2026-11-25	TaCo: Rethinking Correlation for Visual Tracking on Edge Devices
+2611.34092	2026-11-25	Improving Tail-Augmented Speculative Drafting with Hidden State Mixing and Gradient Detach
+2611.34179	2026-11-25	Familiar Words, Unfamiliar Minds: Conventionalization without Calibration in the Vocabulary of Mind
+2611.34241	2026-11-25	TigerTTS: Draft-Guided Multi-Frame Parallel Speech-Token Language Model for Fast and Robust Text-to-Speech
+2611.34276	2026-11-25	Scaling Looped MoE Language Models under Matched Budgets: Information Flow and Parameter Allocation
+2611.34449	2026-11-25	HoloBrain-0.5 Technical Report
+2611.34492	2026-11-25	FlyingStart: Learned Cross-Token Warm Starts for Fixed-Point Decoding in Recurrent-Depth Language Models
+2611.34584	2026-11-25	Routing and Cache Retention for Multi-Turn LLM Inference: Theory and Implementation
+2611.34608	2026-11-25	DuCo: Exploiting Dual Cross-Layer Consistency for Sparse Geometric Attention
+2611.34614	2026-11-25	Commit2Drive: Perception-Grounded Language Decisions as Commitments for Trajectory Planning in Vision-Language-Action Driving Models
+2611.34615	2026-11-25	PipeAxes: Decoupling Compute and Communication Granularities for Pipeline-Parallel LLM Serving
+2611.34776	2026-11-25	DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target's Sparsity
+2611.34821	2026-11-25	LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?
+2611.34880	2026-11-25	Spin Loop Currents and Bulk-Edge Structure in Correlated Topological States of WSe$_2$/MoTe$_2$ Bilayers
+2611.34907	2026-11-25	Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation
+2611.34923	2026-11-25	Mixture-of-Loops Transformer
+2611.34924	2026-11-25	An algebraic quantization of gravity from the null cone

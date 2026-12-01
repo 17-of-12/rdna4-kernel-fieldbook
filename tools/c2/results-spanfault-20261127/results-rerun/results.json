@@ -1,0 +1,119 @@
+{
+  "provenance": {
+    "window": "fulladv-operating-shape",
+    "started_utc": "2026-11-27T22:44:24Z",
+    "module": "fulladv.module.loom",
+    "module_sha256": "ab83e0cea3429a7479ac6d29f9a366d64c2be9695e11d49609e221aa4d4397fe",
+    "device": "amdgpu://GPU-df296ae94fa9916a",
+    "geometry": {
+      "t": 4,
+      "rows": 4,
+      "depth": 124434,
+      "blocks": 8192,
+      "pool": 524288,
+      "planes": 16,
+      "pos_bytes": 1024,
+      "paged_bytes": 8589934592,
+      "ring_bytes_per_row": 174227456,
+      "arena_bytes": 9286844416
+    },
+    "warmup": {
+      "benchmark": "@bmf_g_moe_gu_q8_0_fused_q8_k2304_r4",
+      "runs": 2,
+      "rc": 0
+    },
+    "clock": {
+      "source": "sampled-during-warmup",
+      "gpu_idx": 1,
+      "peak_sclk_mhz_during_warmup": 3274,
+      "samples_sclk_mhz": [
+        0,
+        0,
+        0,
+        0,
+        3274,
+        3266,
+        37,
+        14,
+        32,
+        6,
+        41,
+        41,
+        0,
+        0,
+        0,
+        0,
+        41,
+        3271,
+        28,
+        41,
+        6,
+        25,
+        41,
+        6,
+        43
+      ],
+      "sclk_idle_mhz": 0,
+      "mclk_idle_mhz": 96,
+      "power_level": "high",
+      "power_source": "/sys/class/drm/card3/device/power_dpm_force_performance_level"
+    },
+    "finished_utc": "2026-11-27T22:47:33Z"
+  },
+  "results": {
+    "g_ink_attn_split_span_l1": {
+      "p50_ns": 1772920,
+      "samples_ns": [
+        1772920,
+        1765680,
+        1774680
+      ],
+      "spread_ppm": 5097,
+      "replays": 3,
+      "wall_s": 83.7,
+      "entry": "g_ink_attn_split_span_l1",
+      "meta": {
+        "replay": 1,
+        "sample_passed": true,
+        "correctness_state": "passed",
+        "benchmark_state": "ok",
+        "host_p50_ns": 2537043,
+        "diagnostic": false,
+        "entry": "g_ink_attn_split_span_l1",
+        "compile_entry": "g_ink_attn_split_span_l1",
+        "profile_entries": [
+          "g_ink_attn_split_span_l1"
+        ],
+        "expectation_count": 1,
+        "passed_count": 1
+      }
+    },
+    "g_ink_attn_split_swa_span": {
+      "p50_ns": 40640,
+      "samples_ns": [
+        40640,
+        40600,
+        40640
+      ],
+      "spread_ppm": 985,
+      "replays": 3,
+      "wall_s": 83.5,
+      "entry": "g_ink_attn_split_swa_span",
+      "meta": {
+        "replay": 1,
+        "sample_passed": true,
+        "correctness_state": "passed",
+        "benchmark_state": "ok",
+        "host_p50_ns": 93926,
+        "diagnostic": false,
+        "entry": "g_ink_attn_split_swa_span",
+        "compile_entry": "g_ink_attn_split_swa_span",
+        "profile_entries": [
+          "g_ink_attn_split_swa_span"
+        ],
+        "expectation_count": 1,
+        "passed_count": 1
+      }
+    }
+  }
+}

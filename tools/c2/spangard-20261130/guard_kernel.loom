@@ -1,0 +1,56 @@
+target.decl @device
+amdgpu.target<gfx11-generic> @rdna3
+amdgpu.target<gfx12-generic> @rdna4
+
+// O4 (SpanGuard.lean, 2026-11-30; v2 2026-12-01): kernel-ification of the
+// span-guard introduced by make_guard_len.py (v1) / make_guard_v2.py (v2).
+// The v2 guard block is byte-verbatim the command-stream guard of the
+// patched llm.spangard.loom (16 guard sites, one insertion per command).
+// The only addition is a 2xi32 decision write-back (decision[0] = new
+// guard, decision[1] = the old t == spans proxy) so the loom-bridge
+// harness can read both routing decisions back from a device run.
+//
+// Metadata layout (g_gdn_span, line 18062 of the live program):
+//   i32[0] = count, then at offset 16 one 9xi32 packet per span slot,
+//   field 0 = length. The L1 fast body is sound only if every span slot
+//   holds exactly one token; the t == spans proxy is refuted by spans
+//   [2, 0] with t = 2 (SpanGuard.lean).
+kernel.def export("g_spanguard_decision") @g_spanguard_decision(%spans: index) {
+  %c1 = index.constant 1 : index
+  %c32 = index.constant 32 : index
+  kernel.launch.config workgroups(%c1, %c1, %c1) workgroup_size(%c32, %c1, %c1) : index
+} launch(%tokens_arg: index, %spans_arg: index, %metadata: buffer, %decision: buffer) {
+  %t = index.assume %tokens_arg [range(%tokens_arg, 1, 8192)] : index
+  %spans = index.assume %spans_arg [range(%spans_arg, 1, 64)] : index
+  // --- verbatim command-stream guard (make_guard_v2.py) ---
+  // v1 (make_guard_len.py) used a per-slot scf.for over the 9xi32 packets;
+  // the portable command scheduler cannot represent a view.load inside a
+  // dynamic-trip scf.for (measured: v1 deploy 503, libloomc "source
+  // operation `view.load` is not representable in a portable command
+  // schedule"). v2 is the straight-line equivalent: (count == spans) AND
+  // (t == spans) <=> every span slot holds exactly one token.
+  %guard_zero = index.constant 0 : offset
+  %guard_c0 = index.constant 0 : index
+  %guard_c1 = index.constant 1 : index
+  %guard_cnt = buffer.view %metadata[%guard_zero] : buffer -> view<[%guard_c1]x4xi32>
+  %guard_count = view.load %guard_cnt[%guard_c0, %guard_c0] : view<[%guard_c1]x4xi32> -> i32
+  %guard_sp_i32 = index.cast %spans : index to i32
+  %guard_full = scalar.cmpi eq, %guard_count, %guard_sp_i32 : i32
+  %guard_t = index.cmp eq, %t, %spans : index
+  %all_one = scalar.andi %guard_full, %guard_t : i1
+  %guard_one = scalar.constant 1 : i32
+  // --- decision write-back (test scaffolding only) ---
+  %old_proxy = index.cmp eq, %t, %spans : index
+  %zero_i32 = scalar.constant 0 : i32
+  %new_v = scf.select %all_one, %guard_one, %zero_i32 : i32
+  %old_v = scf.select %old_proxy, %guard_one, %zero_i32 : i32
+  %zero_off = index.constant 0 : offset
+  %lane_raw = kernel.subgroup.lane.id : index
+  %is_l0 = index.cmp eq, %lane_raw, %guard_c0 : index
+  scf.if %is_l0 {
+    %dv = buffer.view %decision[%zero_off] : buffer -> view<2xi32>
+    view.store %new_v, %dv[0] : i32, view<2xi32>
+    view.store %old_v, %dv[1] : i32, view<2xi32>
+  }
+  kernel.return
+}

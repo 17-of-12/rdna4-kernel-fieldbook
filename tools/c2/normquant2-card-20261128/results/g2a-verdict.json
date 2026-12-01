@@ -1,0 +1,20 @@
+{
+ "stream_byte_identical": true,
+ "usage_identical": true,
+ "thinking_mode": "always-on (adapter ignores enable_thinking; identity check includes reasoning bytes)",
+ "thinking_uniform": true,
+ "finished_naturally": true,
+ "control_200step_walls_s": [
+  42.8,
+  4.1,
+  4.1
+ ],
+ "candidate_200step_walls_s": [
+  43.11,
+  4.16,
+  4.17
+ ],
+ "control_200step_median_s": 4.1,
+ "candidate_200step_median_s": 4.17,
+ "ok": true
+}

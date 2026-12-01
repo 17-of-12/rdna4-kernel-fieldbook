@@ -1,0 +1,187 @@
+{
+  "tool": "bin/kl-arm.py score",
+  "created": "2026-11-25T21:07:51",
+  "corpus": {
+    "file": "[user-home]/kl-arm/pull/kl-entropy.txt",
+    "sha256": "030644e77e5e5a2d1358c72e05f019897b2ee0dc3856f565e4df174081cbc4c3",
+    "tokens": 184000,
+    "chunk": 512,
+    "note": "positions are chunk-boundary rows (kl-depth2.py keeps the last row of each chunk append) \u2014 prefill-like positions (RESEARCH-2026.md:22)"
+  },
+  "tokenizer": {
+    "file": "[user-home]/kl-arm/pull/tokenizer.json",
+    "sha256": "a45fdc4e7e66a035de236d2694742fed5645327051caace5f8312013a879f9b1"
+  },
+  "arms": {
+    "reference": {
+      "label": "A-deploy1",
+      "npz": "[user-home]/kl-arm/build/kl-a1.npz",
+      "npz_sha256": "e9a43ff7efef106c142f604b04ce00bdea55e4abfc14f0d0b582275d0a674694",
+      "rows": 360,
+      "cols": 200064,
+      "position_min": 512,
+      "position_max": 183999
+    },
+    "candidate": {
+      "label": "A-deploy2",
+      "npz": "[user-home]/kl-arm/build/kl-a2.npz",
+      "npz_sha256": "e9a43ff7efef106c142f604b04ce00bdea55e4abfc14f0d0b582275d0a674694",
+      "rows": 360,
+      "cols": 200064,
+      "position_min": 512,
+      "position_max": 183999
+    }
+  },
+  "metrics": {
+    "n_positions": 360,
+    "position_min": 512,
+    "position_max": 183999,
+    "kl_direction": "KL(softmax(ref) || softmax(cand)), full vocabulary, nats",
+    "kl_mean": 0.0,
+    "kl_p50": 0.0,
+    "kl_p95": 0.0,
+    "kl_p99": 0.0,
+    "kl_max": 0.0,
+    "kl_trunc_llama_rule_mean": 0.0,
+    "top1_agree_pct": 100.0,
+    "top1_agree": "360/360",
+    "top5_exact_pct": 100.0,
+    "top5_mean_overlap": 1.0,
+    "rms_dp_pct": 0.0,
+    "nonfinite_vocab": {
+      "ref": 0,
+      "cand": 0
+    },
+    "nonfinite_padding": {
+      "ref": 0,
+      "cand": 0,
+      "expected_nonfinite": 0,
+      "note": "padding columns 200058..200063 hold uninitialised (denormal) values, not -inf; all metrics use columns 0..200057 only"
+    },
+    "depth_buckets": [
+      {
+        "bucket": "0-1k",
+        "n": 1,
+        "pos_min": 512,
+        "pos_max": 512,
+        "kl_mean": 0.0,
+        "kl_p99": 0.0,
+        "kl_max": 0.0,
+        "top1_pct": 100.0
+      },
+      {
+        "bucket": "1-4k",
+        "n": 6,
+        "pos_min": 1024,
+        "pos_max": 3584,
+        "kl_mean": 0.0,
+        "kl_p99": 0.0,
+        "kl_max": 0.0,
+        "top1_pct": 100.0
+      },
+      {
+        "bucket": "4-16k",
+        "n": 24,
+        "pos_min": 4096,
+        "pos_max": 15872,
+        "kl_mean": 0.0,
+        "kl_p99": 0.0,
+        "kl_max": 0.0,
+        "top1_pct": 100.0
+      },
+      {
+        "bucket": "16-64k",
+        "n": 93,
+        "pos_min": 16384,
+        "pos_max": 63488,
+        "kl_mean": 0.0,
+        "kl_p99": 0.0,
+        "kl_max": 0.0,
+        "top1_pct": 100.0
+      },
+      {
+        "bucket": "64k+",
+        "n": 236,
+        "pos_min": 64000,
+        "pos_max": 183999,
+        "kl_mean": 0.0,
+        "kl_p99": 0.0,
+        "kl_max": 0.0,
+        "top1_pct": 100.0
+      }
+    ],
+    "worst_positions": [
+      {
+        "pos": 512,
+        "kl": 0.0,
+        "top1_ref": 68289,
+        "top1_cand": 68289,
+        "same_top": true
+      },
+      {
+        "pos": 1024,
+        "kl": 0.0,
+        "top1_ref": 1413,
+        "top1_cand": 1413,
+        "same_top": true
+      },
+      {
+        "pos": 1536,
+        "kl": 0.0,
+        "top1_ref": 6,
+        "top1_cand": 6,
+        "same_top": true
+      },
+      {
+        "pos": 2048,
+        "kl": 0.0,
+        "top1_ref": 11,
+        "top1_cand": 11,
+        "same_top": true
+      },
+      {
+        "pos": 2560,
+        "kl": 0.0,
+        "top1_ref": 11,
+        "top1_cand": 11,
+        "same_top": true
+      },
+      {
+        "pos": 3072,
+        "kl": 0.0,
+        "top1_ref": 196984,
+        "top1_cand": 196984,
+        "same_top": true
+      },
+      {
+        "pos": 3584,
+        "kl": 0.0,
+        "top1_ref": 6,
+        "top1_cand": 6,
+        "same_top": true
+      },
+      {
+        "pos": 4096,
+        "kl": 0.0,
+        "top1_ref": 6,
+        "top1_cand": 6,
+        "same_top": true
+      },
+      {
+        "pos": 4608,
+        "kl": 0.0,
+        "top1_ref": 196984,
+        "top1_cand": 196984,
+        "same_top": true
+      },
+      {
+        "pos": 5120,
+        "kl": 0.0,
+        "top1_ref": 11,
+        "top1_cand": 11,
+        "same_top": true
+      }
+    ]
+  },
+  "note": "NOISE FLOOR: two separate cold deploys of the same program 3037bff8 (PIDs 3132973 / 3133788); instrument identity asserted"
+}

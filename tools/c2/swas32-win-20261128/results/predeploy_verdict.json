@@ -1,0 +1,23 @@
+{
+ "window": "swas32-card-20261128",
+ "stage": "predeploy-soak",
+ "program": "9a074ca9e0ae3b53755d2cbeab335a0a913a8430585abd650b0bb1bce719e504",
+ "floor_rule": "pre-1, pre-2 >= 0.98 * min(agg(ctrl-1), agg(ctrl-2)) - same-session live",
+ "floor_factor": 0.98,
+ "ctrl-1_agg_tok_s": 125.2,
+ "ctrl-2_agg_tok_s": 125.68,
+ "a_floor_tok_s": 122.696,
+ "pre-1_agg_tok_s": 123.44,
+ "pre-2_agg_tok_s": 123.48,
+ "healths": {
+  "pre": true,
+  "ctrl-1": true,
+  "ctrl-2": true,
+  "pre-0": true,
+  "pre-1": true,
+  "pre-2": true,
+  "post-restore": true
+ },
+ "ok_health": true,
+ "ok_soak_floor": true
+}

@@ -1,0 +1,34 @@
+{
+  "window": "headp40-deploy-20261128",
+  "written_before_first_card_invocation": true,
+  "kl_gate": {
+    "instrument": "bin/kl-arm.py (patch + score) + tools/kl-depth2.py, 184k hard-text corpus, chunk 512, 360 rows",
+    "calibration": "docs/23-EQUIVALENCE-METRICS.md + tools/c2/ablation/bundle/kl-arm-2026-11-26/score-A1vsF16.json (same instrument): accepted scale = fp8-KV-vs-f16 change; A-vs-A floor = exactly 0.0",
+    "cand_vs_ref": {
+      "kl_mean_max": 0.00280,
+      "kl_p99_max": 0.0413,
+      "kl_max_max": 0.0813,
+      "top1_agree_pct_min": 99.7,
+      "top5_mean_overlap_min": 0.92,
+      "rms_dp_pct_max": 1.71,
+      "nonfinite_vocab": [0, 0]
+    },
+    "floor": {
+      "kl_mean_must_be": 0.0,
+      "note": "A' vs A'' must be bit-identical (the instrument has no noise; a positive floor means contamination - no candidate may be judged this window)"
+    },
+    "on_fail": "REJECTED - nothing is deployed"
+  },
+  "soak_ladder": {
+    "shape": "c4_ladder.py, 4 sessions, depth target 184000 (~124k actual, trap 26), 64 decode tokens, temperature 1.0",
+    "a_control_runs": ["ctrl-1", "ctrl-2"],
+    "pre_deploy_runs": ["pre-1", "pre-2"],
+    "post_deploy_runs": ["post-1", "post-2"],
+    "floor_rule": "each of pre-1, pre-2, post-1, post-2 aggregate_tok_s >= 0.98 * min(agg(ctrl-1), agg(ctrl-2)) - the same-session live floor (clock state is not cross-session comparable)",
+    "floor_factor": 0.98,
+    "health_rule": "every health probe healthy (/v1/models 200 + model id, real completion, VRAM recorded)",
+    "page_fault_rule": "no NEW cumulative page faults for 0000:64:00.0 between the pre-deploy probe and any post-deploy probe",
+    "pre_deploy_on_fail": "no deploy; production restored and verified",
+    "post_deploy_on_fail": "automatic rollback of llm.loom AND prepare.loom to the sidecar-verified backup; rollback verified by hash; production health re-checked"
+  }
+}

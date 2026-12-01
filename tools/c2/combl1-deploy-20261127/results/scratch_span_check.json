@@ -1,0 +1,82 @@
+{
+  "gate": "trap-30 scratch declaration vs 4-group index space",
+  "program": "[user-home]/c2/combl1deploy/programs/llm.comb_l1.loom",
+  "declared_per_token_bytes": {
+    "cmb_a": 49152,
+    "cmb_ml": 768
+  },
+  "index_space": {
+    "heads": 24,
+    "groups": 4,
+    "cmb_a_dims_per_token": [
+      24,
+      4,
+      32,
+      4
+    ],
+    "cmb_ml_dims_per_token": [
+      24,
+      4,
+      2
+    ],
+    "per_token_bytes": 49152,
+    "per_token_meta_bytes": 768
+  },
+  "views": {
+    "l1_cmb_a": {
+      "tokens_sym": "%tokens",
+      "dims": [
+        24,
+        4,
+        32,
+        4
+      ],
+      "dtype": "f32"
+    },
+    "merge_cmb_a": {
+      "tokens_sym": "%tokens",
+      "dims": [
+        24,
+        4,
+        32,
+        4
+      ],
+      "dtype": "f32"
+    },
+    "l1_cmb_ml": {
+      "tokens_sym": "%tokens",
+      "dims": [
+        24,
+        4,
+        2
+      ],
+      "dtype": "f32"
+    },
+    "merge_cmb_ml": {
+      "tokens_sym": "%tokens",
+      "dims": [
+        24,
+        4,
+        2
+      ],
+      "dtype": "f32"
+    }
+  },
+  "launch_configs": {
+    "l1_workgroups": [
+      null,
+      24,
+      4
+    ],
+    "merge_workgroups": [
+      null,
+      24,
+      1
+    ]
+  },
+  "declaration_at_t": {
+    "16": 786432
+  },
+  "harness_check": "gen_checks25.py CMB_A_SIZE cross-checked",
+  "ok": true
+}

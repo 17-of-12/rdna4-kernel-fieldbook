@@ -1,0 +1,6 @@
+staging/fixtures/
+staging/eqmodule_*.loom
+results/equiv/
+results/timing/
+logs/
+__pycache__/

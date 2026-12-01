@@ -1,0 +1,29 @@
+{
+ "window": "combl1-deploy-20261127",
+ "stage": "oracle",
+ "arm_live": "9bcdfe186111f89a68fa7e1a3755c7cdf0b08e0f4d1bbab1292a0c729d7672fb",
+ "arm_composite": "13762314b8c0693dc5ee09068a180e6a808c9515a5972096dc2211fccfeaa3e6",
+ "s_eff256": {
+  "n_diff_bytes": 0,
+  "max_distance": 0,
+  "meta_max_abs_diff": 0.0,
+  "meta_allclose": true,
+  "byte_exact": true
+ },
+ "s_eff128": {
+  "n_diff_bytes": 1,
+  "max_distance": 1,
+  "worst": {
+   "token": 2,
+   "head": 18,
+   "lane": 31,
+   "base": 24,
+   "variant": 25
+  },
+  "meta_max_abs_diff": 1.0,
+  "meta_allclose": true,
+  "within_1_byte": true
+ },
+ "base_in_B_byte_identical": true,
+ "ok": true
+}

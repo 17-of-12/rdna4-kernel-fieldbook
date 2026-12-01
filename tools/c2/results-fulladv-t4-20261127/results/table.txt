@@ -1,0 +1,43 @@
+# full-advance per-family dispatch timing, t=4 operating shape
+# device amdgpu://GPU-df296ae94fa9916a  peak sclk during warmup 3274 MHz
+kernel                                           p50_ns         us   n spread_ppm
+g_token_info                                      5,440      5.440   3     554621
+g_ink_swa_fork_copy_all                           3,560      3.560   3      56179
+g_embed                                           4,520      4.520   3      27272
+g_ink_copy_buf                                    4,040      4.040   3     122222
+g_ink_rms_norm_plane                              5,360      5.360   3      30769
+g_quant_q8                                        4,760      4.760   3     111111
+g_mv_q8_0_k2304_t4_q8_r1                         10,800     10.800   3      14925
+g_ink_bf16_proj                                   5,040      5.040   3      67226
+g_ink_qr_prep                                     3,920      3.920   3      20618
+g_ink_sconvt_swa_kv_prep_store                    3,280      3.280   3      12195
+g_ink_sconv_commit_kv_c1024                       4,120      4.120   3      19607
+g_ink_attn_split_swa_span                        40,120     40.120   3      13104
+g_ink_attn_combine_l1                             3,520      3.520   3     232558
+g_ink_attn_combine_l1_merge                       4,480      4.480   3     304761
+g_mv_q8_0_k3072_t4_q8_r1                          8,480      8.480   3      89552
+g_ink_copy_slot                                   4,120      4.120   3       9803
+g_ink_sconv_stat_c2304                            3,480      3.480   3      82352
+g_ink_sconv_commit_c2304                          4,080      4.080   3      49504
+g_ink_mix2                                        4,440      4.440   3     110000
+g_mv_f32_k2304_t4_r1                              5,880      5.880   3       6849
+g_ink_moe_topk                                    6,440      6.440   3      50955
+g_ink_moe_gu_nvfp4_w1_k2304_r4                   79,360     79.360   3      79252
+g_ink_moe_dn_nvfp4_w1_k1152_r4                   41,440     41.440   3      27370
+g_moe_combine                                     4,160      4.160   3      28846
+g_ink_sconvt_stat_add_c2304                       3,600      3.600   3      34090
+g_dfl_tap                                         4,160      4.160   3     155555
+g_ink_sconvt_dyn_kv_prep_store                    3,440      3.440   3      23255
+g_ink_attn_split_span_l1                         FAILED                          
+g_ink_mix3                                        5,520      5.520   3     598484
+g_ink_mix4                                        5,640      5.640   3      51094
+g_ink_slot_to_slot                                4,080      4.080   3      19801
+g_ink_slot_to_buf                                 4,120      4.120   3       9803
+g_ink_concat_rms                                  5,160      5.160   3      15625
+g_mv_f32_k4608_t4_r1                              6,080      6.080   3      60402
+g_ink_ctrl_apply                                  6,120      6.120   3      26845
+g_ink_mix5                                        6,040      6.040   3      20000
+g_moe_gu_q8_0_fused_q8_k2304_r4                  51,400     51.400   3      10196
+g_moe_dn_q8_0_q8_k1152_r4                        35,200     35.200   3      10250
+g_head_mv_t4_q8                                 825,440    825.440   3       3151
+g_head_select                                     5,720      5.720   3     140625

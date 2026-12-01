@@ -1,0 +1,85 @@
+{
+  "window": "swas32-card-20261128",
+  "pre_registered_utc": "2026-11-28T01:40:00Z",
+  "note": "PRE-REGISTERED: written before any card invocation of this window. The analyzer (analyze_swaps32.py) computes the verdict from this file; it is not adjusted after seeing data (trap 20).",
+  "control": {
+    "name": "live 648c2f3c",
+    "sha256": "648c2f3c0a88c69361c0161af40c417e634f1b532f71212f326a73e43b3c986e",
+    "bytes": 5872150,
+    "prepare_sha256": "3a111c8a5efd8251e3546dd8dddf53d927873cef95058952f89bd7c6502e4d54",
+    "prepare_bytes": 16165
+  },
+  "candidate": {
+    "name": "swa-s32 9a074ca9",
+    "sha256": "9a074ca9e0ae3b53755d2cbeab335a0a913a8430585abd650b0bb1bce719e504",
+    "bytes": 5872660,
+    "deploy_scope": "program/llm.loom only (prepare.loom unchanged)"
+  },
+  "equivalence_gate": {
+    "basis": "kernel-autotune/SWA-TWIN-1.6MS.md card plan + tools/c2/ablation/swa_s32/NOTES.md: the emulator equivalence must hold on the card. Each arm's OWN split -> combine_l1 -> combine_l1_merge chain runs on its own partials (no reimplementation of the mfx dialect).",
+    "shapes": ["span-deep", "t1"],
+    "inputs": "byte-identical to the emulator gate (gen_swa_inputs seeds, splitmix64, SEED_BASE 0x5A17C0DE); cross-checked sha256 against [user-home]/swa/runs before staging",
+    "rules_per_shape": {
+      "q8_int8_flips_allowed": 0,
+      "q8_nonunit_flips_allowed": 0,
+      "qsum_max_delta_allowed": 2,
+      "scale_rule": "exact match, or adjacent-f16 only"
+    },
+    "f32_state": {
+      "description": "merged (m, l, a) recomputed in numpy in the kernels' exact merge order from each side's card-captured pm/pl/po",
+      "max_ulp_allowed_per_component": 5
+    },
+    "expected_totals": {"span-deep": 12288, "t1": 3072},
+    "on_fail": "STOP: no timing, no deploy ('if it moves on hardware, stop')"
+  },
+  "timing": {
+    "verdict_kernel": "g_ink_attn_split_swa_span",
+    "secondary_kernel": "g_ink_attn_combine_l1",
+    "secondary_rule": "reported, not a verdict input (not in the pre-registered accept rule)",
+    "geometry": {"t": 4, "rows": 4, "depth": 124434, "pool_positions": 524288, "planes": 16, "blocks": 12288, "pos_bytes": 1024},
+    "modules": "built by the SAME tool for both arms (fulladv_walk.py + build_fulladv.py, same plan generation, same fixtures); case text for the two timed kernels is byte-identical between arms (verified at build); arm provenance = instrument specializations compiled through the same path (trap 32/33)",
+    "protocol": "service drained+stopped for the whole window (restore in EXIT trap, verified); clock sampled during warmup, peak sclk >= 2095 MHz required (GATE 1a); per-kernel: 3 pairs x (A1, B, A2), each arm = 5 replays (5 loom-benchmark process invocations, --profile-final-batch=true, --batch-size=1 --input-ring-count=1, per-launch device p50 from the final-batch profile, validate_replay strict) interleaved A/B/A in one session",
+    "pair_statistic": {
+      "p50_of_arm": "median of the 5 per-launch p50 samples",
+      "ctl_per_pair": "min(p50(A1), p50(A2)) - conservative (WIN is harder, not easier)",
+      "control_bracket_per_pair": "abs(p50(A2)/p50(A1) - 1)"
+    },
+    "accept_rule": {
+      "ratio_limit": 0.95,
+      "pairs_meeting_ratio": 2,
+      "total_pairs": 3,
+      "same_sign_all_pairs": true,
+      "sign_of": "p50(B) - ctl_per_pair",
+      "control_bracket_max": 0.02
+    },
+    "verdicts": {
+      "WIN": "equivalence PASS AND accept_rule met on the verdict kernel",
+      "NEUTRAL": "equivalence PASS AND accept not met AND median over pairs of p50(B)/ctl >= 0.98",
+      "LOSS": "equivalence PASS AND accept not met AND median over pairs of p50(B)/ctl < 0.98",
+      "STOP": "equivalence FAIL or any window gate failure: no timing verdict, no deploy"
+    },
+    "deploy_if": ["WIN"],
+    "tripwire_us": 7.4,
+    "tripwire_rule": "median(ctl - B) > 7.4 us over the 3 pairs falsifies the BYTE-MODEL HYPOTHESIS, not the measurement (40.64 - 33.2); recorded in the verdict, not a veto"
+  },
+  "soak": {
+    "precondition": "WIN only",
+    "ladder": "c4_ladder.py (pinned 572d764f...), 4 sessions, depth target 184000 (~124k actual, trap 26 - NOT 84k), 64 decode tokens, temperature 1.0, aggregate decode tok/s; health_probe.py after each run (v1/models, real completion, VRAM, cumulative page faults 0000:64:00.0, ExecMainPID)",
+    "runs": {
+      "control": "ctrl-1, ctrl-2 consecutive on live production (same session, first)",
+      "predeploy": "pre-1, pre-2 consecutive on the candidate via serve-variant drop-in from a scratch package (package files untouched), then production drop-in restored + hash-verified",
+      "postdeploy": "postsoak-1, postsoak-2 consecutive after the deploy"
+    },
+    "floor_rule": "pre-1, pre-2, postsoak-1, postsoak-2 each >= 0.98 * min(agg(ctrl-1), agg(ctrl-2)) (same-session live floor)",
+    "page_fault_rule": "no NEW cumulative page faults since the pre-deploy probe",
+    "trap32_33_note": "the timing mu-s are instrument-specialization numbers; the same-session live floor IS the transfer test (headp40 precedent)"
+  },
+  "deploy_clause": "AGENTS.md section 1: backup llm.loom with sha256 sidecar, install via .new + mv (atomic), restart, verify program hash + /v1/models + a real completion + VRAM + page faults, sanity-32k, post-soak. Any failure -> automatic rollback to the sidecar-verified backup, rollback hash-verified. Drop-in untouched by the deploy itself.",
+  "boundaries": {
+    "card": "GPU 1 only (0000:64:00.0, GPU-df296ae94fa9916a)",
+    "opt_loom": "read-only except the authorized swap of program/llm.loom",
+    "invocations": "every card action under timeout; every driver restores production from an EXIT/ERR trap (trap 29), proven by the dry-run kill where applicable",
+    "scratch": "[user-home]/swas32-win (trap 22)",
+    "depth_band": "trap 26: nothing measured or soaked at ~84k"
+  }
+}

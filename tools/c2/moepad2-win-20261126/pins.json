@@ -1,0 +1,34 @@
+{
+  "window": "moepad2-win-20261126",
+  "pre_registered": true,
+  "written_before_first_run": "2026-11-26T11:41:02Z (UTC)",
+  "window_dir_[ci-host]": "[project-home]/projects/inkling/tools/c2/moepad2-win-20261126",
+  "window_dir_[gpu-host]": "[user-home]/c2/moepad2-win-20261126",
+  "window_files_sha256": {
+    "README.md": "9d471acbbd026ed25f499c41d754f3afd8a6c6e02fe81b9329293c250f73a11d",
+    "analyze_moepad2.py": "297e26dcb59001484a32c69e3b33e8fef76fd4a8a1ca15561e658b4957aa4ec8",
+    "run_moepad2.py": "c926cdf893713b0a95f7d71c4459da728fb8114c17a42f0f09aacc368cc2c4e7",
+    "setup_window2.sh": "fa21c853eb229e11673dcc8b94ad6d2285a545625ea30052686b7dd2128f6d2e",
+    "orchestrate2.sh": "244979ae8b9d53b4ab78f38f829a04f0a4593dc308710a11e0c2bb94da1a1787",
+    "deploy_soak2.sh": "a5fe836495c37ed4634509c0f81d5f81df31f4fc12187842a27fcf6921f1b065",
+    "health_probe.py": "d02a8082e2636b93c3dc7a03ba1be9d59cb0642b4e1a3942d321f6390bc565a6",
+    "serve-variant.sh": "3ea27f298e16a5bdd8758e9325d4f17232ff8c2adc3379c56a5f86041b7d8631"
+  },
+  "programs_sha256": {
+    "A": {"sha": "8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478", "bytes": 5812011},
+    "B": {"sha": "472c4e015ad0d6ef6677bd453c2e41d5b64373f5d0f235dfa116811088f960ae", "bytes": 5812454}
+  },
+  "reused_from_section37_window_sha256": {
+    "note": "hardlinked from [user-home]/c2/moepad-win-20261127 on [gpu-host]; byte-identical, re-verified by setup_window2.sh",
+    "moe_checks.loom": "ea5b29f94c4bd55c519afbf6d799fd4d20963cb07e215ed12a536297547210d7",
+    "module_A.loom": "5321a562242e59f5c516900284b89503864822fd9842989d7dc981bf91f48708",
+    "module_B.loom": "77ade4129244932cc2d0b2c3e9219923465c8764c36b0ce2045f158ee9e3ac1e"
+  },
+  "[gpu-host]_tools_sha256": {
+    "[user-home]/c2/c4_ladder.py": "af3cfadb762fbf73189a0620728777aa1f8779020b3f7fb872f3b21a2a8b05b5"
+  },
+  "selftests": {
+    "analyze_moepad2.py --selftest": "PASS (2026-11-26, pre-transfer)",
+    "serve-variant.sh selftest": "PASS (2026-11-26, pre-transfer)"
+  }
+}

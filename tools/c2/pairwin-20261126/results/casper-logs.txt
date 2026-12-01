@@ -1,0 +1,657 @@
+=== 2026-11-26T03:55:14Z === driver start: 2026-11-26T03:55:14Z ===
+=== 2026-11-26T03:55:14Z RESTART production (clean pool)
+=== 2026-11-26T03:55:24Z ready after 20s
+=== 2026-11-26T03:55:24Z RESTART done pid=3153237
+=== 2026-11-26T03:55:24Z RUN c4 A1 start (arm A)
+=== 2026-11-26T03:58:49Z RUN c4 A1 done rc=0
+=== 2026-11-26T03:58:49Z DEPLOY arm B
+[serve-variant] deploy: [user-home]/c2/batch-20261126/pkgs/B/program/llm.loom
+[serve-variant]          sha256 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478
+[serve-variant]          deploy doc: [user-home]/c2/batch-20261126/docs/B-deploy.json (87d29834410418dc7ea16a9d3141d3cf39a83e8e4034484a4010d92921979b58)
+[serve-variant]          base ExecStart: [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+[serve-variant]          arm ExecStart:  [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/batch-20261126/docs/B-deploy.json
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478 matches the expected arm
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: arm deployed, completion verified
+=== 2026-11-26T03:59:05Z DEPLOY B done pid=3153672
+=== 2026-11-26T03:59:05Z RUN c4 B1 start (arm B)
+=== 2026-11-26T04:02:24Z RUN c4 B1 done rc=0
+cap guard after pair 1: projected 8274s (cap 10800 s, buffer 600 s)
+=== 2026-11-26T04:02:24Z RESTORE production (saved drop-in)
+[serve-variant] backup sha verified: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+==============================================================
+ about to install (production):
+   drop-in:     [user-home]/c2/serve-variant-backup/10-variant.conf
+   drop-in sha: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+   deploy doc:  [deploy-root]/deploy-fp8-4x192k-big.json (dbf2947d770fd5cf450abc13aa8635b6cc4f19e52b7653c5d4222200cbad8175)
+   model.json:  [deploy-root]/Inkling-2-Mini-fp8kv/model.json
+   program:     [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom
+   program sha: 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+--- drop-in content ------------------------------
+   [Service]
+   ExecStart=
+   ExecStart=[deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+==============================================================
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2 matches the expected arm
+[serve-variant] restored context capacity: 196608 (production 4x192K = 196608)
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: production restored to program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+=== 2026-11-26T04:02:40Z RESTORE done pid=3154171
+=== 2026-11-26T04:02:40Z RUN c4 A2 start (arm A)
+=== 2026-11-26T04:05:59Z RUN c4 A2 done rc=0
+=== 2026-11-26T04:05:59Z DEPLOY arm B
+[serve-variant] deploy: [user-home]/c2/batch-20261126/pkgs/B/program/llm.loom
+[serve-variant]          sha256 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478
+[serve-variant]          deploy doc: [user-home]/c2/batch-20261126/docs/B-deploy.json (87d29834410418dc7ea16a9d3141d3cf39a83e8e4034484a4010d92921979b58)
+[serve-variant]          base ExecStart: [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+[serve-variant]          arm ExecStart:  [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/batch-20261126/docs/B-deploy.json
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478 matches the expected arm
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: arm deployed, completion verified
+=== 2026-11-26T04:06:15Z DEPLOY B done pid=3154634
+=== 2026-11-26T04:06:15Z RUN c4 B2 start (arm B)
+=== 2026-11-26T04:09:34Z RUN c4 B2 done rc=0
+cap guard after pair 2: projected 8192s (cap 10800 s, buffer 600 s)
+=== 2026-11-26T04:09:34Z RESTORE production (saved drop-in)
+[serve-variant] backup sha verified: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+==============================================================
+ about to install (production):
+   drop-in:     [user-home]/c2/serve-variant-backup/10-variant.conf
+   drop-in sha: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+   deploy doc:  [deploy-root]/deploy-fp8-4x192k-big.json (dbf2947d770fd5cf450abc13aa8635b6cc4f19e52b7653c5d4222200cbad8175)
+   model.json:  [deploy-root]/Inkling-2-Mini-fp8kv/model.json
+   program:     [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom
+   program sha: 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+--- drop-in content ------------------------------
+   [Service]
+   ExecStart=
+   ExecStart=[deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+==============================================================
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2 matches the expected arm
+[serve-variant] restored context capacity: 196608 (production 4x192K = 196608)
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: production restored to program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+=== 2026-11-26T04:09:50Z RESTORE done pid=3155083
+=== 2026-11-26T04:09:50Z RUN c4 A3 start (arm A)
+=== 2026-11-26T04:13:09Z RUN c4 A3 done rc=0
+=== 2026-11-26T04:13:09Z DEPLOY arm B
+[serve-variant] deploy: [user-home]/c2/batch-20261126/pkgs/B/program/llm.loom
+[serve-variant]          sha256 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478
+[serve-variant]          deploy doc: [user-home]/c2/batch-20261126/docs/B-deploy.json (87d29834410418dc7ea16a9d3141d3cf39a83e8e4034484a4010d92921979b58)
+[serve-variant]          base ExecStart: [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+[serve-variant]          arm ExecStart:  [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/batch-20261126/docs/B-deploy.json
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478 matches the expected arm
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: arm deployed, completion verified
+=== 2026-11-26T04:13:25Z DEPLOY B done pid=3155576
+=== 2026-11-26T04:13:25Z RUN c4 B3 start (arm B)
+=== 2026-11-26T04:16:44Z RUN c4 B3 done rc=0
+cap guard after pair 3: projected 8151s (cap 10800 s, buffer 600 s)
+=== 2026-11-26T04:16:44Z RESTORE production (saved drop-in)
+[serve-variant] backup sha verified: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+==============================================================
+ about to install (production):
+   drop-in:     [user-home]/c2/serve-variant-backup/10-variant.conf
+   drop-in sha: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+   deploy doc:  [deploy-root]/deploy-fp8-4x192k-big.json (dbf2947d770fd5cf450abc13aa8635b6cc4f19e52b7653c5d4222200cbad8175)
+   model.json:  [deploy-root]/Inkling-2-Mini-fp8kv/model.json
+   program:     [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom
+   program sha: 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+--- drop-in content ------------------------------
+   [Service]
+   ExecStart=
+   ExecStart=[deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+==============================================================
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2 matches the expected arm
+[serve-variant] restored context capacity: 196608 (production 4x192K = 196608)
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: production restored to program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+=== 2026-11-26T04:17:01Z RESTORE done pid=3156091
+=== 2026-11-26T04:17:01Z RUN c4 A4 start (arm A)
+=== 2026-11-26T04:20:19Z RUN c4 A4 done rc=0
+=== 2026-11-26T04:20:19Z DEPLOY arm B
+[serve-variant] deploy: [user-home]/c2/batch-20261126/pkgs/B/program/llm.loom
+[serve-variant]          sha256 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478
+[serve-variant]          deploy doc: [user-home]/c2/batch-20261126/docs/B-deploy.json (87d29834410418dc7ea16a9d3141d3cf39a83e8e4034484a4010d92921979b58)
+[serve-variant]          base ExecStart: [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+[serve-variant]          arm ExecStart:  [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/batch-20261126/docs/B-deploy.json
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478 matches the expected arm
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: arm deployed, completion verified
+=== 2026-11-26T04:20:36Z DEPLOY B done pid=3156561
+=== 2026-11-26T04:20:36Z RUN c4 B4 start (arm B)
+=== 2026-11-26T04:23:54Z RUN c4 B4 done rc=0
+=== 2026-11-26T04:23:54Z RESTORE production (saved drop-in)
+[serve-variant] backup sha verified: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+==============================================================
+ about to install (production):
+   drop-in:     [user-home]/c2/serve-variant-backup/10-variant.conf
+   drop-in sha: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+   deploy doc:  [deploy-root]/deploy-fp8-4x192k-big.json (dbf2947d770fd5cf450abc13aa8635b6cc4f19e52b7653c5d4222200cbad8175)
+   model.json:  [deploy-root]/Inkling-2-Mini-fp8kv/model.json
+   program:     [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom
+   program sha: 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+--- drop-in content ------------------------------
+   [Service]
+   ExecStart=
+   ExecStart=[deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+==============================================================
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2 matches the expected arm
+[serve-variant] restored context capacity: 196608 (production 4x192K = 196608)
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: production restored to program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+=== 2026-11-26T04:24:11Z RESTORE done pid=3157020
+=== 2026-11-26T04:24:11Z RUN c4 An1 start (arm A)
+=== 2026-11-26T04:27:29Z RUN c4 An1 done rc=0
+cap guard after pair 4: projected 8101s (cap 10800 s, buffer 600 s)
+=== 2026-11-26T04:27:29Z RESTART production (clean pool)
+=== 2026-11-26T04:27:39Z ready after 20s
+=== 2026-11-26T04:27:39Z RESTART done pid=3157419
+=== 2026-11-26T04:27:39Z RUN c4 A5 start (arm A)
+=== 2026-11-26T04:31:04Z RUN c4 A5 done rc=0
+=== 2026-11-26T04:31:04Z DEPLOY arm B
+[serve-variant] deploy: [user-home]/c2/batch-20261126/pkgs/B/program/llm.loom
+[serve-variant]          sha256 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478
+[serve-variant]          deploy doc: [user-home]/c2/batch-20261126/docs/B-deploy.json (87d29834410418dc7ea16a9d3141d3cf39a83e8e4034484a4010d92921979b58)
+[serve-variant]          base ExecStart: [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+[serve-variant]          arm ExecStart:  [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/batch-20261126/docs/B-deploy.json
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478 matches the expected arm
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: arm deployed, completion verified
+=== 2026-11-26T04:31:21Z DEPLOY B done pid=3157906
+=== 2026-11-26T04:31:21Z RUN c4 B5 start (arm B)
+=== 2026-11-26T04:34:39Z RUN c4 B5 done rc=0
+cap guard after pair 5: projected 8084s (cap 10800 s, buffer 600 s)
+=== 2026-11-26T04:34:39Z RESTORE production (saved drop-in)
+[serve-variant] backup sha verified: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+==============================================================
+ about to install (production):
+   drop-in:     [user-home]/c2/serve-variant-backup/10-variant.conf
+   drop-in sha: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+   deploy doc:  [deploy-root]/deploy-fp8-4x192k-big.json (dbf2947d770fd5cf450abc13aa8635b6cc4f19e52b7653c5d4222200cbad8175)
+   model.json:  [deploy-root]/Inkling-2-Mini-fp8kv/model.json
+   program:     [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom
+   program sha: 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+--- drop-in content ------------------------------
+   [Service]
+   ExecStart=
+   ExecStart=[deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+==============================================================
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2 matches the expected arm
+[serve-variant] restored context capacity: 196608 (production 4x192K = 196608)
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: production restored to program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+=== 2026-11-26T04:34:56Z RESTORE done pid=3158346
+=== 2026-11-26T04:34:56Z RUN c4 A6 start (arm A)
+=== 2026-11-26T04:38:14Z RUN c4 A6 done rc=0
+=== 2026-11-26T04:38:14Z DEPLOY arm B
+[serve-variant] deploy: [user-home]/c2/batch-20261126/pkgs/B/program/llm.loom
+[serve-variant]          sha256 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478
+[serve-variant]          deploy doc: [user-home]/c2/batch-20261126/docs/B-deploy.json (87d29834410418dc7ea16a9d3141d3cf39a83e8e4034484a4010d92921979b58)
+[serve-variant]          base ExecStart: [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+[serve-variant]          arm ExecStart:  [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/batch-20261126/docs/B-deploy.json
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478 matches the expected arm
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: arm deployed, completion verified
+=== 2026-11-26T04:38:31Z DEPLOY B done pid=3158809
+=== 2026-11-26T04:38:31Z RUN c4 B6 start (arm B)
+=== 2026-11-26T04:41:49Z RUN c4 B6 done rc=0
+cap guard after pair 6: projected 8053s (cap 10800 s, buffer 600 s)
+=== 2026-11-26T04:41:49Z RESTORE production (saved drop-in)
+[serve-variant] backup sha verified: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+==============================================================
+ about to install (production):
+   drop-in:     [user-home]/c2/serve-variant-backup/10-variant.conf
+   drop-in sha: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+   deploy doc:  [deploy-root]/deploy-fp8-4x192k-big.json (dbf2947d770fd5cf450abc13aa8635b6cc4f19e52b7653c5d4222200cbad8175)
+   model.json:  [deploy-root]/Inkling-2-Mini-fp8kv/model.json
+   program:     [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom
+   program sha: 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+--- drop-in content ------------------------------
+   [Service]
+   ExecStart=
+   ExecStart=[deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+==============================================================
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2 matches the expected arm
+[serve-variant] restored context capacity: 196608 (production 4x192K = 196608)
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: production restored to program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+=== 2026-11-26T04:42:06Z RESTORE done pid=3159304
+=== 2026-11-26T04:42:06Z RUN c4 A7 start (arm A)
+=== 2026-11-26T04:45:24Z RUN c4 A7 done rc=0
+=== 2026-11-26T04:45:24Z DEPLOY arm B
+[serve-variant] deploy: [user-home]/c2/batch-20261126/pkgs/B/program/llm.loom
+[serve-variant]          sha256 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478
+[serve-variant]          deploy doc: [user-home]/c2/batch-20261126/docs/B-deploy.json (87d29834410418dc7ea16a9d3141d3cf39a83e8e4034484a4010d92921979b58)
+[serve-variant]          base ExecStart: [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+[serve-variant]          arm ExecStart:  [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/batch-20261126/docs/B-deploy.json
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478 matches the expected arm
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: arm deployed, completion verified
+=== 2026-11-26T04:45:41Z DEPLOY B done pid=3159798
+=== 2026-11-26T04:45:41Z RUN c4 B7 start (arm B)
+=== 2026-11-26T04:49:00Z RUN c4 B7 done rc=0
+cap guard after pair 7: projected 8024s (cap 10800 s, buffer 600 s)
+=== 2026-11-26T04:49:00Z RESTORE production (saved drop-in)
+[serve-variant] backup sha verified: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+==============================================================
+ about to install (production):
+   drop-in:     [user-home]/c2/serve-variant-backup/10-variant.conf
+   drop-in sha: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+   deploy doc:  [deploy-root]/deploy-fp8-4x192k-big.json (dbf2947d770fd5cf450abc13aa8635b6cc4f19e52b7653c5d4222200cbad8175)
+   model.json:  [deploy-root]/Inkling-2-Mini-fp8kv/model.json
+   program:     [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom
+   program sha: 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+--- drop-in content ------------------------------
+   [Service]
+   ExecStart=
+   ExecStart=[deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+==============================================================
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2 matches the expected arm
+[serve-variant] restored context capacity: 196608 (production 4x192K = 196608)
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: production restored to program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+=== 2026-11-26T04:49:16Z RESTORE done pid=3160233
+=== 2026-11-26T04:49:16Z RUN c4 A8 start (arm A)
+=== 2026-11-26T04:52:35Z RUN c4 A8 done rc=0
+=== 2026-11-26T04:52:35Z DEPLOY arm B
+[serve-variant] deploy: [user-home]/c2/batch-20261126/pkgs/B/program/llm.loom
+[serve-variant]          sha256 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478
+[serve-variant]          deploy doc: [user-home]/c2/batch-20261126/docs/B-deploy.json (87d29834410418dc7ea16a9d3141d3cf39a83e8e4034484a4010d92921979b58)
+[serve-variant]          base ExecStart: [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+[serve-variant]          arm ExecStart:  [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/batch-20261126/docs/B-deploy.json
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478 matches the expected arm
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: arm deployed, completion verified
+=== 2026-11-26T04:52:51Z DEPLOY B done pid=3160722
+=== 2026-11-26T04:52:51Z RUN c4 B8 start (arm B)
+=== 2026-11-26T04:56:10Z RUN c4 B8 done rc=0
+=== 2026-11-26T04:56:10Z RESTORE production (saved drop-in)
+[serve-variant] backup sha verified: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+==============================================================
+ about to install (production):
+   drop-in:     [user-home]/c2/serve-variant-backup/10-variant.conf
+   drop-in sha: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+   deploy doc:  [deploy-root]/deploy-fp8-4x192k-big.json (dbf2947d770fd5cf450abc13aa8635b6cc4f19e52b7653c5d4222200cbad8175)
+   model.json:  [deploy-root]/Inkling-2-Mini-fp8kv/model.json
+   program:     [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom
+   program sha: 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+--- drop-in content ------------------------------
+   [Service]
+   ExecStart=
+   ExecStart=[deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+==============================================================
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2 matches the expected arm
+[serve-variant] restored context capacity: 196608 (production 4x192K = 196608)
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: production restored to program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+=== 2026-11-26T04:56:26Z RESTORE done pid=3161207
+=== 2026-11-26T04:56:26Z RUN c4 An2 start (arm A)
+=== 2026-11-26T04:59:45Z RUN c4 An2 done rc=0
+cap guard after pair 8: projected 7981s (cap 10800 s, buffer 600 s)
+=== 2026-11-26T04:59:45Z RESTART production (clean pool)
+=== 2026-11-26T04:59:55Z ready after 20s
+=== 2026-11-26T04:59:55Z RESTART done pid=3161577
+=== 2026-11-26T04:59:55Z RUN c4 A9 start (arm A)
+=== 2026-11-26T05:03:19Z RUN c4 A9 done rc=0
+=== 2026-11-26T05:03:19Z DEPLOY arm B
+[serve-variant] deploy: [user-home]/c2/batch-20261126/pkgs/B/program/llm.loom
+[serve-variant]          sha256 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478
+[serve-variant]          deploy doc: [user-home]/c2/batch-20261126/docs/B-deploy.json (87d29834410418dc7ea16a9d3141d3cf39a83e8e4034484a4010d92921979b58)
+[serve-variant]          base ExecStart: [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+[serve-variant]          arm ExecStart:  [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/batch-20261126/docs/B-deploy.json
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478 matches the expected arm
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: arm deployed, completion verified
+=== 2026-11-26T05:03:36Z DEPLOY B done pid=3162183
+=== 2026-11-26T05:03:36Z RUN c4 B9 start (arm B)
+=== 2026-11-26T05:06:54Z RUN c4 B9 done rc=0
+cap guard after pair 9: projected 7958s (cap 10800 s, buffer 600 s)
+=== 2026-11-26T05:06:54Z RESTORE production (saved drop-in)
+[serve-variant] backup sha verified: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+==============================================================
+ about to install (production):
+   drop-in:     [user-home]/c2/serve-variant-backup/10-variant.conf
+   drop-in sha: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+   deploy doc:  [deploy-root]/deploy-fp8-4x192k-big.json (dbf2947d770fd5cf450abc13aa8635b6cc4f19e52b7653c5d4222200cbad8175)
+   model.json:  [deploy-root]/Inkling-2-Mini-fp8kv/model.json
+   program:     [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom
+   program sha: 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+--- drop-in content ------------------------------
+   [Service]
+   ExecStart=
+   ExecStart=[deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+==============================================================
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2 matches the expected arm
+[serve-variant] restored context capacity: 196608 (production 4x192K = 196608)
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: production restored to program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+=== 2026-11-26T05:07:11Z RESTORE done pid=3162682
+=== 2026-11-26T05:07:11Z RUN c4 A10 start (arm A)
+=== 2026-11-26T05:10:30Z RUN c4 A10 done rc=0
+=== 2026-11-26T05:10:30Z DEPLOY arm B
+[serve-variant] deploy: [user-home]/c2/batch-20261126/pkgs/B/program/llm.loom
+[serve-variant]          sha256 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478
+[serve-variant]          deploy doc: [user-home]/c2/batch-20261126/docs/B-deploy.json (87d29834410418dc7ea16a9d3141d3cf39a83e8e4034484a4010d92921979b58)
+[serve-variant]          base ExecStart: [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+[serve-variant]          arm ExecStart:  [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/batch-20261126/docs/B-deploy.json
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478 matches the expected arm
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: arm deployed, completion verified
+=== 2026-11-26T05:10:46Z DEPLOY B done pid=3163175
+=== 2026-11-26T05:10:46Z RUN c4 B10 start (arm B)
+=== 2026-11-26T05:14:05Z RUN c4 B10 done rc=0
+cap guard after pair 10: projected 7930s (cap 10800 s, buffer 600 s)
+=== 2026-11-26T05:14:05Z RESTORE production (saved drop-in)
+[serve-variant] backup sha verified: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+==============================================================
+ about to install (production):
+   drop-in:     [user-home]/c2/serve-variant-backup/10-variant.conf
+   drop-in sha: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+   deploy doc:  [deploy-root]/deploy-fp8-4x192k-big.json (dbf2947d770fd5cf450abc13aa8635b6cc4f19e52b7653c5d4222200cbad8175)
+   model.json:  [deploy-root]/Inkling-2-Mini-fp8kv/model.json
+   program:     [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom
+   program sha: 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+--- drop-in content ------------------------------
+   [Service]
+   ExecStart=
+   ExecStart=[deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+==============================================================
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2 matches the expected arm
+[serve-variant] restored context capacity: 196608 (production 4x192K = 196608)
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: production restored to program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+=== 2026-11-26T05:14:22Z RESTORE done pid=3163628
+=== 2026-11-26T05:14:22Z RUN c4 A11 start (arm A)
+=== 2026-11-26T05:17:40Z RUN c4 A11 done rc=0
+=== 2026-11-26T05:17:40Z DEPLOY arm B
+[serve-variant] deploy: [user-home]/c2/batch-20261126/pkgs/B/program/llm.loom
+[serve-variant]          sha256 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478
+[serve-variant]          deploy doc: [user-home]/c2/batch-20261126/docs/B-deploy.json (87d29834410418dc7ea16a9d3141d3cf39a83e8e4034484a4010d92921979b58)
+[serve-variant]          base ExecStart: [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+[serve-variant]          arm ExecStart:  [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/batch-20261126/docs/B-deploy.json
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478 matches the expected arm
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: arm deployed, completion verified
+=== 2026-11-26T05:17:57Z DEPLOY B done pid=3164126
+=== 2026-11-26T05:17:57Z RUN c4 B11 start (arm B)
+=== 2026-11-26T05:21:15Z RUN c4 B11 done rc=0
+cap guard after pair 11: projected 7902s (cap 10800 s, buffer 600 s)
+=== 2026-11-26T05:21:15Z RESTORE production (saved drop-in)
+[serve-variant] backup sha verified: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+==============================================================
+ about to install (production):
+   drop-in:     [user-home]/c2/serve-variant-backup/10-variant.conf
+   drop-in sha: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+   deploy doc:  [deploy-root]/deploy-fp8-4x192k-big.json (dbf2947d770fd5cf450abc13aa8635b6cc4f19e52b7653c5d4222200cbad8175)
+   model.json:  [deploy-root]/Inkling-2-Mini-fp8kv/model.json
+   program:     [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom
+   program sha: 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+--- drop-in content ------------------------------
+   [Service]
+   ExecStart=
+   ExecStart=[deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+==============================================================
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2 matches the expected arm
+[serve-variant] restored context capacity: 196608 (production 4x192K = 196608)
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: production restored to program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+=== 2026-11-26T05:21:31Z RESTORE done pid=3164610
+=== 2026-11-26T05:21:31Z RUN c4 A12 start (arm A)
+=== 2026-11-26T05:24:50Z RUN c4 A12 done rc=0
+=== 2026-11-26T05:24:50Z DEPLOY arm B
+[serve-variant] deploy: [user-home]/c2/batch-20261126/pkgs/B/program/llm.loom
+[serve-variant]          sha256 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478
+[serve-variant]          deploy doc: [user-home]/c2/batch-20261126/docs/B-deploy.json (87d29834410418dc7ea16a9d3141d3cf39a83e8e4034484a4010d92921979b58)
+[serve-variant]          base ExecStart: [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+[serve-variant]          arm ExecStart:  [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/batch-20261126/docs/B-deploy.json
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478 matches the expected arm
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: arm deployed, completion verified
+=== 2026-11-26T05:25:07Z DEPLOY B done pid=3165051
+=== 2026-11-26T05:25:07Z RUN c4 B12 start (arm B)
+=== 2026-11-26T05:28:25Z RUN c4 B12 done rc=0
+=== 2026-11-26T05:28:25Z RESTORE production (saved drop-in)
+[serve-variant] backup sha verified: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+==============================================================
+ about to install (production):
+   drop-in:     [user-home]/c2/serve-variant-backup/10-variant.conf
+   drop-in sha: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+   deploy doc:  [deploy-root]/deploy-fp8-4x192k-big.json (dbf2947d770fd5cf450abc13aa8635b6cc4f19e52b7653c5d4222200cbad8175)
+   model.json:  [deploy-root]/Inkling-2-Mini-fp8kv/model.json
+   program:     [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom
+   program sha: 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+--- drop-in content ------------------------------
+   [Service]
+   ExecStart=
+   ExecStart=[deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+==============================================================
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2 matches the expected arm
+[serve-variant] restored context capacity: 196608 (production 4x192K = 196608)
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: production restored to program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+=== 2026-11-26T05:28:42Z RESTORE done pid=3165536
+=== 2026-11-26T05:28:42Z RUN c4 An3 start (arm A)
+=== 2026-11-26T05:32:00Z RUN c4 An3 done rc=0
+cap guard after pair 12: projected 7862s (cap 10800 s, buffer 600 s)
+=== 2026-11-26T05:32:00Z RESTART production (clean pool)
+=== 2026-11-26T05:32:10Z ready after 20s
+=== 2026-11-26T05:32:10Z RESTART done pid=3165985
+=== 2026-11-26T05:32:10Z RUN c4 A13 start (arm A)
+=== 2026-11-26T05:35:35Z RUN c4 A13 done rc=0
+=== 2026-11-26T05:35:35Z DEPLOY arm B
+[serve-variant] deploy: [user-home]/c2/batch-20261126/pkgs/B/program/llm.loom
+[serve-variant]          sha256 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478
+[serve-variant]          deploy doc: [user-home]/c2/batch-20261126/docs/B-deploy.json (87d29834410418dc7ea16a9d3141d3cf39a83e8e4034484a4010d92921979b58)
+[serve-variant]          base ExecStart: [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+[serve-variant]          arm ExecStart:  [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/batch-20261126/docs/B-deploy.json
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478 matches the expected arm
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: arm deployed, completion verified
+=== 2026-11-26T05:35:52Z DEPLOY B done pid=3166439
+=== 2026-11-26T05:35:52Z RUN c4 B13 start (arm B)
+=== 2026-11-26T05:39:10Z RUN c4 B13 done rc=0
+cap guard after pair 13: projected 7836s (cap 10800 s, buffer 600 s)
+=== 2026-11-26T05:39:10Z RESTORE production (saved drop-in)
+[serve-variant] backup sha verified: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+==============================================================
+ about to install (production):
+   drop-in:     [user-home]/c2/serve-variant-backup/10-variant.conf
+   drop-in sha: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+   deploy doc:  [deploy-root]/deploy-fp8-4x192k-big.json (dbf2947d770fd5cf450abc13aa8635b6cc4f19e52b7653c5d4222200cbad8175)
+   model.json:  [deploy-root]/Inkling-2-Mini-fp8kv/model.json
+   program:     [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom
+   program sha: 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+--- drop-in content ------------------------------
+   [Service]
+   ExecStart=
+   ExecStart=[deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+==============================================================
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2 matches the expected arm
+[serve-variant] restored context capacity: 196608 (production 4x192K = 196608)
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: production restored to program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+=== 2026-11-26T05:39:27Z RESTORE done pid=3166880
+=== 2026-11-26T05:39:27Z RUN c4 A14 start (arm A)
+=== 2026-11-26T05:42:45Z RUN c4 A14 done rc=0
+=== 2026-11-26T05:42:45Z DEPLOY arm B
+[serve-variant] deploy: [user-home]/c2/batch-20261126/pkgs/B/program/llm.loom
+[serve-variant]          sha256 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478
+[serve-variant]          deploy doc: [user-home]/c2/batch-20261126/docs/B-deploy.json (87d29834410418dc7ea16a9d3141d3cf39a83e8e4034484a4010d92921979b58)
+[serve-variant]          base ExecStart: [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+[serve-variant]          arm ExecStart:  [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/batch-20261126/docs/B-deploy.json
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478 matches the expected arm
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: arm deployed, completion verified
+=== 2026-11-26T05:43:02Z DEPLOY B done pid=3167363
+=== 2026-11-26T05:43:02Z RUN c4 B14 start (arm B)
+=== 2026-11-26T05:46:20Z RUN c4 B14 done rc=0
+cap guard after pair 14: projected 7808s (cap 10800 s, buffer 600 s)
+=== 2026-11-26T05:46:20Z RESTORE production (saved drop-in)
+[serve-variant] backup sha verified: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+==============================================================
+ about to install (production):
+   drop-in:     [user-home]/c2/serve-variant-backup/10-variant.conf
+   drop-in sha: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+   deploy doc:  [deploy-root]/deploy-fp8-4x192k-big.json (dbf2947d770fd5cf450abc13aa8635b6cc4f19e52b7653c5d4222200cbad8175)
+   model.json:  [deploy-root]/Inkling-2-Mini-fp8kv/model.json
+   program:     [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom
+   program sha: 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+--- drop-in content ------------------------------
+   [Service]
+   ExecStart=
+   ExecStart=[deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+==============================================================
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2 matches the expected arm
+[serve-variant] restored context capacity: 196608 (production 4x192K = 196608)
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: production restored to program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+=== 2026-11-26T05:46:37Z RESTORE done pid=3167860
+=== 2026-11-26T05:46:37Z RUN c4 A15 start (arm A)
+=== 2026-11-26T05:49:55Z RUN c4 A15 done rc=0
+=== 2026-11-26T05:49:55Z DEPLOY arm B
+[serve-variant] deploy: [user-home]/c2/batch-20261126/pkgs/B/program/llm.loom
+[serve-variant]          sha256 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478
+[serve-variant]          deploy doc: [user-home]/c2/batch-20261126/docs/B-deploy.json (87d29834410418dc7ea16a9d3141d3cf39a83e8e4034484a4010d92921979b58)
+[serve-variant]          base ExecStart: [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+[serve-variant]          arm ExecStart:  [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/batch-20261126/docs/B-deploy.json
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478 matches the expected arm
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: arm deployed, completion verified
+=== 2026-11-26T05:50:12Z DEPLOY B done pid=3168303
+=== 2026-11-26T05:50:12Z RUN c4 B15 start (arm B)
+=== 2026-11-26T05:53:30Z RUN c4 B15 done rc=0
+cap guard after pair 15: projected 7782s (cap 10800 s, buffer 600 s)
+=== 2026-11-26T05:53:30Z RESTORE production (saved drop-in)
+[serve-variant] backup sha verified: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+==============================================================
+ about to install (production):
+   drop-in:     [user-home]/c2/serve-variant-backup/10-variant.conf
+   drop-in sha: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+   deploy doc:  [deploy-root]/deploy-fp8-4x192k-big.json (dbf2947d770fd5cf450abc13aa8635b6cc4f19e52b7653c5d4222200cbad8175)
+   model.json:  [deploy-root]/Inkling-2-Mini-fp8kv/model.json
+   program:     [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom
+   program sha: 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+--- drop-in content ------------------------------
+   [Service]
+   ExecStart=
+   ExecStart=[deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+==============================================================
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2 matches the expected arm
+[serve-variant] restored context capacity: 196608 (production 4x192K = 196608)
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: production restored to program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+=== 2026-11-26T05:53:47Z RESTORE done pid=3168800
+=== 2026-11-26T05:53:47Z RUN c4 A16 start (arm A)
+=== 2026-11-26T05:57:05Z RUN c4 A16 done rc=0
+=== 2026-11-26T05:57:05Z DEPLOY arm B
+[serve-variant] deploy: [user-home]/c2/batch-20261126/pkgs/B/program/llm.loom
+[serve-variant]          sha256 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478
+[serve-variant]          deploy doc: [user-home]/c2/batch-20261126/docs/B-deploy.json (87d29834410418dc7ea16a9d3141d3cf39a83e8e4034484a4010d92921979b58)
+[serve-variant]          base ExecStart: [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+[serve-variant]          arm ExecStart:  [deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[user-home]/c2/batch-20261126/docs/B-deploy.json
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478 matches the expected arm
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: arm deployed, completion verified
+=== 2026-11-26T05:57:22Z DEPLOY B done pid=3169275
+=== 2026-11-26T05:57:22Z RUN c4 B16 start (arm B)
+=== 2026-11-26T06:00:40Z RUN c4 B16 done rc=0
+=== 2026-11-26T06:00:40Z RESTORE production (saved drop-in)
+[serve-variant] backup sha verified: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+==============================================================
+ about to install (production):
+   drop-in:     [user-home]/c2/serve-variant-backup/10-variant.conf
+   drop-in sha: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+   deploy doc:  [deploy-root]/deploy-fp8-4x192k-big.json (dbf2947d770fd5cf450abc13aa8635b6cc4f19e52b7653c5d4222200cbad8175)
+   model.json:  [deploy-root]/Inkling-2-Mini-fp8kv/model.json
+   program:     [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom
+   program sha: 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+--- drop-in content ------------------------------
+   [Service]
+   ExecStart=
+   ExecStart=[deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+==============================================================
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2 matches the expected arm
+[serve-variant] restored context capacity: 196608 (production 4x192K = 196608)
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: production restored to program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+=== 2026-11-26T06:00:57Z RESTORE done pid=3169794
+=== 2026-11-26T06:00:57Z RUN c4 An4 start (arm A)
+=== 2026-11-26T06:04:15Z RUN c4 An4 done rc=0
+cap guard after pair 16: projected 7742s (cap 10800 s, buffer 600 s)
+=== 2026-11-26T06:04:16Z FINAL RESTORE production (saved drop-in)
+[serve-variant] backup sha verified: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+==============================================================
+ about to install (production):
+   drop-in:     [user-home]/c2/serve-variant-backup/10-variant.conf
+   drop-in sha: 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+   deploy doc:  [deploy-root]/deploy-fp8-4x192k-big.json (dbf2947d770fd5cf450abc13aa8635b6cc4f19e52b7653c5d4222200cbad8175)
+   model.json:  [deploy-root]/Inkling-2-Mini-fp8kv/model.json
+   program:     [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom
+   program sha: 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+--- drop-in content ------------------------------
+   [Service]
+   ExecStart=
+   ExecStart=[deploy-root]/venv03/bin/loom-serve --device=amdgpu://GPU-df296ae94fa9916a --pool_backing=elastic --memory_bytes=28gib --listen=0.0.0.0:8402 --model=[deploy-root]/deploy-fp8-4x192k-big.json
+==============================================================
+[serve-variant] restarted loom-serve-gfx12; waiting for readiness (up to 900s)...
+[serve-variant] verified: running program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2 matches the expected arm
+[serve-variant] restored context capacity: 196608 (production 4x192K = 196608)
+[verify] completion ok: 'The user asks: "Reply with the single wo'
+[serve-variant] OK: production restored to program sha 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+=== 2026-11-26T06:04:32Z FINAL RESTORE done pid=3170219
+=== 2026-11-26T06:04:32Z === driver complete: production restored, window done ===
+[preflight] === preflight start: 2026-11-26T03:55:05Z ===
+[preflight] ok: unit active = active
+[preflight] ok: drop-in sha == pinned production drop-in = 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+[preflight] ok: backup sha == pinned = 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+[preflight] ok: backup sha sidecar == pinned = 1b75de71385319498b49dd5ef651b10fdb7e5df1283b11309adbcb321fdb4214
+[preflight] ok: deployed program sha = 3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2
+[preflight] ok: deployed program size = 6054850
+[preflight] ok: A deploy doc sha = dbf2947d770fd5cf450abc13aa8635b6cc4f19e52b7653c5d4222200cbad8175
+[preflight] ok: model id = inkling-fp8-4x192k
+[preflight] ok: capacity_tokens (28 GiB pool) = 1835008
+[preflight] ok: B arm program sha (scratch package) = 8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478
+[preflight] ok: B deploy doc sha = 87d29834410418dc7ea16a9d3141d3cf39a83e8e4034484a4010d92921979b58
+[preflight] ok: B deploy doc model.path = [user-home]/c2/batch-20261126/pkgs/B/model.json
+[preflight] ok: c4_ladder.py sha ([gpu-host]) = af3cfadb762fbf73189a0620728777aa1f8779020b3f7fb872f3b21a2a8b05b5
+[preflight] ok: serve-variant.sh sha ([gpu-host]) = fbd860843f15998e01c96a66e09f64ac7bae203b3f9025bc50390ede092178d5
+[preflight] ok: mclk pinned at level 5 (1258MHz) = mclk clock level: 5: (1258Mhz)
+[preflight] recorded: gpu_page_faults_cum baseline = 50
+[preflight] recorded: vram_used = Used Memory (B): 18575249408
+[preflight] recorded: ExecMainPID = 3148921
+[preflight] ok: serve-variant.sh selftest PASS
+[preflight] ok: completion: The user asks: "Reply with the single wo
+[preflight] === preflight PASS: 2026-11-26T03:55:07Z ===

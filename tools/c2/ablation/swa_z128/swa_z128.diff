@@ -1,0 +1,11 @@
+--- guarded.loom (deployed, 3037bff8d13c88a2...)
++++ llm.swaz128.loom (variant, 55269bd291795334...)
+@@ -24580,7 +24580,7 @@
+ kernel.def export("g_ink_attn_split_swa_span") @g_ink_attn_split_swa_span(%spans: index) {
+   %c1 = index.constant 1 : index
+   %cKH = index.constant 8 : index
+-  %cS = index.constant 256 : index
++  %cS = index.constant 128 : index
+   %lanes = index.constant 96 : index
+   kernel.launch.config workgroups(%spans, %cKH, %cS) workgroup_size(%lanes, %c1, %c1) : index
+ } launch(%tokens_arg: index, %spans_arg: index, %swa_off_arg: index, %metadata: buffer, %origins: buffer, %q_in: buffer, %r_in: buffer, %rel_bias: buffer, %arena: buffer, %pm: buffer, %pl: buffer, %po: buffer) {

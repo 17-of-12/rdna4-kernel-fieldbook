@@ -1,0 +1,78 @@
+{
+ "label": "N6a",
+ "arm": "A",
+ "arm_program_path": "[deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom",
+ "arm_program_sha": "3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2",
+ "deploy_doc_path": "[deploy-root]/deploy-fp8-4x192k-big.json",
+ "deploy_doc_sha": "dbf2947d770fd5cf450abc13aa8635b6cc4f19e52b7653c5d4222200cbad8175",
+ "t0_epoch": 1795679597,
+ "t1_epoch": 1795679795,
+ "rc": 0,
+ "gpu_before": {
+  "mclk": "mclk clock level: 5: (1258Mhz)\n?",
+  "temp_junction_C": "junction) (C): 57\n?",
+  "vram_used_b": "Used Memory (B): 18239668224",
+  "gpu_page_faults_cum": 50,
+  "ExecMainPID": 3186673
+ },
+ "gpu_after": {
+  "mclk": "mclk clock level: 5: (1258Mhz)\n?",
+  "temp_junction_C": "junction) (C): 64\n?",
+  "vram_used_b": "Used Memory (B): 25957634048\n?",
+  "gpu_page_faults_cum": 50,
+  "ExecMainPID": 3186673
+ },
+ "page_fault_delta": 0,
+ "summary": "[user-home]/c2/pairwin3-20261127/runs/N6a.json",
+ "salt": "cfe3d8c349354e17",
+ "aggregate_tok_s": 101.13,
+ "wall_s": 197.6,
+ "prompt_shas": {
+  "s0": "2fcbc99f8b7f9390c9157a2311c5fa647b3a2772ee87423da3a1d8900f35e67d",
+  "s1": "709efabeb5f9acbfb5d6765a91cdb77a2a34a443241e7935535d6058cd90d6b4",
+  "s2": "b0d93985b1309ca2cd08386938ce5a0a715db989c4e03b822702e80bd3db3a96",
+  "s3": "a6c32c886e9a475665973cebe395f6ca4cbddcf1181eb0dd8f76119ad58cd71a"
+ },
+ "prompt_tokens": [
+  124434,
+  124434,
+  124434,
+  124434
+ ],
+ "cached_tokens": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "tok_s_per_session": [
+  23.52,
+  27.05,
+  27.05,
+  23.51
+ ],
+ "ttft_s_per_session": [
+  96.421,
+  195.229,
+  195.227,
+  96.416
+ ],
+ "decode_s_per_session": [
+  2.679,
+  2.329,
+  2.329,
+  2.679
+ ],
+ "tokens_per_session": [
+  64,
+  64,
+  64,
+  64
+ ],
+ "text_per_session": [
+  "",
+  "",
+  "",
+  ""
+ ]
+}

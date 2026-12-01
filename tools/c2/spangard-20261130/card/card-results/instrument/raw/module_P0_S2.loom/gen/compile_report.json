@@ -1,0 +1,28 @@
+{
+  "vgpr": 148,
+  "sgpr": 53,
+  "vgpr_peak_live": 163,
+  "residency_subgroups_per_simd": 9,
+  "occupancy_percent_modelled": 56,
+  "limiting_resource": "amdgpu.vgpr",
+  "spill_count": 0,
+  "static_instruction_mix": {
+    "scalar_alu_count": 329,
+    "vector_alu_count": 444,
+    "wmma_count": 0,
+    "mfma_count": 0,
+    "dot_count": 0,
+    "global_load_count": 42,
+    "global_store_count": 24,
+    "local_memory_count": 0,
+    "scalar_memory_count": 9,
+    "branch_count": 66,
+    "control_count": 92,
+    "conversion_count": 10,
+    "register_move_count": 207,
+    "descriptor_count": 848,
+    "global_load_byte_count": 604
+  },
+  "entry": "g_ink_attn_split_span",
+  "state": "ok"
+}

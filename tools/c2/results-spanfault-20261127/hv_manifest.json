@@ -1,0 +1,9 @@
+{
+  "patcher": "make_hostvis.py",
+  "input": "../results-fulladv-t4-20261127/fulladv.module.loom",
+  "input_sha256": "ab83e0cea3429a7479ac6d29f9a366d64c2be9695e11d49609e221aa4d4397fe",
+  "output": "./spanfault_hv.module.loom",
+  "output_sha256": "f16ee77dde04ece15f43befe8b750007c4a0465c993ffa453d094c00c79aec56",
+  "substitutions": 1,
+  "change": "added 'check.expect.equal actual(%arena) expected(%arena)' to cfa_g_ink_attn_split_span_l1: arena becomes a correctness-role buffer (host_visible materialization)"
+}

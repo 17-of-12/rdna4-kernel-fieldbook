@@ -1,0 +1,278 @@
+{
+  "tool": "bin/kl-arm.py patch",
+  "created": "2026-11-25T20:44:00",
+  "base_package": "[user-home]/kl-arm/build/base-pkg",
+  "arms": {
+    "A": {
+      "program": "[project-home]/projects/inkling/tmp/reproduce/guarded.loom",
+      "program_sha256": "3037bff8d13c88a22bb882b91592175bb2f7818f0b3ed5f2efdeb0ff38cf66d2",
+      "program_bytes": 6054850,
+      "package": "[user-home]/kl-arm/build/A-seq"
+    },
+    "B": {
+      "program": "[project-home]/projects/inkling/tmp/reproduce/bundle/llm.bundle.loom",
+      "program_sha256": "8d6a44e77e1c1f16fb4aebf8e1d78e9eec2a9aa2d1bce39fc3a0a0b6ff6b5478",
+      "program_bytes": 5812011,
+      "package": "[user-home]/kl-arm/build/B-seq"
+    }
+  },
+  "identity": {
+    "regions": {
+      "llm.loom": {
+        "regions": [
+          {
+            "hunk": 0,
+            "bytes": 618,
+            "sha256": "abe0f2843cf22c9ce44b4822f131738d8ef13332b3dad11fb2a95f04e17c388e",
+            "count_A": 1,
+            "count_B": 1
+          },
+          {
+            "hunk": 1,
+            "bytes": 3949,
+            "sha256": "ac9464396b0aaaf0ad5187e0ad8f4512351344bf575ae7dc6fa54c4f42cd3d3b",
+            "count_A": 1,
+            "count_B": 1
+          },
+          {
+            "hunk": 2,
+            "bytes": 747,
+            "sha256": "50a58b0cd953eec239b4daf13613056693414bbbb61e203535f338477de61f51",
+            "count_A": 1,
+            "count_B": 1
+          }
+        ],
+        "patched_sha256": {
+          "A": "28101983411cd20c28ad31c56155c2f90b01de33ef1e6a6fa186ea7724d11491",
+          "B": "46152cd8c8b30f7e9395a5018525a3e7a807895b6209d125e09a3e5abe32c1df"
+        }
+      },
+      "storage.loom": {
+        "regions": [
+          {
+            "hunk": 0,
+            "bytes": 266,
+            "sha256": "1e10b6a0b7a746fa6111e8e18b67a02140fcc6efb513766c2e2bf888c24e2bb9",
+            "count_A": 1,
+            "count_B": 1
+          },
+          {
+            "hunk": 1,
+            "bytes": 958,
+            "sha256": "864009057834e384b3c746a0d9228fe2d51d6bf096e90397ac8880c99cf21584",
+            "count_A": 1,
+            "count_B": 1
+          }
+        ],
+        "patched_sha256": {
+          "A": "5ca4b9c6e294b13fb2c9e7d8819ca3b1a7e1a813a62dd23254808a6ad25cf793",
+          "B": "5ca4b9c6e294b13fb2c9e7d8819ca3b1a7e1a813a62dd23254808a6ad25cf793"
+        },
+        "marker_blocks": {
+          "count": 2,
+          "sha256": [
+            "2bb9b059e540f693841a031063c85706da51c89068749606de8b0e03d28f72ec",
+            "85de5342f727e17fd213405cd52ae5ae091039dc6cb62067b1514375f6ba3b2b"
+          ],
+          "identical_between_arms": true
+        }
+      },
+      "prepare.loom": {
+        "regions": [
+          {
+            "hunk": 0,
+            "bytes": 304,
+            "sha256": "fed883e3177ebd0933d7137fc667d82b140d708ed4b9d113508b7b3e4c2c9ad7",
+            "count_A": 1,
+            "count_B": 1
+          },
+          {
+            "hunk": 1,
+            "bytes": 302,
+            "sha256": "b9459df6496507010243c51f4c392ae1ecea2379300f4663bfebee6d2c23f169",
+            "count_A": 1,
+            "count_B": 1
+          },
+          {
+            "hunk": 2,
+            "bytes": 287,
+            "sha256": "2dba664f57d0499895c98bf166bc19558d10e3ddfaf950cb32431dc0052a4f7f",
+            "count_A": 1,
+            "count_B": 1
+          },
+          {
+            "hunk": 3,
+            "bytes": 431,
+            "sha256": "66e7d1da17c9d04d80508c8d24a51c9a356b3b5f17da9dcf4d0e538f44e59fba",
+            "count_A": 1,
+            "count_B": 1
+          },
+          {
+            "hunk": 4,
+            "bytes": 815,
+            "sha256": "2dc67061e47604c332e238f07740a74fcfbe0c21c092253f1f8c833ee5024c87",
+            "count_A": 1,
+            "count_B": 1
+          }
+        ],
+        "patched_sha256": {
+          "A": "10367c4e9ad266d0d4a477de2bb92a8435d5b7f2d78ad558cda1f9fa07825b70",
+          "B": "10367c4e9ad266d0d4a477de2bb92a8435d5b7f2d78ad558cda1f9fa07825b70"
+        },
+        "marker_blocks": {
+          "count": 5,
+          "sha256": [
+            "4dae2c0f74af975f7f5d320d19cda379bedfb7e32197400725eca9c04775e9a3",
+            "b238eb3307f53040060320ac428422188db9e3d7eaf87846438eb175784929c1",
+            "c1fa4e5f8b3795464e5e0eaecafd9eabb4a2db38f6e5f0f7c7512540fb5bead9",
+            "aaa5799fbc8b38e0b2d8fd9156df3d9a97025968eb74fdb6e5c4ab1c18cb5c83",
+            "6aab0fac9e7491925fbeb28663e824994865d5e1b77cb4c2b79957f0bd5cbaef"
+          ],
+          "identical_between_arms": true
+        }
+      },
+      "control.loom": {
+        "regions": [
+          {
+            "hunk": 0,
+            "bytes": 235,
+            "sha256": "3bc2fe05f32b123ac18c3c65212c753743f5745a220dd186a3e68e75b7281a61",
+            "count_A": 1,
+            "count_B": 1
+          },
+          {
+            "hunk": 1,
+            "bytes": 3311,
+            "sha256": "e80da9656fc2f478697f2bff530774ee800c2687da28c973cc589cdf151256a8",
+            "count_A": 1,
+            "count_B": 1
+          },
+          {
+            "hunk": 2,
+            "bytes": 148,
+            "sha256": "a9288ede13fd12bd612a33d56be37d3e5e4e48fbc9ed0af89bc47631b1186c09",
+            "count_A": 1,
+            "count_B": 1
+          },
+          {
+            "hunk": 3,
+            "bytes": 1435,
+            "sha256": "dd7f20be35d1675cbddf10cf57ad29c8b74677c4fd0404f1035b8ce22a72b7fa",
+            "count_A": 1,
+            "count_B": 1
+          },
+          {
+            "hunk": 4,
+            "bytes": 1595,
+            "sha256": "0bf94e97a67069ad46f48bbf669f8cf67a1d656ddc4220156e023a648ba7d485",
+            "count_A": 1,
+            "count_B": 1
+          }
+        ],
+        "patched_sha256": {
+          "A": "40226f65140ab20ac6c626e146eadbea320707889eb07dae0bf02bde43dbbd12",
+          "B": "40226f65140ab20ac6c626e146eadbea320707889eb07dae0bf02bde43dbbd12"
+        },
+        "marker_blocks": {
+          "count": 3,
+          "sha256": [
+            "a814a417c7d487760134761d2afb0d9e55eba323f36e7e673c6d550ddf0d2869",
+            "9ae0cb07594e64143ed2dcdba4ba8e41c20e176833c1f49f11c4877a43688b0a",
+            "897e50741d5780df796c73f5e8fce6b934f1915385d2cd1b956a40caaa37210f"
+          ],
+          "identical_between_arms": true
+        }
+      },
+      "service.loom": {
+        "regions": [
+          {
+            "hunk": 0,
+            "bytes": 642,
+            "sha256": "c77959ca0c99632d3bac92454174dbc86724bd7a885dd510b927bcf91ae7ec0c",
+            "count_A": 1,
+            "count_B": 1
+          }
+        ],
+        "patched_sha256": {
+          "A": "d728cc91864970c72e794bce26949f401a49c909a66da2a752ad94bc3ec25d97",
+          "B": "d728cc91864970c72e794bce26949f401a49c909a66da2a752ad94bc3ec25d97"
+        }
+      }
+    },
+    "ok": true
+  },
+  "ref_seq_crosscheck": [
+    {
+      "ref": "[user-home]/kl-arm/pull/seqfp8-prog",
+      "files": {
+        "llm.loom": {
+          "ref_sha256": "69fe2cdb53bb326bf192caa9e6d9558499c9ce6d550ba98722c408cef8c70263",
+          "A_sha256": "28101983411cd20c28ad31c56155c2f90b01de33ef1e6a6fa186ea7724d11491",
+          "file_identical": false,
+          "instrument_regions_identical": true
+        },
+        "storage.loom": {
+          "ref_sha256": "5ca4b9c6e294b13fb2c9e7d8819ca3b1a7e1a813a62dd23254808a6ad25cf793",
+          "A_sha256": "5ca4b9c6e294b13fb2c9e7d8819ca3b1a7e1a813a62dd23254808a6ad25cf793",
+          "file_identical": true,
+          "instrument_regions_identical": true
+        },
+        "prepare.loom": {
+          "ref_sha256": "10367c4e9ad266d0d4a477de2bb92a8435d5b7f2d78ad558cda1f9fa07825b70",
+          "A_sha256": "10367c4e9ad266d0d4a477de2bb92a8435d5b7f2d78ad558cda1f9fa07825b70",
+          "file_identical": true,
+          "instrument_regions_identical": true
+        },
+        "control.loom": {
+          "ref_sha256": "b5cb634cb348fd08e19bc590239d55bbc2e075d081bf82594aa554ee3c5cf5d6",
+          "A_sha256": "40226f65140ab20ac6c626e146eadbea320707889eb07dae0bf02bde43dbbd12",
+          "file_identical": false,
+          "instrument_regions_identical": true
+        },
+        "service.loom": {
+          "ref_sha256": "d728cc91864970c72e794bce26949f401a49c909a66da2a752ad94bc3ec25d97",
+          "A_sha256": "d728cc91864970c72e794bce26949f401a49c909a66da2a752ad94bc3ec25d97",
+          "file_identical": true,
+          "instrument_regions_identical": true
+        }
+      },
+      "identical_instrument": true
+    },
+    {
+      "ref": "[user-home]/kl-arm/pull/seqf16-prog",
+      "files": {
+        "llm.loom": {
+          "ref_sha256": "6ed9429ddbd4eca1c88038ff4b352d0e1f6d576488026962c2a7b1bed8b1a836",
+          "A_sha256": "28101983411cd20c28ad31c56155c2f90b01de33ef1e6a6fa186ea7724d11491",
+          "file_identical": false,
+          "instrument_regions_identical": true
+        },
+        "storage.loom": {
+          "ref_sha256": "798d36cab5ed1b23e1224d6575bb4df2ee1e438815031f648b4109a3543da0f3",
+          "A_sha256": "5ca4b9c6e294b13fb2c9e7d8819ca3b1a7e1a813a62dd23254808a6ad25cf793",
+          "file_identical": false,
+          "instrument_regions_identical": true
+        },
+        "prepare.loom": {
+          "ref_sha256": "10367c4e9ad266d0d4a477de2bb92a8435d5b7f2d78ad558cda1f9fa07825b70",
+          "A_sha256": "10367c4e9ad266d0d4a477de2bb92a8435d5b7f2d78ad558cda1f9fa07825b70",
+          "file_identical": true,
+          "instrument_regions_identical": true
+        },
+        "control.loom": {
+          "ref_sha256": "b5cb634cb348fd08e19bc590239d55bbc2e075d081bf82594aa554ee3c5cf5d6",
+          "A_sha256": "40226f65140ab20ac6c626e146eadbea320707889eb07dae0bf02bde43dbbd12",
+          "file_identical": false,
+          "instrument_regions_identical": true
+        },
+        "service.loom": {
+          "ref_sha256": "d728cc91864970c72e794bce26949f401a49c909a66da2a752ad94bc3ec25d97",
+          "A_sha256": "d728cc91864970c72e794bce26949f401a49c909a66da2a752ad94bc3ec25d97",
+          "file_identical": true,
+          "instrument_regions_identical": true
+        }
+      },
+      "identical_instrument": true
+    }
+  ]
+}

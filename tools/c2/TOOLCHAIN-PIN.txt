@@ -1,0 +1,124 @@
+# Toolchain pin for the fp8 attention kernel handoff (P0 deliverable)
+#
+# Every result in this archive (ablation p1/p2, L1 qualification) was produced
+# with EXACTLY this toolchain on [gpu-host] (192.168.4.15, "strix-halo" class host,
+# 2x AMD Radeon AI PRO R9700). Re-running any result with a different SDK
+# build, driver, or program invalidates the comparison — the L1 -27.4% /
+# -28.5% numbers are pinned to the toolchain below, not to "some 0.3.0".
+#
+# Recorded: 2026-11-23 by the P0 reproducibility work.
+#
+# ============================================================================
+# Loom SDK / compiler (the binaries that built the modules and profiled the runs)
+# ============================================================================
+#   loom-serve --version:
+#     version=0.3.0
+#     commit=e2c41a720363911c04606ce0f4417e2d55630352
+#       = "[Loom] Prepare SDK 0.3.0 (#3539)", 2026-11-21 15:00:37 -0800
+#         (fetched from github.com/ROCm/hrx-system to verify; the local
+#          checkout is a depth-1 clone of main @ 54b42d1d "Advance SDK
+#          development identity to 0.3.1 (#3540)" and does not carry the
+#          build commit in its local history)
+#     BuildID=87da3259f55565fe9d883e1e1869e20b2b4c86a3
+#   venv:        [deploy-root]/venv03  (pip package hrx-loom 0.3.0, Python 3.14)
+#   ELF BuildIDs (readelf -n, [deploy-root]/venv03/bin/):
+#     loom-serve      87da3259f55565fe9d883e1e1869e20b2b4c86a3
+#     loom-benchmark  73663d7f85b05b9867336d60f697a30d92d3305c
+#     libloomc.so     29597b1bd99f84d237282dd2d86604bc210a0d11
+#   Source repo:  github.com/ROCm/hrx-system
+#     checkout [user-home]/build/hrx-system @ 54b42d1d (main, depth 1)
+#
+# ============================================================================
+# Host / driver / GPU
+# ============================================================================
+#   kernel/driver: 7.0.0-38-generic (amdgpu; uname -r == driver version)
+#   GPUs (rocm-smi):
+#     GPU[0]  unique id 0x4797dac4c488b2e2  R9700 gfx1201 SKU APM107573
+#             (serves qwen35 :8081 — NOT used by any result in this archive)
+#     GPU[1]  unique id 0xdf296ae94fa9916a  R9700 gfx1201 SKU APM107573
+#             (the benchmark device: --device=amdgpu://GPU-df296ae94fa9916a,
+#              production service loom-serve-gfx12 on :8402)
+#   KNOWN DEFECT (harness, fixed in P1): the provenance.json "gpu_unique_id"
+#   of every run recorded before this fix contains GPU[0]'s id (0x4797dac...),
+#   because the old code took `rocm-smi --showuniqueid | grep -m1` = the FIRST
+#   GPU, not the benchmarked one. The authoritative record of the device each
+#   replay ran on is the device row's device_uri/uuid in the replay JSONL: all
+#   27 recorded device rows are amdgpu://GPU-df296ae94fa9916a (GPU[1]).
+#   verify_reproducibility.py binds every replay to that URI.
+#   Production service: loom-serve-gfx12.service, model inkling-fp8-4x192k,
+#     served from [deploy-root]/models/inkling-fp8-4x192k/program.loom,
+#     --device=amdgpu://GPU-df296ae94fa9916a, port 8402.
+#     Drain protocol (measure_span.py, fixed in P1):
+#       POST /v1/models/drain  -> verify /v1/status admission == "drained"
+#       -> wait until queued/active/held/tokenizer counters are all 0 AND
+#          /v1/sessions (X-Loom-Model) has no session with a non-null request
+#       -> systemctl stop
+#     Restore is all-or-nothing: start -> POST /v1/models/undrain ->
+#       verify admission == "open" -> require a real 200 chat completion.
+#
+# ============================================================================
+# Program + kernel artifacts (sha256)
+# ============================================================================
+#   work/fp8/llm.fp8.loom          d30ae3eba6cc097e6c12c28e840888232251ca181b41a8237b897751e7402877
+#     (base fp8 program; the ablation A/B/C/D/E + fp8 span baselines built from it)
+#   Variant programs (tmp/ablation/variants/), rebuilt byte-identical offline
+#   from the base program by tools/c2/ablation/build_variants.py (count-
+#   asserted text transforms of the g_ink_attn_split_span body; L1 keeps the
+#   production kernel and appends the specialized one):
+#     prog_A.loom   d30ae3eba6cc097e6c12c28e840888232251ca181b41a8237b897751e7402877  (= base, unmodified)
+#     prog_B.loom   152020738676dedc5892c4eba226dfa1b396e02505b4bd278a11502e85c2408f
+#     prog_C.loom   b335f2b84fb8c5ce5c8d494f0a6d871451641239d01f9ddf149f2269e46a027f
+#     prog_D.loom   d0cd9b906d7f3d83ccaee9eb5f6a79d602f1bd2e5c4a9db6c51162e9d8314a24
+#     prog_E.loom   ba8dab9f4893b42bc416b6c01e42858e73af576fe4dff9721d2af9e7abb55ef5
+#     prog_L1.loom  36df971c7c6a76c0c7950828989c90a6c4f6dfe043aa52445426423fb2a5eab6
+#       (the L1 variant: base program with the specialized L1 kernel appended;
+#        THIS is the program every PL* run and the P3 qualification run built
+#        its module from)
+#   llm.orig.f16.loom               10d92c99e9241270a526885bca4a3f993cb144f1d2cd03aac16b8a7085cfaa88
+#     (the original f16 program before the fp8 KV splice; [gpu-host]
+#      ~/c2/programs/llm.orig.loom (moved off /tmp 2026-11-24; a reboot would
+#      have destroyed the pinned input). The companion f16 deliverable run
+#      evidence/results-l1final-20261123-084547 — the "L1 span timing run",
+#      2.5711 ms device p50 @184K/l1 — built its module from THIS file with
+#      C25_KV=f16. It is NOT the fp8 program; its split_span kernel differs
+#      because it loads f16 KV.)
+#   Both base programs are pinned byte-for-byte in the archive at
+#   dist/pkg/inkling-kernel-handoff/programs/ (see its README.md), so the
+#   archive is self-contained: program + tool + bodies + evidence.
+#
+#   Kernel-block sha256 (build_module25 extraction: kernel.def to next
+#   top-level directive, trailing blanks trimmed) — the value every run's
+#   build.log records and the validator re-derives per run:
+#     fp8 base split_span      525ac890ee742993bc80c6a74a0d4e9af7947e69550d240c96015c19e51c7655
+#     f16 orig split_span      1dfc7680af6b2f3559cfa771721e945ac84d1cc954471729d40c1fad572a8b8d
+#     split_swa_span (both)    6fbfa9bed485deb3a6b78b3d2332d540f96066b47e61538136834e319c0d86b2
+#     L1 kernel (L1 variant)   85281f9b1e66b7d688d15f43e609587f837d7608e35bf7df17b2d5b9918efc6b
+#   kernels/fp8/g_ink_attn_split_span.loom
+#                                  525ac890ee742993bc80c6a74a0d4e9af7947e69550d240c96015c19e51c7655
+#     (the production base kernel, 453 lines, verbatim from the program)
+#   kernels/fp8/g_ink_attn_split_span_l1.loom
+#   tools/c2/ablation/bodies/L1_specialized.loom
+#   tools/c2/bodies/L1_specialized.loom
+#                                  85281f9b1e66b7d688d15f43e609587f837d7608e35bf7df17b2d5b9918efc6b
+#     (the specialized L1 body — all three copies must hash identically;
+#      build_module25.py logs "kernel g_ink_attn_split_span_l1 sha256 ..."
+#      for every module build and the run directories record it)
+#
+# ============================================================================
+# Reproducing a result
+# ============================================================================
+#   1. Check this file: loom-serve --version must print the same version +
+#      commit + BuildID; the pinned program's sha256 must match above.
+#   2. tools/c2/verify_reproducibility.py (offline, no GPU) verifies the full
+#      chain: L1 body + base-program + variant-program hashes; byte-identical
+#      offline rebuild of all six variant programs from the pinned fp8 base;
+#      regeneration of the L1 checks + module from the REBUILT program;
+#      and, per recorded run, a re-derivation from the raw JSONL of the target
+#      binding (profile function == compile entry == checks launch ==
+#      provenance), the module binding (build.log kernel-block hash == kernel
+#      extracted from the run's pinned program, variant identified per run),
+#      and the oracle gate (non-diagnostic: >=3 passing expectations per
+#      sample; diagnostic: expectation-free, stamped).
+#   3. The run directories carry provenance.json (program sha, kernel
+#      hashes, GPU id, variant, diagnostic flag) and summary.json
+#      (per-case per-replay device samples + correctness state).
