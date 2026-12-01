@@ -1,4 +1,4 @@
-# MoE M=16 row-tile window — Venus side (2026-11-27)
+# MoE M=16 row-tile window — [ci-host] side (2026-11-27)
 
 Emulator (rocjitsu gfx1201, [ci-host]) evidence for the M=16 MoE row-tile
 variant: bit-exact equivalence against the live serving program and the

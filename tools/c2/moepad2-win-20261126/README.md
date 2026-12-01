@@ -21,7 +21,7 @@ failed and why, without re-running to make it green.
 
 What is deployed on [gpu-host] at window start is verified to be A (preflight
 refuses otherwise). B is byte-identical to §37's B, so §37's card
-equivalence evidence (bit-exact dumps, A-vs-Venus reference) carries over
+equivalence evidence (bit-exact dumps, A-vs-[ci-host] reference) carries over
 unchanged; this window is timing only.
 
 ## Cases / method (verbatim from §37's window)
@@ -168,7 +168,7 @@ file. `deploy_soak2.sh` (pinned, runs on [gpu-host]) implements exactly:
 | `pins.json` | generated at transfer: sha256 of every frozen input |
 | `evidence/` | pulled back after the runs: orchestrate.log, run logs, summaries, results.json, soak/health records |
 
-Casper window dir: `[user-home]/c2/moepad2-win-20261126/` (runs, dumps
+[gpu-host] window dir: `[user-home]/c2/moepad2-win-20261126/` (runs, dumps
 and logs stay there). Immutable inputs (modules, checks, fixtures, arm
 programs) are hardlinked from the §37 [gpu-host] window dir — byte-identical,
 sha re-verified at preflight; nothing is re-transferred or regenerated

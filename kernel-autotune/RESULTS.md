@@ -3750,7 +3750,7 @@ touches it without changing the tiling is **k-loop prefetch depth** (2–3 stage
 - **Pre-registered tripwire** (for a card window, if ever scheduled): proceed only if gu Δ ≤ −10% with the
   4-kernel sum ≤ −8% and controls within 2%; if |gu Δ| < 2% (M16-class), declare the per-tile steady state
   access-pattern-bound and close the MoE-prefill lane permanently.
-- **Why not built now**: it is not a smallest variant of anything falsifiable on Venus (the emulator gives
+- **Why not built now**: it is not a smallest variant of anything falsifiable on [ci-host] (the emulator gives
   no cycles or L2 counters), its expected value is below bar against the M16 prior, and fail-closed
   discipline does not ship a plausible-looking rewrite to a card that already answered NEUTRAL to the
   closest change.
@@ -3786,7 +3786,7 @@ investigation). Peak 643 GB/s and the 88–93% streaming band: docs/30 (ATTN-153
 **Item.** §49 left exactly one untested mechanism in the prefill-MoE tile family: a 2–3 stage k-loop
 prefetch in the gu/dn rdna4 tile kernels (filed tripwire: proceed only if gu Δ ≤ −10% and 4-kernel sum
 ≤ −8% with controls within 2%; if |gu Δ| < 2%, declare the steady state access-pattern-bound and close
-permanently). This section does the part that can be done honestly on Venus — reads the steady state on
+permanently). This section does the part that can be done honestly on [ci-host] — reads the steady state on
 the live program, says what limits it with arithmetic, and shows the pipeline is **not** the limiter,
 so no variant is built and the lever is closed rather than merely "filed, not built".
 
@@ -3796,7 +3796,7 @@ The §49 named kernels (`g_ink_moe_gu_nvfp4_w1_k2304_r4` :22561 / `g_ink_moe_dn_
 :23030) are the **decode** (t<64) per-token path: a single `scf.for` over R rows (:22759/:23173) with
 direct global→ALU dequant→MMA — no k-loop, no barrier, no stage. The 1-stage prefetch + per-step
 barrier structure §49 describes is exclusively the **prefill** rdna4 tile family, which is what the
-877.6/423.6 µs card numbers belong to. On Venus (rdna4, nvfp4 model — weight views 382,205,952 B /
+877.6/423.6 µs card numbers belong to. On [ci-host] (rdna4, nvfp4 model — weight views 382,205,952 B /
 191,102,976 B at :51291/:51293) the chain dispatches:
 
 - `g_moe_ggu_nvfp4_fused_sc_k2304_rdna4` (def :44610, 88 launches)
@@ -3824,7 +3824,7 @@ slots/SIMD (32/CU), 64 KB LDS/CU, 2,350 MHz fcompute. gu is LDS-limited at 2 WGs
 (2 × 27,648 = 55,296 ≤ 65,536 < 3 × 82,944) = **8 waves/SIMD = exactly one workgroup pipeline per
 SIMD**; dn 3 WGs/CU (24 waves = 12/SIMD). M16 (§46) ran 4 WGs/CU × 2 waves = **2 independent
 workgroup pipelines per SIMD**. The emulator is `exec_mode: functional` — no cycles, no L2 counters;
-cycle-level questions are by construction unanswerable on Venus.
+cycle-level questions are by construction unanswerable on [ci-host].
 
 ### Step 2 — what limits the steady state, with arithmetic
 
@@ -3891,7 +3891,7 @@ card window, §46. The 1-stage prefetch + per-step barrier costs nothing measura
 gap (700-1,100 ns) covers the DRAM latency (500-900 ns) in base, and the card's own M16 window — the
 smallest change that adds stall-hiding parallelism — returned NEUTRAL. A 2-3 stage prefetch is
 expected to land at |gu Δ| < 2% (the tripwire's own access-pattern-bound branch) with a nonzero
-VGPR-occupancy regression risk, and it is untestable for its mechanism on Venus (functional-only
+VGPR-occupancy regression risk, and it is untestable for its mechanism on [ci-host] (functional-only
 emulator). **Per the task's step 5: the pipeline is not the limiter, so no variant is built and the
 MoE-prefill prefetch lane is closed.** The tripwire stands as written should anyone ever schedule the
 window; its −10% branch would require a mechanism M16 has already falsified.
@@ -3900,7 +3900,7 @@ The only unclaimed headroom above this (§49's residual to the 88-93% band) is t
 itself — the 36 B chunk granularity and 1,296 B row stride (e.g. a wider row tile or a repacked
 weight layout) — a different and larger rewrite class, out of scope here.
 
-### Provenance (2026-11-28; Venus only, no card, no variant built, no patcher touched)
+### Provenance (2026-11-28; [ci-host] only, no card, no variant built, no patcher touched)
 
 Live program `113c95b7adade…` (5,849,037 B) hash-verified. Kernel IR: gu def :44610 (k-loop :44856,
 barriers :44963/:45064, prefetch issue :44970/:44996-45001, MMA :45003-45063, yield :45065); dn def

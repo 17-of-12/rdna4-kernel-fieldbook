@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # deploy_combl1.sh — deploy the combinel1 composite to the Inkling card and
-# soak it. RUN ON CASPER, ONLY after:
+# soak it. RUN ON [gpu-host], ONLY after:
 #   (a) run_oracle.sh: s_eff=256 byte-exact, s_eff=128 within 1 byte, meta
 #       allclose, base-in-B byte-identical (results/oracle_verdict.json ok),
 #   (b) predeploy_combl1.sh: verdict ok_health && ok_soak_floor (README rule).

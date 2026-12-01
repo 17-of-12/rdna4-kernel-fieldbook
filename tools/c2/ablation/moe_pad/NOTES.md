@@ -1,6 +1,6 @@
 # MoE bucketed padding-row kill (2026-11-26) — equivalence evidence
 
-Task: kill the MoE padding-row stores. Venus only, no card. The bucketed
+Task: kill the MoE padding-row stores. [ci-host] only, no card. The bucketed
 rdna4 MoE path allocates a 64-row tile per expert plus a reserve pool of
 t/8 tiles (512/2048/4096 rows at t = 64/256/512); rows past each tile's
 live count (rowmap = -1, pos = -1) are padding. The base program computes and stores those padding rows on every
@@ -78,7 +78,7 @@ wave-granularity corner:
   rows and nothing else.
 - The patch writes no new values anywhere; it only skips stores.
 
-## Harness (Venus emulator, no card)
+## Harness ([ci-host] emulator, no card)
 
 Everything lives in `[user-home]/moepad/` on [ci-host] (687 GB scratch;
 the earlier attempt died on EDQUOT by writing multi-GB fixtures to
@@ -141,7 +141,7 @@ out-tiles × 16×16×4 B; dn the same × 36 out-tiles; row_scale skips the
 in-tile padding rows × (8 + 2304) B. The reserve tiles were already
 skipped by base's `%rt_used` guard — they are not part of the delta.
 
-## Emulator counters (Venus, host-sim wall time)
+## Emulator counters ([ci-host], host-sim wall time)
 
 Per kernel, base → variant (Δ). Register pressure unchanged
 (sgprs/vgprs identical across arms). "load"/"store" split the
@@ -200,7 +200,7 @@ Artifacts under `[user-home]/moepad/`: `hsaco/{base,variant}/`,
 
 ## Boundaries / not claimed
 
-- No card was used; all numbers are Venus emulator (host-sim).
+- No card was used; all numbers are [ci-host] emulator (host-sim).
 - The q8_0-fused rdna4 gu/dn kernels carry the identical guard (same
   probes, same epilogue text) but the bridge chain exercised the
   nvfp4 variants; the q8_0 pair is covered by patch-structure only.

@@ -104,8 +104,8 @@ BIN = os.path.join(REPO, "bin")
 C4_LADDER = os.path.join(WIN_DIR, "..", "c4_ladder.py")
 
 GIB = 2 ** 30
-CASPER = "[user]@192.0.2.15"
-SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", CASPER]
+[gpu-host] = "[user]@192.0.2.15"
+SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", [gpu-host]]
 STAGE = "[user-home][user-home]/draft195"         # window scratch on the card — MUST equal kl_window.sh's hardcoded ROOT (pinned helper); the run-1-era contents were archived to [user-home][user-home]/draft195-20261129-evidence before this window (deviation G2_SCRATCH_ROOT_CONSTRUCTION)
 MODEL = "inkling-fp8-4x192k"
 BASE_CARD = "http://127.0.0.1:8402"

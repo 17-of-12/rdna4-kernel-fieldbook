@@ -4,7 +4,7 @@
 Window: MoE M=16 row tile A/B on the card (tools/c2/moe16-win-20261127/).
 
 Byte-identical conversion (no RNG, no reinterpretation beyond the pinned
-dtype/shape): the Venus moe16 harness's per-arm chain intermediates
+dtype/shape): the [ci-host] moe16 harness's per-arm chain intermediates
 ([user-home]/moe16/run/{base,variant}/t{t}/*.bin — the outputs of that
 arm's own bucket/gu/row_scale/dn kernels, sentinel-filled) become the
 card cases' inputs; arm A reads the base-arm bytes, arm B the variant-arm

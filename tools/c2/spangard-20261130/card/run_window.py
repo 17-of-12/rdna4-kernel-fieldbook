@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SpanGuard card window runner (pre-registered: card/README.md, sequence step 4-5).
 
-Runs ON CASPER (the card host; uses sudo, systemctl, rocm-smi).
+Runs ON [gpu-host] (the card host; uses sudo, systemctl, rocm-smi).
 
   <venv python> run_window.py <window_dir> [--only P1_S1,P0_S6]
                        [--replays 3] [--chain-replays 2]

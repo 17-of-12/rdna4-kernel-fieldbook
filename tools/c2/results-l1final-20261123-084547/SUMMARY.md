@@ -4,7 +4,7 @@ Deliverable run for `g_ink_attn_split_span` per-dispatch DEVICE timings at
 184,000 context depth, span lengths 1/2/4/8/16 (production decode with
 draft_depth=0 verifies ~1 token per span, so length=1 is the shape that matters).
 
-Casper run dir: `[user-home]/c2/results/l1final-20261123-084547`
+[gpu-host] run dir: `[user-home]/c2/results/l1final-20261123-084547`
 Fixtures: `[user-home]/c2/scratch/fixtures-l2` (2.09 GB, C25_DEPTHS=8192,184000)
 Driver: `../run_l1_final.sh` (this run's output: `driver.out`)
 

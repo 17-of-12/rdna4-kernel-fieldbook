@@ -75,8 +75,8 @@ BIN = os.path.join(REPO, "bin")
 C4_LADDER = os.path.join(WIN_DIR, "..", "c4_ladder.py")
 
 GIB = 2 ** 30
-CASPER = "[user]@192.0.2.15"
-SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", CASPER]
+[gpu-host] = "[user]@192.0.2.15"
+SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", [gpu-host]]
 STAGE = "[user-home][user-home]/draft195"          # window scratch on the card (only writable area besides the drop-in)
 MODEL = "inkling-fp8-4x192k"
 BASE_CARD = "http://127.0.0.1:8402"

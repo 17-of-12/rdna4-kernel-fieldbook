@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # deploy_soak2.sh — deploy bundle+moe_pad to the Inkling card and soak it.
-# RUN ON CASPER, ONLY after analyze_moepad2.py returns a WIN verdict for
+# RUN ON [gpu-host], ONLY after analyze_moepad2.py returns a WIN verdict for
 # window moepad2-win-20261126 (pre-registered in README.md; AGENTS.md §1
 # deployment clause). GPU 1 only; [deploy-root] written only at the program
 # file. Any verification failure -> automatic rollback to the backup.

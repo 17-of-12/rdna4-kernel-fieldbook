@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # run_window.sh — reproduce/localise driver for the 2026-11-26 bundle deploy
-# degradation. Runs AS [user] ON CASPER. Sequence is pre-registered in
+# degradation. Runs AS [user] ON [gpu-host]. Sequence is pre-registered in
 # README.md (written before the first run): B first, then A, same 3-run
 # no-restart sequence at depth ~84k each; follow-ups (B at 32k x3, B at 124k
 # x1) only if B dies. Any failure halts the driver and restores production

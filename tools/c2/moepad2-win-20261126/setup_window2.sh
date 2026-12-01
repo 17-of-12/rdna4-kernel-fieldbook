@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# setup_window2.sh — moe_pad re-run window (corrected control rule), ON CASPER.
+# setup_window2.sh — moe_pad re-run window (corrected control rule), ON [gpu-host].
 # Verifies every pinned runtime input, then builds the arm scratch packages +
 # deploy docs. Run as [user] on [gpu-host] BEFORE orchestrate2.sh. No service
 # changes. Convention (as section-37 window): scratch package = cp -al

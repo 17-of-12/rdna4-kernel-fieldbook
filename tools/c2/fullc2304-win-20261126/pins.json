@@ -4,7 +4,7 @@
   "file": "tmp/reproduce/moe_pad/llm.moe_pad.loom",
   "sha256": "472c4e015ad0d6ef6677bd453c2e41d5b64373f5d0f235dfa116811088f960ae",
   "size": 5812454,
-  "live_on_[gpu-host]": "472c4e015ad0d6ef6677bd453c2e41d5b64373f5d0f235dfa116811088f960ae"
+  "live_on_casper": "472c4e015ad0d6ef6677bd453c2e41d5b64373f5d0f235dfa116811088f960ae"
  },
  "programs": {
   "llm.fullc2304.loom": "9bcdfe186111f89a68fa7e1a3755c7cdf0b08e0f4d1bbab1292a0c729d7672fb",

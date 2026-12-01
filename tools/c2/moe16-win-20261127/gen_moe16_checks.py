@@ -26,14 +26,14 @@ their workgroup_size from the extracted kernel.def config: 256 for M64,
 64 for M16.)
 
 Shapes (balanced deterministic fixtures, expert a%128, t/16 live rows per
-expert — the Venus moe16 harness shapes):
+expert — the [ci-host] moe16 harness shapes):
   t=64  (ta=512,  live=4 /expert)   GATE
   t=256 (ta=2048, live=16 /expert)  GATE
   t=512 (ta=4096, live=32 /expert)  DIAGNOSTIC ONLY (out of the frozen
                                      gate; the emulator census says the
                                      chain regresses to x1.33 here)
 
-Inputs are the Venus harness's own per-arm chain intermediates
+Inputs are the [ci-host] harness's own per-arm chain intermediates
 ([user-home]/moe16/run/{base,variant}/t{t}/), converted byte-identically
 to .npy by convert_fixtures.py: arm A's cases read the base-arm
 intermediates, arm B's the variant-arm ones (each arm's single-kernel case

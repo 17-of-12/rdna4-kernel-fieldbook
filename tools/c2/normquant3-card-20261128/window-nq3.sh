@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# window-nq3.sh - normquant3 card window (CASPER): the fixed soak gate +
+# window-nq3.sh - normquant3 card window ([gpu-host]): the fixed soak gate +
 # the AGENTS.md s1 deployment for normquant 113c95b7 over live 9a074ca9.
 #
 # Phases (usage on [gpu-host]):

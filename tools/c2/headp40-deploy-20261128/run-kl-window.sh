@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # headp40 KL window (2026-11-28): the docs/23 L2 gate as the deploy arbiter.
-# RUN ON CASPER, after setup_headp40.sh has staged this window to $ROOT and
+# RUN ON [gpu-host], after setup_headp40.sh has staged this window to $ROOT and
 # verified every pin.
 #
 # Arms (capture-patched; instrument identity asserted at build time by

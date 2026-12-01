@@ -81,4 +81,4 @@ Two further checks:
   this answer; the orchestrator decides).
 
 Scratch: `[user-home]/e5/` (HSACOs, disassemblies, notes; re-creatable from the
-commands above). Venus only, no card, no [gpu-host] writes, no program files modified.
+commands above). [ci-host] only, no card, no [gpu-host] writes, no program files modified.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # setup_headp40.sh — stage the headp40 deploy window to [gpu-host] and prepare
-# everything the ladder needs. Run from VENUS (the repo host).
+# everything the ladder needs. Run from [ci-host] (the repo host).
 #
 # Steps:
 #   1. pin-check every repo file that will be staged (fail-closed);
@@ -21,7 +21,7 @@
 
 set -Eeuo pipefail
 
-CASPER=[user]@192.0.2.15
+[gpu-host]=[user]@192.0.2.15
 ROOT_R=[user-home]/headp40-deploy
 WIN=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$WIN/../../.." && pwd)
@@ -69,20 +69,20 @@ chk "$REPO/tmp/reproduce/headp40v2/prepare/prepare.headp40v2.loom" "$PREP_VARIAN
   || die "variant prepare size mismatch"
 say "ok: local pins"
 
-say "step 2: stage to $CASPER:$ROOT_R"
-ssh -o BatchMode=yes "$CASPER" "mkdir -p $ROOT_R/{bin,tools,progs,pkgs,docs,results,build,logs}"
+say "step 2: stage to $[gpu-host]:$ROOT_R"
+ssh -o BatchMode=yes "$[gpu-host]" "mkdir -p $ROOT_R/{bin,tools,progs,pkgs,docs,results,build,logs}"
 rsync -a --exclude 'results/' --exclude 'build/' --exclude 'patched/' \
       --exclude 'progs/' --exclude 'pkgs/' --exclude 'docs/' --exclude 'logs/' \
-      "$WIN/" "$CASPER:$ROOT_R/"
-rsync -a "$REPO/bin/kl-arm.py" "$REPO/bin/kl-patch-seq.py" "$CASPER:$ROOT_R/bin/"
-rsync -a "$REPO/tools/kl-depth2.py" "$REPO/tools/c2/ablation/make_prep_headp40_v2.py" "$CASPER:$ROOT_R/bin/"
-rsync -a "$REPO/tools/c2/c4_ladder.py" "$REPO/tools/c2/deployfail-20261127/health_probe.py" "$CASPER:$ROOT_R/tools/"
-rsync -a "$REPO/tmp/reproduce/headp40v2/llm.headp40v2.loom" "$CASPER:$ROOT_R/progs/"
-rsync -a "$REPO/tmp/reproduce/headp40v2/prepare/prepare.headp40v2.loom" "$CASPER:$ROOT_R/progs/"
+      "$WIN/" "$[gpu-host]:$ROOT_R/"
+rsync -a "$REPO/bin/kl-arm.py" "$REPO/bin/kl-patch-seq.py" "$[gpu-host]:$ROOT_R/bin/"
+rsync -a "$REPO/tools/kl-depth2.py" "$REPO/tools/c2/ablation/make_prep_headp40_v2.py" "$[gpu-host]:$ROOT_R/bin/"
+rsync -a "$REPO/tools/c2/c4_ladder.py" "$REPO/tools/c2/deployfail-20261127/health_probe.py" "$[gpu-host]:$ROOT_R/tools/"
+rsync -a "$REPO/tmp/reproduce/headp40v2/llm.headp40v2.loom" "$[gpu-host]:$ROOT_R/progs/"
+rsync -a "$REPO/tmp/reproduce/headp40v2/prepare/prepare.headp40v2.loom" "$[gpu-host]:$ROOT_R/progs/"
 say "ok: staged"
 
 say "step 3-6: [gpu-host]-side verification, compile gate, scratch package"
-ssh -o BatchMode=yes "$CASPER" "bash -s" <<EOSH
+ssh -o BatchMode=yes "$[gpu-host]" "bash -s" <<EOSH
 set -Eeuo pipefail
 ROOT=$ROOT_R
 LIVE_SHA=$LIVE_SHA; LIVE_SIZE=$LIVE_SIZE

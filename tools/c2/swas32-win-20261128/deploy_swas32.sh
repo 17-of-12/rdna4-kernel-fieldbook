@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # deploy_swas32.sh - the AGENTS.md §1 deployment clause, applied to
 # program/llm.loom ONLY (deploy_scope: prepare.loom unchanged). RUN ON
-# CASPER, ONLY after results/predeploy_verdict.json has ok_health &&
+# [gpu-host], ONLY after results/predeploy_verdict.json has ok_health &&
 # ok_soak_floor (same-session live floor met on the variant drop-in).
 #
 # Clause, verbatim in practice: backup the live program with a sha256

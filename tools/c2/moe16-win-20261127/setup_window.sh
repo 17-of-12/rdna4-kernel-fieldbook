@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# setup_window.sh — build the arm scratch packages + deploy docs ON CASPER.
+# setup_window.sh — build the arm scratch packages + deploy docs ON [gpu-host].
 # Run as [user] on [gpu-host] after transfer, BEFORE orchestrate_moe16.sh. No
 # service changes. moe_pad-window convention: scratch package = cp -al
 # hardlink copy of the production package with ONLY program/llm.loom

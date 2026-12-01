@@ -28,7 +28,7 @@ card decision: chain SPAN in device ticks (10 ns/tick), 5 profiled replays
 - **FB** `FB_cardmod.loom` — deployed + the c2304 fix + Fusion B fused kernel.
 
 Built by `make_cardmods.py` (text-exact, fail-closed, pinned to the deployed
-sha). Every kernel was compiled standalone on the host (Venus, loom-compile)
+sha). Every kernel was compiled standalone on the host ([ci-host], loom-compile)
 before any card work — that is the proof the chan_off fix is correct.
 
 ## Fixtures (gen_fuse_fixtures.py, bridge-verified)

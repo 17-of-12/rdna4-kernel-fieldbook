@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # preflight_pairwin3.sh — verify every pinned value BEFORE pair window 3.
-# Runs AS [user] ON CASPER. No service changes. Any mismatch REFUSES with a
+# Runs AS [user] ON [gpu-host]. No service changes. Any mismatch REFUSES with a
 # named error (fail closed): the window must not start on the wrong program,
 # the wrong drop-in, or an unpinned harness.
 #

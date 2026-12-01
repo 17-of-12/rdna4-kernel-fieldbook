@@ -81,7 +81,7 @@
    "dead_A_nonfill_rows": 0
   }
  },
- "a_vs_[ci-host]_ref": {
+ "a_vs_venus_ref": {
   "shape_match": true,
   "bit_exact": true,
   "diff_elems": 0

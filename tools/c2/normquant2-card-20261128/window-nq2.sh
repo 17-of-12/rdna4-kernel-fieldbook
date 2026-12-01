@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# window-nq2.sh - normquant2 card window (CASPER): equivalence + service
+# window-nq2.sh - normquant2 card window ([gpu-host]): equivalence + service
 # level + timing, with the re-derived tripwire bound (rules.json).
 #
 # This window REOPENS the 2026-11-28 normquant STOP (trap 20: the old window

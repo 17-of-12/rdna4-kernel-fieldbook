@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SpanGuard service lane (pre-registered: card/README.md, sequence steps 3 and 5).
 
-Runs ON CASPER. Drives the pre-registered mixed-batch request sets
+Runs ON [gpu-host]. Drives the pre-registered mixed-batch request sets
 (S, M2, M3, C4) against the live service on :8402 for one arm (P0 = live
 program, P1 = patched variant), polling /metrics every 100 ms and diffing
 per epoch (delta completed_epochs, delta decode_tokens, delta

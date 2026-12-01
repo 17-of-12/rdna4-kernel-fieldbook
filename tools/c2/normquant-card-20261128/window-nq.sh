@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# window-nq.sh - normquant card window (CASPER): equivalence + service
+# window-nq.sh - normquant card window ([gpu-host]): equivalence + service
 # level + timing.
 #
 # Phase PREP: extract_weights.py (gguf -> 17.4 GB packed buffer + head_q8

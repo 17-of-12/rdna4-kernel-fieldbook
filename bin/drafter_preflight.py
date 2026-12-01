@@ -1025,7 +1025,7 @@ PINS = {
                     "Inkling-2-Mini"),
 }
 
-CASPER = "ssh -o BatchMode=yes -o ConnectTimeout=8 [user]@192.0.2.15"
+[gpu-host] = "ssh -o BatchMode=yes -o ConnectTimeout=8 [user]@192.0.2.15"
 LEAN_KERNEL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                            "..", "lean-kernel")
 
@@ -1055,7 +1055,7 @@ def _artifact(key):
                             pkg, "program", fname)
         try:
             os.makedirs(os.path.dirname(dest), exist_ok=True)
-            p = subprocess.run(CASPER + f" 'timeout 15 cat [deploy-root]/{pkg}/program/{fname}'",
+            p = subprocess.run([gpu-host] + f" 'timeout 15 cat [deploy-root]/{pkg}/program/{fname}'",
                                shell=True, capture_output=True, text=True, timeout=60)
             if p.returncode == 0 and p.stdout.strip():
                 with open(dest, "w", encoding="utf-8") as fh:

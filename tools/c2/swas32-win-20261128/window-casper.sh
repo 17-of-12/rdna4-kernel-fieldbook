@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# window-[gpu-host].sh - swas32 card window: equivalence + timing phases (CASPER).
+# window-[gpu-host].sh - swas32 card window: equivalence + timing phases ([gpu-host]).
 #
 # Phase E: run_equiv.py   - both arms run their OWN split->combine_l1->
 #                           combine_l1_merge chain on the production card,

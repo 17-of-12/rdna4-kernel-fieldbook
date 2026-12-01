@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # predeploy_swas32.sh - same-session A control + swas32 pre-deploy soak
-# ([gpu-host]). RUN ON CASPER, ONLY after window-local.sh computed verdict WIN
+# ([gpu-host]). RUN ON [gpu-host], ONLY after window-local.sh computed verdict WIN
 # (equivalence PASS + accept rule met) and rsynced the verdict + gate here.
 #
 # Ladder (pre-registered in rules.json "soak"):

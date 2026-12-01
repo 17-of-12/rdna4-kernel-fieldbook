@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run_batch_window.sh — end-to-end batch window driver. Runs AS [user] ON CASPER.
+# run_batch_window.sh — end-to-end batch window driver. Runs AS [user] ON [gpu-host].
 #
 # Arms (hash-pinned, regenerated 2026-11-26 UTC by tools/c2/reproduce_program.sh bundle):
 #   A deployed 3037bff8d13c…  (production, [deploy-root]/Inkling-2-Mini-fp8kv/program/llm.loom)

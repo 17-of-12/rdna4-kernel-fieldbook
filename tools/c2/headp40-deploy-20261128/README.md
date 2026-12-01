@@ -257,16 +257,16 @@ recorded — otherwise this note stands as the record.
 
 - `README.md` — this pre-registration.
 - `rules.json` — machine-readable rules (single source of truth; sha-pinned by every consumer).
-- `setup_headp40.sh` — run from VENUS: pin-check → stage to [gpu-host] → on-card
+- `setup_headp40.sh` — run from [ci-host]: pin-check → stage to [gpu-host] → on-card
   re-verify → compile gate (p40 HSACO live vs variant) → scratch package
   (cp -al, both program files swapped) → deploy doc → serve-variant selftest.
-- `run-kl-window.sh` — run on CASPER: the KL gate (8/8 pins verified per arm;
+- `run-kl-window.sh` — run on [gpu-host]: the KL gate (8/8 pins verified per arm;
   exits 2 without a PASS verdict).
 - `verify_seq_identity.py` — text-identity gate (live vs variant; B prepare =
   A capture-patched prepare + exactly the single @policy retarget edit).
-- `predeploy_headp40.sh` — run on CASPER: same-session A control + variant
+- `predeploy_headp40.sh` — run on [gpu-host]: same-session A control + variant
   pre-soak (drop-in), floor rule, production restore + hash verify.
-- `deploy_headp40.sh` — run on CASPER: the §1 clause on both program files,
+- `deploy_headp40.sh` — run on [gpu-host]: the §1 clause on both program files,
   post-soak, automatic two-file rollback on any miss.
 - `score_and_verdict.py` — metric extraction + pre-registered gates →
   `results/kl_verdict.json` (fixed 2026-11-28: `nonfinite_vocab` dict

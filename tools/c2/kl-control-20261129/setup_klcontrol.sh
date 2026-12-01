@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # setup_klcontrol.sh — stage the kl-control-20261129 window to [gpu-host] and
-# verify everything the ladder needs. Run from VENUS (the repo host).
+# verify everything the ladder needs. Run from [ci-host] (the repo host).
 #
 # Steps:
 #   1. pin-check every repo file that will be staged (fail-closed);
@@ -21,7 +21,7 @@
 
 set -Eeuo pipefail
 
-CASPER=[user]@192.0.2.15
+[gpu-host]=[user]@192.0.2.15
 ROOT_R=[user-home]/kl-control
 WIN=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$WIN/../../.." && pwd)
@@ -62,19 +62,19 @@ chk "$REPO/tmp/reproduce/live/llm.loom" "$LIVE_SHA" "local live program copy"
 [ "$(stat -c %s "$REPO/tmp/reproduce/live/llm.loom")" = "$LIVE_SIZE" ] || die "local live copy size mismatch"
 say "ok: local pins"
 
-say "step 2: stage to $CASPER:$ROOT_R"
-ssh -o BatchMode=yes "$CASPER" "mkdir -p $ROOT_R/{bin,tools,progs,results,build,logs,runs}"
+say "step 2: stage to $[gpu-host]:$ROOT_R"
+ssh -o BatchMode=yes "$[gpu-host]" "mkdir -p $ROOT_R/{bin,tools,progs,results,build,logs,runs}"
 rsync -a --exclude 'results/' --exclude 'build/' --exclude 'logs/' --exclude 'runs/' \
-      "$WIN/" "$CASPER:$ROOT_R/"
+      "$WIN/" "$[gpu-host]:$ROOT_R/"
 rsync -a "$REPO/bin/kl-arm.py" "$REPO/bin/kl-patch-seq.py" \
          "$REPO/tools/kl-depth2.py" "$WIN/make_headscale.py" \
-         "$CASPER:$ROOT_R/bin/"
-rsync -a "$REPO/tools/c2/deployfail-20261127/health_probe.py" "$CASPER:$ROOT_R/bin/"
-rsync -a "$REPO/tools/c2/deployfail-20261127/health_probe.py" "$CASPER:$ROOT_R/tools/"
+         "$[gpu-host]:$ROOT_R/bin/"
+rsync -a "$REPO/tools/c2/deployfail-20261127/health_probe.py" "$[gpu-host]:$ROOT_R/bin/"
+rsync -a "$REPO/tools/c2/deployfail-20261127/health_probe.py" "$[gpu-host]:$ROOT_R/tools/"
 say "ok: staged"
 
 say "steps 3-6: [gpu-host]-side verification, bad-arm build, compile gate"
-ssh -o BatchMode=yes "$CASPER" "bash -s" <<EOSH
+ssh -o BatchMode=yes "$[gpu-host]" "bash -s" <<EOSH
 set -Eeuo pipefail
 ROOT=$ROOT_R
 LIVE_SHA=$LIVE_SHA; LIVE_SIZE=$LIVE_SIZE
